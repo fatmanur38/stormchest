@@ -62,6 +62,8 @@ official feed ──signed alert──▶ anyone ──▶ alerts contract ◀�
 
 The two chests enrolled their homes first and have been waiting for real alerts since. [docs/live-run.md](docs/live-run.md) lists what arrived, how long it took, what was paid and what was left out. `npm run evidence` rebuilds it from the log.
 
+The first payment nobody pressed a button for came on 25 December 2026. Belize's weather service sent a small craft warning at 23:31:57 UTC, and 5 test XLM reached the invented home in Belize City at 23:32:44, 47 seconds later ([transaction](https://stellar.expert/explorer/testnet/tx/4d414ab5cbd03cec2bed1aad7679d03c28d2bb78be8b5b3ecff8eaff5ec239e6)).
+
 ## Whose signature it is
 
 | Alerts from | Signed by | What you trust |
@@ -74,6 +76,7 @@ We looked at 115 countries. In 86 of them the alerts we sampled carried no signa
 ## What it does not do
 
 - **It pays on a warning, not on damage.** Among 255 past alerts from the 27 countries (8 October to 25 December 2026), 53 met our sample rules. One of those 53 was later cancelled. A chest would have paid on it if someone asked before the cancellation.
+- **It does not look at the kind of danger.** A chest checks severity, urgency, certainty and area. Our first automatic payment came from a warning meant for small boats, which a home on land may not feel. A real chest should also name the kinds of alert it pays on.
 - **It trusts the organiser about homes.** The organiser cannot move money, but could enrol a home that does not exist. Positions are public on chain, so a real chest should enrol a village square, not a front door.
 - **Keys do not renew themselves.** When an agency changes its key, a new alerts contract is needed. Canada's government certificate runs to May 2027 and the distributor's to January 2027.
 - **An alert must reach the chain.** If nobody carries it, nobody is paid. An alert file over about 130 KB does not fit in one transaction. In our Canadian sample that was 4 of 100, such as files with embedded audio.

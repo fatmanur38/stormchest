@@ -32,7 +32,7 @@ Written by \`npm run evidence\` from [runs/log.jsonl](../runs/log.jsonl). The al
 | Withdrawals recorded | ${of('withdrawn').length} |
 | Homes paid by the standing chests | ${paid.length} |
 | Median time from the agency's own timestamp to Stellar, ${fresh.length} alerts sent during the run | ${minutes(median(wait))} |
-| Of that, our part (file read to ledger) | ${minutes(median(own))} |
+| Of that, from our program reading the file to the ledger | ${own.length ? `${Math.round(median(own) / 1000)} s` : 'none yet'} |
 | Median cost of recording an alert | ${median(recorded.map((l) => l.fee))?.toFixed(3)} XLM at most, before the unused part is refunded |
 
 Sources: ${by.map(([g, n]) => `${g} ${n}`).join(', ')}.
