@@ -7,6 +7,7 @@ import { account } from '../../lib/chain.js';
 import { read } from '../../lib/cap.js';
 import { blocks, links } from '../../lib/feeds.js';
 import { ALERT_ERRORS, CHEST_ERRORS, SEVERITY, events, inside, readAlerts, record } from '../../lib/stormchest.js';
+import towns from './towns.json';
 import { createMap } from './map.js';
 import { FAR, forge, payAgain, payOutside, run, takeEarly, takeLate } from './trial.js';
 
@@ -29,12 +30,18 @@ const pays = (a) => a.severity >= 3 && a.urgency >= 3 && a.certainty >= 3;
 const inForce = (a) => !a.replaced && a.expires > Date.now() / 1000 + 90;
 const covering = (p) => alerts.filter((a) => inForce(a) && inside(p, a.rings)).sort((a, b) => pays(b) - pays(a) || b.severity - a.severity);
 
-function choose(p, zoom) {
+// Who signed is what the contract checked. The sender's name in the text is only what they typed.
+const signedBy = (a) => (a.signers & 2 ? 'signed by the Government of Canada' : a.signers & 4 ? 'signed by Pelmorex, Canada’s alert distributor' : 'signed with alert-hub.org’s key');
+const COUNTRY = new Intl.DisplayNames(['en'], { type: 'region' });
+const TOWNS = towns.map(([name, country, lat, lon]) => ({ name: `${name}, ${COUNTRY.of(country)}`, country, place: [lat, lon] }));
+const readable = (a) => !/[^\u0000-\u024f]/.test(a.event);
+
+function choose(p, zoom, town) {
   const alert = covering(p)[0];
   home = { place: p, alert };
   map?.home(p, zoom && alert?.rings);
   $('chosen').textContent = !alert ? 'No alert covers this home, so it should not be paid. Run it and see.'
-    : pays(alert) ? `This home is under “${alert.event}”, ${alert.severity === 4 ? 'an extreme' : 'a severe'} alert from ${alert.sender}, in force until ${new Date(alert.expires * 1000).toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' })}.`
+    : pays(alert) ? `${town ? `This home in ${town}` : 'This home'} is under “${alert.event}”, ${alert.severity === 4 ? 'an extreme' : 'a severe'} alert ${signedBy(alert)}, in force until ${new Date(alert.expires * 1000).toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' })}.`
       : `This home is under “${alert.event}”, but that alert is milder than the chest’s rule. Run it and see.`;
   $('run').disabled = false;
   $('run').className = 'main';
@@ -42,8 +49,24 @@ function choose(p, zoom) {
   $('find').textContent = 'Find another';
 }
 
+let shown = [];
 $('find').onclick = () => {
-  const good = alerts.filter((a) => inForce(a) && pays(a) && !inside(FAR, a.rings));
+  // A known town first, so the home is on land. Each town once before any repeats.
+  const under = TOWNS.filter((t) => { const a = covering(t.place)[0]; return a && pays(a) && readable(a) && !inside(FAR, a.rings); });
+  if (under.length) {
+    let left = under.filter((t) => !shown.includes(t.name));
+    if (!left.length) { left = under; shown = []; }
+    // Country first, so that one large alert does not take every turn.
+    const countries = [...new Set(left.map((t) => t.country))];
+    const country = countries[Math.floor(Math.random() * countries.length)];
+    left = left.filter((t) => t.country === country);
+    const t = left[Math.floor(Math.random() * left.length)];
+    shown.push(t.name);
+    choose(t.place, true, t.name);
+    return;
+  }
+  const any = alerts.filter((a) => inForce(a) && pays(a) && !inside(FAR, a.rings));
+  const good = any.some(readable) ? any.filter(readable) : any;
   for (let tries = 0; tries < 400 && good.length; tries++) {
     const a = good[Math.floor(Math.random() * good.length)];
     const ring = a.rings[Math.floor(Math.random() * a.rings.length)];
@@ -200,9 +223,9 @@ $('carry').onclick = async () => {
     }))).flat().sort((a, b) => known.has(a.alert.id) - known.has(b.alert.id) || b.alert.sent - a.alert.sent);
     if (!found.length) { say(out, 'refused', 'No publisher that a browser may read has an alert in force right now.'); return; }
     const { alert, block } = found[0];
-    say(out, '', `Submitting “${block.event}” from ${alert.sender}`);
+    say(out, '', `Submitting “${block.event}”`);
     const r = await record(await account(), deployment.alerts, alert.document, alert.signatures, block.n);
-    say(out, 'done', `The contract accepted “${block.event}” from ${alert.sender}, sent ${ago(alert.sent / 1000)}.${known.has(alert.id) ? ' It was already known, so the record was renewed.' : ''}`, r.hash);
+    say(out, 'done', `The contract accepted “${block.event}”, sent ${ago(alert.sent / 1000)}.${known.has(alert.id) ? ' It was already known, so the record was renewed.' : ''}`, r.hash);
     await refresh();
   } catch (e) {
     say(out, 'refused', e.code ? `The contract refused it, because ${ALERT_ERRORS[e.code]}.` : 'The network did not answer. Please try again.');
