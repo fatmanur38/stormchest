@@ -7,6 +7,8 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@stellar/stellar-sdk": "^17.4.0"
+    "@stellar/stellar-sdk": "^17.4.0",
+    "@xmldom/xmldom": "^0.8.15",
+    "xml-crypto": "^6.4.0"
   }
 }

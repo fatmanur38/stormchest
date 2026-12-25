@@ -39,6 +39,7 @@ pub struct Signature {
 pub enum Key {
     Issuers,
     Alert(BytesN<32>, u32),
+    /// Which issuers signed the withdrawal of this alert, as a bit mask.
     Replaced(BytesN<32>),
 }
 
@@ -67,6 +68,9 @@ pub struct Recorded {
 }
 
 const MAX_AHEAD: u64 = 600;
+/// Older alerts are refused, and a withdrawal is remembered for longer than that.
+const MAX_AGE: u64 = 30 * 86400;
+const REMEMBER: u32 = 60 * DAY;
 const MAX_REFERENCES: usize = 40;
 const DAY: u32 = 17280;
 
@@ -138,6 +142,9 @@ impl Alerts {
         if sent > now + MAX_AHEAD {
             fail(Error::FromTheFuture)
         }
+        if sent + MAX_AGE < now {
+            fail(Error::Expired)
+        }
         let kind = need(cap::text(head, &prefix, b"msgType"));
         let cancel = kind == b"Cancel";
         if !cancel && kind != b"Alert" && kind != b"Update" {
@@ -145,13 +152,16 @@ impl Alerts {
         }
         let id = digest.to_bytes();
 
-        // An update or a cancellation retires the alerts it names.
+        // An update or a cancellation retires the alerts it names, but only alerts
+        // of the same sender, signed by a key that also signed this one.
         if kind != b"Alert" {
             let named = cap::text(head, &prefix, b"references").unwrap_or(&[]);
-            for r in named.split(|c| c.is_ascii_whitespace()).filter(|r| !r.is_empty()).rev().take(MAX_REFERENCES) {
+            let own = |r: &&[u8]| r.strip_prefix(sender.as_slice()).is_some_and(|rest| rest.starts_with(b","));
+            for r in named.split(|c| c.is_ascii_whitespace()).filter(own).rev().take(MAX_REFERENCES) {
                 let key = Key::Replaced(e.crypto().sha256(&Bytes::from_slice(&e, r)).to_bytes());
-                e.storage().temporary().set(&key, &true);
-                e.storage().temporary().extend_ttl(&key, 7 * DAY, 7 * DAY);
+                let by: u32 = e.storage().temporary().get(&key).unwrap_or(0);
+                e.storage().temporary().set(&key, &(by | signers));
+                e.storage().temporary().extend_ttl(&key, REMEMBER, REMEMBER);
             }
         }
         if cancel {
@@ -187,8 +197,11 @@ impl Alerts {
         reference.push(b',');
         reference.extend_from_slice(&sent_text);
         let severity = grade(&need(cap::text(block, &prefix, b"severity")), [b"Minor", b"Moderate", b"Severe", b"Extreme"]);
+        let key = Key::Alert(id.clone(), info);
+        // Sending the alert again with fewer signatures must not weaken the record.
+        let known: Option<Alert> = e.storage().temporary().get(&key);
         let alert = Alert {
-            signers,
+            signers: signers | known.map_or(0, |a| a.signers),
             reference: e.crypto().sha256(&Bytes::from_slice(&e, &reference)).to_bytes(),
             sender: Bytes::from_slice(&e, &sender),
             event: Bytes::from_slice(&e, &need(cap::text(block, &prefix, b"event"))),
@@ -199,7 +212,6 @@ impl Alerts {
             certainty: grade(&need(cap::text(block, &prefix, b"certainty")), [b"Unlikely", b"Possible", b"Likely", b"Observed"]),
             areas,
         };
-        let key = Key::Alert(id.clone(), info);
         e.storage().temporary().set(&key, &alert);
         e.storage().temporary().extend_ttl(&key, 7 * DAY, 7 * DAY);
         Recorded { id: id.clone(), info, severity, expires }.publish(&e);
@@ -216,7 +228,8 @@ impl Alerts {
         if alert.expires <= e.ledger().timestamp() {
             panic_with_error!(&e, Error::Expired)
         }
-        if e.storage().temporary().has(&Key::Replaced(alert.reference.clone())) {
+        let by: u32 = e.storage().temporary().get(&Key::Replaced(alert.reference.clone())).unwrap_or(0);
+        if by & alert.signers != 0 {
             panic_with_error!(&e, Error::Replaced)
         }
         alert

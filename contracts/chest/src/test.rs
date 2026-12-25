@@ -293,3 +293,19 @@ fn only_the_organiser_enrols() {
     w.e.set_auths(&[]);
     assert!(s.chest.try_enrol(&home(&w.e, 1), &IN_PARAGUAY, &Address::generate(&w.e)).is_err());
 }
+
+#[test]
+fn sending_fewer_signatures_later_does_not_weaken_a_record() {
+    let w = world(CANADA + 60);
+    let (doc, sigs) = load(&w.e, file!("canada-winter-storm"));
+    let id = w.alerts.record(&doc, &sigs, &0);
+    w.alerts.record(&doc, &Vec::from_array(&w.e, [sigs.get(1).unwrap()]), &0);
+    assert_eq!(w.alerts.active(&id, &0).signers, 0b110);
+}
+
+#[test]
+fn an_old_alert_cannot_outlive_its_withdrawal() {
+    let w = world(PARAGUAY + 31 * DAY_S);
+    let (doc, sigs) = load(&w.e, file!("paraguay-storm"));
+    assert_eq!(code(w.alerts.try_record(&doc, &sigs, &0)), 6);
+}
