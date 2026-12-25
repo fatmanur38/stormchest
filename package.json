@@ -24,6 +24,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "relay": "node relayer/run.js",
-    "test": "cargo test"
+    "test": "node --test \"test/*.test.js\" && cargo test --workspace",
+    "judge": "node scripts/judge.js",
+    "evidence": "node scripts/evidence.js"
   }
 }

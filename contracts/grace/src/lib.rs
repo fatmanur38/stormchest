@@ -1,0 +1,118 @@
+#![no_std]
+//! Example of another product on the same alerts: a loan that gives its borrower
+//! more time while an official severe alert covers the borrower's home.
+use soroban_sdk::{contract, contractclient, contracterror, contractimpl, contracttype, panic_with_error, Address, BytesN, Env};
+use stormchest_shared::{covers, Alert, Place};
+
+#[contractclient(name = "AlertsClient")]
+pub trait AlertsInterface {
+    fn active(e: Env, id: BytesN<32>, info: u32) -> Alert;
+}
+
+#[contract]
+pub struct Grace;
+
+#[contracttype]
+#[derive(Clone)]
+pub struct Loan {
+    pub alerts: Address,
+    /// Issuers that must have signed, as a bit mask.
+    pub signers: u32,
+    pub home: Place,
+    pub due: u64,
+    /// Seconds added by an alert.
+    pub grace: u64,
+    pub extensions_left: u32,
+}
+
+#[contracttype]
+pub enum Key {
+    Loan,
+    Used(BytesN<32>),
+}
+
+#[contracterror]
+#[derive(Copy, Clone, Debug, PartialEq)]
+pub enum Error {
+    NotCovered = 1,
+    AlreadyUsed = 2,
+    NoneLeft = 3,
+    TooLate = 4,
+}
+
+#[contractimpl]
+impl Grace {
+    pub fn __constructor(e: Env, loan: Loan) {
+        e.storage().instance().set(&Key::Loan, &loan);
+    }
+
+    /// Anyone may call this. The lender cannot stop it, and one alert counts once.
+    pub fn extend(e: Env, alert_id: BytesN<32>, info: u32) -> u64 {
+        let fail = |err: Error| -> ! { panic_with_error!(&e, err) };
+        let mut loan = Self::loan(e.clone());
+        let alert = AlertsClient::new(&e, &loan.alerts).active(&alert_id, &info);
+        if e.ledger().timestamp() > loan.due {
+            fail(Error::TooLate)
+        }
+        if loan.extensions_left == 0 {
+            fail(Error::NoneLeft)
+        }
+        if alert.signers & loan.signers != loan.signers || alert.severity < 3 || !covers(&alert, &loan.home) {
+            fail(Error::NotCovered)
+        }
+        let used = Key::Used(alert.reference);
+        if e.storage().instance().has(&used) {
+            fail(Error::AlreadyUsed)
+        }
+        e.storage().instance().set(&used, &true);
+        loan.due += loan.grace;
+        loan.extensions_left -= 1;
+        e.storage().instance().set(&Key::Loan, &loan);
+        loan.due
+    }
+
+    pub fn loan(e: Env) -> Loan {
+        e.storage().instance().get(&Key::Loan).unwrap()
+    }
+}
+
+#[cfg(test)]
+mod test {
+    extern crate std;
+    use super::*;
+    use soroban_sdk::{testutils::Ledger, Bytes, Vec};
+    use stormchest_alerts::{Alerts, AlertsClient as Registry, Issuer, Signature};
+
+    #[test]
+    fn a_real_alert_moves_the_due_date_once() {
+        const SENT: u64 = 1797538094;
+        let e = Env::default();
+        e.cost_estimate().budget().reset_unlimited();
+        e.ledger().set_timestamp(SENT + 60);
+        let bytes = |b: &[u8]| Bytes::from_slice(&e, b);
+        let issuer = Issuer {
+            name: bytes(b"alert-hub.org"),
+            modulus: BytesN::from_array(&e, include_bytes!("../../../fixtures/issuer-0.key")),
+            before: bytes(include_bytes!("../../../fixtures/issuer-0.before")),
+            after: bytes(include_bytes!("../../../fixtures/issuer-0.after")),
+            prefix: bytes(b"cap:"),
+        };
+        let alerts = e.register(Alerts, (Vec::from_array(&e, [issuer]),));
+        let sig: &[u8] = include_bytes!("../../../fixtures/paraguay-storm/signatures.bin");
+        let value = BytesN::from_array(&e, sig[1..257].try_into().unwrap());
+        let id = Registry::new(&e, &alerts).record(
+            &bytes(include_bytes!("../../../fixtures/paraguay-storm/document.xml")),
+            &Vec::from_array(&e, [Signature { issuer: 0, value }]),
+            &0,
+        );
+        let due = SENT + 86400;
+        let loan = |lat, lon| Loan { alerts: alerts.clone(), signers: 1, home: Place { lat, lon }, due, grace: 604800, extensions_left: 2 };
+        let near = GraceClient::new(&e, &e.register(Grace, (loan(-2561520, -5467872),)));
+        assert_eq!(near.extend(&id, &0), due + 604800);
+        assert!(near.try_extend(&id, &0).is_err());
+        assert_eq!(near.loan().due, due + 604800);
+        let far = GraceClient::new(&e, &e.register(Grace, (loan(5110000, 1700000),)));
+        assert!(far.try_extend(&id, &0).is_err());
+        assert_eq!(far.loan().due, due);
+    }
+}

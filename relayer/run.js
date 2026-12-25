@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import * as S from '@stellar/stellar-sdk';
 import { account } from '../lib/chain.js';
-import { ALERT_ERRORS, CERTAINTY, CHEST_ERRORS, SEVERITY, URGENCY, inside, pay, record } from '../lib/stormchest.js';
+import { ALERT_ERRORS, CERTAINTY, CHEST_ERRORS, SEVERITY, URGENCY, inside, pay, readAlerts, record } from '../lib/stormchest.js';
 import { read } from '../lib/cap.js';
 import { MODERATE, blocks, links } from '../lib/feeds.js';
 
@@ -80,7 +80,14 @@ async function carry({ feed, url, alert, noticed }) {
   else if (known && !chosen.length) { log({ what: 'left out', ...base, why: 'update without a block in force' }); return done(); }
   if (!chosen.length) { log({ what: 'left out', ...base, why: alert.kind === 'Cancel' ? 'withdraws nothing recorded' : 'mild, over, or without an area' }); return done(); }
   if (alert.document.length > MAX_BYTES) { log({ what: 'too large', ...base, why: `${alert.document.length} bytes` }); return done(); }
+  // Someone else, or an earlier run, may have carried it already.
+  const there = alert.kind === 'Cancel' ? [] : await readAlerts(json('deployment.json').alerts, chosen.map((b) => ({ id: alert.id, info: b.n }))).catch(() => []);
   for (const b of chosen) {
+    if (there.some((a) => a.info === b.n)) {
+      state.recorded[alert.reference] = alert.id;
+      if (!there.some((a) => a.info === b.n && a.replaced)) await payHomes(alert, b);
+      continue;
+    }
     try {
       const r = await record(key, json('deployment.json').alerts, alert.document, alert.signatures, b.n);
       state.recorded[alert.reference] = alert.id;

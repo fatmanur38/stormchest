@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="https://cap-sources.s3.amazonaws.com/mg-meteo-en/alert-style.xsl" ?>
+<cap:alert xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
+  <cap:identifier>urn:oid:2.49.0.1.450.0.2026.12.20.13.8.23</cap:identifier>
+  <cap:sender>wfo.fmmd@gmail.com</cap:sender>
+  <cap:sent>2026-12-20T16:08:23+03:00</cap:sent>
+  <cap:status>Actual</cap:status>
+  <cap:msgType>Update</cap:msgType>
+  <cap:scope>Public</cap:scope>
+  <cap:references>wfo.fmmd@gmail.com,urn:oid:2.49.0.1.450.0.2026.12.19.7.43.32,2026-12-19T10:43:32+03:00 wfo.fmmd@gmail.com,urn:oid:2.49.0.1.450.0.2026.12.18.12.8.29,2026-12-18T15:08:29+03:00 wfo.fmmd@gmail.com,urn:oid:2.49.0.1.450.0.2026.12.17.12.18.39,2026-12-17T15:18:39+03:00</cap:references>
+  <cap:info>
+    <cap:language>en</cap:language>
+    <cap:category>Met</cap:category>
+    <cap:event>Heavy Rainfall</cap:event>
+    <cap:responseType>Prepare</cap:responseType>
+    <cap:urgency>Immediate</cap:urgency>
+    <cap:severity>Severe</cap:severity>
+    <cap:certainty>Observed</cap:certainty>
+    <cap:eventCode>
+      <cap:valueName>OET:v1.2</cap:valueName>
+      <cap:value>OET-159</cap:value>
+    </cap:eventCode>
+    <cap:onset>2026-12-20T06:00:00+03:00</cap:onset>
+    <cap:expires>2026-12-21T06:00:00+03:00</cap:expires>
+    <cap:senderName>Météo Madagascar</cap:senderName>
+    <cap:headline>Heavy Rainfall</cap:headline>
+    <cap:description>Heavy rainfall is expected over the center east part of the island, with accumulated rainfall amounts estimated at 50 to 80 mm over a 24-hour period.
+These rainfall conditions may lead to waterlogging, flash floods, reduced visibility, and difficult travel conditions.</cap:description>
+    <cap:instruction>Residents, particularly those living in flood-prone and low-lying areas, are advised to remain vigilant and take the necessary precautions. Road users are urged to exercise caution and avoid crossing flooded roads and waterways. Follow instructions from local authorities.</cap:instruction>
+    <cap:web>http://www.meteomadagascar.mg/vigilance</cap:web>
+    <cap:contact>+261 34 94 580 97 / wfo.fmmd@gmail.com</cap:contact>
+    <cap:area>
+      <cap:areaDesc>Ambatondrazaka, Moramanga, Anosibe an’Ala, Marolambo, Anjozorobe, Andramasina, Manjakandriana, Ambatolampy, Antanifotsy and Fandriana</cap:areaDesc>
+      <cap:polygon>-17.5288,47.9333 -17.6754,48.0103 -17.8847,47.9333 -17.7591,47.8235 -17.8115,47.6367 -17.9683,47.6477 -18.1772,47.6477 -18.3962,47.7356 -18.6254,47.7356 -18.8751,47.7466 -19.0725,47.7466 -19.2385,47.7026 -19.2282,47.5269 -19.4355,47.4939 -19.6633,47.4939 -19.8597,47.4829 -20.0353,47.3621 -20.2931,47.4060 -20.3549,47.6257 -20.4373,47.8784 -20.3961,48.1091 -20.0869,48.2080 -19.7977,48.2190 -19.6529,48.2849 -19.4459,48.3838 -19.2385,48.5046 -19.0829,48.6804 -18.8231,48.5815 -18.5942,48.4937 -18.3858,48.4607 -18.2294,48.5815 -18.1667,48.7903 -17.9996,48.6914 -17.8847,48.6255 -17.8637,48.8013 -17.6964,48.8232 -17.5917,48.7024 -17.5288,47.9333</cap:polygon>
+    </cap:area>
+  </cap:info>
+<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+  <ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/>
+    <ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/>
+  <ds:Reference><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>tBj/zoDeHYJR15vcKbFEK2Jl95l0dbgQEKC62haEK0M=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>eK+7lN+tiPOthPJNkoiEI0YXLlKYD0gOHYSNN7N/rYjDLJXBoSCznIGNXDx1RVDcUuQ6YeRkrRztS442Xn3rLi7Iz2PrybMN19ETjH7piG7RvA3AYRairx/0XLmAy9SsQ/2DBSvED96MPw+H1ZUIppbvVdQBaTaNnOA93k5xEcwrIs/b7j+ORyeCYUp9P5aLUK/R8Ook9j6efEkp2/N4E3X0iJKJUpK1Mzq8Vn3DhiUh+4+PV1391g0bvbudkivQQHdAMOq5Gjbmlu7ikO4wDXdyXAaJm+oevcJ2+CWdxotqOA9g1L3qjheM6Xl9jElcHV/oleqZxquhjFeODFaVxA==</ds:SignatureValue>
+<ds:KeyInfo><ds:X509Data><ds:X509Certificate>MIIECzCCAvOgAwIBAgIBADANBgkqhkiG9w0BAQsFADCBnzELMAkGA1UEBhMCVVMxETAPBgNVBAgMCFZpcmdpbmlhMQ8wDQYDVQQHDAZSZXN0b24xFjAUBgNVBAoMDWFsZXJ0LWh1Yi5vcmcxDjAMBgNVBAsMBWFkbWluMRgwFgYDVQQDDA9FbGlvdCBDaHJpc3RpYW4xKjAoBgkqhkiG9w0BCQEWG2VsaW90LmouY2hyaXN0aWFuQGdtYWlsLmNvbTAeFw0xOTA3MjIxMDQzMzRaFw0yOTA3MTkxMDQzMzRaMIGfMQswCQYDVQQGEwJVUzERMA8GA1UECAwIVmlyZ2luaWExDzANBgNVBAcMBlJlc3RvbjEWMBQGA1UECgwNYWxlcnQtaHViLm9yZzEOMAwGA1UECwwFYWRtaW4xGDAWBgNVBAMMD0VsaW90IENocmlzdGlhbjEqMCgGCSqGSIb3DQEJARYbZWxpb3Quai5jaHJpc3RpYW5AZ21haWwuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw5KiaOWF0XAG8LmFOFmGpbf4a+Ro3Y7t85+ytyiPLWcdLyjvbiwzRBVu5A2MCBHjJQWmHm3Et3nJxnI58pN3VZ7/3cEEOYpsveR1EJuWwC6Ow9bU1qJjLvIfw+IQ9dmZ1XZuJZCUooeVdWb0JVjedUZ7gwBs3qHxypxEAFFYljDZsK3hjQVUBerE8U0TMSnpiol3slLcKtvY3ZDiSv+EIpmjjOVJqT4BlMB9+W+tYDDhb1uwBY+f9pa2kYgE4KUxA1uyn/HOi+KAYPK525EWnbfGM2xf001lwHDEo7W0fuooTi/WkUpz+WMKuxxhivCnE3WOTu1FCdBTCujfaLGsQwIDAQABo1AwTjAdBgNVHQ4EFgQU78XZNJmiTJXTwsXoPa1oXLbC0pkwHwYDVR0jBBgwFoAU78XZNJmiTJXTwsXoPa1oXLbC0pkwDAYDVR0TBAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAQf+N3RFE0qrcJ1R6PkfVBok3Pv3YV3C0BxKQkA4+3C56W16bVT27fBbLh2HL9UPfux2rzWJjBfthroz6hxFKs/OWmdKhBkjvpM5J261+HTQEbIuZEASq2DjS7CfUq4xAzL2GhBL440xmmWuMrcu7Mw6T8YedsVfid4P5bN4Wsa30Ffj+FgPdApiDOu4BLz7n632hZrKUk951ChdomJs/vLk1fu737IyzVzw0m3iMtR7MrU0FPBC+W9AxubmLTruaSnhOs6j9sJKhRmGqw9AyAxey19NaMy0O6qILTrlA2Pe+S1t2Xa0wWzB6cQu8v8viLnp5SKaWf/j69hwkf5139g==</ds:X509Certificate></ds:X509Data></ds:KeyInfo></ds:Signature></cap:alert>
+

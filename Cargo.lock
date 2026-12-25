@@ -1832,6 +1832,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "stormchest-grace"
+version = "0.1.0"
+dependencies = [
+ "soroban-sdk",
+ "stormchest-alerts",
+ "stormchest-shared",
+]
+
+[[package]]
 name = "stormchest-shared"
 version = "0.1.0"
 dependencies = [

@@ -1,0 +1,19 @@
+# Carries alerts once an hour, so the record keeps growing when no other relayer runs.
+# It needs no secret: each run makes its own test account.
+name: relay
+on:
+  schedule: [{ cron: '17 * * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: relay
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --omit=dev
+      - run: node relayer/run.js --once

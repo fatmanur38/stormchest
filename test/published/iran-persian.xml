@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="https://cap-sources.s3.amazonaws.com/ir-irimo-fa/alert-style.xsl" ?>
+<cap:alert xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
+  <cap:identifier>urn:oid:2.49.0.1.364.0.2026.12.15.18.32.28</cap:identifier>
+  <cap:sender>hajarshojai@yahoo.com</cap:sender>
+  <cap:sent>2026-12-15T10:32:28-08:00</cap:sent>
+  <cap:status>Actual</cap:status>
+  <cap:msgType>Alert</cap:msgType>
+  <cap:scope>Public</cap:scope>
+  <cap:info>
+    <cap:language>fa</cap:language>
+    <cap:category>Met</cap:category>
+    <cap:event>افزایش سرعت وزش باد (وزش باد شدید تا بسیار شدید) و افزایش ارتفاع امواج دریا</cap:event>
+    <cap:responseType>Monitor</cap:responseType>
+    <cap:urgency>Expected</cap:urgency>
+    <cap:severity>Moderate</cap:severity>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:eventCode>
+      <cap:valueName>OET:v1.2</cap:valueName>
+      <cap:value>OET-182</cap:value>
+    </cap:eventCode>
+    <cap:onset>2026-12-15T18:00:00+03:30</cap:onset>
+    <cap:expires>2026-12-20T06:00:00+03:30</cap:expires>
+    <cap:senderName>Aida Farooghi</cap:senderName>
+    <cap:headline>هشدار هواشناسی دریایی-سطح قرمز شماره 4 سازمان مرکزی سه شنبه 1405/09/24 (با اعتبار هشدار هواشناسی دریایی سطح زرد شماره 95 و 96)</cap:headline>
+    <cap:description>افزایش بیشینه سرعت وزش باد لحظه ای در محدوده 40 نات و افزایش ارتفاع امواج دریا در محدوده 2 تا 3 متر در مناطق ساحلی و بیش از 3 متر در مناطق دور از ساحل</cap:description>
+    <cap:instruction>اثر مخاطره: غرق شدن شناگران و غواصان، پاره شدن تورهای صیادی و آسیب به قفس های پرورش ماهی، اختلال در ترددهای دریایی و خسارت به قایق های صیادی، شناورهای سبک، نیمه سنگین و سنگین. اختلال در تردد شناورهای مسافربری و تجاری، احتمال خسارت به تأسیسات دریایی و اسکله ها، اختلال در فعالیت های فراساحلی و سکوهای نفتی
+توصیه: منع فعالیت های تفریحی و شیلاتی، منع تردد قایقهای سبک و تفریحی، شناورهای نیمه سنگین و سنگین، منع ورود و خروج کشتی ها به بنادر و تردد کشتی های تجاری، منع فعالیت های ساحلی و فراساحلی و فعالیت های سکوهای نفتی و آماده باش برای مواجهه با خسارت احتمالی</cap:instruction>
+    <cap:web>www.irimo.ir</cap:web>
+    <cap:contact>info@irimo.ir</cap:contact>
+    <cap:area>
+      <cap:areaDesc>مناطق ساحلی و دور از ساحل استان گیلان، در دریای خزر</cap:areaDesc>
+      <cap:polygon>38.4622,49.0210 37.7012,49.1748 36.9850,50.6030 37.5968,51.0645 38.4622,49.0210</cap:polygon>
+    </cap:area>
+  </cap:info>
+<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+  <ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/>
+    <ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/>
+  <ds:Reference><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>l+iUsc/h3R+h1N3aGPBTx2vkWa0irU0U/GSB4al4Zrc=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>joyq503giK0rq6h3kCgyDna6KqoPIUsgW9mi5iw4xlcuLOjL4SZtlDZoixCIQoRSxjAi351k309od+hpQIc7IXF09a+4PpXy65NqUqRsjDKjUldmpxnEuRLAbvIf2CAwD/XutDbW22aePO1349S0RLlBqnIXwdO57vbWkZmA4ikzAqGc/n27AMRVMFn7nSzZjXfXvWCmKXEVzVT1x7BZJqJizih4OLT+UeC7tQxuIUVQen4z681vzH2GEkZtRs0bZ1rhVGxTuplPfPPABySa+m1acTupddpfoueL6EVko7ctJ8zVnttOaAKWegxQ714/DCKO0WEc4QyvOWcz8eByxg==</ds:SignatureValue>
+<ds:KeyInfo><ds:X509Data><ds:X509Certificate>MIIECzCCAvOgAwIBAgIBADANBgkqhkiG9w0BAQsFADCBnzELMAkGA1UEBhMCVVMxETAPBgNVBAgMCFZpcmdpbmlhMQ8wDQYDVQQHDAZSZXN0b24xFjAUBgNVBAoMDWFsZXJ0LWh1Yi5vcmcxDjAMBgNVBAsMBWFkbWluMRgwFgYDVQQDDA9FbGlvdCBDaHJpc3RpYW4xKjAoBgkqhkiG9w0BCQEWG2VsaW90LmouY2hyaXN0aWFuQGdtYWlsLmNvbTAeFw0xOTA3MjIxMDQzMzRaFw0yOTA3MTkxMDQzMzRaMIGfMQswCQYDVQQGEwJVUzERMA8GA1UECAwIVmlyZ2luaWExDzANBgNVBAcMBlJlc3RvbjEWMBQGA1UECgwNYWxlcnQtaHViLm9yZzEOMAwGA1UECwwFYWRtaW4xGDAWBgNVBAMMD0VsaW90IENocmlzdGlhbjEqMCgGCSqGSIb3DQEJARYbZWxpb3Quai5jaHJpc3RpYW5AZ21haWwuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw5KiaOWF0XAG8LmFOFmGpbf4a+Ro3Y7t85+ytyiPLWcdLyjvbiwzRBVu5A2MCBHjJQWmHm3Et3nJxnI58pN3VZ7/3cEEOYpsveR1EJuWwC6Ow9bU1qJjLvIfw+IQ9dmZ1XZuJZCUooeVdWb0JVjedUZ7gwBs3qHxypxEAFFYljDZsK3hjQVUBerE8U0TMSnpiol3slLcKtvY3ZDiSv+EIpmjjOVJqT4BlMB9+W+tYDDhb1uwBY+f9pa2kYgE4KUxA1uyn/HOi+KAYPK525EWnbfGM2xf001lwHDEo7W0fuooTi/WkUpz+WMKuxxhivCnE3WOTu1FCdBTCujfaLGsQwIDAQABo1AwTjAdBgNVHQ4EFgQU78XZNJmiTJXTwsXoPa1oXLbC0pkwHwYDVR0jBBgwFoAU78XZNJmiTJXTwsXoPa1oXLbC0pkwDAYDVR0TBAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAQf+N3RFE0qrcJ1R6PkfVBok3Pv3YV3C0BxKQkA4+3C56W16bVT27fBbLh2HL9UPfux2rzWJjBfthroz6hxFKs/OWmdKhBkjvpM5J261+HTQEbIuZEASq2DjS7CfUq4xAzL2GhBL440xmmWuMrcu7Mw6T8YedsVfid4P5bN4Wsa30Ffj+FgPdApiDOu4BLz7n632hZrKUk951ChdomJs/vLk1fu737IyzVzw0m3iMtR7MrU0FPBC+W9AxubmLTruaSnhOs6j9sJKhRmGqw9AyAxey19NaMy0O6qILTrlA2Pe+S1t2Xa0wWzB6cQu8v8viLnp5SKaWf/j69hwkf5139g==</ds:X509Certificate></ds:X509Data></ds:KeyInfo></ds:Signature></cap:alert>
+

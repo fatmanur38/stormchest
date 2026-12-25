@@ -523,6 +523,142 @@
      "lon": -79.65,
      "payee": "GB4STNA72CQOJ5IKENDM7WTI35TEFGU4VWL2ATUCQT7XDJMNIO4LKCHV",
      "since": 1798238119
+    },
+    {
+     "id": "8f2afa743c1be06519159e9da4cc0e10aa34b6b3eae1462b0014a4b6c51658eb",
+     "town": "Tena",
+     "lat": -0.99,
+     "lon": -77.81,
+     "payee": "GC4CHXUYCQVXJGNQPDP5O6R4OFY5DNLBRAFLP7KX6ATFYDDESSO6E53Z",
+     "since": 1798238129
+    },
+    {
+     "id": "90fcd5c6e53d009e2d954ee5abd8b53cfe4bfea73c4fadd2b1cd06e759d62989",
+     "town": "Macas",
+     "lat": -2.31,
+     "lon": -78.12,
+     "payee": "GA4TIKFZGURMLPGHKFU6ONESRRSUFJ4A776FIIGHMXQS5XE3HXCMFKMT",
+     "since": 1798238139
+    },
+    {
+     "id": "2a83ca66eb421cd7583a090838fa18eceaab277edddb9e80141ca7eb8649be31",
+     "town": "Loja",
+     "lat": -3.99,
+     "lon": -79.2,
+     "payee": "GA5UFLLYNWL2SA3EKMM2FSVXZQTIGFHJGTKX7NBPQOCCGRRQ6F7FEZ35",
+     "since": 1798238149
+    },
+    {
+     "id": "c26418d96d3315baa491133d42945d337543b31cead805fe8719e3ccb163d731",
+     "town": "Manta",
+     "lat": -0.95,
+     "lon": -80.73,
+     "payee": "GAJYTYMXCLCAKBQU4WY53NGXALDWSLUD6YY7455EYCLJLPAZBTFTSI23",
+     "since": 1798238159
+    },
+    {
+     "id": "d5bac4283465ff04d741b1bc87253548e89e0b2e5a65b0686703d4c9672966e9",
+     "town": "Nueva Loja",
+     "lat": 0.08,
+     "lon": -76.89,
+     "payee": "GD3IBUGJDS37EDFCX5PGPXNW3V3CQRMAIPXSRFPNLJRBFBDTHFSAZ6WE",
+     "since": 1798238169
+    },
+    {
+     "id": "0e35152c14894cbc15506c64bc198946f12ca0f0ca33be2e99c4725cc0ca4e5c",
+     "town": "Puyo",
+     "lat": -1.49,
+     "lon": -78,
+     "payee": "GCCSA3ETNRFWGZPQSHH4NHOSCUQIKWSMZKWVYWZ5RLY4C4AZLVZW6MUJ",
+     "since": 1798238179
+    },
+    {
+     "id": "d9ac362d94e85f2cb8cb361998929776f1e14d599da6243559d0a6cdc79b70d7",
+     "town": "Honiara",
+     "lat": -9.43,
+     "lon": 159.95,
+     "payee": "GCUIZBKF7IZWOGOTZZEQX7G3Z5TTFV2R3642HWKQGEYUUAEBTIGQI3WU",
+     "since": 1798238189
+    },
+    {
+     "id": "c2d542c9bc187442a7ed154bd7af91aeaf04cd05a6cc110bc81316778fb625c3",
+     "town": "Gizo",
+     "lat": -8.1,
+     "lon": 156.84,
+     "payee": "GBJER4NTECLLDPG73BEF3TONGQMVKMN7C7GNMV6MZTB7RKFTU5C74WOT",
+     "since": 1798238199
+    },
+    {
+     "id": "838ecdccf49489f92fbd1280ec1b423effc5910c9be2b1f3147326d2aceea53b",
+     "town": "Auki",
+     "lat": -8.77,
+     "lon": 160.7,
+     "payee": "GDDQTQ4IEX2HM2XCCYB3ORPRBFPLH74UJVFCT6DT2G32O4ITPR3AH4KU",
+     "since": 1798238209
+    },
+    {
+     "id": "a11691c79db58759088493362ed30c8fc519094ba9ba4c7224a96e7bdcdbfd7e",
+     "town": "Lata",
+     "lat": -10.72,
+     "lon": 165.8,
+     "payee": "GBH6IMOSZRAGOXV4232TDHPJB23U5RQEZKGVU6ZGIEFXBJNSAJ2JMUEE",
+     "since": 1798238219
+    },
+    {
+     "id": "c62c2d7802214e461f5640bc02e7c59e78b505baffca733a40d4f8009360dc7b",
+     "town": "Kirakira",
+     "lat": -10.45,
+     "lon": 161.92,
+     "payee": "GBJRGVU4KPPJDP3BDR533TI5TRGQHGH6F2OFH23PRARIVNY3VNWJHFLR",
+     "since": 1798238229
+    },
+    {
+     "id": "b693eccf7f7f4862fd0036a3debbb5d76b7ddbc1fae16c4a78f040b11984d1f4",
+     "town": "Port Vila",
+     "lat": -17.73,
+     "lon": 168.32,
+     "payee": "GDDM37FCDJ5FRE4ME5PXD24UIROUFK5DEEB4JUQEL42ATKZVB27EMQSJ",
+     "since": 1798238239
+    },
+    {
+     "id": "b8dd8c488088ab7428150aa354c775e6553ad42fb5054b544a82c46b792fb7d8",
+     "town": "Luganville",
+     "lat": -15.51,
+     "lon": 167.18,
+     "payee": "GDNZLVAME5V3C2625E7UOHASEJCJVNHVASMMQXSGWZNM2QJPOVDG4245",
+     "since": 1798238249
+    },
+    {
+     "id": "fa528fe0e7926dc9ac4d0122288735296b86a650e76acc67980d8e158c7b4fbd",
+     "town": "Isangel",
+     "lat": -19.54,
+     "lon": 169.28,
+     "payee": "GDA442PPEEUMP2G6PVR4CARZSKFHQTS5QTGYCESEFCUFXAP5W6RA5DEL",
+     "since": 1798238259
+    },
+    {
+     "id": "8433a697d48171d968696324f6d603d439ee36c7a5e2b8c35afad065cfdac2bb",
+     "town": "Sola",
+     "lat": -13.88,
+     "lon": 167.55,
+     "payee": "GBONTO55E3WQCCTIEQNIWYPDGA4MSKEV5ZYYAL4ZKV57FXUXVBLLXIRT",
+     "since": 1798238269
+    },
+    {
+     "id": "6379fe8e36f8c97f8463006a91d39964e72cdb3399f8d5b5e207c55ab473ad44",
+     "town": "Antananarivo",
+     "lat": -18.88,
+     "lon": 47.51,
+     "payee": "GCJIYDJJ2WIKIRSQ3OZX6RE6JOBFGRMQ34OTB6ICFSJU65SVFKPT5NJY",
+     "since": 1798238279
+    },
+    {
+     "id": "051ebb07e2a07e713bc3db038c97efe721b2cd923656075cc3bc6f8ff8508aad",
+     "town": "Toamasina",
+     "lat": -18.15,
+     "lon": 49.4,
+     "payee": "GDYJE5W7CU7SDTYYCTGFYN2LPKM3M2CZJ6OX6KLGSJM6WZQ7T6OHGVBV",
+     "since": 1798238289
     }
    ],
    "id": "CDQ6PFWOVYWTS22ZZVV557FKW6T4E2RYCSNVUZ2IEAEJZPSUZOMFA7WA",
