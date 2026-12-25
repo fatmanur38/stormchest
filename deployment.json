@@ -1123,6 +1123,62 @@
      "lon": 71.58,
      "payee": "GDU532YQD4UDV4TMEX2C54ATJX2LBSHUO7LE54N7IPHDJFVU5VX7NADP",
      "since": 1798238869
+    },
+    {
+     "id": "f953ac82c5e0f6794cabae7f82e689e2f9a47d90f531c6cc7a7c2b2c19bba437",
+     "town": "Gilgit",
+     "lat": 35.92,
+     "lon": 74.31,
+     "payee": "GAWGWHHDNUKC3I23BM6QQBQK6UYB6UOR4FWTGOU4KLOQERIAY36NRXZC",
+     "since": 1798238879
+    },
+    {
+     "id": "d4491ae2750face972b85cf85fa8a0be205b2062673ea469f2c615fdb46c8c9c",
+     "town": "Quetta",
+     "lat": 30.18,
+     "lon": 67,
+     "payee": "GA32XKIIGMJA4KR52HPZOJTGIIYTQYVUVWW2KTGKDLOM7F64IGWAIGDX",
+     "since": 1798238889
+    },
+    {
+     "id": "36441d3c51513b447f894f07af6abb1117531b4eb9a50d72dd08fb2257306421",
+     "town": "Ulaanbaatar",
+     "lat": 47.92,
+     "lon": 106.92,
+     "payee": "GDN245RVU6BMY3COFYBQJX5WQZTLVXT5LAUAO5OBPUB5BJ2EOYY5ZTR2",
+     "since": 1798238899
+    },
+    {
+     "id": "6d2d477f6bee871198aaaaa7a8b0d604c84051c1f1ffe8d2407eaaf1dc41d097",
+     "town": "Khovd",
+     "lat": 48.01,
+     "lon": 91.64,
+     "payee": "GAQWQH2YRKDWC7FAURMLFYPEDIY4X52S5TZ6FTPMJKVNNRBFK6VT6QJ7",
+     "since": 1798238909
+    },
+    {
+     "id": "f6bde8f38fef5ee64ca130e18158c5300763ab2c3c418abbad78b7fdca6226a2",
+     "town": "Choibalsan",
+     "lat": 48.07,
+     "lon": 114.53,
+     "payee": "GABMGIA3WHEAZRRQPY3SOR2BIMPFTOOB3ST5FR2PHZI6IUBH2Z2KGV6I",
+     "since": 1798238919
+    },
+    {
+     "id": "7b4d991fff039b5cf032d06c864129cbb159a74b63f34aa9b95d3630cbc39d2a",
+     "town": "Dalanzadgad",
+     "lat": 43.57,
+     "lon": 104.43,
+     "payee": "GBB3OJVW7QKNK6DI6Q67NRUJITEPTGT5YJND6MHV6ZQLAX4PPLIPDS65",
+     "since": 1798238929
+    },
+    {
+     "id": "a87ed952bcfc50a4755096d3ae92b0f43a4cf0a29f9ab8980bb0c7160e3f6e94",
+     "town": "Alofi",
+     "lat": -19.06,
+     "lon": -169.92,
+     "payee": "GCBUVFB47QVWQE3W4G7Z5EQR4A227GGLKOA5FMCXIN2GYOP6LQKOU5FQ",
+     "since": 1798238939
     }
    ],
    "id": "CDQ6PFWOVYWTS22ZZVV557FKW6T4E2RYCSNVUZ2IEAEJZPSUZOMFA7WA",
@@ -1134,5 +1190,6 @@
  },
  "alertsWasm": "a5b6ee851d2f7c51004e5f582b1eeca5ce96f9a0fced07456be42ac4ee0628fc",
  "chestWasm": "3447c2e9f5c367bb0d3ca4e69669a553a6702425b3b9ff3652fed4f50b9179c7",
- "alerts": "CBJIP2CVOS7BGUPYCHELPJCDW7BDKEM37VSEMJRCROR3BP7NE553QX5R"
+ "alerts": "CBJIP2CVOS7BGUPYCHELPJCDW7BDKEM37VSEMJRCROR3BP7NE553QX5R",
+ "startLedger": 6442740
 }
