@@ -1,0 +1,26 @@
+[
+ {
+  "modulus": "c392a268e585d17006f0b985385986a5b7f86be468dd8eedf39fb2b7288f2d671d2f28ef6e2c3344156ee40d8c0811e32505a61e6dc4b779c9c67239f29377559effddc104398a6cbde475109b96c02e8ec3d6d4d6a2632ef21fc3e210f5d999d5766e259094a287957566f42558de75467b83006cdea1f1ca9c440051589630d9b0ade18d055405eac4f14d133129e98a8977b252dc2adbd8dd90e24aff842299a38ce549a93e0194c07df96fad6030e16f5bb0058f9ff696b6918804e0a531035bb29ff1ce8be28060f2b9db91169db7c6336c5fd34d65c070c4a3b5b47eea284e2fd6914a73f9630abb1c618af0a713758e4eed4509d0530ae8df68b1ac43",
+  "before": "<ds:SignedInfo xmlns:ds=\"http://www.w3.org/2000/09/xmldsig#\"><ds:CanonicalizationMethod Algorithm=\"http://www.w3.org/2001/10/xml-exc-c14n#\"></ds:CanonicalizationMethod>\n    <ds:SignatureMethod Algorithm=\"http://www.w3.org/2001/04/xmldsig-more#rsa-sha256\"></ds:SignatureMethod>\n  <ds:Reference><ds:Transforms><ds:Transform Algorithm=\"http://www.w3.org/2000/09/xmldsig#enveloped-signature\"></ds:Transform></ds:Transforms><ds:DigestMethod Algorithm=\"http://www.w3.org/2001/04/xmlenc#sha256\"></ds:DigestMethod><ds:DigestValue>",
+  "after": "</ds:DigestValue></ds:Reference></ds:SignedInfo>",
+  "prefix": "cap:"
+ },
+ {
+  "modulus": "b72625f1623d944a997336a43b011ba924cb82fe9d1f6173cac8337df994d42bd83e2c88fc5e298527c3ff394681500887d5696d0be69536fe6dfdd69bcc4d236e68008f54d7f1417463b038b9950cd7eadac327806351a0d330af8d3046ce0e8397afd7555ea9fd50936408ea62baa89e53bc5d95412305c9ee396166d739e8c1b28247803536d388e4344a977077d395e99361bc6eb37ae8417dd3ceb34055cf395542402a9ee995c05e4492c1f3b9fe21e25c23458540605e3613f5c3eeed9c38da9bde8b530adcba5999bd87b9245e1a20c710f11933399d0ae03f743583e4e61b1ca15c0104609db304bc1af404baca5fd8945bbeddeda6f6ff6b435a73",
+  "before": "<SignedInfo xmlns=\"http://www.w3.org/2000/09/xmldsig#\"><CanonicalizationMethod Algorithm=\"http://www.w3.org/TR/2001/REC-xml-c14n-20010315\"></CanonicalizationMethod><SignatureMethod Algorithm=\"http://www.w3.org/2001/04/xmldsig-more#rsa-sha256\"></SignatureMethod><Reference URI=\"\"><Transforms><Transform Algorithm=\"http://www.w3.org/2000/09/xmldsig#enveloped-signature\"></Transform></Transforms><DigestMethod Algorithm=\"http://www.w3.org/2001/04/xmlenc#sha256\"></DigestMethod><DigestValue>",
+  "after": "</DigestValue></Reference></SignedInfo>",
+  "prefix": ""
+ },
+ {
+  "modulus": "e05408ac457c12aa59fd06a79c35a8c52805315d7dc577913ac69b658da3ae7af5019dfbfd55250d6cf891a87a3e298998253de3bba7fa7cbcdc18b7dc6cec3baf6c40d3f2f5aa9ca002c6f858b6de1651e62ef64fcaa77fb2c300ac3f47bbbc94a5316fd9c8adca614d35f97450e288d51ad2197be616a3f75608826997bf9d9d068ba9585bbf08630bae7851cda9411161c4002f21fb1a41232fc275bd8ae174d43d4def17053eb525e82913f82e74796c8747019c7652e5e30ee63a260ee999fb01078f785ff3c29b371712f386254c2c8d4b0ee009138bc12ebd5f5a729dc3fa9c94d5a3abc39d0a022960b4775cfa8a1041ef78132ba8542cb4f3b79b3b",
+  "before": "<SignedInfo xmlns=\"http://www.w3.org/2000/09/xmldsig#\">\n<CanonicalizationMethod Algorithm=\"http://www.w3.org/2001/10/xml-exc-c14n#\"></CanonicalizationMethod>\n<SignatureMethod Algorithm=\"http://www.w3.org/2001/04/xmldsig-more#rsa-sha256\"></SignatureMethod>\n<Reference URI=\"\">\n<Transforms>\n<Transform Algorithm=\"http://www.w3.org/2000/09/xmldsig#enveloped-signature\"></Transform>\n</Transforms>\n<DigestMethod Algorithm=\"http://www.w3.org/2001/04/xmlenc#sha256\"></DigestMethod>\n<DigestValue>",
+  "after": "</DigestValue>\n</Reference>\n</SignedInfo>",
+  "prefix": ""
+ },
+ {
+  "modulus": "ca6857382a1f9ac3dbf13d628a916341f2052fe96866ebaca717848a4fd1cf726fffd7923f541bfd94987c97f1c177b2aa58475a0d347ab6cb97396449be79be274b69b243eeb23335f1a931aba406acf5a46678e4a60ec5e89e2884929d162cf51a2a882320563f8f1ba76683d1ae08b36542c82f8a1351f257aaaf7ee7642fb882cdb7fe39a0f97ae8a38c5f65c5eceee6fd5cc7d7a95307ca3553972811d357751704fde10c47a19828efc878fefdd3f923c294ba21238f1e1d63abf6bf0a71558a6bad7f4c1c328e6bdff7870fbbc300fe51e314a9f0bf2c02f1a085f099df87e36134bf7e97ba5e41fcef08e82f6db4ef0fe51e2c2c85c9a59fc0161051",
+  "before": "<SignedInfo xmlns=\"http://www.w3.org/2000/09/xmldsig#\"><CanonicalizationMethod Algorithm=\"http://www.w3.org/TR/2001/REC-xml-c14n-20010315\"></CanonicalizationMethod><SignatureMethod Algorithm=\"http://www.w3.org/2001/04/xmldsig-more#rsa-sha256\"></SignatureMethod><Reference URI=\"\"><Transforms><Transform Algorithm=\"http://www.w3.org/2000/09/xmldsig#enveloped-signature\"></Transform></Transforms><DigestMethod Algorithm=\"http://www.w3.org/2001/04/xmlenc#sha256\"></DigestMethod><DigestValue>",
+  "after": "</DigestValue></Reference></SignedInfo>",
+  "prefix": ""
+ }
+]

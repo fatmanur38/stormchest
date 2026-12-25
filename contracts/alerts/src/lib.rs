@@ -1,0 +1,228 @@
+#![no_std]
+//! Official public alerts, proven on chain by the publisher's own signature.
+//!
+//! Anyone may submit an alert. The keys are fixed at deployment and there is no
+//! admin, so nobody can invent an alert or refuse a genuine one.
+extern crate alloc;
+use alloc::vec;
+use soroban_sdk::{
+    contract, contracterror, contractevent, contractimpl, contracttype, panic_with_error, Bytes, BytesN,
+    Env, Vec,
+};
+
+mod rsa;
+pub use stormchest_shared::{cap, Alert};
+
+#[contract]
+pub struct Alerts;
+
+/// A signing key and the exact XML it signs around the document's hash.
+#[contracttype]
+#[derive(Clone)]
+pub struct Issuer {
+    pub name: Bytes,
+    pub modulus: BytesN<256>,
+    pub before: Bytes,
+    pub after: Bytes,
+    /// XML namespace prefix, such as `cap:`.
+    pub prefix: Bytes,
+}
+
+#[contracttype]
+#[derive(Clone)]
+pub struct Signature {
+    pub issuer: u32,
+    pub value: BytesN<256>,
+}
+
+#[contracttype]
+pub enum Key {
+    Issuers,
+    Alert(BytesN<32>, u32),
+    Replaced(BytesN<32>),
+}
+
+#[contracterror]
+#[derive(Copy, Clone, Debug, PartialEq)]
+pub enum Error {
+    BadSignature = 1,
+    UnknownIssuer = 2,
+    Malformed = 3,
+    NotActual = 4,
+    NotPublic = 5,
+    Expired = 6,
+    FromTheFuture = 7,
+    NoArea = 8,
+    Unknown = 9,
+    Replaced = 10,
+}
+
+#[contractevent]
+pub struct Recorded {
+    #[topic]
+    pub id: BytesN<32>,
+    pub info: u32,
+    pub severity: u32,
+    pub expires: u64,
+}
+
+const MAX_AHEAD: u64 = 600;
+const MAX_REFERENCES: usize = 40;
+const DAY: u32 = 17280;
+
+fn grade(value: &[u8], names: [&[u8]; 4]) -> u32 {
+    names.iter().position(|n| *n == value).map_or(0, |i| i as u32 + 1)
+}
+
+fn base64(hash: &[u8; 32]) -> [u8; 44] {
+    const A: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = [b'='; 44];
+    for (i, c) in hash.chunks(3).enumerate() {
+        let x = (c[0] as u32) << 16 | (c.get(1).copied().unwrap_or(0) as u32) << 8 | c.get(2).copied().unwrap_or(0) as u32;
+        for k in 0..=c.len() {
+            out[i * 4 + k] = A[(x >> (18 - 6 * k)) as usize & 63];
+        }
+    }
+    out
+}
+
+#[contractimpl]
+impl Alerts {
+    pub fn __constructor(e: Env, issuers: Vec<Issuer>) {
+        e.storage().instance().set(&Key::Issuers, &issuers);
+    }
+
+    /// Checks every signature over `document` and stores its `info` block.
+    ///
+    /// `document` is the canonical XML without its signatures. Its hash is the id.
+    pub fn record(e: Env, document: Bytes, signatures: Vec<Signature>, info: u32) -> BytesN<32> {
+        let fail = |err: Error| -> ! { panic_with_error!(&e, err) };
+        let digest = e.crypto().sha256(&document);
+        let encoded = base64(&digest.to_array());
+        let issuers: Vec<Issuer> = e.storage().instance().get(&Key::Issuers).unwrap();
+        let mut signers = 0u32;
+        let mut prefix = Bytes::new(&e);
+        if signatures.is_empty() {
+            fail(Error::BadSignature)
+        }
+        for s in signatures.iter() {
+            let issuer = issuers.get(s.issuer).unwrap_or_else(|| fail(Error::UnknownIssuer));
+            let mut signed = issuer.before.clone();
+            signed.extend_from_array(&encoded);
+            signed.append(&issuer.after);
+            let hash = e.crypto().sha256(&signed).to_array();
+            if !rsa::verify(&issuer.modulus.to_array(), &s.value.to_array(), &hash) {
+                fail(Error::BadSignature)
+            }
+            signers |= 1 << s.issuer;
+            prefix = issuer.prefix;
+        }
+
+        let mut xml = vec![0u8; document.len() as usize];
+        document.copy_into_slice(&mut xml);
+        let prefix = prefix.to_alloc_vec();
+        let need = |t: Option<&[u8]>| -> alloc::vec::Vec<u8> { t.unwrap_or_else(|| fail(Error::Malformed)).to_vec() };
+        let head = cap::header(&xml, &prefix);
+
+        if need(cap::text(head, &prefix, b"status")) != b"Actual" {
+            fail(Error::NotActual)
+        }
+        if need(cap::text(head, &prefix, b"scope")) != b"Public" {
+            fail(Error::NotPublic)
+        }
+        let sender = need(cap::text(head, &prefix, b"sender"));
+        let identifier = need(cap::text(head, &prefix, b"identifier"));
+        let sent_text = need(cap::text(head, &prefix, b"sent"));
+        let sent = cap::time(&sent_text).unwrap_or_else(|| fail(Error::Malformed));
+        let now = e.ledger().timestamp();
+        if sent > now + MAX_AHEAD {
+            fail(Error::FromTheFuture)
+        }
+        let kind = need(cap::text(head, &prefix, b"msgType"));
+        let cancel = kind == b"Cancel";
+        if !cancel && kind != b"Alert" && kind != b"Update" {
+            fail(Error::Malformed)
+        }
+        let id = digest.to_bytes();
+
+        // An update or a cancellation retires the alerts it names.
+        if kind != b"Alert" {
+            let named = cap::text(head, &prefix, b"references").unwrap_or(&[]);
+            for r in named.split(|c| c.is_ascii_whitespace()).filter(|r| !r.is_empty()).rev().take(MAX_REFERENCES) {
+                let key = Key::Replaced(e.crypto().sha256(&Bytes::from_slice(&e, r)).to_bytes());
+                e.storage().temporary().set(&key, &true);
+                e.storage().temporary().extend_ttl(&key, 7 * DAY, 7 * DAY);
+            }
+        }
+        if cancel {
+            Recorded { id: id.clone(), info, severity: 0, expires: 0 }.publish(&e);
+            return id;
+        }
+
+        let mut from = 0;
+        let mut block: &[u8] = &[];
+        for _ in 0..=info {
+            let (b, end) = cap::element(&xml, &prefix, b"info", from).unwrap_or_else(|| fail(Error::Malformed));
+            block = b;
+            from = end;
+        }
+        let expires = cap::time(&need(cap::text(block, &prefix, b"expires"))).unwrap_or_else(|| fail(Error::Malformed));
+        if expires <= now {
+            fail(Error::Expired)
+        }
+        let mut areas = Vec::new(&e);
+        let mut at = 0;
+        while let Some((ring, end)) = cap::element(block, &prefix, b"polygon", at) {
+            let packed = cap::polygon(ring).unwrap_or_else(|| fail(Error::Malformed));
+            areas.push_back(Bytes::from_slice(&e, &packed));
+            at = end;
+        }
+        if areas.is_empty() {
+            fail(Error::NoArea)
+        }
+
+        let mut reference = sender.clone();
+        reference.push(b',');
+        reference.extend_from_slice(&identifier);
+        reference.push(b',');
+        reference.extend_from_slice(&sent_text);
+        let severity = grade(&need(cap::text(block, &prefix, b"severity")), [b"Minor", b"Moderate", b"Severe", b"Extreme"]);
+        let alert = Alert {
+            signers,
+            reference: e.crypto().sha256(&Bytes::from_slice(&e, &reference)).to_bytes(),
+            sender: Bytes::from_slice(&e, &sender),
+            event: Bytes::from_slice(&e, &need(cap::text(block, &prefix, b"event"))),
+            sent,
+            expires,
+            severity,
+            urgency: grade(&need(cap::text(block, &prefix, b"urgency")), [b"Past", b"Future", b"Expected", b"Immediate"]),
+            certainty: grade(&need(cap::text(block, &prefix, b"certainty")), [b"Unlikely", b"Possible", b"Likely", b"Observed"]),
+            areas,
+        };
+        let key = Key::Alert(id.clone(), info);
+        e.storage().temporary().set(&key, &alert);
+        e.storage().temporary().extend_ttl(&key, 7 * DAY, 7 * DAY);
+        Recorded { id: id.clone(), info, severity, expires }.publish(&e);
+        id
+    }
+
+    /// A recorded alert that is still in force. Fails otherwise.
+    pub fn active(e: Env, id: BytesN<32>, info: u32) -> Alert {
+        let alert: Alert = e
+            .storage()
+            .temporary()
+            .get(&Key::Alert(id, info))
+            .unwrap_or_else(|| panic_with_error!(&e, Error::Unknown));
+        if alert.expires <= e.ledger().timestamp() {
+            panic_with_error!(&e, Error::Expired)
+        }
+        if e.storage().temporary().has(&Key::Replaced(alert.reference.clone())) {
+            panic_with_error!(&e, Error::Replaced)
+        }
+        alert
+    }
+
+    pub fn issuers(e: Env) -> Vec<Issuer> {
+        e.storage().instance().get(&Key::Issuers).unwrap()
+    }
+}
