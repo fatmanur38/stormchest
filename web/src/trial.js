@@ -1,0 +1,86 @@
+// One visitor's own chest on testnet. The keys live only in this tab.
+import * as S from '@stellar/stellar-sdk';
+import { Buffer } from 'buffer';
+import { XLM, account, balance, v, view } from '../../lib/chain.js';
+import { donate, enrol, openChest, pay, signed, submitted, takeBack } from '../../lib/stormchest.js';
+
+const ONE = 10000000;
+export const FAR = [51.1, 17.0];
+const [NEAR_ID, FAR_ID] = [Buffer.alloc(32, 1), Buffer.alloc(32, 2)];
+const OPEN_FOR = 180;
+
+/** `tell(step, state, text, hash)` reports progress. Resolves to what the later buttons need. */
+export async function run(deployment, alert, place, tell) {
+  let step = 'accounts';
+  try {
+    tell(step, 'doing');
+    const [donor, stranger, near, far] = await Promise.all([1, 2, 3, 4].map(account));
+    tell(step, 'done');
+
+    step = 'open';
+    tell(step, 'doing');
+    const closes = Math.floor(Date.now() / 1000) + OPEN_FOR;
+    // The issuer's own key must have signed: the government of Canada, or alert-hub elsewhere.
+    const signers = alert ? (alert.signers & 2 ? 2 : alert.signers) : 1;
+    const opened = await openChest(donor, deployment.chestWasm, { token: XLM, alerts: deployment.alerts, signers, amount: 10 * ONE, dailyLimit: 100 * ONE, closes, practice: true });
+    const chest = opened.value;
+    tell(step, 'done', 'Pays 10 XLM per home, for severe alerts only', opened.hash);
+
+    step = 'home';
+    tell(step, 'doing');
+    const enrolled = await enrol(donor, chest, NEAR_ID, place, near.publicKey());
+    tell(step, 'done', `${place[0].toFixed(3)}, ${place[1].toFixed(3)}`, enrolled.hash);
+
+    step = 'donate';
+    tell(step, 'doing');
+    const given = await donate(donor, chest, 100 * ONE);
+    tell(step, 'done', 'From a test account made for you', given.hash);
+
+    step = 'pay';
+    tell(step, 'doing');
+    const session = { chest, closes, donor, alert, paid: false };
+    // The second home is only needed for the refusal below, so it does not hold up the payment.
+    session.outside = enrol(donor, chest, FAR_ID, FAR, far.publicKey()).then(() => true, () => false);
+    if (!alert) {
+      tell(step, 'refused', 'No official alert covers this home, so there is nothing to show the contract.');
+      return session;
+    }
+    const before = await balance(near.publicKey());
+    const start = Date.now();
+    try {
+      const paid = await pay(stranger, chest, Buffer.from(alert.id, 'hex'), alert.info, [NEAR_ID]);
+      const got = Number((await balance(near.publicKey())) - before) / ONE;
+      session.paid = true;
+      tell(step, 'done', `The home’s balance rose by ${got} XLM. A stranger asked for it, and it took ${((Date.now() - start) / 1000).toFixed(0)} seconds.`, paid.hash);
+    } catch (e) {
+      if (!e.code) throw e;
+      tell(step, 'refused', e.code);
+    }
+    return session;
+  } catch (e) {
+    tell(step, 'failed', /friendbot|fetch|no result|not accepted|NetworkError|Load failed/i.test(e.message) ? 'The test network did not answer. Please try again.' : e.message.slice(0, 160));
+    return null;
+  }
+}
+
+/** Asks the contract without sending a transaction. Returns the refusal code, or 0 when it would accept. */
+async function ask(contract, fn, args) {
+  try { await view(contract, fn, args); return 0; } catch (e) { if (e.code) return e.code; throw e; }
+}
+const list = (id) => v.list([v.bytes(id)]);
+export const payAgain = (s) => ask(s.chest, 'pay', [v.bytes(Buffer.from(s.alert.id, 'hex')), v.u32(s.alert.info), list(NEAR_ID)]);
+export async function payOutside(s) {
+  if (!(await s.outside)) throw new Error('the second home could not be enrolled');
+  return ask(s.chest, 'pay', [v.bytes(Buffer.from(s.alert.id, 'hex')), v.u32(s.alert.info), list(FAR_ID)]);
+}
+export const takeEarly = (s) => ask(s.chest, 'take_back', [v.address(s.donor.publicKey())]);
+export const takeLate = (s) => takeBack(s.donor, s.chest);
+
+/** Swaps the alert's event text for the visitor's words and submits the result with the genuine signatures. */
+export async function forge(deployment, alert, words) {
+  const { document, signatures, info } = await submitted(alert.hash);
+  const escaped = words.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  let n = -1;
+  const text = document.toString().replace(/(<(?:cap:)?event>)([^<]*)/g, (all, tag) => (++n === info ? tag + escaped : all));
+  return ask(deployment.alerts, 'record', [v.bytes(Buffer.from(text)), signed(signatures), v.u32(info)]);
+}

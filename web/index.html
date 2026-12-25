@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stormchest: disaster alerts that pay</title>
+<meta name="description" content="Donations that leave only when an official disaster alert, checked by a Stellar contract, covers an enrolled home.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M7 17 16 9l9 8v7H7z' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="#top">Stormchest</a>
+  <nav aria-label="Page">
+    <a href="#record">Live record</a>
+    <a href="#rules">How it works</a>
+    <a href="#limits">Limits</a>
+    <a href="#build">Build on it</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="desk" aria-labelledby="title">
+    <div class="map" id="map" role="application" aria-label="Map of official alerts. Use the button beside it to place a home without the map."></div>
+    <p class="key" id="key">
+      <span><i class="moderate"></i>Moderate</span><span><i class="severe"></i>Severe</span><span><i class="extreme"></i>Extreme</span>
+      <span id="count">Reading alerts from Stellar</span>
+    </p>
+    <div class="panel">
+      <h1 id="title">Disaster alerts that pay</h1>
+      <p class="lead">Donations leave only when an official alert covers an enrolled home.</p>
+
+      <div class="choose" id="choose">
+        <p id="chosen" role="status">Click the map to put a home somewhere, or let us find one under a severe alert.</p>
+        <div class="actions">
+          <button class="main" id="find" disabled>Find a home</button>
+          <button id="run" disabled>Run it on testnet</button>
+        </div>
+      </div>
+
+      <ol class="steps" id="steps" aria-live="polite" hidden></ol>
+
+      <div id="after" hidden>
+        <h2>Now try to cheat it</h2>
+        <p class="note">Each button asks the real contract. A refusal costs nothing, so it leaves no transaction.</p>
+        <ul class="tries">
+          <li><button data-try="again">Pay the same home again</button><output></output></li>
+          <li><button data-try="outside">Pay a home outside the alert</button><output></output></li>
+          <li>
+            <form id="forge">
+              <label for="line">Rewrite the alert’s own words</label>
+              <div><input id="line" autocomplete="off" spellcheck="false"><button>Submit</button></div>
+            </form><output></output>
+          </li>
+          <li><button data-try="take" id="take">Take the donation back</button><output></output></li>
+        </ul>
+        <button id="reset">Start over</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container band" id="record" aria-labelledby="record-title">
+    <h2 id="record-title">What has happened so far</h2>
+    <p>Everything here is read from Stellar testnet in your browser. The alerts are real. The homes, donors and money are invented.</p>
+    <dl class="figures">
+      <div><dt>Official alerts accepted</dt><dd id="n-alerts">…</dd></div>
+      <div><dt>Withdrawn or updated by the issuer</dt><dd id="n-gone">…</dd></div>
+      <div><dt>Payments to enrolled homes</dt><dd id="n-paid">…</dd></div>
+    </dl>
+    <div class="columns">
+      <div>
+        <h3>Payments from the standing chests</h3>
+        <div class="scroll"><table><thead><tr><th>Home</th><th>Alert</th><th>Paid</th><th>Proof</th></tr></thead><tbody id="paid"><tr><td colspan="4">Reading</td></tr></tbody></table></div>
+      </div>
+      <div>
+        <h3>Latest alerts</h3>
+        <div class="scroll"><table><thead><tr><th>Alert</th><th>Severity</th><th>Accepted</th><th>Proof</th></tr></thead><tbody id="latest"><tr><td colspan="4">Reading</td></tr></tbody></table></div>
+      </div>
+    </div>
+    <div class="carry">
+      <div>
+        <h3>Carry one yourself</h3>
+        <p>Your browser can fetch an alert from its publisher and submit it. No permission is needed, and no server of ours is involved.</p>
+      </div>
+      <button id="carry">Fetch and submit an alert</button>
+      <output id="carried"></output>
+    </div>
+  </section>
+
+  <section class="wash" id="rules" aria-labelledby="rules-title">
+    <div class="container band">
+      <h2 id="rules-title">How it works</h2>
+      <ol class="stages">
+        <li><h3>Donors fill a chest</h3><p>Its rules are fixed when it opens: which alerts count, how much a home gets, and when it closes.</p></li>
+        <li><h3>Homes are enrolled</h3><p>A local organiser adds homes before a disaster. The organiser cannot move the money.</p></li>
+        <li><h3>An agency signs an alert</h3><p>Weather services already sign their alerts. The contract checks that signature itself.</p></li>
+        <li><h3>Covered homes are paid</h3><p>Anyone may ask. The contract checks that the home lies inside the alert’s area.</p></li>
+        <li><h3>Donors take back the rest</h3><p>After the closing date, each donor withdraws their share of what no alert used.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container band" id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">What it does not do</h2>
+    <dl class="limits">
+      <div><dt>It pays on a warning, not on damage</dt><dd>A warned home may stay dry, and a flooded one may never be warned.</dd></div>
+      <div><dt>It does not cover every country</dt><dd>Canada signs with a government key. Alerts from 27 other countries share one key, held by alert-hub.org. Most countries publish no signature we can check.</dd></div>
+      <div><dt>It trusts the organiser about homes</dt><dd>The contract cannot know who lives where. Home positions are public.</dd></div>
+      <div><dt>Keys do not renew themselves</dt><dd>When an agency changes its key, a new alerts contract is needed. No admin can swap a key in the old one.</dd></div>
+      <div><dt>It has not been audited</dt><dd>It runs on testnet with test money. No agency or aid group has endorsed it.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wash" id="build" aria-labelledby="build-title">
+    <div class="container band split">
+      <div>
+        <h2 id="build-title">Build on the alerts</h2>
+        <p>The alerts contract stands alone. Insurance, payroll or a loan pause can call it with one line and get a checked alert back, or a refusal.</p>
+        <p class="ids" id="ids"></p>
+      </div>
+<pre tabindex="0"><code>#[contractclient(name = "AlertsClient")]
+pub trait Alerts {
+    fn active(e: Env, id: BytesN&lt;32&gt;, info: u32) -&gt; Alert;
+}
+
+// Fails unless the alert is genuine, in force
+// and not withdrawn by its issuer.
+let alert = AlertsClient::new(&amp;e, &amp;alerts).active(&amp;id, &amp;0);
+if alert.severity &gt;= 3 &amp;&amp; covers(&amp;alert, &amp;place) {
+    pause_repayments(&amp;e, &amp;borrower);
+}</code></pre>
+    </div>
+  </section>
+</main>
+<footer class="container">
+  <p>Stormchest runs on Stellar testnet. It is not an official warning service. For your safety, follow your local authorities.</p>
+</footer>
+<noscript><p class="container">This page reads Stellar with JavaScript, so it needs scripting turned on.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
