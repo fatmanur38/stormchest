@@ -659,6 +659,142 @@
      "lon": 49.4,
      "payee": "GDYJE5W7CU7SDTYYCTGFYN2LPKM3M2CZJ6OX6KLGSJM6WZQ7T6OHGVBV",
      "since": 1798238289
+    },
+    {
+     "id": "c44f46d91f622372662753c3c36ce9904db58d557b633d7283a1348076672546",
+     "town": "Mahajanga",
+     "lat": -15.72,
+     "lon": 46.32,
+     "payee": "GDTE6KQWCLUEYERT2HCBCFAGQU4VOM3ESAWYWDM5365XZVJUT3VZG3ZB",
+     "since": 1798238299
+    },
+    {
+     "id": "c1440731664022408b58424a18436a31214617dc5caf96c1da029faff4e8a576",
+     "town": "Antsiranana",
+     "lat": -12.28,
+     "lon": 49.29,
+     "payee": "GDAP45ZOVFKLFUPJGYIWPUOAFF4FPT6IG56LAHMRJBROLWYS3NSOD47H",
+     "since": 1798238309
+    },
+    {
+     "id": "7a2322376e30240a80220df0e443714dccd2fc2611818de5896857c0523c54c2",
+     "town": "Toliara",
+     "lat": -23.35,
+     "lon": 43.67,
+     "payee": "GAS77PMKK5SXBT6BETOYGK6VTH54536E42WGTUPVD45BHMOJL4E4NB5M",
+     "since": 1798238319
+    },
+    {
+     "id": "dbc1d7f2d57e8d5d547f3773a59663565c7c5d3dccbee829d92d7ac17657a622",
+     "town": "Sambava",
+     "lat": -14.27,
+     "lon": 50.17,
+     "payee": "GCF6MIUJOQWEE4VJ37QKSRQ3CTRT5HHMDT5EPLWAAI6MK57YOYAHWSEN",
+     "since": 1798238329
+    },
+    {
+     "id": "170619e0f467a9ef38a8078428b975e12ba165ffa0aa838ed8341d358ba810ea",
+     "town": "Manakara",
+     "lat": -22.15,
+     "lon": 48.01,
+     "payee": "GC3HNHWX3CR6J7NDNFU2LPBLEGI7EXY5EE4OBKFVKTNXUXE37TV22FIG",
+     "since": 1798238339
+    },
+    {
+     "id": "dff7106657805996fa07c6a7a958a44d8b25a7c816501434428a0b32af002f4e",
+     "town": "Tripoli",
+     "lat": 32.89,
+     "lon": 13.19,
+     "payee": "GBHLBMUJLUO6H6WA45FY2DQJSSWPZ742TDZ7FI7PDGYG4JO5TQXY3FRI",
+     "since": 1798238349
+    },
+    {
+     "id": "e5dca20e746a702a094fd0e3207d7cf8409ad45cc075e437fd22401782a6479f",
+     "town": "Benghazi",
+     "lat": 32.12,
+     "lon": 20.07,
+     "payee": "GDLU7M4PZKFDDF3OSAG6LHR4HI4KCHJUH4OIED2P6SGUKB7EGJDVQNVG",
+     "since": 1798238359
+    },
+    {
+     "id": "6f6e80988fece141fef89b224e4f4905f028e8593a274568fac79a9c93ec0ca0",
+     "town": "Misrata",
+     "lat": 32.38,
+     "lon": 15.09,
+     "payee": "GBEYNLSBMXIZBKGMJXQZP6ZZB4PM6U5OQACWGBFUPTQGSVO3ZDBEOROF",
+     "since": 1798238369
+    },
+    {
+     "id": "4e1d7a58dd253afb96121c01888101ec6c54044abf4596a31a8b7860bf99541b",
+     "town": "Derna",
+     "lat": 32.76,
+     "lon": 22.64,
+     "payee": "GCRYFEJPKMPABVD4SLJZ5H2ASX4RTCIJE7FRAR7YJORN5M4VTB6ZC2DE",
+     "since": 1798238379
+    },
+    {
+     "id": "8fb55c9aa229b3d4cb9624db6718a2b149730e84d456185ba8f74224f40d578b",
+     "town": "Sabha",
+     "lat": 27.04,
+     "lon": 14.43,
+     "payee": "GCUHVHGB2FMMW7MQUW3WLHPDZHDVDIOE33EC2CPUAALA5WTUTFZZX6UE",
+     "since": 1798238389
+    },
+    {
+     "id": "5b1c5bcf8c01193ad174d9aa5e50a00891550d77c5af38d536bee41e2032e052",
+     "town": "Port Louis",
+     "lat": -20.16,
+     "lon": 57.5,
+     "payee": "GBHW4S3E7XZSMPB3HBIGLOOYELRMAGNPCVIB52D2MZC4CVAMY2NGU2VM",
+     "since": 1798238399
+    },
+    {
+     "id": "35ded21402f6d97e1faf5bd517e8455c9147462c59ea1a8ec5bc7f53191b9e7f",
+     "town": "Rodrigues",
+     "lat": -19.7,
+     "lon": 63.42,
+     "payee": "GB7VNNABRKF2SVGNEAXJJJSS6ZK7GAS65DY3ZKRU7WO7POUCWQGTOLUX",
+     "since": 1798238409
+    },
+    {
+     "id": "560a309d2cc12e17298a7c29d069cd5ebf2df736386325515199763c703ed256",
+     "town": "Luanda",
+     "lat": -8.84,
+     "lon": 13.23,
+     "payee": "GAXNLVAGYN6D4WALM3DZ6JVYU5BJO5PFHMW7XBT4C6KBKCHQM4FOOCZB",
+     "since": 1798238419
+    },
+    {
+     "id": "98a6b8a99710425dd8f516564c96b6b5fabed4bd716e6047207a6b4e8d45f96b",
+     "town": "Lubango",
+     "lat": -14.92,
+     "lon": 13.49,
+     "payee": "GCLKNH3ZL7U4EPQMPP7KVO6HXJEGUB7UD3CN63AY4GR7WAXVDOJ2QGHW",
+     "since": 1798238429
+    },
+    {
+     "id": "26ca495ea08d0391468e25202a52f300e33a8fbecad1f8c98934e389e9db3f76",
+     "town": "Gaborone",
+     "lat": -24.65,
+     "lon": 25.91,
+     "payee": "GBRQ3YDOF4JH466FUGTTYIL7QGWY3R7FZDOHPVWVP5INQORT53HFZBIT",
+     "since": 1798238439
+    },
+    {
+     "id": "d59f0f1c1c3c0bdbff9fc539fea7f56cdf85ebdaeb92ef73878ff7181e752262",
+     "town": "Maun",
+     "lat": -19.98,
+     "lon": 23.42,
+     "payee": "GBCLXUJWQBG2S4TCVCQRAFYTAGNU3RU5I6GFRQCOINY6M2QAZL26GM6S",
+     "since": 1798238449
+    },
+    {
+     "id": "6c1d81a2ffdc0db3e5a66847ab8e09113fb0e90cc1d0fab2c0e6688773d09c37",
+     "town": "Francistown",
+     "lat": -21.17,
+     "lon": 27.51,
+     "payee": "GBQP7JG7XJHAZAFYMPWVUBAGZNAHLJCDXIN7DYRRW76MGXBJHZLX23KU",
+     "since": 1798238459
     }
    ],
    "id": "CDQ6PFWOVYWTS22ZZVV557FKW6T4E2RYCSNVUZ2IEAEJZPSUZOMFA7WA",

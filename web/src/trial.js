@@ -7,7 +7,7 @@ import { donate, enrol, openChest, pay, signed, submitted, takeBack } from '../.
 const ONE = 10000000;
 export const FAR = [51.1, 17.0];
 const [NEAR_ID, FAR_ID] = [Buffer.alloc(32, 1), Buffer.alloc(32, 2)];
-const OPEN_FOR = 180;
+const OPEN_FOR = 120;
 
 /** `tell(step, state, text, hash)` reports progress. Resolves to what the later buttons need. */
 export async function run(deployment, alert, place, tell) {
