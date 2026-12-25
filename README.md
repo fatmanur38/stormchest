@@ -95,6 +95,6 @@ We looked at 115 countries. In 86 of them the alerts we sampled carried no signa
 
 ## Layout
 
-`contracts/` Rust contracts and tests, `lib/` shared JavaScript for Node and browser, `relayer/`, `web/`, `scripts/` deployment, judge check and evidence, `fixtures/` and `test/published/` real alerts used by the tests.
+`contracts/` Rust contracts and tests, `lib/` shared JavaScript for Node and browser, `relayer/`, `web/`, `scripts/` deployment, judge check and evidence, `fixtures/` and `test/published/` real alerts used by the tests. Only `fixtures/made-up/` is invented, for attacks no real alert can show.
 
 Alert files belong to their publishers and are included only as test data. Map by OpenFreeMap, © OpenMapTiles, data from OpenStreetMap. Code under the [MIT licence](LICENSE).

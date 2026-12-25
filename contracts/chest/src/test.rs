@@ -309,3 +309,60 @@ fn an_old_alert_cannot_outlive_its_withdrawal() {
     let (doc, sigs) = load(&w.e, file!("paraguay-storm"));
     assert_eq!(code(w.alerts.try_record(&doc, &sigs, &0)), 6);
 }
+
+// Invented alerts signed with throwaway keys `a` and `b`; see scripts/made_up.py.
+macro_rules! made_up {
+    ($name:literal, $key:literal) => {
+        (
+            include_bytes!(concat!("../../../fixtures/made-up/", $name, ".xml")) as &[u8],
+            include_bytes!(concat!("../../../fixtures/made-up/", $name, ".", $key, ".sig")) as &[u8],
+        )
+    };
+}
+
+fn two_agencies() -> (Env, Registry<'static>) {
+    let e = Env::default();
+    e.cost_estimate().budget().reset_unlimited();
+    e.ledger().set_timestamp(1796083300); // 2026-12-01, minutes after the invented alerts
+    let issuer = |key: &[u8; 256]| Issuer { modulus: BytesN::from_array(&e, key), ..issuer!(&e, "1", b"") };
+    let issuers = Vec::from_array(&e, [issuer(include_bytes!("../../../fixtures/made-up/a.key")), issuer(include_bytes!("../../../fixtures/made-up/b.key"))]);
+    let id = e.register(Alerts, (issuers,));
+    (e.clone(), Registry::new(&e, &id))
+}
+
+fn submit(e: &Env, alerts: &Registry, issuer: u32, (doc, sig): (&[u8], &[u8])) -> u32 {
+    let value = BytesN::from_array(e, sig.try_into().unwrap());
+    code(alerts.try_record(&Bytes::from_slice(e, doc), &Vec::from_array(e, [Signature { issuer, value }]), &0))
+}
+
+#[test]
+fn only_the_same_sender_with_the_same_key_can_withdraw_an_alert() {
+    let (e, alerts) = two_agencies();
+    let storm = made_up!("storm", "a");
+    assert_eq!(submit(&e, &alerts, 0, storm), 0);
+    let id = e.crypto().sha256(&Bytes::from_slice(&e, storm.0)).to_bytes();
+    assert_eq!(submit(&e, &alerts, 0, made_up!("cancel-other", "a")), 0);
+    assert_eq!(code(alerts.try_active(&id, &0)), 0);
+    assert_eq!(submit(&e, &alerts, 0, made_up!("cancel-lookalike", "a")), 0);
+    assert_eq!(code(alerts.try_active(&id, &0)), 0);
+    assert_eq!(submit(&e, &alerts, 1, made_up!("cancel-own", "b")), 0);
+    assert_eq!(code(alerts.try_active(&id, &0)), 0);
+    assert_eq!(submit(&e, &alerts, 0, made_up!("cancel-own", "a")), 0);
+    assert_eq!(code(alerts.try_active(&id, &0)), 10);
+}
+
+#[test]
+fn a_withdrawal_that_arrives_first_still_counts() {
+    let (e, alerts) = two_agencies();
+    let storm = made_up!("storm", "a");
+    assert_eq!(submit(&e, &alerts, 0, made_up!("cancel-own", "a")), 0);
+    assert_eq!(submit(&e, &alerts, 0, storm), 0);
+    let id = e.crypto().sha256(&Bytes::from_slice(&e, storm.0)).to_bytes();
+    assert_eq!(code(alerts.try_active(&id, &0)), 10);
+}
+
+#[test]
+fn a_signed_alert_with_an_open_area_is_refused() {
+    let (e, alerts) = two_agencies();
+    assert_eq!(submit(&e, &alerts, 0, made_up!("open-area", "a")), 3);
+}

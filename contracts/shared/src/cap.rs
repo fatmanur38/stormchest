@@ -143,3 +143,70 @@ pub fn inside(ring: &[u8], lat: i32, lon: i32) -> bool {
     }
     hit
 }
+
+#[cfg(test)]
+mod test {
+    use super::*;
+
+    #[test]
+    fn times_with_offsets_leap_days_and_year_ends() {
+        assert_eq!(time(b"1970-01-01T00:00:00+00:00"), Some(0));
+        assert_eq!(time(b"2026-12-25T11:34:00-06:00"), time(b"2026-12-25T17:34:00-00:00"));
+        assert_eq!(time(b"2027-01-01T00:00:00+05:30"), time(b"2026-12-31T18:30:00+00:00"));
+        assert_eq!(time(b"2028-02-29T00:00:00+00:00").unwrap() + 86400, time(b"2028-03-01T00:00:00+00:00").unwrap());
+        assert_eq!(time(b"2026-12-17T20:08:14+00:00"), Some(1797538094));
+    }
+
+    #[test]
+    fn broken_times_are_refused() {
+        for bad in [
+            &b""[..], b"2026-12-25", b"2026-12-25T11:34:00Z", b"2026-13-25T11:34:00+00:00", b"2026-00-25T11:34:00+00:00", b"2026-12-32T11:34:00+00:00",
+            b"2026-12-25T24:34:00+00:00", b"2026-12-25 11:34:00+00:00", b"2026-12-25T11:34:00*00:00", b"20x6-12-25T11:34:00+00:00", b"1969-12-31T23:59:59+00:00",
+        ] {
+            assert_eq!(time(bad), None);
+        }
+    }
+
+    #[test]
+    fn degrees_keep_five_decimals_and_the_sign() {
+        assert_eq!(degrees(b"-25.61524"), Some(-2561524));
+        assert_eq!(degrees(b"-0.5"), Some(-50000));
+        assert_eq!(degrees(b"+7"), Some(700000));
+        assert_eq!(degrees(b"51.123456789"), Some(5112345));
+        assert_eq!(degrees(b"180"), Some(18000000));
+        for bad in [&b""[..], b"-", b".5", b"181", b"1e5", b"12.3x", b"--1", b"1234.5", b"1.2.3"] {
+            assert_eq!(degrees(bad), None);
+        }
+    }
+
+    #[test]
+    fn open_short_and_broken_polygons_are_refused() {
+        assert!(polygon(b"0,0 0,10 10,10 10,0 0,0").is_some());
+        assert!(polygon(b"  0,0\n0,10\t10,10 0,0 ").is_some());
+        for bad in [&b""[..], b"0,0 0,10 0,0", b"0,0 0,10 10,10 10,0", b"0,0 0 10,10 0,0", b"0,0 a,b 10,10 0,0"] {
+            assert!(polygon(bad).is_none());
+        }
+    }
+
+    #[test]
+    fn inside_follows_a_concave_shape_in_either_direction() {
+        // An L: the notch at the top right is outside.
+        for shape in [&b"0,0 0,10 4,10 4,4 10,4 10,0 0,0"[..], b"0,0 10,0 10,4 4,4 4,10 0,10 0,0"] {
+            let ring = polygon(shape).unwrap();
+            let at = |lat, lon| inside(&ring, lat * 100000, lon * 100000);
+            assert!(at(2, 8) && at(8, 2) && at(2, 2));
+            assert!(!at(8, 8) && !at(-1, 5) && !at(2, 11) && !at(11, 2));
+        }
+    }
+
+    #[test]
+    fn elements_are_found_by_their_exact_name() {
+        let xml = b"<a><sent>1</sent><info><sentx>9</sentx><event> storm </event></info><info><event>flood</event></info></a>";
+        assert_eq!(text(xml, b"", b"event"), Some(&b"storm"[..]));
+        assert_eq!(text(header(xml, b""), b"", b"event"), None);
+        let (_, end) = element(xml, b"", b"info", 0).unwrap();
+        assert_eq!(text(element(xml, b"", b"info", end).unwrap().0, b"", b"event"), Some(&b"flood"[..]));
+        assert_eq!(text(xml, b"cap:", b"event"), None);
+        assert_eq!(text(b"<event>unclosed", b"", b"event"), None);
+    }
+}

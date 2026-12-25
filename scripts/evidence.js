@@ -10,7 +10,8 @@ const tx = (h) => `[${h.slice(0, 8)}](https://stellar.expert/explorer/testnet/tx
 const cell = (s) => String(s ?? '').replace(/[|\n]/g, ' ');
 
 const [start, end] = [log[0].at, log.at(-1).at];
-const recorded = of('recorded');
+// One alert block counts once, even when it was sent to the contract again.
+const recorded = [...new Map(of('recorded').reverse().map((l) => [`${l.id}.${l.info}`, l])).values()].reverse();
 const paid = of('paid');
 // Alerts that were already out when the relayer started say nothing about its speed.
 const fresh = recorded.filter((l) => l.sent > start);

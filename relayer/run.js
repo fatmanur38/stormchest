@@ -51,7 +51,8 @@ async function fetchNew() {
     let body;
     try { body = await get(feed); } catch (e) { log({ what: 'feed unreachable', feed, why: e.message }); return; }
     if (!body) return;
-    const urls = links(body.toString(), canada).filter((u) => !state.seen[u]);
+    // The Canadian feed names some files several times.
+    const urls = [...new Set(links(body.toString(), canada))].filter((u) => !state.seen[u]);
     await each(urls, 4, async (url) => {
       try {
         const xml = await get(url);
