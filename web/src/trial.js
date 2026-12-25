@@ -42,7 +42,7 @@ export async function run(deployment, alert, place, tell) {
     // The second home is only needed for the refusal below, so it does not hold up the payment.
     session.outside = enrol(donor, chest, FAR_ID, FAR, far.publicKey()).then(() => true, () => false);
     if (!alert) {
-      tell(step, 'refused', 'No official alert covers this home, so there is nothing to show the contract.');
+      tell(step, 'refused', 'No severe alert is in force anywhere right now, so there is nothing to show the contract.');
       return session;
     }
     const before = await balance(near.publicKey());

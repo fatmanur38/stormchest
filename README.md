@@ -32,6 +32,14 @@ Paying on a trigger is established practice. The Red Cross and Red Crescent [agr
 | What if nothing happens? | It goes to the general fund | You take your share back |
 | Can I check? | Read the annual report | Every payment names the alert that caused it |
 
+## Who would pay for it
+
+This is our plan, not a result.
+
+- **First user:** a small organiser who already raises money for one region, such as a diaspora association or a farming cooperative. They get a chest donors can check without trusting them.
+- **Income:** a fixed fee per season for running the enrolment, reminders and reporting around a chest. The contracts take no cut, so a donated coin is never reduced on its way.
+- **Later:** insurers, lenders and employers who want a checked alert as a trigger. They can already call the alerts contract, as the loan example shows.
+
 ## How it works
 
 ```

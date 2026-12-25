@@ -81,7 +81,9 @@ $('run').onclick = async () => {
     li.querySelector('svg').innerHTML = ICON.waiting;
     return li;
   }));
-  session = await run(deployment, home.alert, home.place, tell);
+  // With no alert over the home, show the contract one from elsewhere and let it refuse.
+  const alert = home.alert ?? alerts.find((a) => inForce(a) && pays(a) && !inside(FAR, a.rings));
+  session = await run(deployment, alert, home.place, tell);
   busy = false;
   $('after').hidden = false;
   for (const li of document.querySelectorAll('.tries li')) {
