@@ -4,20 +4,21 @@ Written by `npm run evidence` from the logs in [runs/](../runs). The alerts are 
 
 | | |
 |---|---|
-| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T19:20:51.723Z |
+| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T20:02:42.037Z |
 | Countries we can read, with a signature the contract checks | 28 |
 | Countries whose alerts arrived during the run | 10 |
 | Countries with an automatic payment | 3 |
-| Alert messages accepted | 211, holding 233 blocks |
-| Separate disasters among them, counted since version 2 | 47 |
-| Withdrawals and early endings recorded | 22 |
-| Invented homes enrolled now | 295 |
+| Alert messages accepted | 212, holding 234 blocks |
+| Separate disasters among them, counted since version 2 | 48 |
+| Withdrawals and early endings recorded | 23 |
+| Invented homes enrolled now | 370 |
 | Automatic payments | 8 to 8 invented homes, for 4 alerts, together 40 test XLM |
-| From the agency's own timestamp to Stellar, median of 129 alerts sent during the run | 1.9 min |
+| From the agency's own timestamp to Stellar, median of 130 alerts sent during the run | 1.9 min |
 | Of that, from our program reading the file to the ledger | 3 s |
 | From the record on Stellar to a payment, median | 8 s |
 | From the agency's timestamp to a payment, median | 63 s |
 | Fee to record an alert, median | 0.034 XLM at most, before the unused part is refunded. The largest: 0.32 XLM |
+| Alert blocks since version 2, by danger and severity | 93, of which 22 severe or worse, and 15 of those about a danger to homes on land |
 
 A message can hold several blocks, for several areas or languages. They are not separate disasters.
 
@@ -77,16 +78,18 @@ Version 1 did not look at the hazard or at when the disaster began. Versions 2 a
 |---|---|---|
 | left out | mild, over, or without an area | 785 |
 | left out | withdraws nothing recorded | 84 |
-| left out | Test, Public | 59 |
-| feed unreachable | fetch failed | 56 |
+| left out | Test, Public | 60 |
+| feed unreachable | fetch failed | 57 |
 | left out | update without a block in force | 11 |
 | needed after all | what it retires is now on Stellar | 9 |
 | will try again | failed on ledger | 3 |
+| feed unreachable | HTTP 500 | 1 |
 
 ## Latest alerts
 
 | Alert | Hazard | Country | Agency sent | On Stellar | Transaction |
 |---|---|---|---|---|---|
+| winter storm, Moderate | Snow or ice | Canada | 2026-12-26 20:00 | 2026-12-26 20:02 | [602a98ad](https://stellar.expert/explorer/testnet/tx/602a98ade19cdb47d73dc57e2465d663aa813ebab5a85044e52898c7a643b4c3) |
 | snow squall, Moderate | Snow or ice | Canada | 2026-12-26 19:19 | 2026-12-26 19:20 | [361d6d15](https://stellar.expert/explorer/testnet/tx/361d6d15e276dd8a622c01cc5ef42f38909708083f5faf9801f7427c78fe7cec) |
 | snow squall, Moderate | Snow or ice | Canada | 2026-12-26 19:16 | 2026-12-26 19:18 | [455615cf](https://stellar.expert/explorer/testnet/tx/455615cf1c174b3117b13630138891fd34d0d1cdb0ce67ecb7940a8883919e20) |
 | snow squall, Moderate | Snow or ice | Canada | 2026-12-26 19:14 | 2026-12-26 19:15 | [f6343159](https://stellar.expert/explorer/testnet/tx/f634315950ac5ba89254d53f09712b6d0cd51865de6c2b0825bc021d2665bd8b) |
@@ -111,4 +114,3 @@ Version 1 did not look at the hazard or at when the disaster began. Versions 2 a
 | ضباب, Severe |  | Jordan | 2026-12-26 10:54 | 2026-12-26 18:13 | [64186863](https://stellar.expert/explorer/testnet/tx/64186863a457825677d95728100f56d7f1043748ab97ee3e120744a9bd4e2cdb) |
 | Strong wind, Moderate | Heavy rain | Madagascar | 2026-12-26 10:48 | 2026-12-26 18:13 | [fb954857](https://stellar.expert/explorer/testnet/tx/fb954857a8323af43bfb98268b16359d0fb237db5a3c9b6478751a321b0c4427) |
 | غبار, Moderate |  | Jordan | 2026-12-26 10:48 | 2026-12-26 18:13 | [c4240b9a](https://stellar.expert/explorer/testnet/tx/c4240b9aa7ac8902c31597dc027a4225fc0e6ec67a4aedb725edd48b98e01198) |
-| storm surge, Moderate | Flood | Canada | 2026-12-26 09:47 | 2026-12-26 18:13 | [e9774c2a](https://stellar.expert/explorer/testnet/tx/e9774c2a58f19c310c7cd3e45152d5b3d074296c68bfafa7f2affa13dca08991) |
