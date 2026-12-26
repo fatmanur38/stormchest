@@ -24,7 +24,7 @@ async function ask(path) {
 }
 
 const evidence = json('docs/evidence.json');
-const deployments = { 1: json('deployments/v1.json'), 2: json('deployment.json') };
+const deployments = { 1: json('deployments/v1.json'), 2: json('deployments/v2.json'), 3: json('deployment.json') };
 const results = [];
 let network;
 try {

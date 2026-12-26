@@ -67,7 +67,7 @@ test('without Stellar the first page says so and points to the replay', async ({
 });
 
 test('without Stellar a chest page explains itself and evidence shows the last count', async ({ page }) => {
-  await page.goto('chest/?id=CDTZCEXORHMTWZF2WPB7N5V76ZO45T4UUSV6AP3OOIKTE42XROQJYL5E');
+  await page.goto('chest/?id=CANN3GTYX7OI3YC5D5YM5EOGIW6GECCW67VCFWJL7PMBDDDT7S6XO6FY');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('The chest did not answer.', { timeout: 20000 });
   await page.goto('chest/?id=nonsense');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('That is not a chest.');
@@ -146,7 +146,7 @@ test('evidence can be searched', async ({ page }) => {
 
 test('an organiser writes homes down without a connection, and nothing looks enrolled', async ({ page, context, browserName }) => {
   test.skip(browserName === 'firefox', 'Playwright’s offline switch stops Firefox before the service worker can answer');
-  const id = 'CDTZCEXORHMTWZF2WPB7N5V76ZO45T4UUSV6AP3OOIKTE42XROQJYL5E';
+  const id = 'CANN3GTYX7OI3YC5D5YM5EOGIW6GECCW67VCFWJL7PMBDDDT7S6XO6FY';
   await page.goto('chest/');
   // As if this tab had opened the chest.
   await page.evaluate(([chest, secret]) => sessionStorage.setItem('stormchest.testnet', JSON.stringify({ [chest]: secret })), [id, Keypair.random().secret()]);

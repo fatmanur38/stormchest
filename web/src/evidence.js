@@ -1,5 +1,6 @@
 import evidence from '../../docs/evidence.json';
 import first from '../../deployments/v1.json';
+import second from '../../deployments/v2.json';
 import verified from '../../docs/verified.json';
 import { deployment, inForce, readChain, standing } from './chain-data.js';
 import { arrivals } from './motion.js';
@@ -18,13 +19,14 @@ $('figures').append(...[
   [m.homesEnrolled, 'invented homes enrolled'], [m.payments, `automatic payments, for ${m.alertsThatPaid} alerts`], [m.withdrawals, 'withdrawn by the issuer'],
 ].map(([n, text]) => make('div', {}, make('dt', { textContent: text }), make('dd', { textContent: n.toLocaleString('en') }))));
 
-const old = evidence.payments.filter((p) => p.version === 1).length;
-$('paynote').textContent = `${old ? `The first ${old} came from our first version, which did not read the danger. The current contracts would refuse all of them. ` : ''}${evidence.payments.length === old ? 'The current version has not paid yet: its homes were enrolled on 26 December, and it only pays for a disaster that begins after that.' : ''}`;
+const DEPLOYED = { 1: first, 2: second, 3: deployment };
+const by = (n) => evidence.payments.filter((p) => p.version === n).length;
+$('paynote').textContent = `${by(1)} came from our first version, which did not read the danger. They were mistakes, and the current contracts would refuse all of them. ${by(2)} came from the second, to fishing families for a warning to small boats. ${by(3) ? `${by(3)} came from the current one.` : 'The current version has not paid yet: its homes were confirmed on 26 December, and it only pays for a disaster that begins after that.'}`;
 /** One payment from the first gift to the closing of its chest. Every step says whether it is real, invented or test money. */
 const facts = new Map(verified.payments.map((v) => [v.hash, v]));
 function follow(p) {
   const v = facts.get(p.hash);
-  const [key, chest] = Object.entries((p.version === 1 ? first : deployment).chests).find(([, c]) => c.id === p.chest);
+  const [key, chest] = Object.entries(DEPLOYED[p.version].chests).find(([, c]) => c.id === p.chest);
   const at = (t) => (t ? `${new Date(t).toISOString().slice(0, 16).replace('T', ' ')} UTC` : 'Time not checked');
   const step = (time, title, text, real, ...links) => make('li', {}, make('time', { textContent: at(time) }), make('div', {}, make('b', { textContent: title }), make('span', { className: 'real', textContent: real }), make('p', {}, text, ...links.flatMap((l) => [' ', l]))));
   const steps = [
@@ -43,7 +45,7 @@ function follow(p) {
 }
 const following = (p) => { const b = make('button', { type: 'button', className: 'follow', textContent: 'Follow it', ariaLabel: `Follow it, the payment to ${p.town}` }); b.onclick = () => follow(p); return b; };
 
-$('payments').append(...(evidence.payments.length ? evidence.payments.map((p) => row(p.town.includes(p.country) ? p.town : `${p.town}, ${p.country}`, link(p.source, p.headline || p.alert), day(p.sent), `${p.amount} ${p.token}`, `Version ${p.version}`, make('span', { className: 'pair' }, proof(p.hash), following(p)))) : [none(6, 'None yet.')]));
+$('payments').append(...(evidence.payments.length ? [...evidence.payments].reverse().map((p) => row(p.town.includes(p.country) ? p.town : `${p.town}, ${p.country}`, link(p.source, p.headline || p.alert), day(p.sent), `${p.amount} ${p.token}`, `Version ${p.version}`, make('span', { className: 'pair' }, proof(p.hash), following(p)))) : [none(6, 'None yet.')]));
 $('refusals').append(...(evidence.refusals.length ? evidence.refusals.map((r) => row(standing.find((c) => c.key === r.chest)?.name ?? r.chest, link(r.source, r.alert), r.hazards, make('span', { textContent: r.homes }, make('span', { className: 'narrow', textContent: r.homes === 1 ? ' home' : ' homes' })), r.why)) : [none(5, 'None yet.')]));
 fold($('payments'), 8);
 fold($('refusals'), 8);
@@ -62,7 +64,7 @@ $('q').oninput = list;
 $('danger').onchange = list;
 list();
 
-$('contracts').append(...[['Alerts', deployment.alerts], ...standing.map((c) => [c.name, c.id]), ['First version, alerts', first.alerts], ...Object.values(first.chests).map((c) => ['First version, chest', c.id])]
+$('contracts').append(...[['Alerts', deployment.alerts], ...standing.map((c) => [c.name, c.id]), ['Second version, alerts', second.alerts], ...Object.values(second.chests).map((c) => [`Second version, ${c.name}`, c.id]), ['First version, alerts', first.alerts], ...Object.values(first.chests).map((c) => ['First version, chest', c.id])]
   .flatMap(([name, id]) => [make('dt', { textContent: name }), make('dd', {}, contractLink(id))]));
 
 arrivals();

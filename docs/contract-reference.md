@@ -21,9 +21,9 @@ Limits: at most 10 minutes in the future, at most 30 days old, 40 references. A 
 | 3 | The file is not readable |
 | 4 | A test or an exercise |
 | 5 | Not public |
-| 6 | Expired |
+| 6 | Expired, unless it retires an earlier alert |
 | 7 | Dated in the future |
-| 8 | No area |
+| 8 | No area, unless it retires an earlier alert |
 | 9 | Never recorded |
 | 10 | Withdrawn or updated by the issuer |
 
@@ -34,7 +34,8 @@ Limits: at most 10 minutes in the future, at most 30 days old, 40 references. A 
 | Rule | |
 |---|---|
 | `name` | At most 64 bytes |
-| `organiser` | May enrol homes. Cannot move money |
+| `organiser` | Enrols homes and names the account of each. Has no way to withdraw |
+| `witness` | Optional second person, who must confirm each home. Not the organiser |
 | `token` | Any Stellar asset contract, such as XLM or USDC |
 | `alerts`, `signers`, `senders` | Which alerts contract, which keys must all have signed, and optionally which senders |
 | `hazards` | Dangers the chest pays for. Every danger an alert names must be among them |
@@ -48,12 +49,13 @@ Limits: at most 10 minutes in the future, at most 30 days old, 40 references. A 
 | Function | Who | |
 |---|---|---|
 | `donate(donor, amount)` | The donor signs | Until closing |
-| `enrol(home, place, payee)` | The organiser signs | `home` is a random number, never a name |
+| `enrol(home, place, payee)` | The organiser signs | `home` is a random number, never a name. An account can belong to one home of a chest |
+| `confirm(homes)` | The witness signs | The homes count from this moment |
 | `pay(alert_id, info, homes)` | Anyone | Pays all listed homes or none |
 | `take_back(donor) -> amount` | Anyone | After closing. Can only pay the donor |
 | `rules`, `books`, `home`, `donation` | Anyone | Read only |
 
-`Books`: `donated`, `paid`, `returned`, `waiting`, `homes`, `payments`. Events: `donated`, `enrolled`, `paid`, `returned`.
+`Books`: `donated`, `paid`, `returned`, `waiting`, `homes`, `payments`. `homes` counts those that can be paid. Events: `donated`, `enrolled`, `confirmed`, `paid`, `returned`.
 
 | Refusal | | Refusal | |
 |---|---|---|---|
@@ -66,7 +68,8 @@ Limits: at most 10 minutes in the future, at most 30 days old, 40 references. A 
 | 107 | A required signature is missing | 117 | No danger the contract knows |
 | 108 | Another sender | 118 | Already paid for this disaster |
 | 109 | Too mild | 119 | Position too exact |
-| 110 | Outside the area | | |
+| 110 | Outside the area | 120 | Not confirmed by the witness |
+| | | 121 | The account belongs to another home, the organiser or the witness |
 
 A refusal of the alerts contract passes through `pay` with its own number.
 
@@ -75,14 +78,14 @@ A refusal of the alerts contract passes through `pay` with its own number.
 | Word | |
 |---|---|
 | Alert | One signed message. It may hold several blocks, for languages or areas |
-| Update | A later message that names an earlier one. It retires the earlier one |
+| Update | A later message that names an earlier one. It retires the earlier one, even when it has expired itself or names no area. It is then only an ending: `active` does not know it |
 | Disaster | All messages linked by such references. One id, one start time |
 | Claim | The note that a home was paid for a disaster. It blocks a second payment |
 | Payment | One transfer of the fixed amount to one home |
 
 A message names the ones it replaces, oldest first. The contract follows the newest 40 it names from the same sender. A cancellation that names nothing retires nothing. References in a message of type `Alert` are ignored.
 
-The remainder of a refund is rounded down and stays for the donors after, so the last one empties the chest. Tokens sent to a chest without `donate` belong to nobody and are shared the same way.
+The remainder of a refund is rounded down and stays for the donors after, so the last one empties the chest. Tokens sent to a chest without `donate` belong to nobody and are shared the same way. If they arrive after the last donor has left, they stay there.
 
 The chest passes a refusal by the token through with the token's own number, and two of those (6 and 10) are also used by the alerts contract. `lib/stormchest.js` tells them apart by asking whether the alert is in force, and calls them 306, 310, 311 and 313.
 

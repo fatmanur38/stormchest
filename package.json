@@ -32,6 +32,7 @@
     "test": "npm run test:js && npm run test:contracts",
     "judge": "node scripts/judge.js",
     "evidence": "node scripts/evidence.js",
+    "evidence:pull": "node scripts/pull-log.js",
     "judge:replay": "node scripts/judge.js --replay",
     "judge:live": "node scripts/judge.js --live",
     "judge:usdc": "node scripts/judge.js --live --usdc",

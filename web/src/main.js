@@ -5,7 +5,7 @@ import { account } from '../../lib/chain.js';
 import { read } from '../../lib/cap.js';
 import { explain } from '../../lib/explain.js';
 import { blocks, links } from '../../lib/feeds.js';
-import { names } from '../../lib/hazards.js';
+import { FOR_HOMES, allows, names } from '../../lib/hazards.js';
 import { units } from '../../lib/money.js';
 import { REASONS, SEVERITY, coarse, inside, record } from '../../lib/stormchest.js';
 import { deployment, inForce, readChain, signedBy, standing } from './chain-data.js';
@@ -13,7 +13,7 @@ import towns from './towns.json';
 import { lazyMap } from './lazy-map.js';
 import { arrivals, clock, count } from './motion.js';
 import { stage } from './stage.js';
-import { FAR, chestFor, forge, payAgain, payOther, payOutside, run, takeEarly, takeLate } from './trial.js';
+import { FAR, chestFor, forge, payAgain, payAlone, payLate, payOther, payOutside, run, takeEarly, takeLate } from './trial.js';
 import { $, ago, attempt, capital, contractLink, hex, icon, link, make, named, noAnswer, proof, say, when } from './ui.js';
 
 let alerts = [];
@@ -58,7 +58,10 @@ function choose(p, zoom, town) {
 let shown = [];
 $('find').onclick = () => {
   // A known town first, so the home is on land. Each town once before any repeats.
-  const under = TOWNS.filter((t) => { const a = covering(t.place)[0]; return a && pays(a, t.place) && readable(a) && !inside(FAR, a.rings); });
+  const all = TOWNS.filter((t) => { const a = covering(t.place)[0]; return a && pays(a, t.place) && readable(a) && !inside(FAR, a.rings); });
+  // A warning for boats is the last choice, because it needs a chest for fishing families.
+  const land = all.filter((t) => allows(FOR_HOMES, covering(t.place)[0].hazards));
+  const under = land.length ? land : all;
   if (under.length) {
     let left = under.filter((t) => !shown.includes(t.name));
     if (!left.length) { left = under; shown = []; }
@@ -128,6 +131,7 @@ $('run').onclick = async () => {
     li.hidden = !session || (needsAlert && !session.alert) || (li.querySelector('[data-try="again"]') && !session.paid);
   }
   $('book').hidden = !session;
+  $('give').href = `./chest/?id=${deployment.chests['homes-world'].id}#wallet`;
   if (session) $('book').href = `./chest/?id=${session.chest}`;
   if (session?.alert) { $('line').value = session.alert.event; $('seal').removeAttribute('data-broken'); }
   tick();
@@ -136,7 +140,7 @@ $('run').onclick = async () => {
 /** Green only when the contract itself gave the reason that this attempt should meet. */
 const verdict = (out, code, wanted) => (code === wanted ? say(out, code ? 'held' : 'done', code ? `Refused, as it should be: ${REASONS[code]}.` : 'Accepted: nothing was changed, so it is still the genuine alert.')
   : say(out, 'refused', code ? `Refused, but for another reason than expected: ${REASONS[code] ?? `rule ${code}`}.` : 'The contract would accept this. That should not happen.'));
-const CHEATS = { again: [payAgain, 118], outside: [payOutside, 110], other: [payOther, 116] };
+const CHEATS = { again: [payAgain, 118], outside: [payOutside, 110], other: [payOther, 116], late: [payLate, 111], alone: [payAlone, 120] };
 document.querySelector('.tries').addEventListener('click', (e) => {
   const button = e.target.closest('[data-try]');
   if (!button) return;

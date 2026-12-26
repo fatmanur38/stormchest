@@ -1,5 +1,5 @@
 // npm run judge          the core, always the same and offline, then the live check on testnet with a time limit
-// npm run judge:replay   the core only: replay and synthetic scenarios, about 10 seconds, no internet
+// npm run judge:replay   the core only: replay and synthetic scenarios, 10 to 40 seconds, no internet
 // npm run judge:live     the live check only
 // npm run judge:usdc     the live check with Circle's test USDC instead of XLM
 //

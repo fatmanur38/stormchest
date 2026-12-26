@@ -32,7 +32,7 @@ export const findTown = (text) => {
 const LOOK = { draft: 'waiting', waiting: 'waiting', sent: 'doing', confirmed: 'done', refused: 'refused' };
 const tell = (d) => ({
   draft: `Noted ${when(d.made)}. Not enrolled yet.`, waiting: 'Not enrolled yet. Send it again when there is a connection.', sent: 'It may still arrive. Ask again in two minutes; it cannot be enrolled twice.',
-  confirmed: d.since && `Counts from ${when(d.since)}, the ledger’s own time.`, refused: `The contract’s rules say no: ${d.why}.`,
+  confirmed: d.awaits ? 'It counts once the second person has confirmed it.' : d.since && `Counts from ${when(d.since)}, the ledger’s own time.`, refused: `The contract’s rules say no: ${d.why}.`,
 })[d.state];
 
 /** Shows the notes when there is a key to send them with, or notes from before. */

@@ -1,18 +1,19 @@
 # For judges
 
-**In 30 seconds.** Weather services already sign their disaster alerts. Stormchest is a donation chest on Stellar that checks that signature itself. The money leaves only when a genuine alert, about a danger the donors chose, covers a home enrolled before the disaster began. If nothing happens, the donors take it back. No admin, oracle or committee can release, stop or redirect a payment.
+**In 30 seconds.** Weather services already sign their disaster alerts. Stormchest is a donation chest on Stellar that checks that signature itself. The money leaves only when a genuine alert, about a danger the donors chose, covers a home that two people vouched for before the disaster began. If nothing happens, the donors take it back. No admin, oracle or committee can release, stop or redirect a payment.
 
 ## Two minutes
 
 1. Open the [Judge demo](https://stormchest.vercel.app/judge/) and choose **Start the replay**. The first story is the whole product in 25 seconds: two donors fill one standard chest a week before the rain, one neighbour is paid, the other is refused, and the 90 that are left go back as 54 and 36. Nothing needs the network or today's weather.
 2. Open [Evidence](https://stormchest.vercel.app/evidence/), then **Follow it** beside a payment. You see the first gift, the enrolment, the original alert, the signature check, the payment and the closing date, each with its own link.
-3. Choose [Try it live](https://stormchest.vercel.app/#try). A home under an alert in force right now is paid on testnet. Then try to cheat with the five buttons.
+3. Choose [Try it live](https://stormchest.vercel.app/#try). A home under an alert in force right now is paid on testnet. Then try to cheat with the seven buttons. Two of them ask a standard chest, which refuses your late home and a home only the organiser vouched for.
+4. To give from a wallet of your own, open [a standing chest](https://stormchest.vercel.app/chest/) and choose Varial or Albedo. It is test money, and the page gets you some.
 
 From a terminal, with Node 22:
 
 ```sh
 npm ci
-npm run judge:replay     # the core: the same replay and 13 invented cases, offline, about 10 seconds
+npm run judge:replay     # the core: the same replay and 13 invented cases, offline, 10 to 40 seconds
 npm run judge            # the core, then the live check on testnet, at most 5 minutes more
 npm run judge:live       # the live check alone
 npm run verify:evidence  # asks Stellar whether each payment we claim really happened
@@ -35,11 +36,12 @@ The judge commands write `reports/judge-results.md` and `.json`. The core and th
 | Who signed the alert? | alert-hub.org for 27 countries, the government for Canada. They are [not equally strong](limitations.md#whose-signature-it-is) | The recording transaction |
 | Why this home and not its neighbour? | The neighbour was enrolled after the rain had begun | First story, refusal 111 |
 | Where did the rest go? | To the donors, in proportion to their gifts | First story, 54 and 36 |
+| Can the organiser invent homes? | Not alone. A second person must confirm each home, and one account can stand for one home only. Two who work together still could, up to the daily limit | Story “The organiser cannot do it alone”, refusals 120 and 121 |
 | Can I check without you? | Yes. Any RPC server will do, and the contract code builds to the same bytes | [Rebuilding](testing.md#rebuilding-the-contracts) |
 
 ## Standard and practice chests
 
-A **standard chest** refuses homes enrolled after the disaster began. The replay and our three standing chests are standard. A **practice chest** pays them too, and says so in its public rules. The live demo needs one, because your home is enrolled while the alert is already out.
+A **standard chest** refuses homes enrolled after the disaster began. The replay and our three standing chests are standard. A **practice chest** pays them too, and says so in its public rules. The live demo needs one, because your home is enrolled while the alert is already out. The payment at the end of our video comes from such a chest.
 
 ## Four kinds of evidence
 
@@ -57,7 +59,7 @@ Every screen and report says which kind it is.
 | Criterion | What to look at | How to check it |
 |---|---|---|
 | **Working product** | Verification, payment, refusals and refunds work on testnet in XLM and in Circle's test USDC | `npm run judge`, `npm run judge:usdc`, `npm run verify:evidence`, [live run](live-run.md), [evidence](evidence.md) |
-| **Innovation** | The contract verifies RSA-2048 XML signatures of official alerts and reads time, area, severity and danger from the signed text itself. There is no oracle to trust with those facts | [architecture](architecture.md), `contracts/alerts/src` |
+| **Innovation** | The contract verifies RSA-2048 XML signatures of official alerts and reads time, area, severity and danger from the signed text itself. The trust lies with the holder of the key, not with a reporter of ours | [architecture](architecture.md), `contracts/alerts/src` |
 | | The replay runs the deployed bytes inside Stellar's own contract host, compiled to WebAssembly, so a past disaster can be repeated in a browser | `lib/ledger.js`, `ledger/`, the Judge demo |
 | | A second contract, a loan, reads the same alerts and needs nothing from us | `npm run demo:grace`, [build on it](build-on-stormchest.md) |
 | **Market fit** | Who would use it, who would pay, what is unproven | [market fit](market-fit.md), [comparison](competitive-analysis.md) |
@@ -65,12 +67,12 @@ Every screen and report says which kind it is.
 
 ## What we got wrong
 
-Our first version paid six homes automatically within a day. All six were mistakes of design: a warning for small boats paid a home on land, a fog warning paid because it was marked severe, and four homes in Libya were enrolled after the rain had begun. Version 2 reads the danger from the signed code, traces updates back to the first message and pays once per disaster. The first version, its transactions and its log are [still here](evidence.md#the-first-version). The replay shows each case both ways.
+Our first version paid six homes automatically within a day. All six were mistakes of design: a warning for small boats paid a home on land, a fog warning paid because it was marked severe, and four homes in Libya were enrolled after the rain had begun. Version 2 reads the danger from the signed code, traces updates back to the first message and pays once per disaster. Version 3 came after we attacked version 2 ourselves, with AI reviewers told to be hostile. They found that an organiser could enrol accounts of their own, and that an update which had already expired did not end the alert before it. Both are fixed, and each has its own story in the replay. The first version, its transactions and its log are [still here](evidence.md#the-first-version). The replay shows each case both ways.
 
 ## What to know before scoring
 
 - Homes, donors and money are invented. Nobody has received real help through this.
 - 27 of the 28 countries share one signing key, held by alert-hub.org. Only Canada signs with a government key. [More](limitations.md#whose-signature-it-is).
 - There is no audit, no endorsement by any agency or aid group, and no paying customer.
-- The standing chests pay only for disasters that begin after 26 December 2026, 11:12 UTC. The live demo pays a home of your own at any time an alert is in force.
+- The standing chests pay only for disasters that begin after their homes were confirmed, on 26 December 2026. No chest for homes on land has paid correctly on its own yet. The live demo pays a home of your own at any time an alert is in force.
 - Stellar resets testnet now and then. [verified.json](verified.json) keeps what its history server said about each payment, with the date, and [deployment.md](deployment.md#after-a-testnet-reset) says how to set everything up again.

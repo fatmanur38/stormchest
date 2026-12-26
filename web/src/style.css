@@ -393,3 +393,5 @@ output { display: block; font-weight: 600; }
 .trail .real { margin-left: .6rem; font-size: var(--small); color: var(--ink-2); }
 td .pair { display: inline-flex; flex-wrap: wrap; gap: .35rem .8rem; align-items: center; } .follow { min-height: 2rem; padding: .2rem .7rem; font-size: var(--small); }
 @media (max-width: 40rem) { .trail li { grid-template-columns: minmax(0, 1fr); } }
+#wallet { scroll-margin-top: 6.5rem; }
+#wallet .note { margin-top: .75rem; }

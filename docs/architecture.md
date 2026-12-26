@@ -7,6 +7,7 @@ flowchart LR
   R -->|record| A[Alerts contract]
   D[Donors] -->|donate| C[Chest contract]
   O[Organiser] -->|enrol homes| C
+  W[Second person] -->|confirm homes| C
   X[Anyone] -->|pay| C
   C -->|active?| A
   C -->|fixed amount| H[Enrolled home]
@@ -38,7 +39,7 @@ The relayer prepares the text, but cannot change it: one changed byte breaks the
 
 **Danger.** The alert's signed event code (OASIS `OET:v1.2` or Canada's `CAP-CP:Event:0.4`) maps to one of 18 dangers. The table is generated from [hazards.json](../hazards.json). A code the table does not know, or no code at all, means "unknown", and unknown never pays. The words "small craft" in the signed title add danger at sea. That rule can only refuse more, never pay more.
 
-**Disasters.** Publishers send updates for days. Each update names earlier messages in its signed text. The contract follows those references to one disaster id and remembers the earliest time. A home is paid once per disaster id, and must have been enrolled before that time.
+**Disasters.** Publishers send updates for days. Each update names earlier messages in its signed text. The contract follows those references to one disaster id and remembers the earliest time. A home is paid once per disaster id, and must have been enrolled before that time. An update that has expired or names no area cannot pay, but it still ends the alerts it names and keeps the chain of messages together.
 
 ## Life of a chest
 
@@ -66,7 +67,9 @@ flowchart TD
   E -->|no| R5[109]
   E -->|yes| F{Enrolled before the disaster began?}
   F -->|no| R6[111]
-  F -->|yes| G{Not yet paid for this disaster, payments left, waited long enough?}
+  F -->|yes| F2{Confirmed by the second person, if the chest has one?}
+  F2 -->|no| R10[120]
+  F2 -->|yes| G{Not yet paid for this disaster, payments left, waited long enough?}
   G -->|no| R7[118, 112 or 113]
   G -->|yes| H{Inside the alert area?}
   H -->|no| R8[110]
@@ -91,7 +94,7 @@ A payment is final. A family that acted on an official warning should not have t
 
 ## Refunds
 
-Each donor's share is `given × what the chest holds ÷ donations not yet returned`, rounded down. The remainder stays for the donors after, so the last one empties the chest and nothing is stuck.
+Each donor's share is `given × what the chest holds ÷ donations not yet returned`, rounded down. The remainder stays for the donors after, so the last one empties the chest.
 
 ```mermaid
 flowchart LR
@@ -125,5 +128,5 @@ See [build-on-stormchest.md](build-on-stormchest.md).
 | `web/` | Static site, built with Vite, no framework |
 | `scripts/` | Judge check, evidence, deployment, consistency checks |
 | `fixtures/`, `test/published/` | Real alerts. Only `fixtures/made-up/` is invented |
-| `runs/`, `deployments/` | Logs and addresses, version 1 included |
+| `runs/`, `deployments/` | Logs and addresses, earlier versions included |
 | `ledger/`, `wasm/` | The offline ledger and the deployed bytes |
