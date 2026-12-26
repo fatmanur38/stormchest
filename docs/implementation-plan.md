@@ -1,16 +1,45 @@
 # Implementation plan
 
-Written before the work on version 2 and updated with the result.
+State on 26 December 2026. *Done* means that it was run and has a check. *Open* is not done. *Blocked* needs a person or a permission.
 
-| Step | Result | Where |
+## Core
+
+| Work | State | Check |
 |---|---|---|
-| 1. Danger filter, disaster ids, accounting in the contracts | Done, deployed | `contracts/` |
-| 2. Replay and simulation on the deployed bytes | Done | `ledger/`, `lib/` |
-| 3. One judge command with reports and exit codes | Done | `scripts/judge.js` |
-| 4. Relayer: back-off, state, health | Done | `relayer/` |
-| 5. Test USDC end to end | Done | `npm run judge:usdc` |
-| 6. Judge, chest and evidence pages; map with states and reasons | Done | `web/` |
-| 7. Browser tests, lint, consistency checks, CI | Done | `e2e/`, `.github/` |
-| 8. Documents | Done | `docs/` |
-| 9. Wallet connection | Left out. It cannot be tested here with a real extension, and the demo is better without one | |
-| 10. Outside audit, interviews, pilot | Not started. They need other people | [Interview guide](templates/interview-guide.md), [pilot plan](templates/pilot-evaluation.md) |
+| Replay of real alerts on a standard chest, offline, same answers every time | Done | `npm run judge:replay` |
+| Live check with separate answers for "no alert today", "no connection" and "wrong" | Done | `npm run judge:live` |
+| One chest, two donors, a payment, a refusal, refunds of 54 and 36 | Done | First story of the Judge demo |
+| Danger read from the signed code; unknown dangers never pay | Done, deployed | Table in `test/rules.test.js`, contract tests |
+| Payment once per disaster, through updates and withdrawals | Done, deployed | Contract tests, replay |
+| Two strangers asking at once | Done on testnet | `npm run judge:live` |
+| Books that add up after every step; refunds by whole units | Done, deployed | `contracts/chest/src/test_money.rs` |
+| Money that arrives after the alert | Decided: allowed, and said openly | [Limitations](limitations.md#what-it-does-not-do) |
+| Relayer that survives a broken connection and a restart without paying twice | Done | `test/pay.test.js`, `test/fetch.test.js` |
+| A lost connection never shown as a refusal, or the other way round | Done | `e2e/offline.spec.js` |
+| Evidence counted from the logs, and checked against Stellar | Done | `npm run evidence:check`, `npm run verify:evidence` |
+| Contracts that build to the deployed bytes | Done, macOS and Linux | [Rebuilding](testing.md#rebuilding-the-contracts) |
+| Secret scan of every commit, the logs and the built site | Done, nothing found | `npm run check` covers the current files on each push |
+| Site under a subfolder, direct links and reload | Done on a local server | By script |
+
+## Product
+
+| Work | State | Check |
+|---|---|---|
+| Homes written down offline and enrolled later | Done | `test/drafts.test.js`, `npm run test:e2e`, `npm run test:e2e:live` |
+| Views for organiser, donor and home on one chest | Done | Chest page |
+| XLM and Circle's test USDC | Done | `npm run judge:usdc` |
+| Loan on the same alerts, and a read-only example | Done, the loan runs only on the offline ledger | `npm run demo:grace`, `npm run example` |
+| Map and model loaded when needed | Done | [Loading](testing.md#loading) |
+| Chrome, Firefox and WebKit engines | Done | [Other browsers](testing.md#other-browsers) |
+| Money as exact whole numbers in the site's own sums | Open. The contracts use whole numbers; some labels on the site go through ordinary numbers, which are exact up to 900 million tokens | |
+| Wallet connection | Open. The demo makes its own test accounts | |
+
+## Needs other people
+
+| Work | State |
+|---|---|
+| Public repository and a public address for the site | Blocked: the owner decides |
+| Clone without an account, once it is public | Blocked by the line above |
+| Interviews and a pilot | Blocked: nobody has been asked. [Interview guide](templates/interview-guide.md), [in Turkish](templates/interview-guide-tr.md), [pilot plan](templates/pilot-evaluation.md) |
+| Outside audit | Blocked |
+| Screen reader and real phone | Blocked: needs a person |

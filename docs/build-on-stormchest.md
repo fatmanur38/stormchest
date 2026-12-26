@@ -52,7 +52,11 @@ const { value: id, hash } = await record(anyFundedKey, deployment.alerts, alert.
 
 [contracts/grace](../contracts/grace/src/lib.rs) is a loan in about 100 lines. When an alert covers the borrower's home, anyone can move the due date. The lender cannot stop it and one disaster counts once.
 
-Watch it run on two real alerts from Madagascar: open the Judge demo and choose "Another product on the same alerts", or run `npm run judge:replay`. The loan is an example, not a product.
+Watch it run on two real alerts from Madagascar: open the Judge demo and choose "Another product on the same alerts", or run `npm run demo:grace`. The loan is an example, not a product.
+
+## Only reading
+
+[examples/is-my-town-covered.js](../examples/is-my-town-covered.js) asks the contract which alerts in force cover a town. It needs no key and sends nothing: `npm run example`.
 
 ## Try your own rules offline
 

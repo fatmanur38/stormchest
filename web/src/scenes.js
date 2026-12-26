@@ -39,6 +39,7 @@ export const SCENES = {
   books: { state: CALM, wide: cam(-24, 16, 4.6, 2.6, [1.05, 0.52, 0.45]), paper: 'sand' },
   figures: { state: CALM, wide: cam(-8, 24, 4.4, 2.5, [1, 0.45, 0.5]), paper: 'tan' },
   home: { state: { fill: 1, pins: 1 }, wide: cam(22, 14, 4, 2.3, [-0.45, 0.5, 0.35], 0.23), paper: 'sage' },
+  drafts: { state: { fill: 1, pins: 1 }, wide: cam(-14, 17, 4.8, 2.7, [-0.6, 0.55, 0.2]), paper: 'tan' },
   donor: { state: { fill: 1, lid: 1, take: 1, back: 1 }, wide: cam(-9, 26, 4.8, 2.6, [0.55, 0.36, 0.6]), paper: 'blue' },
   // Evidence
   really: { state: HELD, wide: cam(-12, 5, 3.7, 2.1, [0.25, 1.14, 0.9], 0.22, 0.02), paper: 'sky' },

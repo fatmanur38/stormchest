@@ -99,7 +99,7 @@ A payment of a few dollars must cost almost nothing. Recording an alert took at 
 ```sh
 npm test                 # contracts (needs Rust) and JavaScript
 npm run build && npm run check
-npm run test:e2e         # the site in Chromium, with the network blocked
+npm run test:e2e         # the site in Chromium, with every other address blocked
 ```
 
 [What each covers, and what is not tested](docs/testing.md).

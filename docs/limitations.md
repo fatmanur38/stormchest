@@ -33,5 +33,6 @@ If alert-hub's key were stolen, a thief could write alerts for the 27 countries.
 - No audit. The contracts have tests and a [list of attacks considered](../SECURITY.md), not an outside review.
 - No agency or aid group has endorsed it. No organiser, donor or beneficiary has used it. There is no customer.
 - Testnet only. Stellar resets testnet from time to time, and then these addresses stop working. The replay does not depend on them.
-- Browser tests run in Chromium. Safari, Firefox, screen readers and real phones have not been tested by a person.
+- Browser tests run in the engines of Chrome, Firefox and Safari. Screen readers and real phones have not been tried by a person.
+- A home can be written down offline, but only on the page of a chest opened in the same tab, because this demo keeps the organiser's test key there. A real organiser would need a wallet.
 - There is no wallet connection. The site makes throwaway testnet accounts. A mainnet version would need one.

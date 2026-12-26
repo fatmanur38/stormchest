@@ -5,9 +5,9 @@ import { explain } from '../../lib/explain.js';
 import { FOR_FISHERS, FOR_HOMES, HAZARDS, names } from '../../lib/hazards.js';
 import { CERTAINTY, REASONS, SEVERITY, URGENCY, books, donate, donation, enrol, inside, openChest, pay, readHomes, rules, takeBack } from '../../lib/stormchest.js';
 import { deployment, inForce, readChain, standing } from './chain-data.js';
+import { drafts, findTown, keepPage } from './drafts.js';
 import { arrivals } from './motion.js';
 import { stage } from './stage.js';
-import towns from './towns.json';
 import { $, ago, attempt, capital, contractLink, hex, icon, make, named, noAnswer, proof, say, when } from './ui.js';
 
 const ONE = 10000000;
@@ -93,11 +93,17 @@ async function chestPage(id) {
   const key = kept()[id] && S.Keypair.fromSecret(kept()[id]);
   const label = new Map(known?.homes.map((h) => [h.id, h.town]));
   $('address').append('Contract ', contractLink(id));
+  keepPage();
   let r;
+  let read;
+  // The notes do not wait for Stellar, because they are for places without a connection.
+  await drafts(id, key, () => read?.());
   try { r = await rules(id); } catch (e) {
     console.error(e);
     $('name').textContent = 'The chest did not answer.';
-    $('sentence').replaceChildren('Either Stellar testnet is busy or this address is not a chest. ', make('a', { href: location.href, textContent: 'Try again' }));
+    // Nothing was read, so nothing is said about money, homes or alerts.
+    for (const e of document.querySelectorAll('[data-scene="figures"], [data-scene="home"], [data-scene="donor"]')) e.hidden = true;
+    $('sentence').replaceChildren(navigator.onLine ? 'Either Stellar testnet is busy or this address is not a chest. ' : 'This device is offline, so its money, homes and alerts are not known right now. ', make('a', { href: location.href, textContent: 'Try again' }));
     return;
   }
   const unit = tokenName(r.token);
@@ -156,6 +162,7 @@ async function chestPage(id) {
     act();
   }
 
+  read = refresh;
   const after = async (text, hash) => { say($('said'), 'done', text, hash); table.say('done', text); await refresh(); };
   const button = (text, waiting, action, main) => { const b = make('button', { textContent: text, className: main ? 'main' : '' }); b.onclick = () => attempt(b, $('said'), waiting, () => action().catch((e) => { if (e.code) throw failure(`Refused, because ${REASONS[e.code]}.`); throw e; })); return b; };
   function act() {
@@ -173,8 +180,7 @@ async function chestPage(id) {
     if (open && mine) {
       const town = make('input', { id: 'town', autocomplete: 'off', placeholder: 'Tripoli' });
       const add = button('Enrol a home there', 'Making a test account for the home and enrolling it', async () => {
-        const wanted = town.value.trim().toLowerCase();
-        const t = wanted && (towns.find((x) => x[0].toLowerCase() === wanted) ?? towns.find((x) => x[0].toLowerCase().startsWith(wanted)));
+        const t = findTown(town.value);
         if (!t) throw failure('Type a town this page knows, for example Tripoli.');
         const payee = await account();
         if (unit === 'USDC') await trustUsdc(payee);

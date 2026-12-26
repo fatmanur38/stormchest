@@ -37,4 +37,4 @@ Report a problem through GitHub's private vulnerability reporting on this reposi
 
 ## Keys
 
-No key is in the repository or in the site. The site makes throwaway testnet accounts. Keys of chests opened there stay in the browser tab's session storage, so that a reload does not lose them, and are gone when the tab closes. The site never asks for a secret key or a recovery phrase. `npm run check` fails when a Stellar secret key appears in the built site or in the repository's text files.
+No key is in the repository or in the site. The site makes throwaway testnet accounts. Keys of chests opened there stay in the browser tab's session storage, so that a reload does not lose them, and are gone when the tab closes. Notes on homes written down offline hold no key. The site never asks for a secret key or a recovery phrase. `npm run check` fails when a Stellar secret key appears in the built site or in the repository's text files.

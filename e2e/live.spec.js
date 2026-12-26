@@ -48,3 +48,30 @@ for (const token of ['XLM', 'USDC']) {
     await expect(page.locator('#said')).toContainText('still open', { timeout: 40000 });
   });
 }
+
+test('homes written down offline are enrolled once, at the ledger’s time, after the connection returns', async ({ page, context }) => {
+  await page.goto('chest/');
+  await page.getByRole('button', { name: 'Open this chest on testnet' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('River valley homes', { timeout: 60000 });
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByLabel('Write down a home in').fill('Tripoli');
+  await page.getByRole('button', { name: 'Write it down' }).click();
+  await expect(page.locator('#notes li')).toContainText('Not enrolled yet');
+  await context.setOffline(false);
+  const back = Math.floor(Date.now() / 60000) * 60000;
+  await page.reload();
+  // The connection coming back sends nothing by itself.
+  await expect(page.locator('#figures')).toContainText('homes enrolled', { timeout: 40000 });
+  await expect(page.locator('#notes li')).toContainText('Not enrolled yet');
+  await page.getByRole('button', { name: 'Enrol 1 home' }).dblclick();
+  await expect(page.locator('#notes li')).toContainText('Enrolled on the ledger', { timeout: 90000 });
+  await expect(page.locator('#notes li a')).toHaveAttribute('href', PROOF);
+  const since = /Counts from (.*), the ledger/.exec(await page.locator('#notes li').textContent())[1];
+  expect(new Date(since.replace(' at ', ' ')).getTime()).toBeGreaterThanOrEqual(back);
+  await expect(page.locator('#home option')).toHaveCount(1, { timeout: 40000 });
+  await page.reload();
+  await expect(page.locator('#home option')).toHaveCount(1, { timeout: 40000 });
+  await expect(page.locator('#send')).toBeHidden();
+});

@@ -40,6 +40,23 @@ A dishonest organiser could enrol homes that do not exist. Three things make thi
 
 A real programme also needs consent in the family's language, a way to complain and a check against local data law. None of this has been tried yet.
 
+## Writing homes down without a connection
+
+The page of a chest opens again without a connection, and its organiser can note homes there. A note is not an enrolment:
+
+| State | Meaning |
+|---|---|
+| Written down | Only in this browser |
+| Waiting for a connection | The organiser asked to send it, and nobody answered |
+| Sent, no answer yet | A signed transaction may still land. It is not sent again before its time is over |
+| Enrolled on the ledger | The home counts from the ledger's time, never from the note's |
+| Refused | With the contract's reason |
+
+- Nothing is sent when the connection returns. The organiser asks for it, and the chest's rules are read again first.
+- The home's random number is made with the note, and a chest takes a number once. Sending twice cannot enrol it twice. It cannot tell that two numbers are one family.
+- The browser keeps the town's name and its centre, rounded to a kilometre, in its own storage until the note is removed. No names and no exact position. The centre of a town can lie outside a warning that covers its edge, or inside one that spares it.
+- The saved page holds only this site's files. It shows no balance, home or alert while it is offline, because it does not know them.
+
 ## Our data
 
-All homes in this repository are invented. The towns are real, the homes, accounts and payments are not. The site sets no cookies and has no analytics. Test keys it makes stay in the tab.
+All homes in this repository are invented. The towns are real, the homes, accounts and payments are not. The site sets no cookies and has no analytics. Test keys it makes stay in the tab. Homes noted by an organiser stay in that browser until they are removed.

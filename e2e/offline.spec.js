@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { Keypair } from '@stellar/stellar-sdk';
 import { STORIES } from '../lib/replay.js';
 import { SCENARIOS } from '../lib/simulate.js';
 
@@ -45,12 +46,14 @@ test('a free simulation refuses a home outside the area', async ({ page }) => {
   await expect(page.locator('#simulated')).toContainText('Refused: the home is outside the alert area');
 });
 
-test('the replay works from the keyboard alone', async ({ page }) => {
+test('the replay works from the keyboard alone', async ({ page, browserName }) => {
+  // Safari moves to links with Option and Tab, unless its settings say otherwise.
+  const next = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
   await page.goto('judge/');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(next);
   await expect(page.getByRole('link', { name: 'Skip to the content' })).toBeFocused();
   await page.keyboard.press('Enter');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(next);
   await expect(page.getByRole('button', { name: 'Start the replay' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#progress')).toHaveText(/^Done/, { timeout: 50000 });
@@ -124,6 +127,42 @@ test('evidence can be searched', async ({ page }) => {
   await page.getByLabel('Danger').selectOption({ index: 1 });
   await expect(page.locator('#found')).toContainText('of the latest');
   expect(await page.locator('#payments a').count()).toBeGreaterThan(0);
+});
+
+test('an organiser writes homes down without a connection, and nothing looks enrolled', async ({ page, context, browserName }) => {
+  test.skip(browserName === 'firefox', 'Playwright’s offline switch stops Firefox before the service worker can answer');
+  const id = 'CDTZCEXORHMTWZF2WPB7N5V76ZO45T4UUSV6AP3OOIKTE42XROQJYL5E';
+  await page.goto('chest/');
+  // As if this tab had opened the chest.
+  await page.evaluate(([chest, secret]) => sessionStorage.setItem('stormchest.testnet', JSON.stringify({ [chest]: secret })), [id, Keypair.random().secret()]);
+  await page.goto(`chest/?id=${id}`);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('#line')).toContainText('offline');
+  await expect(page.locator('#sentence')).toContainText('not known right now', { timeout: 20000 });
+  await expect(page.locator('#card')).toBeHidden();
+  for (const town of ['Tripoli', 'Amman']) {
+    await page.getByLabel('Write down a home in').fill(town);
+    await page.getByRole('button', { name: 'Write it down' }).click();
+    await expect(page.locator('#notes')).toContainText(town);
+  }
+  await page.reload();
+  const notes = page.locator('#notes li');
+  await expect(notes).toHaveCount(2);
+  await expect(notes.first()).toContainText('Not enrolled yet');
+  await page.getByRole('button', { name: 'Enrol 2 homes' }).dblclick();
+  await expect(notes.first()).toContainText('Waiting for a connection', { timeout: 20000 });
+  await expect(page.locator('#noted')).toHaveAttribute('data-kind', 'unsure', { timeout: 20000 });
+  await expect(page.locator('#organiser [data-kind="done"]')).toHaveCount(0);
+  await expect(page.locator('#notes')).not.toContainText('on the ledger');
+  const { violations } = await new AxeBuilder({ page }).include('#organiser').analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  await page.getByRole('button', { name: 'Remove the note on Tripoli' }).click();
+  await expect(notes).toHaveCount(1);
+  await page.reload();
+  await expect(notes).toHaveCount(1);
+  await expect(notes).toContainText('Amman');
 });
 
 for (const path of PAGES) {
