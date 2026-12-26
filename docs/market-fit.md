@@ -21,9 +21,21 @@ Those systems work because one trusted institution holds the money and declares 
 | **Next: programmes inside aid agencies** | A trigger that auditors can check later | The alerts contract, with their own payout tool |
 | **Later: lenders, insurers, employers** | A neutral trigger for a pause, a payout or paid leave | The alerts contract. [Example](build-on-stormchest.md) |
 
+## The first customer
+
+An association abroad that collects for the region its members come from, or a cooperative that collects from its own members. One region, one season, some dozens of homes.
+
+| | Our answer | State |
+|---|---|---|
+| Who pays for it? | The association, from its running costs, never from the donations | Belief |
+| Who enrols the homes? | The association, with two people from the place who co-sign the list | Belief |
+| How does a family get cash? | A Stellar wallet, then an exchange or a cash-out partner in the country. Without such a partner there is no pilot there | Not solved |
+| Who bears a false or unlucky alert? | The donors, up to the limits they agreed to. A paid family keeps the money | Fixed in the contract |
+| Where does it work? | Canada and 27 countries whose signed alerts we have tested. Nowhere else, including Turkey | Known |
+
 ## How it could earn
 
-A fixed fee per season for running a chest: enrolment, reminders, keeping the relayer alive and a report for donors. The contracts take no cut, so a donation is never reduced on its way. The alerts contract is free to call.
+Our hypothesis is a fixed fee per season for running a chest: enrolment, reminders, keeping the relayer alive and a report for donors. The contracts take no cut, so a donation is never reduced on its way. The alerts contract is free to call.
 
 A rough size of the cost side, measured on testnet: recording an alert cost at most about 0.03 XLM in our run. We have no measured number for what an organiser would pay, and will not guess one.
 

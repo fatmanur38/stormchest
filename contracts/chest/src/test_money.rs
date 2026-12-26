@@ -440,7 +440,7 @@ fn a_home_named_twice_in_one_call_pays_nobody() {
 fn the_last_second_pays_and_the_closing_second_refunds() {
     let t = town(|r| r.closes = NOW + 1000);
     let donor = t.give(100 * ONE);
-    (t.home(1), t.home(2));
+    (1..=2).for_each(|n| drop(t.home(n)));
     t.wait(999);
     let alert = t.alert(1, |_| ());
     assert_eq!(t.pay(&alert, &[1]), None);

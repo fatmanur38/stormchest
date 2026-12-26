@@ -80,6 +80,12 @@ A refusal of the alerts contract passes through `pay` with its own number.
 | Claim | The note that a home was paid for a disaster. It blocks a second payment |
 | Payment | One transfer of the fixed amount to one home |
 
+A message names the ones it replaces, oldest first. The contract follows the newest 40 it names from the same sender. A cancellation that names nothing retires nothing. References in a message of type `Alert` are ignored.
+
+The remainder of a refund is rounded down and stays for the donors after, so the last one empties the chest. Tokens sent to a chest without `donate` belong to nobody and are shared the same way.
+
+The chest passes a refusal by the token through with the token's own number, and two of those (6 and 10) are also used by the alerts contract. `lib/stormchest.js` tells them apart by asking whether the alert is in force, and calls them 306, 310, 311 and 313.
+
 The same storm published by one agency in two unlinked messages counts as two disasters. `cooldown`, `payments_per_home` and `daily_limit` bound what that can cost.
 
 ## Grace, an example loan

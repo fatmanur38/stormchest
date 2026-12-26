@@ -3,12 +3,13 @@
 | Command | What it covers | Needs |
 |---|---|---|
 | `npm run test:contracts` | Signatures, parsing, forged and hostile messages, rules, limits, refunds, random sequences of donations and refunds | Rust |
-| `npm run test:js` | Reader, hazard table, every replay and simulation, relayer decisions, and that the site's explanation of a refusal equals the contract's answer | Node 22 |
-| `npm run judge:replay` | 8 real alerts and 13 invented cases on the deployed bytes | Node 22 |
+| `npm run test:js` | Reader, hazard table, every replay three times over, the rules of a chest as a table, the relayer with a connection that breaks before and after a payment, limits and stale answers of publishers, how the evidence is counted, and that the site's explanation of a refusal equals the contract's answer | Node 22 |
+| `npm run judge:replay` | 9 stories on real alerts and 13 invented cases on the deployed bytes | Node 22 |
 | `npm run test:e2e` | The built site in Chromium with every outside address blocked: replay, simulation, forms, search, keyboard only, no Stellar, no map, 7 screen widths from 360 to 1920, automatic WCAG 2.2 AA rules | Node 22, `npx playwright install chromium` |
 | `npm run check` | Links in the documents, deployed hashes, unfilled pages, secret keys in the built site or the repository | A build |
 | `npm run evidence:check` | Documents and README agree with the logs | Node 22 |
-| `npm run judge` | All of it again on testnet, with fresh accounts | Testnet, a publisher |
+| `npm run verify:evidence` | Each claimed payment on Stellar's history server: network, chest, function, alert, home, amount, and that the chest was funded first | Testnet |
+| `npm run judge:live` | The deployed code, a payment asked for by two strangers at once, refusals and a refund, with fresh accounts | Testnet, a publisher |
 | `npm run test:e2e:live` | A payment, five attempts to cheat and a refund through the site, and opening a chest in XLM and USDC | Testnet, an alert in force |
 
 CI runs everything that is repeatable on each push. The checks that depend on testnet run by hand in `live.yml`, so that a quiet day or a slow server is never mistaken for broken code.
@@ -26,7 +27,7 @@ stellar contract build --package stormchest-grace
 shasum -a 256 target/wasm32v1-none/release/*.wasm
 ```
 
-They matched on macOS with Stellar CLI and Rust 1.98.1 on 26 December 2026. Another operating system may give other bytes.
+They matched on macOS with Stellar CLI 28.0.0 and Rust 1.98.1 on 26 December 2026. Another operating system may give other bytes.
 
 ## Not tested
 

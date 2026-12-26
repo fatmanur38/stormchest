@@ -10,10 +10,17 @@
 | Blocks accepted | A message may hold several blocks for languages or areas. Not separate alerts |
 | Disasters | Different disaster ids the contract assigned, since version 2 |
 | Homes enrolled | Invented homes in the standing chests of version 2 |
-| Payments | Made by the relayer's request, without a person pressing a button |
+| Payments | Made by the relayer's request, without a person pressing a button. One per transaction and home |
+| Alerts that paid | Different alert ids among those payments. One alert can pay several homes |
+| Medians | The middle value, or the mean of the two middle ones. Publisher to ledger, ledger to payment and publisher to payment are separate lists |
+| Fee | The most a transaction allowed itself to spend. What was really charged is in [verified.json](verified.json) |
 | Publisher to ledger | From the time written in the alert to the ledger's closing time |
 
 Times rest on the publisher's clock. Alerts already out when the relayer started are not in the speed figures.
+
+## Checking by script
+
+`npm run verify:evidence` reads Stellar's history server and changes nothing. A payment counts as confirmed only when the transaction succeeded, called `pay` on the right chest for this alert and this home, moved exactly the stated amount from the chest to the home's account, and the chest's first gift came before the alert. If Stellar no longer knows a transaction it says "could not be checked". Exit codes: 0 all confirmed, 1 one is wrong, 3 something could not be checked.
 
 ## Checking by hand
 

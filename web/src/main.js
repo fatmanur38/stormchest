@@ -9,7 +9,7 @@ import { names } from '../../lib/hazards.js';
 import { REASONS, SEVERITY, coarse, inside, record } from '../../lib/stormchest.js';
 import { deployment, inForce, readChain, signedBy, standing } from './chain-data.js';
 import towns from './towns.json';
-import { createMap } from './map.js';
+import { lazyMap } from './lazy-map.js';
 import { arrivals, clock, count } from './motion.js';
 import { stage } from './stage.js';
 import { FAR, chestFor, forge, payAgain, payOther, payOutside, run, takeEarly, takeLate } from './trial.js';
@@ -20,8 +20,7 @@ let home = null;
 let session = null;
 let busy = false;
 
-const map = createMap($('map'), (p) => { if (!busy && !session) choose(p); });
-if (!map) $('map').append(make('p', { className: 'nomap', textContent: 'This browser cannot draw the map. Find a home with the button, or type a town.' }));
+const map = lazyMap($('map'), (p) => { if (!busy && !session) choose(p); }, () => $('map').append(make('p', { className: 'nomap', textContent: 'This browser cannot draw the map. Find a home with the button, or type a town.' })));
 
 /** The rules of the chest this page would open for `alert`, in the contract's words. */
 const rulesFor = (alert) => ({ signers: alert.signers & 2 ? 2 : alert.signers, hazards: chestFor(alert).hazards, min_severity: 3, min_urgency: 2, min_certainty: 3, payments_per_home: 5, cooldown: 0, practice: true });
@@ -38,7 +37,7 @@ const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerC
 function choose(p, zoom, town) {
   const alert = covering(p)[0];
   home = { place: p, alert };
-  map?.home(p, zoom && (alert?.rings ?? true));
+  map.home(p, zoom && (alert?.rings ?? true));
   const who = town ? `The home in ${town}` : 'This home';
   $('chosen').replaceChildren(!alert ? `No alert covers ${town ?? 'this home'}, so it should not be paid. Run it and see.`
     : pays(alert, p) ? `${who} is under an official alert that pays.` : `${who} is under an alert that should not pay. Run it and see.`);
@@ -121,7 +120,7 @@ $('run').onclick = async () => {
   foretold = alert && judge(alert, home.place).code;
   session = await run(deployment, alert, home.place, tell);
   busy = false;
-  if (session?.paid) map?.paid('+10 XLM');
+  if (session?.paid) map.paid('+10 XLM');
   $('after').hidden = false;
   for (const li of document.querySelectorAll('.tries li')) {
     const needsAlert = !li.querySelector('#take');
@@ -170,7 +169,7 @@ $('reset').onclick = () => {
   session = null;
   home = null;
   clearTimeout(timer);
-  map?.clear();
+  map.clear();
   $('after').hidden = true;
   $('steps').hidden = true;
   $('why').hidden = true;
@@ -189,7 +188,7 @@ const empty = (columns, text) => [make('tr', {}, make('td', { colSpan: columns, 
 const dangers = (a) => names(a.hazards).join(', ') || 'No code given';
 let ended = false;
 function draw() {
-  map?.show(alerts.filter((a) => inForce(a) || ended).map((a) => ({ ...a, state: inForce(a) ? 'force' : a.replaced ? 'withdrawn' : 'expired' })));
+  map.show(alerts.filter((a) => inForce(a) || ended).map((a) => ({ ...a, state: inForce(a) ? 'force' : a.replaced ? 'withdrawn' : 'expired' })));
 }
 $('ended').onchange = (e) => { ended = e.target.checked; draw(); };
 
@@ -201,7 +200,7 @@ async function refresh() {
   const byId = new Map(alerts.map((a) => [a.id, a]));
   const paid = chain.moves.filter((e) => e.name === 'paid').reverse();
   const towns = new Map(standing.flatMap((c) => c.homes.map((h) => [h.id, h.town])));
-  map?.homes(standing.flatMap((c) => c.homes.map((h) => {
+  map.homes(standing.flatMap((c) => c.homes.map((h) => {
     const got = paid.some((p) => hex(p.topics[0]) === h.id);
     const over = live.some((a) => inside([h.lat, h.lon], a.rings));
     return { ...h, state: got ? 'paid' : over ? 'under' : 'quiet' };

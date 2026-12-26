@@ -12,7 +12,8 @@
 npm ci
 npm start                # the site: place a home, see it paid, try to cheat
 npm run judge:replay     # real alerts on the deployed contract code, offline, about 10 seconds
-npm run judge            # the same, then real testnet transactions, about 3 minutes
+npm run judge            # the same, then real testnet transactions, about 5 minutes
+npm run verify:evidence  # does Stellar confirm every payment we claim?
 ```
 
 Node 22 is enough. No wallet, key or account is needed.
@@ -64,9 +65,9 @@ A payment and a refund on testnet: [10 test USDC to a home](https://stellar.expe
 
 | | Alerts | Contract code | Homes, donors, money |
 |---|---|---|---|
-| Live | Real | Deployed on testnet | Invented |
-| Replay | Real, at the hour they were sent | The same bytes, offline | Invented |
-| Simulation | Invented, and labelled so | The same bytes, offline | Invented |
+| Live Testnet | Real | Deployed on testnet | Invented |
+| Historical Replay | Real, at the hour they were sent | The same bytes, offline | Invented |
+| Synthetic Scenario | Invented, and labelled so | The same bytes, offline | Invented |
 
 ## Contracts
 
@@ -86,6 +87,7 @@ A payment of a few dollars must cost almost nothing. Recording an alert took at 
 ## What it does not do
 
 - It pays on a **warning, not on damage**.
+- It checks that a **home** was enrolled before the disaster began. It does not check that the money was there before; that is public, and anyone can compare.
 - 27 of the 28 countries share **one key, held by alert-hub.org**. Only Canada signs with a government key.
 - It **trusts the organiser** to enrol real homes. Positions are public, to about a kilometre.
 - It has **no audit, no endorsement, no user and no customer** yet.

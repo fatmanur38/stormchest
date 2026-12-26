@@ -22,6 +22,18 @@ node scripts/deploy.js        # makes testnet accounts, deploys, opens the chest
 
 It takes about ten minutes, can be started again after a break, and keeps its testnet keys in `.keys/`, which Git ignores. After it, set `runs/` aside, because the evidence belongs to a deployment.
 
+## After a testnet reset
+
+Stellar wipes testnet from time to time, and every address above stops working. The replay does not depend on them. To set everything up again: follow the two commands above, then `npm run relay` and `npm run evidence`. What the old payments looked like stays in [verified.json](verified.json), written by `npm run verify:evidence -- --save` from Stellar's own history server.
+
+## When an agency changes its key
+
+Keys are fixed at deployment, so a new key needs a new alerts contract. Canada's distributor certificate ends in January 2027 and the government's in May 2027. The contract does not read those dates: an alert signed with a retired key would still count, and one signed with a new key would not.
+
+1. Add the new key and its signature block to `issuers.json`, beside the old one, and test it on a published alert as in `fixtures/`.
+2. Deploy a second alerts contract and open new chests on it. Old chests keep the rules their donors agreed to.
+3. Ask donors of an old chest to wait for its closing date and give to the new one. Nobody can move the money for them.
+
 ## The site
 
 Static files, any host:
@@ -40,7 +52,7 @@ npm run relay:once            # one round, for cron or CI
 npm run relay:health          # exit code 0 when working, 1 when it needs attention
 ```
 
-It makes a testnet account when it has none, or uses `STORMCHEST_RELAYER`. It keeps its state in `runs/state.json`, so a restart repeats nothing. A failing feed is left alone for longer each time and does not hold up the others. Several relayers can run at once: the contract refuses the second payment.
+It makes a testnet account when it has none, or uses `STORMCHEST_RELAYER`. It keeps its state in `runs/state.json`: files seen, payments it still owes an answer, and withdrawals to carry. A payment is written down before it is sent. After a crash or a lost answer the relayer looks the transaction up and sends again only when the old one can no longer land. A refusal by a chest is final; a lost connection, an empty chest and a daily limit are not. Servers that answer 429 are left alone for as long as they ask. A failing feed is left alone for longer each time and does not hold up the others. Several relayers can run at once: the contract refuses the second payment.
 
 | State | |
 |---|---|
