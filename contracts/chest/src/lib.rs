@@ -2,8 +2,8 @@
 //! Donations that leave only when an official alert covers an enrolled home.
 //! Whatever no alert has used goes back to the donors after the season.
 use soroban_sdk::{
-    contract, contractclient, contracterror, contractevent, contractimpl, contracttype, panic_with_error,
-    token::TokenClient, Address, Bytes, BytesN, Env, String, Vec, I256,
+    contract, contractclient, contracterror, contractevent, contractimpl, contracttype, panic_with_error, token::TokenClient, Address,
+    Bytes, BytesN, Env, String, Vec, I256,
 };
 pub use stormchest_shared::{covers, hazard, Alert, Place};
 
@@ -178,7 +178,7 @@ impl Chest {
             b.donated += amount;
             b.waiting += amount;
         });
-        TokenClient::new(&e, &rules.token).transfer(&donor, &e.current_contract_address(), &amount);
+        TokenClient::new(&e, &rules.token).transfer(&donor, e.current_contract_address(), &amount);
         Donated { donor, amount }.publish(&e);
     }
 

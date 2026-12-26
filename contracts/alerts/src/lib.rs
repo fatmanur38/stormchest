@@ -5,10 +5,7 @@
 //! admin, so nobody can invent an alert or refuse a genuine one.
 extern crate alloc;
 use alloc::vec;
-use soroban_sdk::{
-    contract, contracterror, contractevent, contractimpl, contracttype, panic_with_error, Bytes, BytesN,
-    Env, Vec,
-};
+use soroban_sdk::{contract, contracterror, contractevent, contractimpl, contracttype, panic_with_error, Bytes, BytesN, Env, Vec};
 
 mod rsa;
 pub use stormchest_shared::{cap, hazard, Alert};
@@ -246,11 +243,7 @@ impl Alerts {
 
     /// A recorded alert that is still in force. Fails otherwise.
     pub fn active(e: Env, id: BytesN<32>, info: u32) -> Alert {
-        let alert: Alert = e
-            .storage()
-            .temporary()
-            .get(&Key::Alert(id, info))
-            .unwrap_or_else(|| panic_with_error!(&e, Error::Unknown));
+        let alert: Alert = e.storage().temporary().get(&Key::Alert(id, info)).unwrap_or_else(|| panic_with_error!(&e, Error::Unknown));
         if alert.expires <= e.ledger().timestamp() {
             panic_with_error!(&e, Error::Expired)
         }

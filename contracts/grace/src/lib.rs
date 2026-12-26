@@ -1,7 +1,9 @@
 #![no_std]
 //! Example of another product on the same alerts: a loan that gives its borrower
 //! more time while an official severe alert covers the borrower's home.
-use soroban_sdk::{contract, contractclient, contracterror, contractevent, contractimpl, contracttype, panic_with_error, Address, BytesN, Env};
+use soroban_sdk::{
+    contract, contractclient, contracterror, contractevent, contractimpl, contracttype, panic_with_error, Address, BytesN, Env,
+};
 use stormchest_shared::{covers, hazard, Alert, Place};
 
 #[contractclient(name = "AlertsClient")]
@@ -125,7 +127,15 @@ mod test {
             &0,
         );
         let due = SENT + 86400;
-        let loan = |lat, lon| Loan { alerts: alerts.clone(), signers: 1, hazards: hazard::STORM, home: Place { lat, lon }, due, grace: 604800, extensions_left: 2 };
+        let loan = |lat, lon| Loan {
+            alerts: alerts.clone(),
+            signers: 1,
+            hazards: hazard::STORM,
+            home: Place { lat, lon },
+            due,
+            grace: 604800,
+            extensions_left: 2,
+        };
         let near = GraceClient::new(&e, &e.register(Grace, (loan(-2561520, -5467872),)));
         assert_eq!(near.extend(&id, &0), due + 604800);
         assert!(near.try_extend(&id, &0).is_err());

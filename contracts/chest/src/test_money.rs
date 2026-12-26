@@ -137,11 +137,29 @@ impl Town {
     }
 }
 
-fn refusal<T: core::fmt::Debug, C: core::fmt::Debug>(r: Result<Result<T, C>, Result<soroban_sdk::Error, soroban_sdk::InvokeError>>) -> Option<Error> {
+fn refusal<T: core::fmt::Debug, C: core::fmt::Debug>(
+    r: Result<Result<T, C>, Result<soroban_sdk::Error, soroban_sdk::InvokeError>>,
+) -> Option<Error> {
     const ALL: [Error; 19] = [
-        Error::BadRules, Error::Closed, Error::StillOpen, Error::BadAmount, Error::AlreadyEnrolled, Error::NotEnrolled, Error::NotSignedByAll, Error::OtherSender,
-        Error::TooMild, Error::Outside, Error::EnrolledTooLate, Error::PaidEnough, Error::TooSoon, Error::DailyLimit, Error::NothingToTake, Error::OtherHazard,
-        Error::UnknownHazard, Error::PaidForThis, Error::TooPrecise,
+        Error::BadRules,
+        Error::Closed,
+        Error::StillOpen,
+        Error::BadAmount,
+        Error::AlreadyEnrolled,
+        Error::NotEnrolled,
+        Error::NotSignedByAll,
+        Error::OtherSender,
+        Error::TooMild,
+        Error::Outside,
+        Error::EnrolledTooLate,
+        Error::PaidEnough,
+        Error::TooSoon,
+        Error::DailyLimit,
+        Error::NothingToTake,
+        Error::OtherHazard,
+        Error::UnknownHazard,
+        Error::PaidForThis,
+        Error::TooPrecise,
     ];
     match r {
         Ok(_) => None,

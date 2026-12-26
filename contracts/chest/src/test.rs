@@ -1,7 +1,10 @@
 #![cfg(test)]
 extern crate std;
 use super::*;
-use soroban_sdk::{testutils::{Address as _, Ledger}, token::StellarAssetClient};
+use soroban_sdk::{
+    testutils::{Address as _, Ledger},
+    token::StellarAssetClient,
+};
 use stormchest_alerts::{Alerts, AlertsClient as Registry, Issuer, Signature};
 
 macro_rules! issuer {
@@ -307,7 +310,10 @@ fn two_agencies() -> (Env, Registry<'static>) {
     e.cost_estimate().budget().reset_unlimited();
     e.ledger().set_timestamp(1796083300); // 2026-12-01, minutes after the invented alerts
     let issuer = |key: &[u8; 256]| Issuer { modulus: BytesN::from_array(&e, key), ..issuer!(&e, "1", b"") };
-    let issuers = Vec::from_array(&e, [issuer(include_bytes!("../../../fixtures/made-up/a.key")), issuer(include_bytes!("../../../fixtures/made-up/b.key"))]);
+    let issuers = Vec::from_array(
+        &e,
+        [issuer(include_bytes!("../../../fixtures/made-up/a.key")), issuer(include_bytes!("../../../fixtures/made-up/b.key"))],
+    );
     let id = e.register(Alerts, (issuers,));
     (e.clone(), Registry::new(&e, &id))
 }
@@ -393,8 +399,21 @@ fn a_severe_flood_pays_a_flood_chest() {
     };
     // The agency calls it likely later today, so a chest that wants "now" refuses it.
     assert_eq!(asked(flood, b"", SKIDEGATE, both), (hazard::FLOOD, Error::TooMild as u32));
-    assert_eq!(asked(flood, b"", SKIDEGATE, |r| { both(r); r.min_urgency = 2 }), (hazard::FLOOD, 0));
-    assert_eq!(asked(flood, b"", BELIZE_CITY, |r| { both(r); r.min_urgency = 2 }).1, Error::Outside as u32);
+    assert_eq!(
+        asked(flood, b"", SKIDEGATE, |r| {
+            both(r);
+            r.min_urgency = 2
+        }),
+        (hazard::FLOOD, 0)
+    );
+    assert_eq!(
+        asked(flood, b"", BELIZE_CITY, |r| {
+            both(r);
+            r.min_urgency = 2
+        })
+        .1,
+        Error::Outside as u32
+    );
 }
 
 #[test]
