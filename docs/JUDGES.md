@@ -4,9 +4,9 @@
 
 ## Two minutes
 
-1. Open the site and choose **Judge demo**, then **Start the replay**. The first story is the whole product in 25 seconds: two donors fill one standard chest a week before the rain, one neighbour is paid, the other is refused, and the 90 that are left go back as 54 and 36. Nothing needs the network or today's weather.
-2. Choose **Evidence**, then **Follow it** beside a payment. You see the first gift, the enrolment, the original alert, the signature check, the payment and the closing date, each with its own link.
-3. Choose **Try it live**. A home under an alert in force right now is paid on testnet. Then try to cheat with the five buttons.
+1. Open the [Judge demo](https://stormchest.vercel.app/judge/) and choose **Start the replay**. The first story is the whole product in 25 seconds: two donors fill one standard chest a week before the rain, one neighbour is paid, the other is refused, and the 90 that are left go back as 54 and 36. Nothing needs the network or today's weather.
+2. Open [Evidence](https://stormchest.vercel.app/evidence/), then **Follow it** beside a payment. You see the first gift, the enrolment, the original alert, the signature check, the payment and the closing date, each with its own link.
+3. Choose [Try it live](https://stormchest.vercel.app/#try). A home under an alert in force right now is paid on testnet. Then try to cheat with the five buttons.
 
 From a terminal, with Node 22:
 

@@ -1,14 +1,14 @@
 {
  "note": "Alerts are real. Homes, donors and money are invented, on Stellar testnet. Written by scripts/evidence.js.",
  "from": "2026-12-25T22:25:39.464Z",
- "to": "2026-12-26T14:26:22.057Z",
+ "to": "2026-12-26T14:41:20.941Z",
  "metrics": {
   "countriesLookedAt": 115,
   "countriesSupported": 28,
   "countriesSeen": 10,
   "countriesPaidIn": 3,
-  "messagesAccepted": 203,
-  "blocksAccepted": 225,
+  "messagesAccepted": 204,
+  "blocksAccepted": 226,
   "disasters": 44,
   "withdrawals": 0,
   "leftOut": 591,
@@ -19,7 +19,7 @@
   "homesPaid": 8,
   "alertsThatPaid": 4,
   "paidOut": 40,
-  "alertsMeasured": 123,
+  "alertsMeasured": 124,
   "medianSecondsPublisherToLedger": 114,
   "medianSecondsRelayerToLedger": 3,
   "medianSecondsPublisherToPayment": 63,
@@ -28,7 +28,7 @@
   "feedFailures": 52,
   "repeated": 3,
   "givenUp": 0,
-  "lastAccepted": "2026-12-26T14:26:20.000Z"
+  "lastAccepted": "2026-12-26T14:41:20.000Z"
  },
  "payments": [
   {
@@ -332,6 +332,18 @@
   }
  ],
  "alerts": [
+  {
+   "version": 2,
+   "alert": "blizzard",
+   "headline": "orange warning - blizzard - in effect",
+   "hazards": "Snow or ice",
+   "severity": "Severe",
+   "country": "Canada",
+   "sent": "2026-12-26T14:39:37.000Z",
+   "recorded": "2026-12-26T14:41:20.000Z",
+   "hash": "1c45b1b47f5fae09a70ca55d107b2254bb8b246d44d8a94f669c957617b8f8cd",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T14_39_37_00_00Iurn_oid_2.49.0.1.124.1955824731.2026.xml"
+  },
   {
    "version": 2,
    "alert": "wind",
@@ -1039,18 +1051,6 @@
    "recorded": "2026-12-26T11:15:10.000Z",
    "hash": "843c9902bb322fd33f586b0a70e745c3e4648ba8d3c405941957b38b58a572cb",
    "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T00_38_15_00_00Iurn_oid_2.49.0.1.124.4075694512.2026.xml"
-  },
-  {
-   "version": 2,
-   "alert": "snow squall",
-   "headline": "yellow watch - snow squall - in effect",
-   "hazards": "Snow or ice",
-   "severity": "Moderate",
-   "country": "Canada",
-   "sent": "2026-12-26T00:36:33.000Z",
-   "recorded": "2026-12-26T11:15:05.000Z",
-   "hash": "9f9dd8f1cd991ceac7efde9d827720dfce171fbe1411cbe6b1465f9ed125e478",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T00_36_33_00_00Iurn_oid_2.49.0.1.124.1987755643.2026.xml"
   }
  ]
 }

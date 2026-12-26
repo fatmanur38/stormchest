@@ -4,7 +4,7 @@
 
 **A donation chest on Stellar that opens only when an official disaster alert covers an enrolled home. If no alert comes, donors take their money back.**
 
-[For judges](docs/JUDGES.md) · [Evidence](docs/evidence.md) · [Limitations](docs/limitations.md) · [Architecture](docs/architecture.md) · [MIT licence](LICENSE) · Stellar testnet, test money only
+**[Open the site](https://stormchest.vercel.app)** · [Judge demo](https://stormchest.vercel.app/judge/) · [For judges](docs/JUDGES.md) · [Evidence](docs/evidence.md) · [Limitations](docs/limitations.md) · [Architecture](docs/architecture.md) · [MIT licence](LICENSE) · Stellar testnet, test money only
 
 [![test](https://github.com/fatmanur38/stormchest/actions/workflows/test.yml/badge.svg)](https://github.com/fatmanur38/stormchest/actions/workflows/test.yml)
 
@@ -52,7 +52,7 @@ A second contract, [a loan that waits](docs/build-on-stormchest.md), uses the sa
 
 | On testnet, counted from the logs | |
 |---|---|
-| Official alert messages accepted | <!--messagesAccepted-->203<!----> |
+| Official alert messages accepted | <!--messagesAccepted-->204<!----> |
 | Countries they came from, of <!--countriesSupported-->28<!----> we can read | <!--countriesSeen-->10<!----> |
 | Automatic payments to invented homes | <!--payments-->8<!----> |
 | Seconds from the publisher's timestamp to the ledger, median | <!--medianSecondsPublisherToLedger-->114<!----> |

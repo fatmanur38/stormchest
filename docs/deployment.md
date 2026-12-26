@@ -36,13 +36,13 @@ Keys are fixed at deployment, so a new key needs a new alerts contract. Canada's
 
 ## The site
 
-Static files, any host:
+It runs at https://stormchest.vercel.app, on Vercel, from [vercel.json](../vercel.json). It is static, so any host will do:
 
 ```sh
 npm ci && npm run build       # dist/
 ```
 
-`.github/workflows/site.yml` publishes to GitHub Pages when started by hand. All paths are relative, so a subfolder works. The host must serve `.wasm` files; no headers are required. There is no secret in the build and `npm run check` looks for one.
+A new version is published by hand with `vercel deploy --prod` from a clean clone. All paths are relative, so a subfolder works. The host must serve `.wasm` files; no headers are required. There is no secret in the build and `npm run check` looks for one.
 
 ## The relayer
 
@@ -52,7 +52,9 @@ npm run relay:once            # one round, for cron or CI
 npm run relay:health          # exit code 0 when working, 1 when it needs attention
 ```
 
-It makes a testnet account when it has none, or uses `STORMCHEST_RELAYER`. It keeps its state in `runs/state.json`: files seen, payments it still owes an answer, and withdrawals to carry. A payment is written down before it is sent. After a crash or a lost answer the relayer looks the transaction up and sends again only when the old one can no longer land. A refusal by a chest is final; a lost connection, an empty chest and a daily limit are not. Servers that answer 429 are left alone for as long as they ask. A failing feed is left alone for longer each time and does not hold up the others. Several relayers can run at once: the contract refuses the second payment.
+One copy runs on GitHub's computers, started every ten minutes by [relay.yml](../.github/workflows/relay.yml). GitHub may start it later than that, sometimes much later, so an alert can take longer to arrive than the times in [evidence](evidence.md), which come from a copy that looks every minute. It holds no secret, passes its state from run to run, and keeps the log of each run as a file on the run's page. GitHub stops the schedule after 60 days without a commit.
+
+The relayer makes a testnet account when it has something to send and no account, or uses `STORMCHEST_RELAYER`. It keeps its state in `runs/state.json`: files seen, payments it still owes an answer, and withdrawals to carry. A payment is written down before it is sent. After a crash or a lost answer the relayer looks the transaction up and sends again only when the old one can no longer land. A refusal by a chest is final; a lost connection, an empty chest and a daily limit are not. Servers that answer 429 are left alone for as long as they ask. A failing feed is left alone for longer each time and does not hold up the others. Several relayers can run at once: the contract refuses the second payment.
 
 | State | |
 |---|---|

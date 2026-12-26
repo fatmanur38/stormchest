@@ -21,6 +21,10 @@ State on 26 December 2026. *Done* means that it was run and has a check. *Open* 
 | Secret scan of every commit, the logs and the built site | Done, nothing found | `npm run check` covers the current files on each push |
 | Site under a subfolder, direct links and reload | Done on a local server | By script |
 
+| Public site | Done: https://stormchest.vercel.app | A replay and a testnet payment run on it |
+| Relayer that does not depend on one computer | Done, on GitHub's schedule | [The relayer](deployment.md#the-relayer) |
+| Public repository, cloned without an account | Done | `git clone` with no login, then `npm ci` and `npm run judge:replay` |
+
 ## Product
 
 | Work | State | Check |
@@ -38,8 +42,6 @@ State on 26 December 2026. *Done* means that it was run and has a check. *Open* 
 
 | Work | State |
 |---|---|
-| Public repository and a public address for the site | Blocked: the owner decides |
-| Clone without an account, once it is public | Blocked by the line above |
 | Interviews and a pilot | Blocked: nobody has been asked. [Interview guide](templates/interview-guide.md), [in Turkish](templates/interview-guide-tr.md), [pilot plan](templates/pilot-evaluation.md) |
 | Outside audit | Blocked |
 | Screen reader and real phone | Blocked: needs a person |
