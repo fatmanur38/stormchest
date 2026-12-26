@@ -1,6 +1,6 @@
 # For judges
 
-[Watch the film](https://stormchest.vercel.app/stormchest-demo.mp4), a little over 2 minutes, with captions and no sound.
+[Watch the film](https://stormchest.vercel.app/stormchest-demo.mp4), a little over 2 minutes, with a voice and captions.
 
 **In 30 seconds.** Weather services already sign their disaster alerts. Stormchest is a donation chest on Stellar that checks that signature itself. The money leaves only when a genuine alert, about a danger the donors chose, covers a home that two people vouched for before the disaster began. If nothing happens, the donors take it back. No admin or committee can release, stop or redirect a payment. What you do trust is the holder of the publisher's key and, for the list of homes, those two people.
 

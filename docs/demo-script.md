@@ -1,25 +1,20 @@
 # Demo video
 
-About 135 seconds, recorded from the running site. English narration, or captions with the same words. Every scene below exists; nothing is staged.
+[The film](https://stormchest.vercel.app/stormchest-demo.mp4) is 2 minutes and 17 seconds long, recorded from the running site on 26 December 2026. The payment in it is real: [10 test XLM to an invented home in San Juan de Dios, Costa Rica](https://stellar.expert/explorer/testnet/tx/a733930394c2618a073a0fd0d4ea04e519528571567510198c24e2f7cc23a5f7), under a wind warning in force at that moment, from a practice chest.
 
-Before recording: `npm run build`, open a fresh browser window at 1920 × 1080, and close anything personal.
+The voice is synthetic (Kokoro, an open model that ran on our own computer). The music and the rain were generated for this film. Every answer of a contract is as it came. Waits for the network were cut.
 
-| Time | On screen | Words |
-|---|---|---|
-| 0:00 to 0:15 | First page. The storm plays on the live model | "After a disaster, everybody asks the same thing: where did the money go? What if it was already there, and only an official alert could open it?" |
-| 0:15 to 0:30 | Evidence, **Follow it** beside the first payment in Belize City | "Our first version did this on its own, 47 seconds after a real alert. It was wrong. The alert was for small boats, and we paid a house." |
-| 0:30 to 0:42 | Judge demo, **Start the replay**. The label says Historical Replay. The chest holds 100 | "So we rebuilt it. Real alerts, the deployed contract code, the clock set to that day. Two donors fill a chest a week before the rain. The same boat warning? Refused." |
-| 0:42 to 0:58 | The Libya alert, then the payment | "Then a real alert for heavy rain in Libya. The contract checks the signature itself, reads the danger, and pays a home in Tripoli." |
-| 0:58 to 1:14 | The four refusals | "The neighbour enrolled too late. A town outside the area. The same home twice. A donor who wants out early. Four refusals, four reasons, and no money moves." |
-| 1:12 to 1:22 | 54 and 36 returned | "The season ends. Ninety are left, and they go back to the two donors: fifty-four and thirty-six." |
-| 1:22 to 1:28 | The loan's new due date | "A second contract read the same alert, and gave a borrower thirty more days." |
-| 1:28 to 1:46 | First page, **Run it on testnet**, then the proof. Cut the waits and show "waiting cut" | "And this is live on Stellar testnet, with an alert in force right now. A stranger asked. This practice chest paid the home." |
-| 1:46 to 1:55 | The buttons for a late home and for a home only the organiser vouched for | "A standard chest is stricter. A home that joined after the alert? Refused. A home that only the organiser vouched for? Refused. A second person must confirm it." |
-| 1:55 to 2:01 | A standing chest, the wallet card | "Anyone with a testnet wallet can fill a chest, and take back what is left after it closes." |
-| 2:01 to 2:13 | The limits section | "The homes and the money are invented. The alerts and the signatures are real. Fund before disaster." |
+| On screen | Words |
+|---|---|
+| First page. The sky is clear, then the storm comes and the chest opens | When a disaster hits, people far away want to help. But the money still has to be raised, approved and sent. A group we asked in Belize says the first payment takes two to four days. The warning came earlier. So what if the money was already there, and the warning itself could release it? |
+| The logo | This is Stormchest: a donation chest on Stellar that opens only when an official disaster alert covers an enrolled home. No alert? Donors take their money back. |
+| **Try it live**: the globe, a home under a severe alert, the run. The wait is cut, and the caption says so | Here it is, live on testnet. Every shape on this globe is an official alert, in force right now. We put an invented home under a severe one, and fill a practice chest. Then anyone may ask for the payment. It takes no special permission. The contract checked the signature, and the home was paid ten test lumens. |
+| The payment on a public explorer | And here is that payment on the public ledger. |
+| Four of the seven buttons, each with the answer of the contract | Now let's cheat. Rewrite the alert? Refused. The signature breaks. Ask twice for the same home? Refused. One disaster, one payment. A stricter, standard chest: a home that joined after the alert? Refused. Too late. A home that only the organiser vouched for? Refused. A second person must confirm it. |
+| A drawing: the fields of a real Canadian alert, and the checks | How does it work? Weather services already publish their alerts with a digital signature. Our contract checks that signature itself, and reads the danger, the area and the time from the signed text. So the money follows the official message, and not somebody's report of it. |
+| Judge demo, first story, after it has run | What if the season ends? In this replay of a real alert, two donors gave one hundred, and one home was paid ten. The other ninety go back to them: fifty-four, and thirty-six. And other contracts can use the same alert. This example loan gives a borrower thirty more days. |
+| First page, the 47 seconds in Belize | We got it wrong first. Our first version paid a house on land for a small boat warning. We kept that payment public, and rebuilt the rules. |
+| A drawing: what is real and what is test data | To be clear: the alerts, the signatures and the contracts are real. The homes and the money are test data. We read alerts from twenty-eight countries, but twenty-seven of them share one key. |
+| The logo and the address | Stormchest. Fund before disaster. Try it yourself. You don't need a wallet. |
 
-If no severe alert is in force, leave out 1:28 to 1:55 and hold the loan and the limits longer. Do not show an older live run as if it were new.
-
-The replay may be recorded with longer pauses between the answers, so that the words fit. Its answers stay as they come. Captions must not cover the answer they talk about.
-
-Keep the payment's transaction hash with the video, so that anyone can look it up.
+If it is recorded again: use an alert in force on that day, keep the payment's transaction with the film, and never show an older live run as if it were new.

@@ -4,21 +4,21 @@ Written by `npm run evidence` from the logs in [runs/](../runs). The alerts are 
 
 | | |
 |---|---|
-| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T20:02:42.037Z |
+| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T20:39:42.167Z |
 | Countries we can read, with a signature the contract checks | 28 |
 | Countries whose alerts arrived during the run | 10 |
 | Countries with an automatic payment | 3 |
-| Alert messages accepted | 212, holding 234 blocks |
+| Alert messages accepted | 216, holding 240 blocks |
 | Separate disasters among them, counted since version 2 | 48 |
-| Withdrawals and early endings recorded | 23 |
+| Withdrawals and early endings recorded | 25 |
 | Invented homes enrolled now | 370 |
 | Automatic payments | 8 to 8 invented homes, for 4 alerts, together 40 test XLM |
-| From the agency's own timestamp to Stellar, median of 130 alerts sent during the run | 1.9 min |
+| From the agency's own timestamp to Stellar, median of 136 alerts sent during the run | 1.9 min |
 | Of that, from our program reading the file to the ledger | 3 s |
 | From the record on Stellar to a payment, median | 8 s |
 | From the agency's timestamp to a payment, median | 63 s |
 | Fee to record an alert, median | 0.034 XLM at most, before the unused part is refunded. The largest: 0.32 XLM |
-| Alert blocks since version 2, by danger and severity | 93, of which 22 severe or worse, and 15 of those about a danger to homes on land |
+| Alert blocks since version 2, by danger and severity | 99, of which 22 severe or worse, and 15 of those about a danger to homes on land |
 
 A message can hold several blocks, for several areas or languages. They are not separate disasters.
 
@@ -41,6 +41,7 @@ Version 1 did not look at the hazard or at when the disaster began. Versions 2 a
 
 | Chest | Homes | Alert | Hazard | Why |
 |---|---|---|---|---|
+| homes-canada | Sandspit | coastal flooding | Flood | the home was enrolled after the disaster began |
 | fishers | Tripoli and 3 more | أمطار | Heavy rain | the alert is about a danger this chest does not pay for |
 | homes-world | Tripoli and 3 more | أمطار | Heavy rain | the home was enrolled after the disaster began |
 | fishers | Taolagnaro | High seas | Danger at sea | the home was enrolled after the disaster began |
@@ -89,6 +90,12 @@ Version 1 did not look at the hazard or at when the disaster began. Versions 2 a
 
 | Alert | Hazard | Country | Agency sent | On Stellar | Transaction |
 |---|---|---|---|---|---|
+| snow squall, Moderate | Snow or ice | Canada | 2026-12-26 20:37 | 2026-12-26 20:39 | [86482b19](https://stellar.expert/explorer/testnet/tx/86482b1900910923d6307e3849589e62996038486782e507a3334c398de4ce48) |
+| snow squall, Minor | Snow or ice | Canada | 2026-12-26 20:32 | 2026-12-26 20:34 | [b8d8f55d](https://stellar.expert/explorer/testnet/tx/b8d8f55dc24d3309c69ce986fa7f8421f1ac3841183fb2c8f53629092b79d44b) |
+| snow squall, Moderate | Snow or ice | Canada | 2026-12-26 20:32 | 2026-12-26 20:34 | [54b67449](https://stellar.expert/explorer/testnet/tx/54b67449268ed91c6a1ac2eef779850de3f65a9bb26b4a640cecb54e42fd7b91) |
+| snow squall, Moderate | Snow or ice | Canada | 2026-12-26 20:31 | 2026-12-26 20:32 | [5d63b7af](https://stellar.expert/explorer/testnet/tx/5d63b7af4497198872cfe7b826f2ca2f778e5d1b821d8d7178fd57ea14d686fb) |
+| snow squall, Minor | Snow or ice | Canada | 2026-12-26 20:31 | 2026-12-26 20:32 | [e8cb592a](https://stellar.expert/explorer/testnet/tx/e8cb592a6e2559e77d20e9bd826942963182e9eaa852b8012b5406b6e76aef93) |
+| snow squall, Moderate | Snow or ice | Canada | 2026-12-26 20:31 | 2026-12-26 20:32 | [375ef34b](https://stellar.expert/explorer/testnet/tx/375ef34bc2bac6a3954172588e0f20429d47d7e81465fc9342e9930055dc89d0) |
 | winter storm, Moderate | Snow or ice | Canada | 2026-12-26 20:00 | 2026-12-26 20:02 | [602a98ad](https://stellar.expert/explorer/testnet/tx/602a98ade19cdb47d73dc57e2465d663aa813ebab5a85044e52898c7a643b4c3) |
 | snow squall, Moderate | Snow or ice | Canada | 2026-12-26 19:19 | 2026-12-26 19:20 | [361d6d15](https://stellar.expert/explorer/testnet/tx/361d6d15e276dd8a622c01cc5ef42f38909708083f5faf9801f7427c78fe7cec) |
 | snow squall, Moderate | Snow or ice | Canada | 2026-12-26 19:16 | 2026-12-26 19:18 | [455615cf](https://stellar.expert/explorer/testnet/tx/455615cf1c174b3117b13630138891fd34d0d1cdb0ce67ecb7940a8883919e20) |
@@ -108,9 +115,3 @@ Version 1 did not look at the hazard or at when the disaster began. Versions 2 a
 | wind, Moderate | Strong wind | Canada | 2026-12-26 11:28 | 2026-12-26 18:14 | [1c5b2a64](https://stellar.expert/explorer/testnet/tx/1c5b2a64d112e18b4ad3fbb10f4f61e663f3cc60d21e840d2ef5223fbb92377f) |
 | storm surge, Moderate | Flood | Canada | 2026-12-26 11:25 | 2026-12-26 18:14 | [128be71a](https://stellar.expert/explorer/testnet/tx/128be71aa909c31e360f85e9b3380b3b2582384506727bb7d23a830750a2b464) |
 | wind, Moderate | Strong wind | Canada | 2026-12-26 11:22 | 2026-12-26 18:14 | [2db3188e](https://stellar.expert/explorer/testnet/tx/2db3188e429da97361425ba527ef9ad12ce5cfe608d59dc3a2131e55a68b1878) |
-| wind, Moderate | Strong wind | Canada | 2026-12-26 11:19 | 2026-12-26 18:14 | [43880e2d](https://stellar.expert/explorer/testnet/tx/43880e2d70fdeea8d9fe0f2904403e165e40804fcd9a7ab76a507afcce7c1395) |
-| wind, Moderate | Strong wind | Canada | 2026-12-26 11:19 | 2026-12-26 18:13 | [75c0d157](https://stellar.expert/explorer/testnet/tx/75c0d157dbd3d314fb57f4734c5fcf00a27df3446f76f0580c7a93fb8d8ae602) |
-| wind, Moderate | Strong wind | Canada | 2026-12-26 11:14 | 2026-12-26 18:13 | [448083f9](https://stellar.expert/explorer/testnet/tx/448083f91910b7c30310f8217739fa908047a00dfdd641625ff2845d6d40c3cd) |
-| ضباب, Severe |  | Jordan | 2026-12-26 10:54 | 2026-12-26 18:13 | [64186863](https://stellar.expert/explorer/testnet/tx/64186863a457825677d95728100f56d7f1043748ab97ee3e120744a9bd4e2cdb) |
-| Strong wind, Moderate | Heavy rain | Madagascar | 2026-12-26 10:48 | 2026-12-26 18:13 | [fb954857](https://stellar.expert/explorer/testnet/tx/fb954857a8323af43bfb98268b16359d0fb237db5a3c9b6478751a321b0c4427) |
-| غبار, Moderate |  | Jordan | 2026-12-26 10:48 | 2026-12-26 18:13 | [c4240b9a](https://stellar.expert/explorer/testnet/tx/c4240b9aa7ac8902c31597dc027a4225fc0e6ec67a4aedb725edd48b98e01198) |
