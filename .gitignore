@@ -2,6 +2,8 @@ node_modules/
 target/
 .keys/
 .env*
+!.env.example
+test-results/
 .DS_Store
 test_snapshots/
 dist/
@@ -9,3 +11,7 @@ runs/state.json
 .hallmark/
 art/png/
 art/*.blend
+tmp/
+reports/
+runs/status.json
+runs/*.new

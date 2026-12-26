@@ -1,0 +1,5 @@
+# The version that built the deployed contracts, so that a rebuild gives the same bytes.
+[toolchain]
+channel = "1.98.1"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32v1-none"]

@@ -1,5 +1,6 @@
 [workspace]
 members = ["contracts/shared", "contracts/alerts", "contracts/chest", "contracts/grace"]
+exclude = ["ledger"]
 resolver = "2"
 
 [workspace.dependencies]

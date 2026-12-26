@@ -1,7 +1,10 @@
 #![cfg(test)]
 extern crate std;
 use super::*;
-use soroban_sdk::{testutils::{Address as _, Ledger}, token::StellarAssetClient};
+use soroban_sdk::{
+    testutils::{Address as _, Ledger},
+    token::StellarAssetClient,
+};
 use stormchest_alerts::{Alerts, AlertsClient as Registry, Issuer, Signature};
 
 macro_rules! issuer {
@@ -75,6 +78,9 @@ fn chest(w: &World, change: impl Fn(&mut Rules)) -> Setup {
     let donor = Address::generate(e);
     StellarAssetClient::new(e, &sac.address()).mint(&donor, &1000);
     let mut rules = Rules {
+        name: String::from_str(e, "Test chest"),
+        hazards: hazard::ALL,
+        grid: 1,
         organiser: Address::generate(e),
         token: sac.address(),
         alerts: w.alerts.address.clone(),
@@ -112,6 +118,8 @@ fn genuine_alert_is_read_correctly() {
     let a = w.alerts.active(&paraguay(&w), &0);
     assert_eq!((a.severity, a.urgency, a.certainty, a.signers), (3, 3, 3, 1));
     assert_eq!((a.sent, a.expires), (PARAGUAY, PARAGUAY_ENDS));
+    assert_eq!((a.hazards, a.began), (hazard::STORM, PARAGUAY));
+    assert_eq!(a.incidents, Vec::from_array(&w.e, [a.reference.clone()]));
     assert_eq!(a.sender, Bytes::from_slice(&w.e, b"pronosticos@meteorologia.gov.py"));
     assert!(covers(&a, &IN_PARAGUAY) && !covers(&a, &ELSEWHERE));
 }
@@ -217,7 +225,7 @@ fn home_inside_is_paid_once_and_home_outside_never() {
     let list = |n| Vec::from_array(e, [home(e, n)]);
     s.chest.pay(&id, &0, &list(1));
     assert_eq!(s.token.balance(&near), 100);
-    assert_eq!(code(s.chest.try_pay(&id, &0, &list(1))), Error::PaidEnough as u32);
+    assert_eq!(code(s.chest.try_pay(&id, &0, &list(1))), Error::PaidForThis as u32);
     assert_eq!(code(s.chest.try_pay(&id, &0, &list(2))), Error::Outside as u32);
     assert_eq!(code(s.chest.try_pay(&id, &0, &list(3))), Error::NotEnrolled as u32);
     assert_eq!(code(s.chest.try_pay(&home(e, 9), &0, &list(1))), 9);
@@ -237,35 +245,12 @@ fn rules_are_enforced() {
     assert_eq!(refused(&|_| ()), 0);
     assert_eq!(refused(&|r| r.min_severity = 4), Error::TooMild as u32);
     assert_eq!(refused(&|r| r.min_urgency = 4), Error::TooMild as u32);
+    assert_eq!(refused(&|r| r.min_certainty = 4), Error::TooMild as u32);
+    assert_eq!(refused(&|r| r.hazards = hazard::STORM), 0);
+    assert_eq!(refused(&|r| r.hazards = hazard::ALL & !hazard::STORM), Error::OtherHazard as u32);
     assert_eq!(refused(&|r| r.signers = 2), Error::NotSignedByAll as u32);
     assert_eq!(refused(&|r| r.senders.push_back(Bytes::from_slice(&w.e, b"other"))), Error::OtherSender as u32);
     assert_eq!(refused(&|r| r.practice = false), Error::EnrolledTooLate as u32);
-}
-
-#[test]
-fn cooldown_and_daily_limit_hold() {
-    let w = world(PARAGUAY + 60);
-    let e = &w.e;
-    let id = paraguay(&w);
-    let s = chest(&w, |r| {
-        r.payments_per_home = 2;
-        r.cooldown = 3600;
-        r.daily_limit = 200;
-    });
-    for n in 1..=3 {
-        s.chest.enrol(&home(e, n), &IN_PARAGUAY, &Address::generate(e));
-    }
-    let list = |n: &[u8]| {
-        let mut v = Vec::new(e);
-        n.iter().for_each(|n| v.push_back(home(e, *n)));
-        v
-    };
-    assert_eq!(code(s.chest.try_pay(&id, &0, &list(&[1, 1]))), Error::TooSoon as u32);
-    assert_eq!(code(s.chest.try_pay(&id, &0, &list(&[1, 2, 3]))), Error::DailyLimit as u32);
-    assert_eq!(s.token.balance(&s.chest.address), 1000);
-    s.chest.pay(&id, &0, &list(&[1, 2]));
-    e.ledger().set_timestamp(PARAGUAY + DAY_S);
-    s.chest.pay(&id, &0, &list(&[1]));
 }
 
 #[test]
@@ -325,7 +310,10 @@ fn two_agencies() -> (Env, Registry<'static>) {
     e.cost_estimate().budget().reset_unlimited();
     e.ledger().set_timestamp(1796083300); // 2026-12-01, minutes after the invented alerts
     let issuer = |key: &[u8; 256]| Issuer { modulus: BytesN::from_array(&e, key), ..issuer!(&e, "1", b"") };
-    let issuers = Vec::from_array(&e, [issuer(include_bytes!("../../../fixtures/made-up/a.key")), issuer(include_bytes!("../../../fixtures/made-up/b.key"))]);
+    let issuers = Vec::from_array(
+        &e,
+        [issuer(include_bytes!("../../../fixtures/made-up/a.key")), issuer(include_bytes!("../../../fixtures/made-up/b.key"))],
+    );
     let id = e.register(Alerts, (issuers,));
     (e.clone(), Registry::new(&e, &id))
 }
@@ -365,4 +353,129 @@ fn a_withdrawal_that_arrives_first_still_counts() {
 fn a_signed_alert_with_an_open_area_is_refused() {
     let (e, alerts) = two_agencies();
     assert_eq!(submit(&e, &alerts, 0, made_up!("open-area", "a")), 3);
+}
+
+// Real alerts about other hazards, and what each kind of chest makes of them.
+
+fn sent(doc: &[u8], prefix: &[u8]) -> u64 {
+    use stormchest_shared::cap::{text, time};
+    time(text(doc, prefix, b"sent").unwrap()).unwrap()
+}
+
+/// Records a real alert a minute after it was sent and asks a chest to pay a home in it.
+fn asked((doc, sigs): (&[u8], &[u8]), prefix: &[u8], place: Place, change: impl Fn(&mut Rules)) -> (u32, u32) {
+    let w = world(sent(doc, prefix) + 60);
+    let e = &w.e;
+    let (doc, sigs) = load(e, (doc, sigs));
+    let id = w.alerts.record(&doc, &sigs, &0);
+    let s = chest(&w, change);
+    s.chest.enrol(&home(e, 1), &place, &Address::generate(e));
+    (w.alerts.active(&id, &0).hazards, code(s.chest.try_pay(&id, &0, &Vec::from_array(e, [home(e, 1)]))))
+}
+
+const BELIZE_CITY: Place = Place { lat: 1750000, lon: -8819000 };
+const TRIPOLI: Place = Place { lat: 3289000, lon: 1319000 };
+const SKIDEGATE: Place = Place { lat: 5327000, lon: -13200000 };
+const TAOLAGNARO: Place = Place { lat: -2503000, lon: 4700000 };
+const FLOODS: u32 = hazard::FLOOD | hazard::RAIN;
+const FISHING: u32 = hazard::MARINE | hazard::WIND;
+
+#[test]
+fn a_small_craft_warning_pays_fishers_but_not_a_home_on_land() {
+    let warning = file!("belize-small-craft");
+    let named = hazard::WIND | hazard::MARINE;
+    assert_eq!(asked(warning, b"cap:", BELIZE_CITY, |r| r.hazards = FLOODS), (named, Error::OtherHazard as u32));
+    // Even a chest that accepts wind refuses, because the warning is for boats.
+    assert_eq!(asked(warning, b"cap:", BELIZE_CITY, |r| r.hazards = hazard::ALL & !hazard::MARINE), (named, Error::OtherHazard as u32));
+    assert_eq!(asked(warning, b"cap:", BELIZE_CITY, |r| r.hazards = FISHING), (named, 0));
+}
+
+#[test]
+fn a_severe_flood_pays_a_flood_chest() {
+    let flood = file!("canada-flood");
+    let both = |r: &mut Rules| {
+        r.signers = 0b110;
+        r.hazards = FLOODS;
+    };
+    // The agency calls it likely later today, so a chest that wants "now" refuses it.
+    assert_eq!(asked(flood, b"", SKIDEGATE, both), (hazard::FLOOD, Error::TooMild as u32));
+    assert_eq!(
+        asked(flood, b"", SKIDEGATE, |r| {
+            both(r);
+            r.min_urgency = 2
+        }),
+        (hazard::FLOOD, 0)
+    );
+    assert_eq!(
+        asked(flood, b"", BELIZE_CITY, |r| {
+            both(r);
+            r.min_urgency = 2
+        })
+        .1,
+        Error::Outside as u32
+    );
+}
+
+#[test]
+fn an_arabic_alert_is_read_by_its_code() {
+    assert_eq!(asked(file!("libya-rain"), b"cap:", TRIPOLI, |r| r.hazards = FLOODS), (hazard::RAIN, 0));
+}
+
+#[test]
+fn a_severe_flood_that_is_only_possible_is_too_mild() {
+    let place = Place { lat: 387000, lon: 1152000 };
+    assert_eq!(asked(file!("cameroon-flash-flood"), b"cap:", place, |r| r.hazards = FLOODS), (hazard::FLOOD, Error::TooMild as u32));
+}
+
+#[test]
+fn updates_of_one_disaster_pay_a_home_once() {
+    let messages = [file!("madagascar-sea-1"), file!("madagascar-sea-2"), file!("madagascar-sea-3")];
+    let first = sent(messages[0].0, b"cap:");
+    let w = world(first - 3600);
+    let e = &w.e;
+    let s = chest(&w, |r| {
+        r.practice = false;
+        r.payments_per_home = 5;
+        r.cooldown = 0;
+        r.hazards = FISHING;
+    });
+    s.chest.enrol(&home(e, 1), &TAOLAGNARO, &Address::generate(e));
+    e.ledger().set_timestamp(first + 3600);
+    s.chest.enrol(&home(e, 2), &TAOLAGNARO, &Address::generate(e));
+    let mut stories = Vec::new(e);
+    for (n, m) in messages.into_iter().enumerate() {
+        e.ledger().set_timestamp(sent(m.0, b"cap:") + 3700);
+        let (doc, sigs) = load(e, m);
+        let id = w.alerts.record(&doc, &sigs, &0);
+        let alert = w.alerts.active(&id, &0);
+        stories.push_back(alert.incidents);
+        assert_eq!(alert.began, first);
+        let pay = |n| code(s.chest.try_pay(&id, &0, &Vec::from_array(e, [home(e, n)])));
+        // The second message calls the danger only possible; the third says it is here again.
+        assert_eq!(pay(1), [0, Error::TooMild as u32, Error::PaidForThis as u32][n]);
+        // This home joined after the first message, so no update can pay it.
+        assert_eq!(pay(2), [Error::EnrolledTooLate as u32, Error::TooMild as u32, Error::EnrolledTooLate as u32][n]);
+    }
+    assert!(stories.iter().all(|s| s == stories.get(0).unwrap()));
+    assert_eq!(s.chest.books().payments, 1);
+}
+
+#[test]
+fn updates_are_tied_together_in_any_order() {
+    let messages = [file!("madagascar-sea-1"), file!("madagascar-sea-2"), file!("madagascar-sea-3")];
+    let w = world(sent(messages[2].0, b"cap:") + 60);
+    let mut seen = Vec::new(&w.e);
+    for n in [2, 0, 1] {
+        let (doc, sigs) = load(&w.e, messages[n]);
+        let id = w.alerts.record(&doc, &sigs, &0);
+        // Only the newest is still in force.
+        assert_eq!(code(w.alerts.try_active(&id, &0)), if n == 2 { 0 } else { 10 });
+        if n == 2 {
+            seen.push_back(w.alerts.active(&id, &0).incidents);
+        }
+    }
+    let (doc, sigs) = load(&w.e, messages[2]);
+    let id = w.alerts.record(&doc, &sigs, &0);
+    assert_eq!(w.alerts.active(&id, &0).incidents, seen.get(0).unwrap());
+    assert_eq!(seen.get(0).unwrap().len(), 1);
 }

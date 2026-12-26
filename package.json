@@ -1,6 +1,6 @@
 {
   "name": "stormchest",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,12 +11,15 @@
     "@stellar/stellar-sdk": "^17.5.0",
     "@xmldom/xmldom": "^0.8.15",
     "buffer": "^6.0.3",
-    "maplibre-gl": "^6.23.1"
+    "maplibre-gl": "^6.23.1",
+    "three": "0.188.0"
   },
   "overrides": {
     "axios": "^1.23.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "vite": "^8.4.6"
   },
   "scripts": {
@@ -24,8 +27,22 @@
     "build": "vite build",
     "preview": "vite preview",
     "relay": "node relayer/run.js",
-    "test": "node --test \"test/*.test.js\" && cargo test --workspace",
+    "test": "npm run test:js && npm run test:contracts",
     "judge": "node scripts/judge.js",
-    "evidence": "node scripts/evidence.js"
+    "evidence": "node scripts/evidence.js",
+    "judge:replay": "node scripts/judge.js --replay",
+    "judge:live": "node scripts/judge.js --live",
+    "judge:usdc": "node scripts/judge.js --live --usdc",
+    "relay:once": "node relayer/run.js --once",
+    "relay:health": "node relayer/health.js",
+    "test:js": "node --test \"test/*.test.js\"",
+    "test:contracts": "cargo test --workspace",
+    "evidence:check": "node scripts/evidence.js --check",
+    "test:e2e": "vite build && playwright test --project=offline",
+    "test:e2e:live": "vite build && playwright test --project=live",
+    "demo:grace": "node scripts/demo-grace.js",
+    "example": "node examples/is-my-town-covered.js",
+    "verify:evidence": "node scripts/verify-evidence.js",
+    "check": "node scripts/check.js"
   }
 }

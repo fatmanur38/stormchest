@@ -1,0 +1,32 @@
+<?xml-stylesheet type="text/xsl" href="https://cap-sources.s3.amazonaws.com/bz-nms-en/alert-style.xsl" ?>
+<cap:alert xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
+  <cap:identifier>urn:oid:2.49.0.1.84.0.2026.12.25.23.31.57</cap:identifier>
+  <cap:sender>crosalez@nms.gov.bz</cap:sender>
+  <cap:sent>2026-12-25T17:31:57-06:00</cap:sent>
+  <cap:status>Actual</cap:status>
+  <cap:msgType>Alert</cap:msgType>
+  <cap:scope>Public</cap:scope>
+  <cap:info>
+    <cap:language>en</cap:language>
+    <cap:category>Met</cap:category>
+    <cap:event>wind</cap:event>
+    <cap:responseType>Shelter</cap:responseType>
+    <cap:urgency>Immediate</cap:urgency>
+    <cap:severity>Severe</cap:severity>
+    <cap:certainty>Observed</cap:certainty>
+    <cap:eventCode>
+      <cap:valueName>OET:v1.2</cap:valueName>
+      <cap:value>OET-218</cap:value>
+    </cap:eventCode>
+    <cap:onset>2026-12-25T17:32:00-06:00</cap:onset>
+    <cap:expires>2026-12-26T05:20:00-06:00</cap:expires>
+    <cap:senderName>NMS Belize</cap:senderName>
+    <cap:headline>SMALL CRAFT WARNING</cap:headline>
+    <cap:description>Strong gusty winds producing rough to very rough sea conditions.</cap:description>
+    <cap:instruction>Small crafts should remain in safe harbor.</cap:instruction>
+    <cap:area>
+      <cap:areaDesc>Coastal and offshore areas.</cap:areaDesc>
+      <cap:polygon>18.4223,-88.2220 18.4492,-88.2417 18.4761,-88.2614 18.4926,-88.3195 18.4609,-88.3992 18.2850,-88.4198 18.2554,-88.1946 18.0675,-88.1854 17.3506,-88.3502 17.1355,-88.3209 16.9657,-88.2861 16.3412,-88.5352 16.2428,-88.7549 16.0247,-88.916 16.0247,-88.916 15.8592,-88.9545 16.0669,-88.5992 15.9261,-88.2294 16.0441,-88.0444 16.4027,-87.7771 16.7993,-87.4713 17.1495,-87.3102 17.5672,-87.2864 17.8916,-87.7386 18.2033,-87.5775 18.2033,-88.0060 18.4084,-88.0270 18.4223,-88.2220</cap:polygon>
+    </cap:area>
+  </cap:info>
+</cap:alert>

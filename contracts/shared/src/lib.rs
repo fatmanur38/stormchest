@@ -3,6 +3,11 @@
 use soroban_sdk::{contracttype, Bytes, BytesN, Vec};
 
 pub mod cap;
+pub mod hazard;
+mod hazard_codes;
+
+#[cfg(test)]
+extern crate std;
 
 #[contracttype]
 #[derive(Clone, Debug, PartialEq)]
@@ -13,6 +18,13 @@ pub struct Alert {
     pub reference: BytesN<32>,
     pub sender: Bytes,
     pub event: Bytes,
+    /// Bit mask of `hazard`. 0 when the publisher named no hazard we know.
+    pub hazards: u32,
+    /// The disaster this alert belongs to: the reference of its first message. An
+    /// update keeps it. More than one when an update joins separate disasters.
+    pub incidents: Vec<BytesN<32>>,
+    /// When the earliest message about this disaster was sent.
+    pub began: u64,
     pub sent: u64,
     pub expires: u64,
     /// 0 unknown, 1 minor, 2 moderate, 3 severe, 4 extreme.

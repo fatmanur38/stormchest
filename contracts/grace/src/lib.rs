@@ -1,8 +1,10 @@
 #![no_std]
 //! Example of another product on the same alerts: a loan that gives its borrower
 //! more time while an official severe alert covers the borrower's home.
-use soroban_sdk::{contract, contractclient, contracterror, contractimpl, contracttype, panic_with_error, Address, BytesN, Env};
-use stormchest_shared::{covers, Alert, Place};
+use soroban_sdk::{
+    contract, contractclient, contracterror, contractevent, contractimpl, contracttype, panic_with_error, Address, BytesN, Env,
+};
+use stormchest_shared::{covers, hazard, Alert, Place};
 
 #[contractclient(name = "AlertsClient")]
 pub trait AlertsInterface {
@@ -18,6 +20,8 @@ pub struct Loan {
     pub alerts: Address,
     /// Issuers that must have signed, as a bit mask.
     pub signers: u32,
+    /// Hazards that count, as a bit mask of `hazard`.
+    pub hazards: u32,
     pub home: Place,
     pub due: u64,
     /// Seconds added by an alert.
@@ -34,10 +38,19 @@ pub enum Key {
 #[contracterror]
 #[derive(Copy, Clone, Debug, PartialEq)]
 pub enum Error {
-    NotCovered = 1,
-    AlreadyUsed = 2,
-    NoneLeft = 3,
-    TooLate = 4,
+    NotCovered = 201,
+    AlreadyUsed = 202,
+    NoneLeft = 203,
+    TooLate = 204,
+    OtherHazard = 205,
+}
+
+#[contractevent]
+pub struct Extended {
+    #[topic]
+    pub alert: BytesN<32>,
+    pub from: u64,
+    pub to: u64,
 }
 
 #[contractimpl]
@@ -46,7 +59,8 @@ impl Grace {
         e.storage().instance().set(&Key::Loan, &loan);
     }
 
-    /// Anyone may call this. The lender cannot stop it, and one alert counts once.
+    /// Anyone may call this. The lender cannot stop it, and one disaster counts once,
+    /// even when the publisher updates its alert.
     pub fn extend(e: Env, alert_id: BytesN<32>, info: u32) -> u64 {
         let fail = |err: Error| -> ! { panic_with_error!(&e, err) };
         let mut loan = Self::loan(e.clone());
@@ -57,17 +71,24 @@ impl Grace {
         if loan.extensions_left == 0 {
             fail(Error::NoneLeft)
         }
+        if !hazard::allows(loan.hazards, alert.hazards) {
+            fail(Error::OtherHazard)
+        }
         if alert.signers & loan.signers != loan.signers || alert.severity < 3 || !covers(&alert, &loan.home) {
             fail(Error::NotCovered)
         }
-        let used = Key::Used(alert.reference);
-        if e.storage().instance().has(&used) {
-            fail(Error::AlreadyUsed)
+        for i in alert.incidents.iter() {
+            let used = Key::Used(i);
+            if e.storage().instance().has(&used) {
+                fail(Error::AlreadyUsed)
+            }
+            e.storage().instance().set(&used, &true);
         }
-        e.storage().instance().set(&used, &true);
+        let from = loan.due;
         loan.due += loan.grace;
         loan.extensions_left -= 1;
         e.storage().instance().set(&Key::Loan, &loan);
+        Extended { alert: alert_id, from, to: loan.due }.publish(&e);
         loan.due
     }
 
@@ -106,7 +127,15 @@ mod test {
             &0,
         );
         let due = SENT + 86400;
-        let loan = |lat, lon| Loan { alerts: alerts.clone(), signers: 1, home: Place { lat, lon }, due, grace: 604800, extensions_left: 2 };
+        let loan = |lat, lon| Loan {
+            alerts: alerts.clone(),
+            signers: 1,
+            hazards: hazard::STORM,
+            home: Place { lat, lon },
+            due,
+            grace: 604800,
+            extensions_left: 2,
+        };
         let near = GraceClient::new(&e, &e.register(Grace, (loan(-2561520, -5467872),)));
         assert_eq!(near.extend(&id, &0), due + 604800);
         assert!(near.try_extend(&id, &0).is_err());
@@ -114,5 +143,8 @@ mod test {
         let far = GraceClient::new(&e, &e.register(Grace, (loan(5110000, 1700000),)));
         assert!(far.try_extend(&id, &0).is_err());
         assert_eq!(far.loan().due, due);
+        let floods_only = Loan { hazards: hazard::FLOOD, ..loan(-2561520, -5467872) };
+        let other = GraceClient::new(&e, &e.register(Grace, (floods_only,)));
+        assert_eq!(other.try_extend(&id, &0), Err(Ok(Error::OtherHazard.into())));
     }
 }

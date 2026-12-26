@@ -34,8 +34,23 @@ function style() {
   };
 }
 
+/** Shape and colour both carry the state of an enrolled home: dot quiet, triangle under an alert, square with a tick paid. */
+function sign(state) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 40;
+  const g = c.getContext('2d');
+  g.lineWidth = 4; g.strokeStyle = '#fff'; g.lineJoin = g.lineCap = 'round';
+  g.fillStyle = token(state === 'paid' ? '--good' : '--home');
+  g.beginPath();
+  if (state === 'quiet') g.arc(20, 20, 9, 0, 7);
+  else if (state === 'under') { g.moveTo(20, 5); g.lineTo(36, 33); g.lineTo(4, 33); g.closePath(); } else g.roundRect(5, 5, 30, 30, 6);
+  g.fill(); g.stroke();
+  if (state === 'paid') { g.beginPath(); g.moveTo(12, 21); g.lineTo(18, 27); g.lineTo(28, 14); g.stroke(); }
+  return g.getImageData(0, 0, 40, 40);
+}
+
 /** Draws alerts and one home. Returns null when the browser cannot show a map. */
-export function createMap(node, enrolled, onPick) {
+export function createMap(node, onPick) {
   let map;
   const touch = matchMedia('(pointer: coarse)').matches;
   // Zoom at which the whole globe fits its frame.
@@ -86,15 +101,25 @@ export function createMap(node, enrolled, onPick) {
     async show(alerts) {
       await ready;
       const data = { type: 'FeatureCollection', features: [...alerts].sort((a, b) => a.severity - b.severity).map((a) => ({
-        type: 'Feature', properties: { severity: a.severity }, geometry: { type: 'MultiPolygon', coordinates: a.rings.map((r) => [r.map(([lat, lon]) => [lon, lat])]) },
+        type: 'Feature', properties: { severity: a.severity, state: a.state }, geometry: { type: 'MultiPolygon', coordinates: a.rings.map((r) => [r.map(([lat, lon]) => [lon, lat])]) },
       })) };
       if (map.getSource('alerts')) { map.getSource('alerts').setData(data); return; }
       const color = ['match', ['get', 'severity'], 4, token('--alert-extreme'), 3, token('--alert-severe'), token('--alert-moderate')];
       map.addSource('alerts', { type: 'geojson', data });
-      map.addSource('homes', { type: 'geojson', data: { type: 'FeatureCollection', features: enrolled.map((h) => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [h.lon, h.lat] } })) } });
       map.addLayer({ id: 'alert-fill', type: 'fill', source: 'alerts', paint: { 'fill-color': color, 'fill-opacity': 0.72 } }, 'borders');
       map.addLayer({ id: 'alert-line', type: 'line', source: 'alerts', paint: { 'line-color': color, 'line-width': 1.6 } }, 'borders');
-      map.addLayer({ id: 'homes', type: 'circle', source: 'homes', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 1.5, 3, 3, 6, 5], 'circle-color': token('--home'), 'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 1, 0.5, 5, 1.5] } });
+      // An ended alert keeps only its outline: long dashes when it ran out, dots when the issuer withdrew it.
+      const ended = { expired: [4, 2], withdrawn: [0.6, 1.8] };
+      for (const [state, dash] of Object.entries(ended)) map.addLayer({ id: `alert-${state}`, type: 'line', source: 'alerts', filter: ['==', ['get', 'state'], state], paint: { 'line-color': token('--map-name'), 'line-width': 1.6, 'line-dasharray': dash } }, 'borders');
+      for (const id of ['alert-fill', 'alert-line']) map.setFilter(id, ['==', ['get', 'state'], 'force']);
+    },
+    async homes(list) {
+      await ready;
+      const data = { type: 'FeatureCollection', features: list.map((h) => ({ type: 'Feature', properties: { state: h.state }, geometry: { type: 'Point', coordinates: [h.lon, h.lat] } })) };
+      if (map.getSource('homes')) { map.getSource('homes').setData(data); return; }
+      for (const state of ['quiet', 'under', 'paid']) map.addImage(state, sign(state), { pixelRatio: 2 });
+      map.addSource('homes', { type: 'geojson', data });
+      map.addLayer({ id: 'homes', type: 'symbol', source: 'homes', layout: { 'icon-image': ['get', 'state'], 'icon-allow-overlap': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, 0.55, 5, 1], 'symbol-sort-key': ['match', ['get', 'state'], 'paid', 2, 'under', 1, 0] } });
     },
     home([lat, lon], rings) {
       stop();
@@ -108,6 +133,7 @@ export function createMap(node, enrolled, onPick) {
       marker.getElement().classList.remove('paid');
       marker.setLngLat([lon, lat]).addTo(map);
       if (!rings) return;
+      if (rings === true) { map.easeTo({ center: [lon, lat], zoom: 5, duration: STILL.matches ? 0 : 1400 }); return; }
       const box = new maplibregl.LngLatBounds();
       rings.flat().forEach(([a, b]) => box.extend([b, a]));
       map.fitBounds(box, { padding: Math.min(70, node.clientHeight / 8), maxZoom: 8, duration: STILL.matches ? 0 : 1800, curve: 1.3 });

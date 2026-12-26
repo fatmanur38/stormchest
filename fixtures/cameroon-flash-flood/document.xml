@@ -1,0 +1,33 @@
+<?xml-stylesheet type="text/xsl" href="https://cap-sources.s3.amazonaws.com/cm-meteo-en/alert-style.xsl" ?>
+<cap:alert xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
+  <cap:identifier>urn:oid:2.49.0.1.120.0.2026.11.4.13.6.41</cap:identifier>
+  <cap:sender>hansndonwi@gmail.com</cap:sender>
+  <cap:sent>2026-11-04T14:06:41+01:00</cap:sent>
+  <cap:status>Actual</cap:status>
+  <cap:msgType>Alert</cap:msgType>
+  <cap:scope>Public</cap:scope>
+  <cap:info>
+    <cap:language>en</cap:language>
+    <cap:category>Met</cap:category>
+    <cap:event>thunderstorm flash flood</cap:event>
+    <cap:responseType>Prepare</cap:responseType>
+    <cap:urgency>Expected</cap:urgency>
+    <cap:severity>Severe</cap:severity>
+    <cap:certainty>Possible</cap:certainty>
+    <cap:eventCode>
+      <cap:valueName>OET:v1.2</cap:valueName>
+      <cap:value>OET-079</cap:value>
+    </cap:eventCode>
+    <cap:onset>2026-11-04T13:30:00+01:00</cap:onset>
+    <cap:expires>2026-11-04T18:30:00+01:00</cap:expires>
+    <cap:senderName>Meteo Cameroon</cap:senderName>
+    <cap:headline>Moderate to heavy rainfall with thunderstorms over the East, Center, South , Littoral and South West Regions.</cap:headline>
+    <cap:description>The Current moderate rainfall over parts of the Ocean Division of the South Region is expected to intensify and extend acrosss the southern part of the country, exposing the Ocean, Sanaga-Maritime, Wouri, Moungo, Fako, Meme, Ndian Divisions to a medium risk of flooding in low-lying and flood-prone areas and landslides along steep and unstable slopes.</cap:description>
+    <cap:instruction>Inhabitants are advised to be aware of the risk, avoid drainage channels, river channels, and flood and landslide prone zones,  and remain vigilant.</cap:instruction>
+    <cap:contact>meteo.cameroon@gmail.com</cap:contact>
+    <cap:area>
+      <cap:areaDesc>South, Littoral, South West</cap:areaDesc>
+      <cap:polygon>3.0049,12.1599 3.4377,11.8243 3.7247,11.4987 3.9709,11.1861 4.1851,10.7846 4.3300,10.4370 4.5286,10.0740 4.7078,9.5666 4.7382,9.2540 4.7223,9.0138 4.7178,8.8050 4.7183,8.5778 4.6272,8.4635 4.4614,8.4270 4.3429,8.3811 4.2010,8.5284 3.9759,8.7251 3.8553,8.8480 3.7427,9.0058 3.6759,9.1027 3.5917,9.1946 3.4202,9.2400 3.2976,9.2819 3.1385,9.2934 2.7785,9.3973 2.4223,9.7259 2.2766,9.8383 2.1857,9.9521 2.1648,10.1454 2.1788,10.5743 2.1718,11.0937 2.1768,11.2355 2.1538,11.3369 2.31,11.3883 2.3065,11.7953 2.2406,12.1439 2.4732,12.5983 3.0049,12.1599</cap:polygon>
+    </cap:area>
+  </cap:info>
+</cap:alert>

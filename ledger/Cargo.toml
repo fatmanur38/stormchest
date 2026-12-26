@@ -1,0 +1,21 @@
+[package]
+name = "stormchest-ledger"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "A one-visitor Stellar ledger that runs contract code offline, in Node and in the browser"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-env-host = { version = "28.0.2", features = ["recording_mode", "testutils"] }
+
+[workspace]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

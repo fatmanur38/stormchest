@@ -1,0 +1,76 @@
+# For judges
+
+**In 30 seconds.** Weather services already sign their disaster alerts. Stormchest is a donation chest on Stellar that checks that signature itself. The money leaves only when a genuine alert, about a danger the donors chose, covers a home enrolled before the disaster began. If nothing happens, the donors take it back. No admin, oracle or committee can release, stop or redirect a payment.
+
+## Two minutes
+
+1. Open the [Judge demo](https://stormchest.vercel.app/judge/) and choose **Start the replay**. The first story is the whole product in 25 seconds: two donors fill one standard chest a week before the rain, one neighbour is paid, the other is refused, and the 90 that are left go back as 54 and 36. Nothing needs the network or today's weather.
+2. Open [Evidence](https://stormchest.vercel.app/evidence/), then **Follow it** beside a payment. You see the first gift, the enrolment, the original alert, the signature check, the payment and the closing date, each with its own link.
+3. Choose [Try it live](https://stormchest.vercel.app/#try). A home under an alert in force right now is paid on testnet. Then try to cheat with the five buttons.
+
+From a terminal, with Node 22:
+
+```sh
+npm ci
+npm run judge:replay     # the core: the same replay and 13 invented cases, offline, about 10 seconds
+npm run judge            # the core, then the live check on testnet, at most 5 minutes more
+npm run judge:live       # the live check alone
+npm run verify:evidence  # asks Stellar whether each payment we claim really happened
+```
+
+The judge commands write `reports/judge-results.md` and `.json`. The core and the live part are reported apart, so one can never cover for the other:
+
+| Live part | Meaning | Exit code |
+|---|---|---|
+| `LIVE_PASSED` | Everything was shown on testnet | 0 |
+| `LIVE_SKIPPED` | No suitable alert is in force today, or only the core was asked for | 0 |
+| `LIVE_UNAVAILABLE` | Testnet or the publishers did not answer, or not in time | 3 |
+| `FAILED` | Something answered, and answered wrongly. Also when the core fails | 1 |
+
+## Questions a donor would ask
+
+| | Answer | Proof |
+|---|---|---|
+| Was the money there before the alert? | Yes for every payment we claim. The contract does not demand it: it demands that the **home** was enrolled before. The time of each gift is public | `npm run verify:evidence` compares both times |
+| Who signed the alert? | alert-hub.org for 27 countries, the government for Canada. They are [not equally strong](limitations.md#whose-signature-it-is) | The recording transaction |
+| Why this home and not its neighbour? | The neighbour was enrolled after the rain had begun | First story, refusal 111 |
+| Where did the rest go? | To the donors, in proportion to their gifts | First story, 54 and 36 |
+| Can I check without you? | Yes. Any RPC server will do, and the contract code builds to the same bytes | [Rebuilding](testing.md#rebuilding-the-contracts) |
+
+## Standard and practice chests
+
+A **standard chest** refuses homes enrolled after the disaster began. The replay and our three standing chests are standard. A **practice chest** pays them too, and says so in its public rules. The live demo needs one, because your home is enrolled while the alert is already out.
+
+## Four kinds of evidence
+
+| | Alerts and signatures | Contract code | Homes, donors, money | Clock and network |
+|---|---|---|---|---|
+| **Live Testnet** | Real | Deployed | Invented, test money | Real testnet |
+| **Historical Replay** | Real | The deployed bytes, run offline | Invented | Set to the hour of the alert |
+| **Synthetic Scenario** | Invented, signed with a key made on the spot | The deployed bytes, run offline | Invented | Invented |
+| **Tests** | Real, plus a few forged for attacks | Built from source | Invented | Invented |
+
+Every screen and report says which kind it is.
+
+## The rubric
+
+| Criterion | What to look at | How to check it |
+|---|---|---|
+| **Working product** | Verification, payment, refusals and refunds work on testnet in XLM and in Circle's test USDC | `npm run judge`, `npm run judge:usdc`, `npm run verify:evidence`, [live run](live-run.md), [evidence](evidence.md) |
+| **Innovation** | The contract verifies RSA-2048 XML signatures of official alerts and reads time, area, severity and danger from the signed text itself. There is no oracle to trust with those facts | [architecture](architecture.md), `contracts/alerts/src` |
+| | The replay runs the deployed bytes inside Stellar's own contract host, compiled to WebAssembly, so a past disaster can be repeated in a browser | `lib/ledger.js`, `ledger/`, the Judge demo |
+| | A second contract, a loan, reads the same alerts and needs nothing from us | `npm run demo:grace`, [build on it](build-on-stormchest.md) |
+| **Market fit** | Who would use it, who would pay, what is unproven | [market fit](market-fit.md), [comparison](competitive-analysis.md) |
+| **Code quality** | Contract, JavaScript and browser tests, pinned compiler, rebuildable contract hashes, no admin functions | [testing](testing.md), `.github/workflows/test.yml` |
+
+## What we got wrong
+
+Our first version paid six homes automatically within a day. All six were mistakes of design: a warning for small boats paid a home on land, a fog warning paid because it was marked severe, and four homes in Libya were enrolled after the rain had begun. Version 2 reads the danger from the signed code, traces updates back to the first message and pays once per disaster. The first version, its transactions and its log are [still here](evidence.md#the-first-version). The replay shows each case both ways.
+
+## What to know before scoring
+
+- Homes, donors and money are invented. Nobody has received real help through this.
+- 27 of the 28 countries share one signing key, held by alert-hub.org. Only Canada signs with a government key. [More](limitations.md#whose-signature-it-is).
+- There is no audit, no endorsement by any agency or aid group, and no paying customer.
+- The standing chests pay only for disasters that begin after 26 December 2026, 11:12 UTC. The live demo pays a home of your own at any time an alert is in force.
+- Stellar resets testnet now and then. [verified.json](verified.json) keeps what its history server said about each payment, with the date, and [deployment.md](deployment.md#after-a-testnet-reset) says how to set everything up again.

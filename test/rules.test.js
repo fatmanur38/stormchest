@@ -1,0 +1,114 @@
+// The rules of a chest as a table, on the deployed contract code, with alerts signed by an invented agency.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { FOR_FISHERS, FOR_HOMES, mask } from '../lib/hazards.js';
+import { wasm } from '../lib/files.js';
+import { simulatedAgency } from '../lib/simulate.js';
+import { inside } from '../lib/stormchest.js';
+import { openWorld } from '../lib/world.js';
+
+const START = Date.UTC(2030, 0, 1) / 1000;
+const SENDER = 'agency@example.org';
+const time = (t) => `${new Date(t * 1000).toISOString().slice(0, 19)}+00:00`;
+const SQUARE = '0,0 0,2 2,2 2,0 0,0';
+const agency = await simulatedAgency();
+const block = ({ code = 'OET-081', area = SQUARE, hours = 12, event = 'Test', severity = 'Severe' } = {}, sent) => `<info><event>${event}</event><urgency>Immediate</urgency><severity>${severity}</severity><certainty>Observed</certainty>${code ? `<eventCode><valueName>OET:v1.2</valueName><value>${code}</value></eventCode>` : ''}<expires>${time(sent + hours * 3600)}</expires><area><areaDesc>x</areaDesc><polygon>${area}</polygon></area></info>`;
+const message = (name, sent, { kind = 'Alert', status = 'Actual', references = [], blocks = [{}] } = {}) => agency.sign(Buffer.from(`<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2"><identifier>${name}</identifier><sender>${SENDER}</sender><sent>${time(sent)}</sent><status>${status}</status><msgType>${kind}</msgType><scope>Public</scope><references>${references.map(([n, t]) => `${SENDER},${n},${time(t)}`).join(' ')}</references>${blocks.map((b) => block(b, sent)).join('')}</alert>`));
+const open = () => openWorld(wasm, [agency.issuer], START);
+/** 0 when paid, or the number of the refusal. */
+const answer = (action) => action.then(() => 0, (e) => { if (!e.code) throw e; return e.code; });
+
+const TABLE = [
+  ['homes on land', FOR_HOMES, { blocks: [{ code: 'OET-100' }] }, 116, 'a small craft warning'],
+  ['a fishing cooperative', FOR_FISHERS, { blocks: [{ code: 'OET-100' }] }, 0, 'a sea warning'],
+  ['floods', mask('flood'), { blocks: [{ code: 'OET-081' }] }, 0, 'a flood warning'],
+  ['floods', mask('flood'), { blocks: [{ code: '' }] }, 117, 'a warning without a code, although its title says flood', 'Flood'],
+  ['floods', mask('flood'), { blocks: [{ code: 'OET-218' }] }, 116, 'a wind warning'],
+];
+for (const [name, hazards, set, code, alert, event] of TABLE) {
+  test(`a chest for ${name} ${code ? 'refuses' : 'pays on'} ${alert}`, async () => {
+    const w = await open();
+    const chest = await w.chest({ hazards });
+    const home = await chest.home([1, 1]);
+    w.at(START + 3600);
+    if (event) set.blocks[0].event = event;
+    const id = await w.record(await message('a', START + 3500, set));
+    assert.equal(await answer(chest.pay(id, home)), code);
+    assert.deepEqual([await home.holds(), await chest.holds()], code ? [0, 100] : [10, 90]);
+  });
+}
+
+test('any chest refuses a drill, a withdrawn alert, an alert that has run out and an unknown publisher', async () => {
+  const w = await open();
+  const chest = await w.chest();
+  const home = await chest.home([1, 1]);
+  const sent = START + 3500;
+  w.at(START + 3600);
+  assert.equal(await answer(w.record(await message('drill', sent, { status: 'Exercise' }))), 4);
+  const other = await simulatedAgency();
+  const { document } = await message('b', sent);
+  assert.equal(await answer(w.record(await other.sign(document))), 1);
+  const id = await w.record(await message('b', sent));
+  await w.record(await message('c', sent + 10, { kind: 'Cancel', references: [['b', sent]] }));
+  assert.equal(await answer(chest.pay(id, home)), 10);
+  const short = await w.record(await message('d', sent, { blocks: [{ hours: 1 }] }));
+  w.at(sent + 3600);
+  assert.equal(await answer(chest.pay(short, home)), 6);
+  assert.equal(await chest.holds(), 100);
+});
+
+test('a home enrolled in the second the alert was sent, or later, is refused', async () => {
+  const w = await open();
+  const chest = await w.chest();
+  const homes = [];
+  for (const t of [99, 100, 101]) { w.at(START + t); homes.push(await chest.home([1, 1])); }
+  w.at(START + 200);
+  const id = await w.record(await message('a', START + 100));
+  assert.deepEqual([await answer(chest.pay(id, homes[0])), await answer(chest.pay(id, homes[1])), await answer(chest.pay(id, homes[2]))], [0, 111, 111]);
+});
+
+test('two blocks of one message are one disaster, and conditions of different blocks are never joined', async () => {
+  const w = await open();
+  const chest = await w.chest();
+  const [home, next] = [await chest.home([1, 1]), await chest.home([5, 5])];
+  w.at(START + 3600);
+  // The first block is severe elsewhere, the second is mild here.
+  const signed = await message('a', START + 3500, { blocks: [{}, { event: 'Prueba' }, { area: '4,4 4,6 6,6 6,4 4,4', severity: 'Minor' }] });
+  const ids = [];
+  for (const info of [0, 1, 2]) ids.push(await w.record(signed, info));
+  assert.equal(await answer(chest.pay(ids[0], home, 0)), 0);
+  assert.equal(await answer(chest.pay(ids[1], home, 1)), 118);
+  assert.equal(await answer(chest.pay(ids[0], next, 0)), 110);
+  assert.equal(await answer(chest.pay(ids[2], next, 2)), 109);
+});
+
+test('an update retires the newest forty messages it names; a cancellation that names none retires none', async () => {
+  const w = await open();
+  const sent = START + 3500;
+  w.at(START + 3600);
+  const [old, recent] = [await w.record(await message('m0', sent)), await w.record(await message('m44', sent))];
+  await w.record(await message('empty', sent + 1, { kind: 'Cancel' }));
+  assert.equal(await answer(w.active(recent)), 0);
+  await w.record(await message('u', sent + 1, { kind: 'Update', references: Array.from({ length: 45 }, (_, i) => [`m${i}`, sent]) }));
+  assert.equal(await answer(w.active(recent)), 10);
+  assert.equal(await answer(w.active(old)), 0, 'documented in docs/contract-reference.md');
+});
+
+test('the site and the contract agree about points on corners, on edges and just beside them', async () => {
+  const w = await open();
+  const ring = [[0, 0], [0, 2], [1, 1], [2, 2], [2, 0], [0, 0]];
+  const chest = await w.chest({ hazards: FOR_HOMES });
+  const points = [];
+  for (const lat of [-0.01, 0, 0.01, 0.5, 0.99, 1, 1.01, 1.5, 2, 2.01]) for (const lon of [-0.01, 0, 0.01, 0.49, 0.5, 0.51, 1, 1.5, 2]) points.push([lat, lon]);
+  const homes = [];
+  for (const p of points) homes.push(await chest.home(p));
+  w.at(START + 3600);
+  const id = await w.record(await message('a', START + 3500, { blocks: [{ area: ring.map((p) => p.join(',')).join(' ') }] }));
+  const { v } = await import('../lib/chain.js');
+  const differ = [];
+  for (const [i, p] of points.entries()) {
+    const said = await answer(w.ledger.view(chest.id, 'pay', [v.bytes(id), v.u32(0), v.list([v.bytes(homes[i].id)])]));
+    if ((said === 0) !== inside(p, [ring])) differ.push(p.join(','));
+  }
+  assert.deepEqual(differ, []);
+});

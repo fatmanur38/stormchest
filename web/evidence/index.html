@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--part:head-->
+<title>Evidence: Stormchest</title>
+<meta name="description" content="Every alert the contract accepted, every payment and refusal, with the transactions to check them.">
+<link rel="stylesheet" href="../src/style.css">
+</head>
+<body>
+<!--part:menu-->
+<main id="top" class="stage" data-now="really" data-paper="sky" data-sky="calm">
+  <div class="rail" aria-hidden="true"><div class="view">
+    <img width="1200" height="900" alt="" class="calm" hidden>
+    <img width="1200" height="900" alt="" class="paid" hidden>
+    <canvas></canvas>
+    <p class="caption"></p>
+  </div></div>
+  <section class="scene" data-scene="really">
+    <div class="wrap"><div class="words screen">
+      <h1>What really happened.</h1>
+      <p class="lead">Every number here is counted from Stellar testnet by a script, and most rows link to their transaction. The alerts are real. The homes, donors and money are invented.</p>
+      <p class="aside" id="span"></p>
+    </div></div>
+  </section>
+  <section class="scene" data-scene="numbers" aria-labelledby="numbers-title">
+    <div class="wrap"><div class="words screen">
+      <h2 id="numbers-title" data-rise>The numbers.</h2>
+      <dl class="figures" id="figures"></dl>
+      <p id="nowline" role="status">Asking Stellar how things stand now</p>
+    </div></div>
+  </section>
+  <section class="scene" data-scene="payments" aria-labelledby="pay-title">
+    <div class="wrap">
+      <div class="words screen">
+        <h2 id="pay-title" data-rise>Homes it paid.</h2>
+        <p id="paynote" data-rise></p>
+      </div>
+      <div class="sheet"><div class="scroll"><table class="data"><thead><tr><th>Home</th><th>Alert</th><th>Sent</th><th>Paid</th><th>Contract</th><th>Proof</th></tr></thead><tbody id="payments"></tbody></table></div><div id="trail" tabindex="-1" hidden></div></div>
+    </div>
+  </section>
+  <section class="scene" data-scene="refusals" aria-labelledby="refuse-title">
+    <div class="wrap">
+      <div class="words screen">
+        <h2 id="refuse-title" data-rise>Homes it would not pay.</h2>
+        <p data-rise>An alert covered them, and a rule of the chest said no.</p>
+      </div>
+      <div class="sheet"><div class="scroll"><table class="data"><thead><tr><th>Chest</th><th>Alert</th><th>Danger</th><th>Homes covered</th><th>Refused because</th></tr></thead><tbody id="refusals"></tbody></table></div></div>
+    </div>
+  </section>
+  <section class="scene" data-scene="alerts" aria-labelledby="alerts-title">
+    <div class="wrap">
+      <div class="words screen">
+        <h2 id="alerts-title" data-rise>Alerts it accepted.</h2>
+        <form class="filters" id="filters" role="search"><label>Search <input id="q" type="search" autocomplete="off"></label><label>Danger <select id="danger"><option value="">Any</option></select></label></form>
+        <p id="found" role="status"></p>
+      </div>
+      <div class="sheet"><div class="scroll"><table class="data"><thead><tr><th>Alert</th><th>Danger</th><th>Severity</th><th>Country</th><th>Sent</th><th>Proof</th></tr></thead><tbody id="alerts"></tbody></table></div></div>
+      <div class="sheet"><h3>Contracts</h3>
+      <dl class="contracts" id="contracts"></dl></div>
+    </div>
+  </section>
+</main>
+<!--part:footer-->
+<script type="module" src="../src/evidence.js"></script>
+</body>
+</html>

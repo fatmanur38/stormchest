@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--part:head-->
+<title>Judge demo: Stormchest</title>
+<meta name="description" content="Replay real, signed disaster alerts against the deployed contract code in your browser, then break the rules yourself.">
+<link rel="stylesheet" href="../src/style.css">
+</head>
+<body>
+<!--part:menu-->
+<main id="top" class="stage" data-now="check" data-paper="sky" data-sky="calm">
+  <div class="rail" aria-hidden="true"><div class="view">
+    <img width="1200" height="900" alt="" class="calm" hidden>
+    <img width="1200" height="900" alt="" class="paid" hidden>
+    <canvas></canvas>
+    <p class="caption"></p>
+  </div></div>
+  <section class="scene" data-scene="check">
+    <div class="wrap"><div class="words screen">
+      <h1>Check it yourself.</h1>
+      <p class="lead">Real alerts, replayed at the moment they were sent, against the same contract code that runs on Stellar. The first story takes 25 seconds, all nine about a minute and a half.</p>
+      <div class="row"><button class="main" id="start">Start the replay</button><button class="plain" id="again" hidden>Reset</button><a class="button plain" id="proofs" href="../evidence/" hidden>See the evidence</a><p class="aside" id="progress" role="status">Needs no wallet, no network and no luck with the weather.</p></div>
+      <progress id="bar" max="9" value="0" aria-label="Stories replayed" hidden></progress>
+    </div></div>
+  </section>
+
+  <section class="scene" data-scene="replay" aria-labelledby="replay-title">
+    <div class="wrap"><div class="words">
+      <p class="mode" data-mode="replay">Historical Replay</p>
+      <h2 id="replay-title" data-rise>Nine stories, real alerts.</h2>
+      <p data-rise>Real: the alert files, their signatures, the contract code. Invented: the homes, the donors, the money and the clock, which is set to the hour of the alert. Nothing is sent to a network.</p>
+      <div class="gap"></div>
+      <ol class="stories" id="stories"></ol>
+    </div></div>
+  </section>
+
+  <section class="scene" id="simulate" data-scene="made" aria-labelledby="simulate-title">
+    <div class="wrap"><div class="words">
+      <p class="mode" data-mode="simulation">Synthetic Scenario</p>
+      <h2 id="simulate-title" data-rise>Now make up a disaster.</h2>
+      <p data-rise>An agency that does not exist signs an alert that never happened. Its key is made in this tab, so testnet would refuse everything here. The contract code is still the real one.</p>
+      <div class="gap"></div>
+      <div class="card">
+        <form id="knobs">
+          <label>Ready-made case <select id="case"></select></label>
+          <label>The chest covers <select id="chest"></select></label>
+          <label>The alert is about <select id="code"></select></label>
+          <label>Severity <select id="severity"><option>Extreme</option><option selected>Severe</option><option>Moderate</option><option>Minor</option></select></label>
+          <label>The home is <select id="place"><option value="in">inside the area</option><option value="out">outside the area</option></select></label>
+          <button class="main">Ask the contract</button>
+        </form>
+        <div class="result" aria-live="polite"><p id="expected"></p><ol class="ledger" id="simulated"></ol></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="scene" id="live" data-scene="network" aria-labelledby="live-title">
+    <div class="wrap"><div class="words screen">
+      <p class="mode" data-mode="live">Live Testnet</p>
+      <h2 id="live-title" data-rise>Then on the real network.</h2>
+      <p data-rise>The same rules with alerts in force right now, and transactions you can open. It uses a practice chest, which also pays homes enrolled after the disaster began. The standing chests do not.</p>
+      <div class="row"><a class="button main" href="../#try">Try it live</a><a class="button plain" href="../evidence/">See the evidence</a></div>
+      <h3>Or from a terminal</h3>
+      <pre tabindex="0"><code>git clone https://github.com/fatmanur38/stormchest
+cd stormchest &amp;&amp; npm ci
+npm run judge:replay   <i># this page, about 10 seconds, offline</i>
+npm run judge          <i># this, then real testnet transactions</i></code></pre>
+    </div></div>
+  </section>
+</main>
+<!--part:footer-->
+<script type="module" src="../src/judge.js"></script>
+</body>
+</html>

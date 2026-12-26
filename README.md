@@ -1,103 +1,111 @@
 # Stormchest
 
-**Donate before the storm. The money leaves only when an official disaster alert covers an enrolled home. If no alert comes, donors take it back.**
+![The storm breaks, the chest opens and one home is paid](docs/demo.jpg)
 
-Official alerts from 28 countries are already published with a digital signature. A Stellar contract checks that signature itself and reads the alert's area, severity and expiry. No oracle, no admin and no committee decides who gets paid.
+**A donation chest on Stellar that opens only when an official disaster alert covers an enrolled home. If no alert comes, donors take their money back.**
 
-![A home under a real alert in Belize has been paid, and four attempts to cheat were refused](docs/demo.png)
+**[Open the site](https://stormchest.vercel.app)** · [Judge demo](https://stormchest.vercel.app/judge/) · [For judges](docs/JUDGES.md) · [Evidence](docs/evidence.md) · [Limitations](docs/limitations.md) · [Architecture](docs/architecture.md) · [MIT licence](LICENSE) · Stellar testnet, test money only
 
-## Try it
+[![test](https://github.com/fatmanur38/stormchest/actions/workflows/test.yml/badge.svg)](https://github.com/fatmanur38/stormchest/actions/workflows/test.yml)
 
 ```sh
-npm install
-npm start        # opens the site: place a home, watch it get paid, then try to cheat
-npm run judge    # proves every claim below on testnet in about two minutes
-npm test         # contract and reader tests (needs Rust with the wasm32v1-none target)
+npm ci
+npm start                # the site: place a home, see it paid, try to cheat
+npm run judge:replay     # real alerts on the deployed contract code, offline, about 10 seconds
+npm run judge            # the same, then real testnet transactions, about 5 minutes
+npm run verify:evidence  # does Stellar confirm every payment we claim?
 ```
 
-You need Node 22. You need no wallet, key or account. The browser makes throwaway test accounts and talks to Stellar directly.
+Node 22 is enough. No wallet, key or account is needed.
 
-`npm run judge` does not use our relayer. It fetches an alert from its publisher, submits it from a fresh account, opens a chest, pays a home, checks four refusals, waits for the chest to close and takes the donation back.
+## The problem
 
-## Why
-
-After a disaster, aid often waits for an appeal, an assessment and a transfer. A warning is usually there first. A [randomised trial in Nepal and Bangladesh](https://www.nber.org/papers/w34414) compared cash sent within days of a flood with the same cash sent weeks later, and the early cash did more good.
-
-Paying on a trigger is established practice. The Red Cross and Red Crescent [agree funding in advance and release it when a threshold is reached](https://www.ifrc.org/happening-now/emergencies/anticipatory-pillar-dref). That works inside one trusted institution. Stormchest is for the case without one: a diaspora group, a cooperative or a town raising money from donors who do not know each other.
+After a disaster, money has to be raised, approved and sent. A warning usually came first. Agencies such as the Red Cross already [agree funding in advance and release it at a threshold](https://www.ifrc.org/happening-now/emergencies/anticipatory-pillar-dref), and a [randomised trial](https://www.nber.org/papers/w34414) found that early cash did more good than the same cash later. That works inside an institution everybody trusts. A diaspora group, a cooperative or a town has none, so its donors must trust the organiser with everything.
 
 | A donor asks | Usual answer | Stormchest |
 |---|---|---|
-| Who decides that a disaster is happening? | The organiser | The signature on the official alert ([whose?](#whose-signature-it-is)) |
+| Who says there is a disaster? | The organiser | The signature on the official alert ([whose?](docs/limitations.md#whose-signature-it-is)) |
 | Can the organiser take the money? | Trust us | There is no function for it |
 | What if nothing happens? | It goes to the general fund | You take your share back |
-| Can I check? | Read the annual report | Every payment names the alert that caused it |
-
-## Who would pay for it
-
-This is our plan, not a result.
-
-- **First user:** a small organiser who already raises money for one region, such as a diaspora association or a farming cooperative. They get a chest donors can check without trusting them.
-- **Income:** a fixed fee per season for running the enrolment, reminders and reporting around a chest. The contracts take no cut, so a donated coin is never reduced on its way.
-- **Later:** insurers, lenders and employers who want a checked alert as a trigger. They can already call the alerts contract, as the loan example shows.
+| Can I check? | Read the annual report | Every payment names the alert behind it |
 
 ## How it works
 
+```mermaid
+flowchart LR
+  P[Weather service] -->|signed alert| X[Anyone]
+  X -->|record| A[Alerts contract]
+  D[Donors] -->|donate| C[Chest]
+  C -->|genuine and in force?| A
+  C -->|fixed amount| H[Enrolled home]
+  C -->|after closing| D
 ```
-official feed ──signed alert──▶ anyone ──▶ alerts contract ◀──asks── chest ──▶ home
-                                             checks RSA signature      rules, area, limits
-```
 
-1. **Alerts** ([contracts/alerts](contracts/alerts/src/lib.rs)). `record` takes the exact text the publisher signed. It rebuilds the signed block around the text's SHA-256 hash and verifies RSA-2048 against keys fixed at deployment. It then reads the time, severity and area from that text. A later update or cancellation from the same sender retires the alert.
-2. **Chest** ([contracts/chest](contracts/chest/src/lib.rs)). It holds donations under rules nobody can change. `pay` can be called by anyone and succeeds only if the alert is in force, strong enough, and its area contains the home. After closing, `take_back` returns each donor's share.
-3. **Relayer** ([relayer/run.js](relayer/run.js)). It carries alerts from public feeds to the contract. It has no special right. Anyone can run one, and the site can do the same from a browser.
-4. **Example** ([contracts/grace](contracts/grace/src/lib.rs)). A loan that gives its borrower more time when an alert covers their home. It shows that other products can use the same checked alerts.
+1. **An alert is checked, not reported.** The contract takes the exact text a publisher signed, verifies its RSA-2048 signature and reads the danger, area, time and severity from that text. There is no oracle.
+2. **A chest has fixed rules.** Which dangers count, how much a home gets, the limits, the closing date. Nobody can change them, including us.
+3. **Anyone can ask for a payment.** The chest pays a home once per disaster, and only if it was enrolled before the disaster began.
+4. **The rest goes back.** After closing, every donor takes their share.
 
-## Live on testnet
+A second contract, [a loan that waits](docs/build-on-stormchest.md), uses the same alerts to show that other products can too.
 
-| | |
+## What has run
+
+| On testnet, counted from the logs | |
 |---|---|
-| Alerts contract | [`CBJIP2CVOS7BGUPYCHELPJCDW7BDKEM37VSEMJRCROR3BP7NE553QX5R`](https://stellar.expert/explorer/testnet/contract/CBJIP2CVOS7BGUPYCHELPJCDW7BDKEM37VSEMJRCROR3BP7NE553QX5R) |
-| Chest, Canada (50 invented homes) | [`CARDGNFUSG4UUXHG2LR33U4EHZXFPJ4NN33NGWPZRFKU4NKHGJVC7LXH`](https://stellar.expert/explorer/testnet/contract/CARDGNFUSG4UUXHG2LR33U4EHZXFPJ4NN33NGWPZRFKU4NKHGJVC7LXH) |
-| Chest, 27 other countries | [`CDQ6PFWOVYWTS22ZZVV557FKW6T4E2RYCSNVUZ2IEAEJZPSUZOMFA7WA`](https://stellar.expert/explorer/testnet/contract/CDQ6PFWOVYWTS22ZZVV557FKW6T4E2RYCSNVUZ2IEAEJZPSUZOMFA7WA) |
+| Official alert messages accepted | <!--messagesAccepted-->204<!----> |
+| Countries they came from, of <!--countriesSupported-->28<!----> we can read | <!--countriesSeen-->10<!----> |
+| Automatic payments to invented homes | <!--payments-->8<!----> |
+| Seconds from the publisher's timestamp to the ledger, median | <!--medianSecondsPublisherToLedger-->114<!----> |
 
-The two chests enrolled their homes first and have been waiting for real alerts since. [docs/live-run.md](docs/live-run.md) lists what arrived, how long it took, what was paid and what was left out. `npm run evidence` rebuilds it from the log.
+The first six payments were made by version 1, and **all six were mistakes**. A warning for small boats paid a home on land. Version 2 reads the danger from the signed code and would refuse all six. We kept [the old contracts and the log](docs/evidence.md#the-first-version), and the replay shows both.
 
-The first payment nobody pressed a button for came on 25 December 2026. Belize's weather service sent a small craft warning at 23:31:57 UTC, and 5 test XLM reached the invented home in Belize City at 23:32:44, 47 seconds later ([transaction](https://stellar.expert/explorer/testnet/tx/4d414ab5cbd03cec2bed1aad7679d03c28d2bb78be8b5b3ecff8eaff5ec239e6)).
+A payment and a refund on testnet: [10 test USDC to a home](https://stellar.expert/explorer/testnet/tx/e36569e7e844ea85c4f87c9f0a4acd8b3afbc349e9bf8e504f3bd384bd4e081a), [90 back to the donor](https://stellar.expert/explorer/testnet/tx/65c06fc797a91d108b216c259f5d1ec4b876d48ca1d6f8460dc0bd4f938c06a8).
 
-## Whose signature it is
+## Real and invented
 
-| Alerts from | Signed by | What you trust |
-|---|---|---|
-| Canada | The government's key (`*.weather.gc.ca`), and a second one from the distributor, Pelmorex | The government of Canada |
-| 27 countries, from Paraguay to Vanuatu | One key, held by alert-hub.org | That alert-hub signs only what the national service entered |
+| | Alerts | Contract code | Homes, donors, money |
+|---|---|---|---|
+| Live Testnet | Real | Deployed on testnet | Invented |
+| Historical Replay | Real, at the hour they were sent | The same bytes, offline | Invented |
+| Synthetic Scenario | Invented, and labelled so | The same bytes, offline | Invented |
 
-We looked at 115 countries. In 86 of them the alerts we sampled carried no signature, and the United States signs only some tsunami messages, with an older method. Those countries cannot be used yet.
+## Contracts
+
+| | Testnet address |
+|---|---|
+| Alerts | [`CBWRPHXSEXVALGSY5ZPYNXREUBGNICA7YTRLDDJTWUBNBCOT5GLZCEJN`](https://stellar.expert/explorer/testnet/contract/CBWRPHXSEXVALGSY5ZPYNXREUBGNICA7YTRLDDJTWUBNBCOT5GLZCEJN) |
+| Chest, homes in Canada | [`CCIWGWGGYENZALRA4B5PUFM7HILZJ7BAP4CPU6H5NLUOEBKDBRBWOQCS`](https://stellar.expert/explorer/testnet/contract/CCIWGWGGYENZALRA4B5PUFM7HILZJ7BAP4CPU6H5NLUOEBKDBRBWOQCS) |
+| Chest, homes in 27 countries | [`CDEVHCLGURZCOSIYGBRK6XHBAUVO64657HSIQXSRQGWWKEIR3F5SUMPV`](https://stellar.expert/explorer/testnet/contract/CDEVHCLGURZCOSIYGBRK6XHBAUVO64657HSIQXSRQGWWKEIR3F5SUMPV) |
+| Chest, fishing families | [`CDTZCEXORHMTWZF2WPB7N5V76ZO45T4UUSV6AP3OOIKTE42XROQJYL5E`](https://stellar.expert/explorer/testnet/contract/CDTZCEXORHMTWZF2WPB7N5V76ZO45T4UUSV6AP3OOIKTE42XROQJYL5E) |
+
+[Functions, rules and refusal numbers](docs/contract-reference.md). [Hashes, version 1 and how to deploy](docs/deployment.md).
+
+## Why Stellar
+
+A payment of a few dollars must cost almost nothing. Recording an alert took at most about <!--medianRecordingFeeAtMostXlm-->0.032<!----> XLM. A Stellar contract can run a whole RSA-2048 check and read a file of up to about 120 KB within one transaction, and any Stellar asset works, so a chest holds USDC as easily as XLM.
 
 ## What it does not do
 
-- **It pays on a warning, not on damage.** Among 255 past alerts from the 27 countries (8 October to 25 December 2026), 53 met our sample rules. One of those 53 was later cancelled. A chest would have paid on it if someone asked before the cancellation.
-- **It does not look at the kind of danger.** A chest checks severity, urgency, certainty and area. Our first automatic payment came from a warning meant for small boats, which a home on land may not feel. A real chest should also name the kinds of alert it pays on.
-- **It trusts the organiser about homes.** The organiser cannot move money, but could enrol a home that does not exist. Positions are public on chain, so a real chest should enrol a village square, not a front door.
-- **Keys do not renew themselves.** When an agency changes its key, a new alerts contract is needed. Canada's government certificate runs to May 2027 and the distributor's to January 2027.
-- **An alert must reach the chain.** If nobody carries it, nobody is paid. An alert file over about 130 KB does not fit in one transaction. In our Canadian sample that was 4 of 100, such as files with embedded audio.
-- **It is not audited and no agency or aid group has endorsed it.** We have not found a paying customer yet. The next step is one season with one small organiser.
+- It pays on a **warning, not on damage**.
+- It checks that a **home** was enrolled before the disaster began. It does not check that the money was there before; that is public, and anyone can compare.
+- 27 of the 28 countries share **one key, held by alert-hub.org**. Only Canada signs with a government key.
+- It **trusts the organiser** to enrol real homes. Positions are public, to about a kilometre.
+- It has **no audit, no endorsement, no user and no customer** yet.
 
-## Attacks we considered
+[All limitations](docs/limitations.md). [Attacks we considered](SECURITY.md). [Who might pay for it, and what is unproven](docs/market-fit.md). [How others do it](docs/competitive-analysis.md).
 
-| Attack | What stops it |
-|---|---|
-| Change a word or a coordinate | The hash no longer matches the signature |
-| Send a drill or a test message | Only `Actual` and `Public` messages count |
-| Send an old alert again | Expiry is checked twice; alerts older than 30 days are refused |
-| Send a withdrawn alert again | Withdrawals are remembered for 60 days |
-| Send a two-signature alert with one signature, to weaken the record | Signatures add up and are never removed |
-| Withdraw another agency's alert | Only the same sender with the same key can |
-| Enrol a home once the alert is out | Homes enrolled after the alert was sent are refused. Practice chests, like the one on the site, turn this off and say so. |
-| Drain the chest with many homes | Daily limit, payment limit and waiting time per home |
-| Take a donor's share | It can only be paid to the donor |
+## Tests
 
-## Layout
+```sh
+npm test                 # contracts (needs Rust) and JavaScript
+npm run build && npm run check
+npm run test:e2e         # the site in Chromium, with every other address blocked
+```
 
-`contracts/` Rust contracts and tests, `lib/` shared JavaScript for Node and browser, `relayer/`, `web/`, `art/` the Blender script behind the 3D pictures, `scripts/` deployment, judge check and evidence, `fixtures/` and `test/published/` real alerts used by the tests. Only `fixtures/made-up/` is invented, for attacks no real alert can show.
+[What each covers, and what is not tested](docs/testing.md).
 
-Alert files belong to their publishers and are included only as test data. Map by OpenFreeMap, © OpenMapTiles, data from OpenStreetMap. Code under the [MIT licence](LICENSE).
+## More
+
+[Privacy and enrolment](docs/privacy-and-enrollment.md) · [Build on it](docs/build-on-stormchest.md) · [Live run](docs/live-run.md) · [What was made for the hackathon](docs/hackathon-work.md) · [Our own review](docs/technical-audit.md) · [Contributing](CONTRIBUTING.md)
+
+Not an official warning service. For your safety, follow your local authorities. Alert files belong to their publishers and are included only as test data. Map by OpenFreeMap, © OpenMapTiles, data from OpenStreetMap. Town names by GeoNames, CC BY 4.0.
