@@ -1,11 +1,11 @@
 // One visitor's own chest on testnet. The keys live only in this tab.
 import { Buffer } from 'buffer';
 import { FOR_FISHERS, FOR_HOMES, allows, mask } from '../../lib/hazards.js';
+import { ONE, units } from '../../lib/money.js';
 import { XLM, account, balance, v, view } from '../../lib/chain.js';
 import { coarse, donate, enrol, openChest, pay, signed, submitted, takeBack } from '../../lib/stormchest.js';
 import { noAnswer } from './ui.js';
 
-const ONE = 10000000;
 export const FAR = [51.1, 17.0];
 const [NEAR_ID, FAR_ID] = [Buffer.alloc(32, 1), Buffer.alloc(32, 2)];
 const OPEN_FOR = 120;
@@ -26,7 +26,7 @@ export async function run(deployment, alert, place, tell) {
     const closes = Math.floor(Date.now() / 1000) + OPEN_FOR;
     // The issuer's own key must have signed: the government of Canada, or alert-hub elsewhere.
     const signers = alert ? (alert.signers & 2 ? 2 : alert.signers) : 1;
-    const opened = await openChest(donor, deployment.code.chest.sha256, { ...chestFor(alert), token: XLM, alerts: deployment.alerts, signers, urgency: 2, payments: 5, cooldown: 0, amount: 10 * ONE, dailyLimit: 100 * ONE, closes, practice: true });
+    const opened = await openChest(donor, deployment.code.chest.sha256, { ...chestFor(alert), token: XLM, alerts: deployment.alerts, signers, urgency: 2, payments: 5, cooldown: 0, amount: 10n * ONE, dailyLimit: 100n * ONE, closes, practice: true });
     const chest = opened.value;
     tell(step, 'done', `${chestFor(alert).name}. A practice chest: this home joins after the alert, which a standard chest refuses`, opened.hash);
 
@@ -37,7 +37,7 @@ export async function run(deployment, alert, place, tell) {
 
     step = 'donate';
     tell(step, 'doing');
-    const given = await donate(donor, chest, 100 * ONE);
+    const given = await donate(donor, chest, 100n * ONE);
     tell(step, 'done', 'From a test account made for you', given.hash);
 
     step = 'pay';
@@ -45,7 +45,7 @@ export async function run(deployment, alert, place, tell) {
     const session = { chest, closes, donor, alert, paid: false };
     // A chest for a danger this alert is not about, to show that it stays shut. An account sends one transaction at a time, so another one opens it.
     const others = allows(mask('volcano', 'tsunami'), alert?.hazards ?? 1) ? mask('drought') : mask('volcano', 'tsunami');
-    session.other = openChest(far, deployment.code.chest.sha256, { name: 'Other dangers', hazards: others, token: XLM, alerts: deployment.alerts, signers, urgency: 2, amount: 10 * ONE, dailyLimit: 100 * ONE, closes: closes + 3600, practice: true }).then((r) => r.value, () => null);
+    session.other = openChest(far, deployment.code.chest.sha256, { name: 'Other dangers', hazards: others, token: XLM, alerts: deployment.alerts, signers, urgency: 2, amount: 10n * ONE, dailyLimit: 100n * ONE, closes: closes + 3600, practice: true }).then((r) => r.value, () => null);
     // The second home is only needed for the refusal below, so it does not hold up the payment.
     session.outside = enrol(donor, chest, FAR_ID, FAR, far.publicKey()).then(() => true, () => false);
     if (!alert) {
@@ -56,7 +56,7 @@ export async function run(deployment, alert, place, tell) {
     const start = Date.now();
     try {
       const paid = await pay(stranger, chest, Buffer.from(alert.id, 'hex'), alert.info, [NEAR_ID], { alerts: deployment.alerts });
-      const got = Number((await balance(near.publicKey())) - before) / ONE;
+      const got = units((await balance(near.publicKey())) - before);
       session.paid = true;
       tell(step, 'done', `The home’s balance rose by ${got} XLM. A stranger asked for it, and it took ${((Date.now() - start) / 1000).toFixed(0)} seconds.`, paid.hash);
     } catch (e) {

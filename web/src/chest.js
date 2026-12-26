@@ -3,6 +3,7 @@ import { Buffer } from 'buffer';
 import { USDC, XLM, account, balance, buyUsdc, trustUsdc } from '../../lib/chain.js';
 import { explain } from '../../lib/explain.js';
 import { FOR_FISHERS, FOR_HOMES, HAZARDS, names } from '../../lib/hazards.js';
+import { ONE, reachOf, units } from '../../lib/money.js';
 import { CERTAINTY, REASONS, SEVERITY, URGENCY, books, donate, donation, enrol, inside, openChest, pay, readHomes, rules, takeBack } from '../../lib/stormchest.js';
 import { deployment, inForce, readChain, standing } from './chain-data.js';
 import { drafts, findTown, keepPage } from './drafts.js';
@@ -10,9 +11,7 @@ import { arrivals } from './motion.js';
 import { stage } from './stage.js';
 import { $, ago, attempt, capital, contractLink, hex, icon, make, named, noAnswer, proof, say, when } from './ui.js';
 
-const ONE = 10000000;
 let table;
-const units = (n) => (Number(n) / ONE).toLocaleString('en', { maximumFractionDigits: 7 });
 const short = (a) => `${a.slice(0, 5)}…${a.slice(-4)}`;
 const tokenName = (t) => (t === XLM ? 'XLM' : t === USDC ? 'USDC' : 'tokens');
 const failure = (text) => Object.assign(new Error(text), { plain: true });
@@ -29,13 +28,11 @@ const KEYS = [[1, 'the key of alert-hub.org, which signs for 27 countries'], [2,
 const signature = (mask) => KEYS.filter(([bit]) => mask & bit).map(([, name]) => name).join(' and ');
 /** How far the money goes. A chest pays in the order it is asked, so a short one leaves homes without. */
 function reach(r, holds, homes, open) {
-  const [amount, daily] = [Number(r.amount), Number(r.daily_limit)];
-  const [now, day] = [Math.floor(Number(holds) / amount), Math.floor(daily / amount)];
+  const { now, day, without, missing } = reachOf(r, holds, homes);
   if (!open) return 'It is closed, so it pays no more homes.';
   if (!homes) return `The money is enough for ${now} payments, at most ${day} a day.`;
-  const short = homes - now;
-  return short > 0 ? `The money is enough for ${now} of the ${homes} homes. If one disaster covered them all, ${short} would get nothing. Homes are paid in the order they are asked for.`
-    : `The money is enough for every home${day < homes ? `, but only ${day} a day. The others can be paid on the next day, while the alert is in force` : ''}.`;
+  return without ? `The money is enough for ${now} of the ${homes} homes. If one disaster covered them all, ${without} would get nothing. It takes ${units(missing)} ${tokenName(r.token)} more to pay every home once. Homes are paid in the order they are asked for.`
+    : `The money is enough for every home${day < BigInt(homes) ? `, but only ${day} a day. The others can be paid on the next day, while the alert is in force` : ''}.`;
 }
 
 function listPage() {
@@ -55,20 +52,23 @@ function listPage() {
   const read = () => {
     const f = new FormData(form);
     const n = (k) => Number(f.get(k));
+    // The form asks for whole tokens. Anything else counts as nothing and is stopped below.
+    const whole = (k) => (/^\d{1,9}$/.test(f.get(k)) ? BigInt(f.get(k)) * ONE : 0n);
     return {
       name: f.get('name').trim(), signers: n('signers'), hazards: f.getAll('hazard').reduce((m, b) => m | b, 0), token: f.get('token') === 'USDC' ? USDC : XLM, alerts: deployment.alerts,
-      severity: n('severity'), urgency: n('urgency'), certainty: n('certainty'), amount: n('amount') * ONE, dailyLimit: n('daily') * ONE, payments: n('payments'), cooldown: n('cooldown') * 86400,
+      severity: n('severity'), urgency: n('urgency'), certainty: n('certainty'), amount: whole('amount'), dailyLimit: whole('daily'), payments: n('payments'), cooldown: n('cooldown') * 86400,
       opens: n('closes'), practice: f.get('practice') === '1', senders: f.get('sender').trim() ? [f.get('sender').trim()] : [],
     };
   };
-  const wrong = (r) => (!r.name ? 'Give the chest a name.' : new TextEncoder().encode(r.name).length > 64 ? 'The name is too long for the contract.' : !r.hazards ? 'Tick at least one danger.' : r.dailyLimit < r.amount ? 'The daily limit must allow at least one payment.' : !(r.amount > 0) ? 'The payment must be more than zero.' : '');
+  const wrong = (r) => (!r.name ? 'Give the chest a name.' : new TextEncoder().encode(r.name).length > 64 ? 'The name is too long for the contract.' : !r.hazards ? 'Tick at least one danger.' : !r.amount ? 'The payment must be a whole number above zero.' : r.dailyLimit < r.amount ? 'The daily limit must allow at least one payment.' : '');
   function show() {
     const r = read();
+    const homes = Math.max(1, Math.floor(Number(form.elements.expect.value)) || 1);
     // The chest fills with what it may pay in a day; a chest with impossible rules stays shut.
-    table.show('open', wrong(r) ? { fill: 0.4 } : { fill: Math.min(1, 0.25 + Math.log10(r.dailyLimit / ONE) / 3), lid: 1 });
+    table.show('open', wrong(r) ? { fill: 0.4 } : { fill: Math.min(1, 0.25 + Math.log10(Number(r.dailyLimit / ONE)) / 3), lid: 1 });
     $('wrong').textContent = wrong(r);
     $('create').disabled = !!wrong(r);
-    $('summary').textContent = wrong(r) ? '' : `${sentence({ ...r, min_severity: r.severity, min_urgency: r.urgency, min_certainty: r.certainty, payments_per_home: r.payments, daily_limit: r.dailyLimit })} Homes ${r.practice ? 'may join late, because this is a practice chest' : 'must be enrolled before a disaster begins'}, and are stored to the nearest kilometre. It closes in ${days(r.opens)}, and then donors take back the rest.`;
+    $('summary').textContent = wrong(r) ? '' : `${sentence({ ...r, min_severity: r.severity, min_urgency: r.urgency, min_certainty: r.certainty, payments_per_home: r.payments, daily_limit: r.dailyLimit })} Homes ${r.practice ? 'may join late, because this is a practice chest' : 'must be enrolled before a disaster begins'}, and are stored to the nearest kilometre. To pay ${homes} homes once it needs at least ${units(r.amount * BigInt(homes))} ${tokenName(r.token)}, and it can pay ${r.dailyLimit / r.amount} of them a day. It closes in ${days(r.opens)}, and then donors take back the rest.`;
   }
   form.oninput = show;
   show();
@@ -126,7 +126,7 @@ async function chestPage(id) {
     table.show('home', { fill: 1, pins: 1, ...(over.length && { dark: 1, rain: 1 }), ...(got.length && { lid: 1, pay: 1, lit: 1 }) });
     $('card').replaceChildren(
       make('h3', { textContent: label.get(h.id) ?? `Home ${h.id.slice(0, 8)}` }),
-      make('dl', { className: 'facts' }, ...[['Received', `${units(h.paid * Number(r.amount))} ${unit} in ${h.paid} ${h.paid === 1 ? 'payment' : 'payments'}`], ['Paid to', short(h.payee)], ['Enrolled', when(h.since)], ['Stored position', `${h.place.join(', ')}, to the nearest kilometre`]].flatMap(([k, t]) => [make('dt', { textContent: k }), make('dd', { textContent: t })])),
+      make('dl', { className: 'facts' }, ...[['Received', `${units(BigInt(h.paid) * r.amount)} ${unit} in ${h.paid} ${h.paid === 1 ? 'payment' : 'payments'}`], ['Paid to', short(h.payee)], ['Enrolled', when(h.since)], ['Stored position', `${h.place.join(', ')}, to the nearest kilometre`]].flatMap(([k, t]) => [make('dt', { textContent: k }), make('dd', { textContent: t })])),
       ...got.map((e) => make('p', {}, `Paid ${units(e.data.amount)} ${unit} ${ago(e.at)}. `, proof(e.hash))),
       ...(over.length ? over.map(({ a, why }) => {
         const done = got.some((e) => a.incidents.length && hex(e.topics[1]) === a.id);
@@ -173,7 +173,7 @@ async function chestPage(id) {
     if (open && (mine || r.token === XLM)) list.push(button(mine ? `Donate 100 ${unit}` : `Donate 10 test ${unit}`, unit === 'USDC' ? 'Buying test USDC on Stellar’s exchange, then donating' : 'Making the donation', async () => {
       const donor = key ?? await account();
       if (unit === 'USDC') await buyUsdc(donor, 100);
-      const { hash } = await donate(donor, id, (mine ? 100 : 10) * ONE);
+      const { hash } = await donate(donor, id, (mine ? 100n : 10n) * ONE);
       if (!key) keep(`${id}.donor`, donor.secret());
       await after(`Donated. The chest can only pay enrolled homes or give it back to ${short(donor.publicKey())}.`, hash);
     }, open && !homes.length));
