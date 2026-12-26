@@ -3,6 +3,7 @@ import { MODERATE, blocks } from '../lib/feeds.js';
 import { allows } from '../lib/hazards.js';
 import { inside } from '../lib/stormchest.js';
 
+export const MAX_REFERENCES = 40; // As in contracts/alerts.
 export const MAX_BYTES = 120000; // A Stellar transaction holds at most 132 KB.
 
 /** What to do with a file. `known` says whether an alert it refers to is already on Stellar. */
@@ -23,7 +24,8 @@ export function plan(alert, known, now = Date.now()) {
 
 /**
  * Which homes of a chest are worth asking for, given the alert as the contract stored it.
- * The chest decides again; this only saves pointless calls. `paid` holds "home incident" pairs.
+ * The chest decides again; this only saves pointless calls.
+ * `paid` holds what this relayer knows to be settled, as "chest home disaster".
  */
 export function covered(chest, stored, paid) {
   const under = chest.homes.filter((h) => inside([h.lat, h.lon], stored.rings));
@@ -32,11 +34,13 @@ export function covered(chest, stored, paid) {
   if (stored.urgency < 2 || stored.certainty < 3) return { ask: [], refusal: 109, under };
   const inTime = under.filter((h) => h.since < stored.began);
   if (!inTime.length) return { ask: [], refusal: 111, under };
-  return { ask: inTime.filter((h) => !stored.incidents.some((i) => paid[`${h.id} ${i}`])), refusal: null, under };
+  return { ask: inTime.filter((h) => !stored.incidents.some((i) => paid[`${chest.id} ${h.id} ${i}`])), refusal: null, under };
 }
 
 /** Seconds to leave a source alone after `failures` in a row: 1, 2, 4 ... up to 30 minutes. */
 export const pause = (failures) => (failures ? Math.min(60 * 2 ** (failures - 1), 1800) : 0);
+/** The same for one piece of work, from `first` seconds, with a random part so that relayers do not come back together. */
+export const rest = (tries, first = 60, random = Math.random) => Math.min(first * 2 ** (Math.max(tries, 1) - 1), 1800) * (0.5 + random() / 2);
 
 export function stateOf({ feeds, rpc, until, at }, now = Date.now()) {
   if (now - Date.parse(at) > 10 * 60000) return 'Stopped';

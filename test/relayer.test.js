@@ -39,10 +39,10 @@ test('one language is chosen, English first', () => {
 
 test('homes are asked for by hazard, area, time of enrolment and earlier payments', () => {
   const home = (id, lat, since) => ({ id, town: id, lat, lon: 1, since });
-  const chest = { hazards: FOR_HOMES, homes: [home('in', 1, 100), home('out', 5, 100), home('late', 1, 300), home('had', 1, 100)] };
+  const chest = { id: 'C', hazards: FOR_HOMES, homes: [home('in', 1, 100), home('out', 5, 100), home('late', 1, 300), home('had', 1, 100)] };
   const stored = { rings: [ring], severity: 3, urgency: 2, certainty: 3, hazards: mask('flood'), began: 200, incidents: ['x'] };
   const ids = (r) => r.ask.map((h) => h.id);
-  assert.deepEqual(ids(covered(chest, stored, { 'had x': 1 })), ['in']);
+  assert.deepEqual(ids(covered(chest, stored, { 'C had x': 1, 'D in x': 1 })), ['in']);
   assert.equal(covered(chest, { ...stored, hazards: mask('marine') }, {}).refusal, 116);
   assert.equal(covered(chest, { ...stored, hazards: 0 }, {}).refusal, 117);
   assert.equal(covered(chest, { ...stored, certainty: 2 }, {}).refusal, 109);

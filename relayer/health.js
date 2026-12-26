@@ -16,5 +16,8 @@ Stellar          ${s.rpc.ok ? 'answers' : s.rpc.why}
 Feeds            ${Object.keys(s.feeds).length - down.length} of ${Object.keys(s.feeds).length} answer
 Last alert       ${s.lastRecorded ?? 'none in this run'}
 Last payment     ${s.lastPaid ?? 'none in this run'}
+Its delay        ${s.lastDelay == null ? 'not known yet' : `${s.lastDelay} s from the publisher's own time to Stellar`}
+Payments waiting ${s.waiting?.length ?? 0}${(s.waiting ?? []).map((j) => `\n  ${j.town}, ${j.chest}: ${j.kind}, tried ${j.tries} times`).join('')}
+Withdrawals due  ${s.withdrawalsWaiting ?? 0}
 Repeated calls   ${s.retries}${down.map(([f, x]) => `\n  ${f}: ${x.why}, ${x.failures} times in a row`).join('')}`);
 process.exit(['Healthy', 'Waiting for eligible alerts', 'Degraded'].includes(state) ? 0 : 1);

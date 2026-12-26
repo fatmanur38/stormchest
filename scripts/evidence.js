@@ -78,7 +78,7 @@ const tx = (h) => `[${h.slice(0, 8)}](https://stellar.expert/explorer/testnet/tx
 const cell = (s) => String(s ?? '').replace(/[|\n]/g, ' ');
 const minute = (s) => s.slice(0, 16).replace('T', ' ');
 const span = (s) => (s === null ? 'none yet' : s < 90 ? `${s} s` : `${(s / 60).toFixed(1)} min`);
-const reasons = Object.entries(lines.filter((l) => ['left out', 'not usable', 'refused', 'too large', 'given up', 'will try again', 'payment refused', 'feed unreachable'].includes(l.what))
+const reasons = Object.entries(lines.filter((l) => ['left out', 'not usable', 'refused', 'too large', 'given up', 'will try again', 'payment refused', 'payment waiting', 'already paid', 'needed after all', 'feed unreachable'].includes(l.what))
   .reduce((o, l) => { const k = `${l.what} | ${l.what === 'too large' ? 'over 120,000 bytes' : cell(l.why).replace(/[0-9a-f]{64}/, '').trim()}`; return { ...o, [k]: (o[k] ?? 0) + 1 }; }, {})).sort((a, b) => b[1] - a[1]);
 const page = `# Live run
 

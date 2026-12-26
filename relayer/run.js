@@ -8,7 +8,9 @@ import { read } from '../lib/cap.js';
 import { links } from '../lib/feeds.js';
 import { names } from '../lib/hazards.js';
 import { REASONS, heardOf, pay, readAlerts, record } from '../lib/stormchest.js';
-import { covered, pause, plan, stateOf } from './plan.js';
+import { fetcher } from './fetch.js';
+import { moved, payments } from './pay.js';
+import { MAX_REFERENCES, covered, pause, plan, stateOf } from './plan.js';
 
 const root = new URL('..', import.meta.url);
 const json = (path) => JSON.parse(fs.readFileSync(new URL(path, root)));
@@ -24,12 +26,13 @@ function save(path, value) {
   fs.writeFileSync(new URL(`${to.href}.new`), JSON.stringify(value, null, 1));
   fs.renameSync(new URL(`${to.href}.new`), to);
 }
-const fresh = { contract: d.alerts, seen: {}, tries: {}, paid: {}, refused: {} };
+const fresh = { contract: d.alerts, seen: {}, tries: {}, paid: {}, refused: {}, jobs: {}, watch: {} };
 const statePath = 'runs/state.json';
 const old = fs.existsSync(new URL(statePath, root)) ? json(statePath) : null;
-const state = old?.contract === d.alerts ? old : fresh;
+const state = old?.contract === d.alerts ? { ...fresh, ...old } : fresh;
+state.paid = moved(state.paid, d.chests);
 const feeds = Object.fromEntries([sources.canada, ...sources.world].map((f) => [f, { failures: 0, next: 0 }]));
-const status = { at: null, state: 'Starting', rpc: { ok: true }, feeds, until: 0, lastRecorded: null, lastPaid: null, retries: 0 };
+const status = { at: null, state: 'Starting', rpc: { ok: true }, feeds, until: 0, lastRecorded: null, lastPaid: null, lastDelay: null, retries: 0 };
 
 const log = (line) => {
   const full = { at: new Date().toISOString(), ...line };
@@ -38,20 +41,11 @@ const log = (line) => {
 };
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
-const tags = new Map();
-async function get(url) {
-  const r = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'stormchest-relayer', ...(tags.has(url) && { 'if-none-match': tags.get(url) }) } });
-  if (r.status === 304) return null;
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  const body = Buffer.from(await r.arrayBuffer());
-  if (feeds[url] && r.headers.get('etag')) tags.set(url, r.headers.get('etag'));
-  return body;
-}
+const net = fetcher();
 async function each(list, width, action) {
   const queue = [...list];
   await Promise.all(Array.from({ length: width }, async () => { while (queue.length) await action(queue.shift()); }));
 }
-const brokenConnection = (e) => /HTTP (5|429)|fetch|abort|timeout|terminated/i.test(e.message);
 
 /** Reads every feed on its own. One that fails is left alone for longer each time and holds up nobody. */
 async function fetchNew() {
@@ -61,13 +55,13 @@ async function fetchNew() {
     if (Date.now() < f.next) return;
     let body;
     try {
-      body = await get(feed);
+      body = await net.get(feed, { feed: true });
       if (f.failures) log({ what: 'feed back', feed });
       Object.assign(f, { failures: 0, next: 0, lastOk: new Date().toISOString(), why: undefined });
     } catch (e) {
       f.failures++;
-      Object.assign(f, { next: Date.now() + pause(f.failures) * 1000, why: e.message });
-      if (f.failures === 1) log({ what: 'feed unreachable', feed, why: e.message });
+      Object.assign(f, { next: Date.now() + Math.max(pause(f.failures) * (0.75 + Math.random() / 4), e.retryAfter ?? 0) * 1000, why: e.message });
+      if (f.failures === 1) log({ what: 'feed unreachable', feed, why: e.message, status: e.status });
       return;
     }
     if (!body) return;
@@ -75,13 +69,12 @@ async function fetchNew() {
     const urls = [...new Set(links(body.toString(), feed === sources.canada))].filter((u) => !state.seen[u]);
     await each(urls, 4, async (url) => {
       try {
-        const xml = await get(url);
-        if (xml) found.push({ feed, url, alert: read(xml, issuers), noticed: Date.now() });
+        found.push({ feed, url, alert: read(await net.get(url), issuers), noticed: Date.now() });
       } catch (e) {
         // Broken connections are tried again; files that cannot be used are counted once.
-        if (brokenConnection(e)) { tags.delete(feed); return; }
+        if (e.passing) { net.forget(feed); return; }
         state.seen[url] = Date.now();
-        log({ what: 'not usable', url, why: e.message });
+        log({ what: 'not usable', url, why: e.message, status: e.status });
       }
     });
   });
@@ -106,7 +99,13 @@ async function carry(key, { feed, url, alert, noticed }) {
   const known = alert.references.length > 0 && (await heardOf(d.alerts, alert.references)).length > 0;
   const { skip, why, blocks } = plan(alert, known);
   const done = () => { state.seen[url] = Date.now(); delete state.tries[url]; save(statePath, state); };
-  if (skip) { log({ what: skip, ...base, why }); return done(); }
+  if (skip) {
+    log({ what: skip, ...base, why });
+    // Somebody else may still record what this message retires. Then it has to go in after all.
+    if (alert.references.length && !known && skip === 'left out') state.watch[url] = { feed, at: Date.now(), references: alert.references.slice(-MAX_REFERENCES) };
+    return done();
+  }
+  if (alert.references.length > MAX_REFERENCES) log({ what: 'long history', ...base, why: `${alert.references.length} references, the contract follows the newest ${MAX_REFERENCES}` });
   // Someone else, or an earlier run, may have carried it already.
   const there = alert.kind === 'Cancel' ? [] : await readAlerts(d.alerts, blocks.map((b) => ({ id: alert.id, info: b.n })));
   for (const b of blocks) {
@@ -118,46 +117,65 @@ async function carry(key, { feed, url, alert, noticed }) {
         const r = await insist(() => record(key, d.alerts, alert.document, alert.signatures, b.n));
         [stored] = await stands();
         status.lastRecorded = new Date(r.at * 1000).toISOString();
+        status.lastDelay = Math.round(r.at - alert.sent.getTime() / 1000);
         log({ what: alert.kind === 'Cancel' ? 'withdrawn' : 'recorded', ...base, event: b.event, id: alert.id, info: b.n, kind: alert.kind, incident: stored?.incidents[0], hazards: names(b.hazards ?? 0).join(', '), severity: b.severity, headline: b.headline,
           area: b.areas?.slice(0, 3).join('; ').slice(0, 160), hash: r.hash, fee: r.fee, noticed: new Date(noticed).toISOString(), onChain: new Date(r.at * 1000).toISOString() });
       }
-      if (stored && !stored.replaced) await payHomes(key, alert, b, stored);
+      if (stored && !stored.replaced) askFor(alert, b, stored);
     } catch (e) {
-      if (e.code) { log({ what: 'refused', ...base, info: b.n, why: REASONS[e.code] }); continue; }
-      const n = state.tries[url] = (state.tries[url] ?? 0) + 1;
-      log({ what: n < 5 ? 'will try again' : 'given up', ...base, info: b.n, why: e.message.slice(0, 200) });
-      if (n < 5) { tags.delete(feed); save(statePath, state); return; }
+      if (e.code) { log({ what: 'refused', ...base, info: b.n, code: e.code, publisher: alert.sender, id: alert.id, why: REASONS[e.code] }); continue; }
+      const n = (state.tries[url]?.n ?? 0) + 1;
+      state.tries[url] = { n, withdrawal: alert.kind === 'Cancel' };
+      // While Stellar is away nothing is given up, and a message that retires another one never is.
+      const stay = n < 5 || !status.rpc.ok || known;
+      log({ what: stay ? 'will try again' : 'given up', ...base, info: b.n, publisher: alert.sender, id: alert.id, tries: n, why: e.message.slice(0, 200) });
+      if (stay) { net.forget(feed); save(statePath, state); return; }
     }
   }
   done();
 }
 
-async function payHomes(key, alert, b, stored) {
+/** Notes the homes this alert may pay. The payments themselves are made by `desk`, which survives a restart. */
+function askFor(alert, b, stored) {
   for (const [name, chest] of Object.entries(d.chests)) {
     if ((stored.signers & chest.signers) !== chest.signers) continue;
     const { ask, refusal, under } = covered(chest, stored, state.paid);
-    const about = { chest: name, alert: alert.id, info: b.n, event: b.event, hazards: names(stored.hazards).join(', '), sent: alert.sent.toISOString() };
+    const about = { alert: alert.id, info: b.n, event: b.event, hazards: names(stored.hazards).join(', '), sent: alert.sent.toISOString() };
     if (refusal && !state.refused[`${name} ${stored.incidents[0]}`]) {
       state.refused[`${name} ${stored.incidents[0]}`] = Date.now();
-      log({ what: 'not paid', ...about, homes: under.length, town: under[0].town, why: REASONS[refusal] });
+      log({ what: 'not paid', chest: name, ...about, homes: under.length, town: under[0].town, code: refusal, why: REASONS[refusal] });
     }
-    for (const h of ask) {
-      try {
-        const r = await insist(() => pay(key, chest.id, Buffer.from(alert.id, 'hex'), b.n, [Buffer.from(h.id, 'hex')]));
-        for (const i of stored.incidents) state.paid[`${h.id} ${i}`] = Date.now();
-        status.lastPaid = new Date(r.at * 1000).toISOString();
-        log({ what: 'paid', town: h.town, home: h.id, ...about, contract: chest.id, amount: '5', token: 'XLM', hash: r.hash, fee: r.fee, onChain: new Date(r.at * 1000).toISOString() });
-      } catch (e) {
-        if (e.code === 118) for (const i of stored.incidents) state.paid[`${h.id} ${i}`] = Date.now();
-        log({ what: 'payment refused', town: h.town, ...about, why: REASONS[e.code] ?? e.message.slice(0, 200) });
-      }
-    }
+    desk.add({ ...chest, key: name }, ask, { ...about, incidents: stored.incidents });
+  }
+}
+
+/** Messages left out because Stellar did not know what they retire. If it does now, they are read again. */
+async function watched() {
+  const old = Date.now() - 30 * 86400000;
+  for (const [url, w] of Object.entries(state.watch)) if (w.at < old) delete state.watch[url];
+  const all = Object.entries(state.watch);
+  if (!all.length) return;
+  const heard = new Set(await heardOf(d.alerts, [...new Set(all.flatMap(([, w]) => w.references))]));
+  for (const [url, w] of all) if (w.references.some((r) => heard.has(r))) {
+    delete state.watch[url];
+    delete state.seen[url];
+    net.forget(w.feed);
+    log({ what: 'needed after all', url, why: 'what it retires is now on Stellar' });
   }
 }
 
 const keyFile = new URL('.keys/relayer', root);
 const secret = process.env.STORMCHEST_RELAYER ?? (fs.existsSync(keyFile) ? fs.readFileSync(keyFile, 'utf8').trim() : '');
 const key = secret ? S.Keypair.fromSecret(secret) : await account();
+const desk = payments({
+  state, save: () => save(statePath, state), log,
+  send: async (job, note) => {
+    const r = await pay(key, job.contract, Buffer.from(job.alert, 'hex'), job.info, [Buffer.from(job.home, 'hex')], { alerts: d.alerts, note });
+    status.lastPaid = new Date(r.at * 1000).toISOString();
+    return r;
+  },
+  look: async (hash) => { const r = await server.getTransaction(hash); return { status: r.status, at: Number(r.createdAt), now: Number(r.latestLedgerCloseTime) }; },
+});
 let troubled = false;
 do {
   const started = Date.now();
@@ -165,16 +183,23 @@ do {
   try {
     await server.getLatestLedger().then(() => { status.rpc = { ok: true }; }, (e) => { status.rpc = { ok: false, why: e.message.slice(0, 200) }; });
     // Without Stellar there is nothing to do with new files, and they will still be in the feeds later.
-    if (status.rpc.ok) for (const f of await fetchNew()) {
-      try { await carry(key, f); } catch (e) { troubled = true; tags.delete(f.feed); log({ what: 'will try again', url: f.url, why: e.message.slice(0, 200) }); }
+    if (status.rpc.ok) {
+      await watched();
+      await desk.work();
     }
+    if (status.rpc.ok) for (const f of await fetchNew()) {
+      try { await carry(key, f); } catch (e) { troubled = true; net.forget(f.feed); log({ what: 'will try again', url: f.url, why: e.message.slice(0, 200) }); }
+    }
+    if (status.rpc.ok) await desk.work();
     for (const list of [state.seen, state.paid, state.refused]) for (const [k, t] of Object.entries(list)) if (Date.now() - t > FORGET * (list === state.seen ? 1 : 5)) delete list[k];
     save(statePath, state);
   } catch (e) { troubled = true; log({ what: 'round failed', why: e.message.slice(0, 200) }); }
+  status.waiting = desk.waiting.map(({ chest, town, kind, tries, sent }) => ({ chest, town, kind: kind ?? 'new', tries, sent }));
+  status.withdrawalsWaiting = Object.values(state.tries).filter((t) => t.withdrawal).length;
   status.at = new Date().toISOString();
   status.state = stateOf(status);
   save('runs/status.json', status);
   if (!once) await wait(Math.max(5000, ROUND - (Date.now() - started)));
 } while (!once);
 console.log(status.state);
-process.exit(troubled || !status.rpc.ok ? 1 : 0);
+process.exit(troubled || !status.rpc.ok || desk.waiting.some((j) => ['unreachable', 'unknown', 'pending'].includes(j.kind)) ? 1 : 0);
