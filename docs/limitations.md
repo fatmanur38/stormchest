@@ -1,0 +1,32 @@
+# Limitations
+
+## Whose signature it is
+
+| Alerts from | Signed with | What you trust |
+|---|---|---|
+| Canada | The government's key (`*.weather.gc.ca`), and a second by the distributor, Pelmorex | The government of Canada |
+| 27 countries, from Paraguay to Vanuatu | One key, held by alert-hub.org | That alert-hub signs only what the national service entered |
+
+We looked at 115 countries. In 86 of them the alerts we sampled carried no signature. The United States signs only some tsunami messages, with an older method. Those countries cannot be used yet.
+
+If alert-hub's key were stolen, a thief could write alerts for the 27 countries. Per-home limits, the daily limit and the closing date bound the loss of each chest.
+
+## What it does not do
+
+- **It pays on a warning, not on damage.** A warned home may stay dry, and a flooded one may never be warned. Insurers call this basis risk. A withdrawn alert does not take a payment back.
+- **The danger is as good as the publisher's code.** We studied 754 alert blocks. 732 carried a code the contract knows; the rest never pay. Publishers also make mistakes: we saw wind coded as snow. One severe alert for a whole province covers homes that will never feel it.
+- **It trusts the organiser about homes.** The organiser cannot move money, but can enrol a home that does not exist. See [privacy and enrolment](privacy-and-enrollment.md).
+- **Two unlinked messages count as two disasters.** An agency that publishes in two languages as separate alerts can cause two payments, within the chest's limits.
+- **Keys do not renew themselves.** When an agency changes its key, a new alerts contract and new chests are needed. Canada's government certificate runs to May 2027 and the distributor's to January 2027.
+- **An alert must reach the chain.** If nobody carries it, nobody is paid. Feeds and Stellar's public server can be down. A file over about 120 KB does not fit in one transaction; in our Canadian sample that was 4 of 100.
+- **Areas.** Only polygons count. An alert that gives a circle, or names a district only by its code, has no area here and is refused.
+- **Storage must be paid for.** Homes and donations are stored for 120 days after they were last touched. After that anyone can restore them for a fee. The money is not affected.
+- **An account must be able to hold the token.** A home that cannot hold USDC yet is not paid. The call fails, nothing is lost, and it can be repeated.
+
+## What is not proven
+
+- No audit. The contracts have tests and a [list of attacks considered](../SECURITY.md), not an outside review.
+- No agency or aid group has endorsed it. No organiser, donor or beneficiary has used it. There is no customer.
+- Testnet only. Stellar resets testnet from time to time, and then these addresses stop working. The replay does not depend on them.
+- Browser tests run in Chromium. Safari, Firefox, screen readers and real phones have not been tested by a person.
+- There is no wallet connection. The site makes throwaway testnet accounts. A mainnet version would need one.

@@ -1,0 +1,40 @@
+# Security
+
+Testnet software with test money. **It has not been audited.** Do not put real funds in it.
+
+Report a problem through GitHub's private vulnerability reporting on this repository, or an issue if it can be public. Please do not test against accounts that are not yours.
+
+## What the contracts promise
+
+1. Money leaves a chest in two ways only: the fixed amount to an enrolled home under a matching alert, or a donor's share after closing.
+2. Nobody can change a rule, a key or the code after creation. There is no admin and no pause.
+3. A home is paid once per disaster, and not at all if it was enrolled after the disaster began. A practice chest skips the second part and says so.
+4. An alert counts only if a key fixed at deployment signed exactly that text.
+
+## Attacks we considered
+
+| Attack | What stops it | Shown by |
+|---|---|---|
+| Change a word or a coordinate | The hash no longer matches the signature | Replay, live check |
+| Send a drill or a test | Only `Actual` and `Public` messages count | Replay |
+| Send an old alert again | Expiry is checked when recording and when paying; alerts older than 30 days are refused | Replay |
+| Send a withdrawn alert again | Withdrawals are remembered for 60 days | Replay |
+| Record with fewer signatures, to weaken an alert | Signatures add up and are never removed; a chest names the keys it needs | Replay |
+| Withdraw another agency's alert | Only the same sender with the same key can | Contract tests |
+| Use an update to collect twice | Updates share one disaster id | Replay |
+| Enrol a home once the alert is out | The earliest message of the disaster decides | Replay |
+| Use a warning about something else | Every danger named must be covered, unknown is refused | Replay, simulation |
+| Drain a chest through many homes | Daily limit, payment limit and waiting time | Contract tests |
+| Take another donor's share, or gain by rounding | Paid to the donor only, rounded down, the last donor empties the chest | Random sequences in contract tests |
+| Hide a false field in a comment or an attribute | The signed text is in canonical form, which has no comments and escapes `<`, so a tag found in it is a real tag | Contract tests |
+| Break the reader with a strange file | Missing or malformed fields and open polygons are refused | Contract tests |
+
+## What we accept
+
+- A stolen publisher key can create false alerts. The limits of each chest bound the loss.
+- The organiser is trusted to enrol real homes. See [privacy and enrolment](docs/privacy-and-enrollment.md).
+- Anyone can submit an alert, so anyone can pay for storing many genuine ones. They cost the sender, not the chest.
+
+## Keys
+
+No key is in the repository or in the site. The site makes throwaway testnet accounts. Keys of chests opened there stay in the browser tab's session storage, so that a reload does not lose them, and are gone when the tab closes. The site never asks for a secret key or a recovery phrase. `npm run check` fails when a Stellar secret key appears in the built site or in the repository's text files.

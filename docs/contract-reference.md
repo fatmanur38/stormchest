@@ -1,0 +1,87 @@
+# Contract reference
+
+Three contracts, all without an admin, an upgrade function or a pause. Times are Unix seconds, positions are 1e-5 degrees. Addresses are in [deployment.md](deployment.md).
+
+## Alerts
+
+| Function | Who | |
+|---|---|---|
+| `record(document, signatures, info) -> id` | Anyone | Checks every signature and stores block `info` of the message. Submitting again adds signatures and extends storage |
+| `active(id, info) -> Alert` | Anyone | Returns an alert that is in force and not withdrawn. Fails otherwise |
+| `issuers() -> Vec<Issuer>` | Anyone | The keys fixed at deployment |
+
+`Alert`: `signers` (bit mask), `sender`, `reference`, `event`, `hazards` (bit mask), `incidents` (disaster ids), `began`, `sent`, `expires`, `severity`, `urgency`, `certainty` (0 unknown to 4 strongest), `areas`.
+
+Limits: at most 10 minutes in the future, at most 30 days old, 40 references. A withdrawal and a disaster id are remembered for 60 days. An alert is stored for 7 days and can be submitted again.
+
+| Refusal | |
+|---|---|
+| 1 | The signature does not match the text |
+| 2 | The key is not on the list |
+| 3 | The file is not readable |
+| 4 | A test or an exercise |
+| 5 | Not public |
+| 6 | Expired |
+| 7 | Dated in the future |
+| 8 | No area |
+| 9 | Never recorded |
+| 10 | Withdrawn or updated by the issuer |
+
+## Chest
+
+`Rules` are the constructor's only argument and can never change.
+
+| Rule | |
+|---|---|
+| `name` | At most 64 bytes |
+| `organiser` | May enrol homes. Cannot move money |
+| `token` | Any Stellar asset contract, such as XLM or USDC |
+| `alerts`, `signers`, `senders` | Which alerts contract, which keys must all have signed, and optionally which senders |
+| `hazards` | Dangers the chest pays for. Every danger an alert names must be among them |
+| `min_severity`, `min_urgency`, `min_certainty` | 0 to 4 |
+| `amount`, `daily_limit` | In the token's smallest unit |
+| `payments_per_home`, `cooldown` | Limits per home |
+| `closes` | Payments stop and refunds start |
+| `grid` | Homes must be stored on this grid. 1000 is about a kilometre |
+| `practice` | Also pays homes enrolled after the disaster began. For demos, and visible to all |
+
+| Function | Who | |
+|---|---|---|
+| `donate(donor, amount)` | The donor signs | Until closing |
+| `enrol(home, place, payee)` | The organiser signs | `home` is a random number, never a name |
+| `pay(alert_id, info, homes)` | Anyone | Pays all listed homes or none |
+| `take_back(donor) -> amount` | Anyone | After closing. Can only pay the donor |
+| `rules`, `books`, `home`, `donation` | Anyone | Read only |
+
+`Books`: `donated`, `paid`, `returned`, `waiting`, `homes`, `payments`. Events: `donated`, `enrolled`, `paid`, `returned`.
+
+| Refusal | | Refusal | |
+|---|---|---|---|
+| 101 | Impossible rules | 111 | Enrolled after the disaster began |
+| 102 | Closed | 112 | All payments used |
+| 103 | Still open | 113 | Paid too recently |
+| 104 | Amount is not positive | 114 | Daily limit reached |
+| 105 | Already enrolled | 115 | Nothing to take back |
+| 106 | Not enrolled | 116 | Another danger |
+| 107 | A required signature is missing | 117 | No danger the contract knows |
+| 108 | Another sender | 118 | Already paid for this disaster |
+| 109 | Too mild | 119 | Position too exact |
+| 110 | Outside the area | | |
+
+A refusal of the alerts contract passes through `pay` with its own number.
+
+## Words with one meaning
+
+| Word | |
+|---|---|
+| Alert | One signed message. It may hold several blocks, for languages or areas |
+| Update | A later message that names an earlier one. It retires the earlier one |
+| Disaster | All messages linked by such references. One id, one start time |
+| Claim | The note that a home was paid for a disaster. It blocks a second payment |
+| Payment | One transfer of the fixed amount to one home |
+
+The same storm published by one agency in two unlinked messages counts as two disasters. `cooldown`, `payments_per_home` and `daily_limit` bound what that can cost.
+
+## Grace, an example loan
+
+`extend(alert_id, info)` moves the due date when an alert covers the borrower's home. Refusals 201 to 205: not covered, already counted, none left, already due, another danger.
