@@ -1,6 +1,6 @@
 # For judges
 
-**In 30 seconds.** Weather services already sign their disaster alerts. Stormchest is a donation chest on Stellar that checks that signature itself. The money leaves only when a genuine alert, about a danger the donors chose, covers a home that two people vouched for before the disaster began. If nothing happens, the donors take it back. No admin, oracle or committee can release, stop or redirect a payment.
+**In 30 seconds.** Weather services already sign their disaster alerts. Stormchest is a donation chest on Stellar that checks that signature itself. The money leaves only when a genuine alert, about a danger the donors chose, covers a home that two people vouched for before the disaster began. If nothing happens, the donors take it back. No admin or committee can release, stop or redirect a payment. What you do trust is the holder of the publisher's key and, for the list of homes, those two people.
 
 ## Two minutes
 
@@ -36,7 +36,7 @@ The judge commands write `reports/judge-results.md` and `.json`. The core and th
 | Who signed the alert? | alert-hub.org for 27 countries, the government for Canada. They are [not equally strong](limitations.md#whose-signature-it-is) | The recording transaction |
 | Why this home and not its neighbour? | The neighbour was enrolled after the rain had begun | First story, refusal 111 |
 | Where did the rest go? | To the donors, in proportion to their gifts | First story, 54 and 36 |
-| Can the organiser invent homes? | Not alone. A second person must confirm each home, and one account can stand for one home only. Two who work together still could, up to the daily limit | Story “The organiser cannot do it alone”, refusals 120 and 121 |
+| Can the organiser invent homes? | Not alone. A second person must confirm each home, and one account can stand for one home only. Two who work together still could, up to the daily limit. In our standing chests we hold both keys, because the homes are invented | Story “The organiser cannot do it alone”, refusals 120 and 121 |
 | Can I check without you? | Yes. Any RPC server will do, and the contract code builds to the same bytes | [Rebuilding](testing.md#rebuilding-the-contracts) |
 
 ## Standard and practice chests
@@ -67,7 +67,7 @@ Every screen and report says which kind it is.
 
 ## What we got wrong
 
-Our first version paid six homes automatically within a day. All six were mistakes of design: a warning for small boats paid a home on land, a fog warning paid because it was marked severe, and four homes in Libya were enrolled after the rain had begun. Version 2 reads the danger from the signed code, traces updates back to the first message and pays once per disaster. Version 3 came after we attacked version 2 ourselves, with AI reviewers told to be hostile. They found that an organiser could enrol accounts of their own, and that an update which had already expired did not end the alert before it. Both are fixed, and each has its own story in the replay. The first version, its transactions and its log are [still here](evidence.md#the-first-version). The replay shows each case both ways.
+Our first version paid six homes automatically within a day. All six were mistakes of design: a warning for small boats paid a home on land, a fog warning paid because it was marked severe, and four homes in Libya were enrolled after the rain had begun. Version 2 reads the danger from the signed code, traces updates back to the first message and pays once per disaster. Version 3 came after we attacked version 2 ourselves, with AI reviewers told to be hostile. They found that an organiser could enrol accounts of their own, and that an update which had already expired did not end the alert before it. Both are fixed, and each has its own story in the replay. Version 2 paid two invented fishing families off Belize on a renewed warning: the earlier one had begun before they joined, but the new message did not name it, so the contract saw a new disaster. That is [still so](limitations.md#what-it-does-not-do). The first version, its transactions and its log are [still here](evidence.md#the-first-version). The replay shows each case both ways.
 
 ## What to know before scoring
 
