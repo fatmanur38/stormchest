@@ -39,6 +39,16 @@ const mix = (a, b, k) => a + (b - a) * k;
 const ease = (k) => k * k * k * (k * (6 * k - 15) + 10);
 const between = (a, b, k) => ({ az: mix(a.az, b.az, k), el: mix(a.el, b.el, k), wide: mix(a.wide, b.wide, k), tall: mix(a.tall, b.tall, k), x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), at: a.at.map((v, i) => mix(v, b.at[i], k)) });
 
+/** Drawing without a graphics card would freeze the page, so such a browser keeps the pictures. */
+function drawsFast() {
+  const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+  if (!gl) return false;
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return !/swiftshader|llvmpipe|software|basic render/i.test(name);
+}
+
 export function stage(root, button) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wide = matchMedia('(min-width: 60rem), (orientation: landscape) and (max-height: 34rem)');
@@ -140,6 +150,7 @@ export function stage(root, button) {
   // The words and a picture come first; the model follows when the page is quiet.
   const start = async () => {
     try {
+      if (!drawsFast()) throw new Error('No graphics card');
       const { world } = await import('./world.js');
       const made = await world(canvas);
       dpr = Math.min(devicePixelRatio, wide.matches ? 1.75 : 2);

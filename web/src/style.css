@@ -279,7 +279,7 @@ footer .mark svg { color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
 
 .original { display: block; color: var(--ink-2); font-weight: 400; font-size: var(--small); text-align: left; unicode-bidi: isolate; }
