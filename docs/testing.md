@@ -43,4 +43,4 @@ Measured once on 26 December 2026 on an Apple M4 laptop, Chrome, 1280 × 800, a 
 | chest/ | 160 ms | 0.017 | 365 kB |
 | evidence/ | 156 ms | 0.012 | 386 kB |
 
-Scrolling through the live model ran at 59 frames a second on the same laptop, at 1440 × 900 and in a 390 × 844 window with the processor slowed four times. That window is not a real phone. Without WebGL, or with a slow software one, the page shows pictures instead.
+Scrolling through the live model ran at 52 to 59 frames a second in two runs on the same laptop, at 1440 × 900 and in a 390 × 844 window with the processor slowed four times. That window is not a real phone. Without WebGL, or with a slow software one, the page shows pictures instead.
