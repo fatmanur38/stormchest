@@ -1,17 +1,17 @@
 {
  "note": "Alerts are real. Homes, donors and money are invented, on Stellar testnet. Written by scripts/evidence.js.",
  "from": "2026-12-25T22:25:39.464Z",
- "to": "2026-12-26T19:57:34.258Z",
+ "to": "2026-12-26T20:02:42.037Z",
  "metrics": {
   "countriesLookedAt": 115,
   "countriesSupported": 28,
   "countriesSeen": 10,
   "countriesPaidIn": 3,
-  "messagesAccepted": 211,
-  "blocksAccepted": 233,
-  "disasters": 47,
+  "messagesAccepted": 212,
+  "blocksAccepted": 234,
+  "disasters": 48,
   "withdrawals": 23,
-  "leftOut": 898,
+  "leftOut": 899,
   "refusedByContract": 0,
   "homesEnrolled": 370,
   "homesEnrolledFirstVersion": 146,
@@ -20,20 +20,20 @@
   "homesPaid": 8,
   "alertsThatPaid": 4,
   "paidOut": 40,
-  "alertsMeasured": 129,
-  "medianSecondsPublisherToLedger": 113,
+  "alertsMeasured": 130,
+  "medianSecondsPublisherToLedger": 114,
   "medianSecondsRelayerToLedger": 3,
   "medianSecondsPublisherToPayment": 63,
   "medianSecondsRecordToPayment": 8,
   "medianRecordingFeeAtMostXlm": 0.034,
   "largestRecordingFeeAtMostXlm": 0.32,
-  "blocksGraded": 92,
+  "blocksGraded": 93,
   "blocksSevere": 22,
   "blocksForHomes": 15,
   "feedFailures": 58,
   "repeated": 3,
   "givenUp": 0,
-  "lastAccepted": "2026-12-26T19:20:50.000Z"
+  "lastAccepted": "2026-12-26T20:02:40.000Z"
  },
  "payments": [
   {
@@ -505,6 +505,18 @@
   }
  ],
  "alerts": [
+  {
+   "version": 3,
+   "alert": "winter storm",
+   "headline": "yellow watch - winter storm - in effect",
+   "hazards": "Snow or ice",
+   "severity": "Moderate",
+   "country": "Canada",
+   "sent": "2026-12-26T20:00:12.000Z",
+   "recorded": "2026-12-26T20:02:40.000Z",
+   "hash": "602a98ade19cdb47d73dc57e2465d663aa813ebab5a85044e52898c7a643b4c3",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T20_00_12_00_00Iurn_oid_2.49.0.1.124.0304536183.2026.xml"
+  },
   {
    "version": 3,
    "alert": "snow squall",
@@ -1212,18 +1224,6 @@
    "recorded": "2026-12-26T12:52:40.000Z",
    "hash": "859571b21df7dc0a17fcbf0809f68e0967ad375aa0244ab8003977282afeca57",
    "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T12_50_27_00_00Iurn_oid_2.49.0.1.124.2007967852.2026.xml"
-  },
-  {
-   "version": 2,
-   "alert": "blizzard",
-   "headline": "orange warning - blizzard - ended",
-   "hazards": "Snow or ice",
-   "severity": "Minor",
-   "country": "Canada",
-   "sent": "2026-12-26T12:47:07.000Z",
-   "recorded": "2026-12-26T12:48:40.000Z",
-   "hash": "94c4e718c5b514f0b0fc2307752c1acbcf471b1741583761f1360f3837d25dbe",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T12_47_07_00_00Iurn_oid_2.49.0.1.124.1523272736.2026.xml"
   }
  ]
 }
