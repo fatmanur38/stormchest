@@ -348,3 +348,6 @@ output { display: block; font-weight: 600; }
 .panel .row { margin: 0; justify-content: space-between; }
 .hero .row .button { flex: 0 1 auto; }
 @media (max-width: 27rem) { .hero .row { gap: var(--s2); } .hero .row .button { flex: 1 1 auto; padding-inline: .9rem; } .hero .row .button svg { display: none; } }
+/* Holds the room of the lists that a script fills in, so that nothing below them jumps. */
+.stories:empty { min-height: 72rem; } .cards:empty { min-height: 13rem; } #figures:empty { min-height: 5rem; }
+@media (max-width: 34rem) { .stories:empty { min-height: 108rem; } .cards:empty { min-height: 42rem; } }

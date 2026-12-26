@@ -1,23 +1,23 @@
 {
  "note": "Alerts are real. Homes, donors and money are invented, on Stellar testnet. Written by scripts/evidence.js.",
  "from": "2026-12-25T22:25:39.464Z",
- "to": "2026-12-26T11:41:42.873Z",
+ "to": "2026-12-26T11:48:33.995Z",
  "metrics": {
   "countriesLookedAt": 115,
   "countriesSupported": 28,
   "countriesSeen": 10,
   "countriesPaidIn": 3,
-  "messagesAccepted": 195,
-  "blocksAccepted": 216,
+  "messagesAccepted": 197,
+  "blocksAccepted": 218,
   "disasters": 42,
   "withdrawals": 0,
-  "leftOut": 587,
+  "leftOut": 588,
   "refusedByContract": 0,
   "homesEnrolled": 182,
   "homesEnrolledFirstVersion": 146,
   "payments": 6,
   "paidOut": 30,
-  "alertsMeasured": 114,
+  "alertsMeasured": 116,
   "medianSecondsPublisherToLedger": 114,
   "medianSecondsRelayerToLedger": 3,
   "medianSecondsPublisherToPayment": 70,
@@ -25,7 +25,7 @@
   "feedFailures": 48,
   "repeated": 3,
   "givenUp": 0,
-  "lastAccepted": "2026-12-26T11:41:40.000Z"
+  "lastAccepted": "2026-12-26T11:47:40.000Z"
  },
  "payments": [
   {
@@ -260,6 +260,30 @@
   }
  ],
  "alerts": [
+  {
+   "version": 2,
+   "alert": "high water level",
+   "headline": "high water level warning in effect",
+   "hazards": "Flood",
+   "severity": "Moderate",
+   "country": "Canada",
+   "sent": "2026-12-26T11:45:55.000Z",
+   "recorded": "2026-12-26T11:47:40.000Z",
+   "hash": "c1c03b4e55e6a3cde07ec801caea654d2931998c03c5f2bc63fd5e4e45425ab7",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T11_45_55_00_00Iurn_oid_2.49.0.1.124.3174582731.2026.xml"
+  },
+  {
+   "version": 2,
+   "alert": "coastal flooding",
+   "headline": "yellow warning - coastal flooding - in effect",
+   "hazards": "Flood",
+   "severity": "Moderate",
+   "country": "Canada",
+   "sent": "2026-12-26T11:44:27.000Z",
+   "recorded": "2026-12-26T11:46:40.000Z",
+   "hash": "3be5e3c5fd24f3dc5020e8ea5e9dd591d29261a03d3d04634994683d8f624689",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T11_44_27_00_00Iurn_oid_2.49.0.1.124.2806880641.2026.xml"
+  },
   {
    "version": 2,
    "alert": "coastal flooding",
@@ -955,30 +979,6 @@
    "recorded": "2026-12-26T11:14:30.000Z",
    "hash": "2af6015aed3444515a11bfe9a814b8ac2722fc4600a39b6bd98e53a8cdfc5d87",
    "source": "https://cap-sources.s3.amazonaws.com/bz-nms-en/2026-12-25-23-31-57.xml"
-  },
-  {
-   "version": 2,
-   "alert": "Lluvia, granizo y tormentas electricas tormenta eléctrica",
-   "headline": "Sistemas de tormentas",
-   "hazards": "Storm or tornado",
-   "severity": "Severe",
-   "country": "Paraguay",
-   "sent": "2026-12-25T19:56:33.000Z",
-   "recorded": "2026-12-26T11:14:25.000Z",
-   "hash": "2354910c33343bd64f69b696805a04a4ac011371ad326d8fcd7addcf3ee3f1fa",
-   "source": "https://cap-sources.s3.amazonaws.com/py-dmh-es/2026-12-25-19-56-33.xml"
-  },
-  {
-   "version": 2,
-   "alert": "Lluvia, granizo y tormentas electricas tormenta eléctrica",
-   "headline": "Sistemas de tormentas",
-   "hazards": "Storm or tornado",
-   "severity": "Moderate",
-   "country": "Paraguay",
-   "sent": "2026-12-25T19:55:02.000Z",
-   "recorded": "2026-12-26T11:14:20.000Z",
-   "hash": "3363c3ddc3dbbd713fb04134237d07192f3d84f01ab757c584874ccddfdaabf0",
-   "source": "https://cap-sources.s3.amazonaws.com/py-dmh-es/2026-12-25-19-55-02.xml"
   }
  ]
 }

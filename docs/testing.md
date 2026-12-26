@@ -31,3 +31,14 @@ They matched on macOS with Stellar CLI and Rust 1.98.1 on 26 December 2026. Anot
 ## Not tested
 
 Safari, Firefox and real phones, screen readers, a person with a disability, heavy load, and a full season. Automatic accessibility rules find only part of the problems.
+
+## Loading
+
+Measured once on 26 December 2026 on an Apple M4 laptop, Chrome, 1280 × 800, a local server held to 10 Mbit/s and 40 ms. Other machines and networks will differ. The first page includes the film and the map. The replay fetches about 0.8 MB more, compressed, when it starts.
+
+| Page | Largest picture or text shown after | Layout shift | Received in 4 s |
+|---|---|---|---|
+| First page | 344 ms | 0.001 | 1426 kB |
+| judge/ | 200 ms | 0.019 | 318 kB |
+| chest/ | 160 ms | 0.017 | 365 kB |
+| evidence/ | 156 ms | 0.012 | 386 kB |
