@@ -1,59 +1,54 @@
-import '@fontsource-variable/mona-sans/wdth.css';
 import { Buffer } from 'buffer';
-import deployment from '../../deployment.json';
 import feeds from '../../relayer/feeds.json';
 import issuers from '../../issuers.json';
 import { account } from '../../lib/chain.js';
 import { read } from '../../lib/cap.js';
+import { explain } from '../../lib/explain.js';
 import { blocks, links } from '../../lib/feeds.js';
-import { ALERT_ERRORS, CHEST_ERRORS, SEVERITY, events, inside, readAlerts, record } from '../../lib/stormchest.js';
+import { names } from '../../lib/hazards.js';
+import { REASONS, SEVERITY, coarse, inside, record } from '../../lib/stormchest.js';
+import { deployment, inForce, readChain, signedBy, standing } from './chain-data.js';
 import towns from './towns.json';
 import { createMap } from './map.js';
 import { story } from './story.js';
 import { hero } from './hero.js';
-import { FAR, forge, payAgain, payOutside, run, takeEarly, takeLate } from './trial.js';
-
-const $ = (id) => document.getElementById(id);
-const make = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-const proof = (hash) => make('a', { href: `https://stellar.expert/explorer/testnet/tx/${hash}`, target: '_blank', rel: 'noopener', textContent: 'Proof', title: 'Open the transaction on stellar.expert' });
-const hex = (b) => Buffer.from(b).toString('hex');
-const ago = (t) => { const m = Math.max(0, Math.round((Date.now() / 1000 - t) / 60)); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
-const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+import { FAR, chestFor, forge, payAgain, payOther, payOutside, run, takeEarly, takeLate } from './trial.js';
+import { $, ago, attempt, capital, contractLink, hex, icon, link, make, named, proof, say, when } from './ui.js';
 
 let alerts = [];
 let home = null;
 let session = null;
 let busy = false;
 
-$('nav').addEventListener('click', () => { try { $('nav').hidePopover(); } catch { /* already closed */ } });
+const map = createMap($('map'), (p) => { if (!busy && !session) choose(p); });
+if (!map) $('map').append(make('p', { className: 'nomap', textContent: 'This browser cannot draw the map. Find a home with the button, or type a town.' }));
 
-const map = createMap($('map'), Object.values(deployment.chests).flatMap((c) => c.homes), (p) => { if (!busy && !session) choose(p); });
-if (!map) $('map').append(make('p', { className: 'container', textContent: 'This browser cannot draw the map. The button still finds a home for you.' }));
+/** The rules of the chest this page would open for `alert`, in the contract's words. */
+const rulesFor = (alert) => ({ signers: alert.signers & 2 ? 2 : alert.signers, hazards: chestFor(alert).hazards, min_severity: 3, min_urgency: 2, min_certainty: 3, payments_per_home: 5, cooldown: 0, practice: true });
+const judge = (alert, place) => explain(rulesFor(alert), { place: coarse(place), since: 0 }, alert);
+const pays = (alert, place) => judge(alert, place).code === 0;
+const strong = (alert) => { const { checks } = judge(alert, [0, 0]); return checks.every((c) => c.ok || c.code === 110); };
+const covering = (p) => alerts.filter((a) => inForce(a) && inside(coarse(p), a.rings)).sort((a, b) => pays(b, p) - pays(a, p) || b.severity - a.severity);
 
-const pays = (a) => a.severity >= 3 && a.urgency >= 3 && a.certainty >= 3;
-const inForce = (a) => !a.replaced && a.expires > Date.now() / 1000 + 90;
-const covering = (p) => alerts.filter((a) => inForce(a) && inside(p, a.rings)).sort((a, b) => pays(b) - pays(a) || b.severity - a.severity);
-
-// Who signed is what the contract checked. The sender's name in the text is only what they typed.
-const signedBy = (a) => (a.signers & 2 ? 'signed by the Government of Canada' : a.signers & 4 ? 'signed by Pelmorex, Canada’s alert distributor' : 'signed with alert-hub.org’s key');
 const COUNTRY = new Intl.DisplayNames(['en'], { type: 'region' });
 const TOWNS = towns.map(([name, country, lat, lon]) => ({ name: `${name}, ${COUNTRY.of(country)}`, country, place: [lat, lon] }));
-/** Judges and donors may not read Arabic or Persian, so the tables add a plain English word. The original stays beside it. */
-const WORDS = [[/أمطار|مطرية|باران/, 'rain'], [/رياح|باد/, 'wind'], [/أمواج|امواج/, 'high waves'], [/عواصف رعدية|رعد/, 'thunderstorm'], [/ثلوج|برف/, 'snow'], [/ضباب|پدیده مه/, 'fog'], [/صقيع|انجماد/, 'frost'], [/غبار/, 'dust'], [/باردة|کاهش محسوس دما/, 'cold']];
-const named = (event) => {
-  if (!/[\u0600-\u06ff]/.test(event)) return capital(event);
-  const english = WORDS.filter(([word]) => word.test(event)).map(([, name]) => name).join(', ');
-  return make('span', {}, capital(english || 'Alert'), make('small', { lang: 'ar', dir: 'rtl', className: 'original', textContent: event.length > 28 ? `${event.slice(0, 28)}…` : event }));
-};
 const readable = (a) => !/[^\u0000-\u024f]/.test(a.event);
+const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
 function choose(p, zoom, town) {
   const alert = covering(p)[0];
   home = { place: p, alert };
-  map?.home(p, zoom && alert?.rings);
-  $('chosen').textContent = !alert ? 'No alert covers this home, so it should not be paid. Run it and see.'
-    : pays(alert) ? `${town ? `This home in ${town}` : 'This home'} is under “${alert.event}”, ${alert.severity === 4 ? 'an extreme' : 'a severe'} alert ${signedBy(alert)}, in force until ${new Date(alert.expires * 1000).toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' })}.`
-      : `This home is under “${alert.event}”, but that alert is milder than the chest’s rule. Run it and see.`;
+  map?.home(p, zoom && (alert?.rings ?? true));
+  const who = town ? `The home in ${town}` : 'This home';
+  $('chosen').replaceChildren(!alert ? `No alert covers ${town ?? 'this home'}, so it should not be paid. Run it and see.`
+    : pays(alert, p) ? `${who} is under an official alert that pays.` : `${who} is under an alert that should not pay. Run it and see.`);
+  $('why').hidden = !alert;
+  if (alert) {
+    const { checks } = judge(alert, p);
+    $('facts').replaceChildren(...[['Alert', named(alert.event)], ['Severity', SEVERITY[alert.severity]], ['Signed with', signedBy(alert)], ['Sent', when(alert.sent)], ['Ends', when(alert.expires)]]
+      .flatMap(([k, val]) => [make('dt', { textContent: k }), make('dd', {}, val)]), make('dt', { textContent: 'Proof' }), make('dd', {}, proof(alert.hash, 'Accepted on Stellar')));
+    $('checks').replaceChildren(...checks.filter((c) => ![111, 112, 113].includes(c.code)).map((c) => make('li', { className: c.ok ? 'yes' : 'no' }, icon(c.ok ? 'done' : 'refused'), make('div', {}, make('b', { textContent: c.name }), make('small', { textContent: capital(c.text) })))));
+  }
   $('run').disabled = false;
   $('run').className = 'main';
   $('find').className = '';
@@ -63,7 +58,7 @@ function choose(p, zoom, town) {
 let shown = [];
 $('find').onclick = () => {
   // A known town first, so the home is on land. Each town once before any repeats.
-  const under = TOWNS.filter((t) => { const a = covering(t.place)[0]; return a && pays(a) && readable(a) && !inside(FAR, a.rings); });
+  const under = TOWNS.filter((t) => { const a = covering(t.place)[0]; return a && pays(a, t.place) && readable(a) && !inside(FAR, a.rings); });
   if (under.length) {
     let left = under.filter((t) => !shown.includes(t.name));
     if (!left.length) { left = under; shown = []; }
@@ -76,29 +71,33 @@ $('find').onclick = () => {
     choose(t.place, true, t.name);
     return;
   }
-  const any = alerts.filter((a) => inForce(a) && pays(a) && !inside(FAR, a.rings));
-  const good = any.some(readable) ? any.filter(readable) : any;
+  const good = alerts.filter((a) => inForce(a) && strong(a) && !inside(FAR, a.rings));
   for (let tries = 0; tries < 400 && good.length; tries++) {
     const a = good[Math.floor(Math.random() * good.length)];
     const ring = a.rings[Math.floor(Math.random() * a.rings.length)];
     const range = (i) => { const l = ring.map((p) => p[i]); const lo = Math.min(...l); return lo + Math.random() * (Math.max(...l) - lo); };
-    const p = [range(0), range(1)];
-    if (inside(p, [ring]) && pays(covering(p)[0])) { choose(p, true); return; }
+    const p = coarse([range(0), range(1)]);
+    if (inside(p, [ring])) { choose(p, true); return; }
   }
-  $('chosen').textContent = 'No severe alert is in force on Stellar right now. You can bring one in yourself further down this page.';
+  $('chosen').replaceChildren('No alert in force on Stellar would pay right now. ', make('a', { href: './judge/', textContent: 'Replay a past one' }), ', or bring one in yourself further down this page.');
+};
+$('named').onsubmit = (e) => {
+  e.preventDefault();
+  const wanted = plain($('town').value);
+  if (!wanted) return;
+  const t = TOWNS.find((x) => plain(x.name) === wanted) ?? TOWNS.find((x) => plain(x.name).startsWith(wanted));
+  if (t) choose(t.place, true, t.name);
+  else $('chosen').textContent = `“${$('town').value}” is not among the ${TOWNS.length.toLocaleString('en')} towns this page knows. Try a larger one nearby.`;
 };
 
 const STEPS = { accounts: 'Make test accounts', open: 'Open a chest that nobody can change', home: 'Enrol the home', donate: 'Donate 100 XLM', pay: 'Show the contract the official alert' };
-const ICON = {
-  waiting: '<circle cx="9" cy="9" r="7"/>', doing: '<path d="M9 2a7 7 0 1 1-7 7"/>', done: '<path d="m3 9.5 4 4 8-9"/>', refused: '<path d="m4 4 10 10M14 4 4 14"/>', failed: '<path d="M9 3v8M9 14.5v.5"/>',
-};
 function tell(step, state, text, hash) {
   const li = $(`step-${step}`);
   li.dataset.state = state;
-  li.querySelector('svg').innerHTML = ICON[state];
+  li.querySelector('.dot').replaceWith(icon(state));
   const small = li.querySelector('small');
   small.replaceChildren();
-  if (typeof text === 'number') text = `Refused, because ${CHEST_ERRORS[text] ?? ALERT_ERRORS[text]}.`;
+  if (typeof text === 'number') text = `Refused, because ${REASONS[text]}.`;
   if (text) small.append(text, ' ');
   if (hash) small.append(proof(hash));
   if (state === 'doing') li.scrollIntoView({ block: 'nearest' });
@@ -110,13 +109,12 @@ $('run').onclick = async () => {
   $('choose').hidden = true;
   $('steps').hidden = false;
   $('steps').replaceChildren(...Object.entries(STEPS).map(([id, name]) => {
-    const li = make('li', { id: `step-${id}`, innerHTML: '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>' }, make('div', {}, make('b', { textContent: name }), make('small')));
+    const li = make('li', { id: `step-${id}` }, icon('waiting'), make('div', {}, make('b', { textContent: name }), make('small')));
     li.dataset.state = 'waiting';
-    li.querySelector('svg').innerHTML = ICON.waiting;
     return li;
   }));
   // With no alert over the home, show the contract one from elsewhere and let it refuse.
-  const alert = home.alert ?? alerts.find((a) => inForce(a) && pays(a) && !inside(FAR, a.rings));
+  const alert = home.alert ?? alerts.find((a) => inForce(a) && strong(a) && !inside(FAR, a.rings) && !inside(coarse(home.place), a.rings));
   session = await run(deployment, alert, home.place, tell);
   busy = false;
   if (session?.paid) map?.paid('+10 XLM');
@@ -125,34 +123,23 @@ $('run').onclick = async () => {
     const needsAlert = !li.querySelector('#take');
     li.hidden = !session || (needsAlert && !session.alert) || (li.querySelector('[data-try="again"]') && !session.paid);
   }
+  $('book').hidden = !session;
+  if (session) $('book').href = `./chest/?id=${session.chest}`;
   if (session?.alert) $('line').value = session.alert.event;
   tick();
 };
 
-function say(out, kind, text, hash) {
-  out.dataset.kind = kind;
-  out.replaceChildren(text, ...(hash ? [' ', proof(hash)] : []));
-}
-async function attempt(button, out, action) {
-  if (button.ariaBusy === 'true') return;
-  button.ariaBusy = 'true';
-  say(out, '', 'Asking the contract');
-  try { await action(); } catch (e) { say(out, 'refused', `This did not reach the contract: ${e.message.slice(0, 120)}`); }
-  button.ariaBusy = 'false';
-}
-const verdict = (out, code, reasons) => (code ? say(out, 'refused', `Refused, because ${reasons[code] ?? `of rule ${code}`}.`) : say(out, 'done', 'Accepted: nothing was changed, so it is still the genuine alert.'));
-
+const verdict = (out, code) => (code ? say(out, 'refused', `Refused, because ${REASONS[code] ?? `of rule ${code}`}.`) : say(out, 'done', 'Accepted: nothing was changed, so it is still the genuine alert.'));
+const CHEATS = { again: payAgain, outside: payOutside, other: payOther };
 document.querySelector('.tries').addEventListener('click', (e) => {
   const button = e.target.closest('[data-try]');
   if (!button) return;
   const out = button.parentElement.querySelector('output');
-  attempt(button, out, async () => {
-    if (button.dataset.try === 'again') verdict(out, await payAgain(session), CHEST_ERRORS);
-    if (button.dataset.try === 'outside') verdict(out, await payOutside(session), CHEST_ERRORS);
-    if (button.dataset.try !== 'take') return;
+  attempt(button, out, 'Asking the contract', async () => {
+    if (CHEATS[button.dataset.try]) { verdict(out, await CHEATS[button.dataset.try](session)); return; }
     if (Date.now() / 1000 < session.closes + 6) {
       const code = await takeEarly(session);
-      if (code) { verdict(out, code, CHEST_ERRORS); return; }
+      if (code) { verdict(out, code); return; }
     }
     const { value, hash } = await takeLate(session);
     session.taken = true;
@@ -162,7 +149,7 @@ document.querySelector('.tries').addEventListener('click', (e) => {
 $('forge').onsubmit = (e) => {
   e.preventDefault();
   const out = e.target.parentElement.querySelector('output');
-  attempt(e.submitter ?? e.target.querySelector('button'), out, async () => verdict(out, await forge(deployment, session.alert, $('line').value), ALERT_ERRORS));
+  attempt(e.submitter ?? e.target.querySelector('button'), out, 'Asking the contract', async () => verdict(out, await forge(deployment, session.alert, $('line').value)));
 };
 let timer;
 function tick() {
@@ -180,6 +167,7 @@ $('reset').onclick = () => {
   map?.clear();
   $('after').hidden = true;
   $('steps').hidden = true;
+  $('why').hidden = true;
   $('choose').hidden = false;
   $('run').disabled = true;
   $('run').className = '';
@@ -191,28 +179,37 @@ $('reset').onclick = () => {
 };
 
 const row = (...cells) => make('tr', {}, ...cells.map((c) => make('td', {}, c)));
-const swatch = (severity) => { const s = make('span', { className: 'severity' }, make('i', { className: ['', 'minor', 'moderate', 'severe', 'extreme'][severity] ?? '' }), SEVERITY[severity] ?? ''); return s; };
+const empty = (columns, text) => [make('tr', {}, make('td', { colSpan: columns, textContent: text }))];
+const dangers = (a) => names(a.hazards).join(', ') || 'No code given';
+let ended = false;
+function draw() {
+  map?.show(alerts.filter((a) => inForce(a) || ended).map((a) => ({ ...a, state: inForce(a) ? 'force' : a.replaced ? 'withdrawn' : 'expired' })));
+}
+$('ended').onchange = (e) => { ended = e.target.checked; draw(); };
+
 async function refresh() {
-  const chests = Object.values(deployment.chests);
-  const homes = new Map(chests.flatMap((c) => c.homes.map((h) => [h.id, h.town])));
-  const all = await events([deployment.alerts, ...chests.map((c) => c.id)], deployment.startLedger);
-  const recorded = all.filter((e) => e.name === 'recorded' && e.data.severity > 0);
-  const unique = [...new Map(recorded.map((e) => [`${hex(e.topics[0])}.${e.data.info}`, { id: hex(e.topics[0]), info: e.data.info, hash: e.hash, at: e.at }])).values()];
-  alerts = await readAlerts(deployment.alerts, unique);
+  const chain = await readChain();
+  alerts = chain.alerts;
   const live = alerts.filter(inForce);
-  map?.show(live);
+  draw();
   const byId = new Map(alerts.map((a) => [a.id, a]));
-  const paid = all.filter((e) => e.name === 'paid').reverse();
+  const paid = chain.moves.filter((e) => e.name === 'paid').reverse();
+  const towns = new Map(standing.flatMap((c) => c.homes.map((h) => [h.id, h.town])));
+  map?.homes(standing.flatMap((c) => c.homes.map((h) => {
+    const got = paid.some((p) => hex(p.topics[0]) === h.id);
+    const over = live.some((a) => inside([h.lat, h.lon], a.rings));
+    return { ...h, state: got ? 'paid' : over ? 'under' : 'quiet' };
+  })));
 
   $('count').textContent = live.length ? `${live.length} alerts in force now` : 'No alert in force right now';
-  $('n-alerts').textContent = unique.length;
+  $('n-alerts').textContent = chain.accepted;
   $('n-gone').textContent = alerts.filter((a) => a.replaced).length;
   $('n-paid').textContent = paid.length;
   $('n-word').textContent = paid.length === 1 ? 'payment' : 'payments';
-  $('paid').replaceChildren(...(paid.length ? paid.slice(0, 8).map((p) => row(homes.get(hex(p.topics[0])) ?? 'A home', named(byId.get(hex(p.topics[1]))?.event ?? 'Expired alert'), `${Number(p.data.amount) / 1e7} XLM, ${ago(p.at)}`, proof(p.hash)))
-    : [make('tr', {}, make('td', { colSpan: 4, textContent: 'No enrolled home has been under a severe alert since enrolment.' }))]));
-  $('latest').replaceChildren(...(alerts.length ? [...alerts].sort((a, b) => b.at - a.at).slice(0, 8).map((a) => row(named(a.event), swatch(a.severity), ago(a.at), proof(a.hash)))
-    : [make('tr', {}, make('td', { colSpan: 4, textContent: 'No alert in the last seven days. Submit one below.' }))]));
+  $('paid').replaceChildren(...(paid.length ? paid.slice(0, 8).map((p) => row(towns.get(hex(p.topics[0])) ?? 'A home', named(byId.get(hex(p.topics[1]))?.event ?? 'Expired alert'), `${Number(p.data.amount) / 1e7} XLM, ${ago(p.at)}`, proof(p.hash)))
+    : empty(4, 'None yet. The homes were enrolled on 26 December, so only a disaster that begins after that can pay them.')));
+  $('latest').replaceChildren(...(alerts.length ? [...alerts].sort((a, b) => b.at - a.at).slice(0, 8).map((a) => row(named(a.event), make('span', {}, dangers(a), make('small', { className: 'original', textContent: SEVERITY[a.severity] })), ago(a.at), proof(a.hash)))
+    : empty(4, 'No alert in the last seven days. Submit one below.')));
   $('find').disabled = false;
 }
 
@@ -242,19 +239,19 @@ $('carry').onclick = async () => {
     say(out, 'done', `The contract accepted “${block.event}”, sent ${ago(alert.sent / 1000)}.${known.has(alert.id) ? ' It was already known, so the record was renewed.' : ''}`, r.hash);
     await refresh();
   } catch (e) {
-    say(out, 'refused', e.code ? `The contract refused it, because ${ALERT_ERRORS[e.code]}.` : 'The network did not answer. Please try again.');
+    say(out, 'refused', e.code ? `The contract refused it, because ${REASONS[e.code]}.` : 'The network did not answer. Please try again.');
   } finally { button.ariaBusy = 'false'; }
 };
 
-$('ids').append('Alerts contract: ', make('a', { href: `https://stellar.expert/explorer/testnet/contract/${deployment.alerts}`, target: '_blank', rel: 'noopener', textContent: deployment.alerts }));
+$('ids').append('Alerts contract: ', contractLink(deployment.alerts));
 
 story(document.querySelector('.story'));
-hero(document.getElementById('hero'), document.getElementById('storm'));
+hero($('hero'), $('storm'));
 
 async function load() {
   try { await refresh(); setTimeout(load, 60000); } catch (e) {
     console.error(e);
-    $('count').textContent = 'Stellar did not answer. Trying again';
+    $('count').replaceChildren('Stellar did not answer. Trying again. ', link('./judge/', 'The replay works without it'));
     setTimeout(load, 8000);
   }
 }

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--part:head-->
+<title>Judge demo: Stormchest</title>
+<meta name="description" content="Replay eight real disaster alerts against the deployed contract code in your browser, then break the rules yourself.">
+<link rel="stylesheet" href="../src/style.css">
+</head>
+<body class="plain">
+<!--part:menu-->
+<main id="top">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Check it yourself.</h1>
+      <p class="lead">Eight real alerts, replayed at the moment they were sent, against the same contract code that runs on Stellar. It takes about a minute.</p>
+      <div class="row"><button class="main" id="start">Start the replay</button><button id="again" hidden>Reset</button><p class="aside" id="progress" role="status">Needs no wallet, no network and no luck with the weather.</p></div>
+      <progress id="bar" max="8" value="0" aria-label="Stories replayed" hidden></progress>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="replay-title">
+    <div class="wrap">
+      <div class="title"><h2 id="replay-title">Real alerts</h2><p class="mode" data-mode="replay">Replay</p></div>
+      <p class="lead wide">Real: the alert files, their signatures, the contract code. Invented: the homes, the donors, the money and the clock, which is set to the hour of the alert. Nothing is sent to a network.</p>
+      <ol class="stories" id="stories"></ol>
+    </div>
+  </section>
+
+  <section class="band white" id="simulate" aria-labelledby="simulate-title">
+    <div class="wrap">
+      <div class="title"><h2 id="simulate-title">Now make up a disaster</h2><p class="mode" data-mode="simulation">Simulation</p></div>
+      <p class="lead wide">An agency that does not exist signs an alert that never happened. Its key is made in this tab, so testnet would refuse everything here. The contract code is still the real one.</p>
+      <div class="lab">
+        <form id="knobs">
+          <label>Ready-made case <select id="case"></select></label>
+          <label>The chest covers <select id="chest"></select></label>
+          <label>The alert is about <select id="code"></select></label>
+          <label>Severity <select id="severity"><option>Extreme</option><option selected>Severe</option><option>Moderate</option><option>Minor</option></select></label>
+          <label>The home is <select id="place"><option value="in">inside the area</option><option value="out">outside the area</option></select></label>
+          <button class="main">Ask the contract</button>
+        </form>
+        <div class="result" aria-live="polite"><p id="expected"></p><ol class="ledger" id="simulated"></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="live" aria-labelledby="live-title">
+    <div class="wrap">
+      <div class="title"><h2 id="live-title">Then on the real network</h2><p class="mode" data-mode="live">Live testnet</p></div>
+      <p class="lead wide">The same rules with alerts in force right now, and transactions you can open. It takes about a minute, because the network has to agree.</p>
+      <div class="row"><a class="button main" href="../#try">Try it live</a><a class="button" href="../evidence/">See the evidence</a></div>
+      <h3>Or from a terminal</h3>
+      <pre tabindex="0"><code>git clone https://github.com/fatmanur38/stormchest
+cd stormchest &amp;&amp; npm ci
+npm run judge:replay   <i># this page, about 10 seconds, offline</i>
+npm run judge          <i># all of it, with real testnet transactions</i></code></pre>
+    </div>
+  </section>
+</main>
+<!--part:footer-->
+<script type="module" src="../src/judge.js"></script>
+</body>
+</html>

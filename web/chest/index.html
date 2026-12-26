@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--part:head-->
+<title>Chests: Stormchest</title>
+<meta name="description" content="Open a chest with your own rules on Stellar testnet, or read the books of any chest.">
+<link rel="stylesheet" href="../src/style.css">
+</head>
+<body class="plain">
+<!--part:menu-->
+<main id="top">
+  <div id="list">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Fund before disaster.</h1>
+        <p class="lead">Open a chest with your own rules, or read the books of any chest. This page makes test accounts for you, so nothing here costs money.</p>
+      </div>
+    </section>
+    <section class="band" aria-labelledby="standing-title">
+      <div class="wrap">
+        <div class="title"><h2 id="standing-title">Standing chests</h2><p class="mode" data-mode="live">Live testnet</p></div>
+        <ul class="cards" id="standing"></ul>
+        <form id="look" class="inline"><label for="which">Or paste the address of any chest</label><div><input id="which" autocomplete="off" spellcheck="false" placeholder="C…"><button>Open the books</button></div><output></output></form>
+      </div>
+    </section>
+    <section class="band white" id="new" aria-labelledby="new-title">
+      <div class="wrap">
+        <div class="title"><h2 id="new-title">Open your own</h2><p class="mode" data-mode="live">Live testnet</p></div>
+        <div class="lab">
+          <form id="open">
+            <label>Name of the chest <input name="name" maxlength="60" required value="River valley homes"></label>
+            <label>Where are the homes? <select name="signers"><option value="1">In one of the 27 countries on alert-hub.org</option><option value="2">In Canada, signed by the government</option></select></label>
+            <fieldset><legend>Which dangers does it pay for?</legend>
+              <p class="presets"><button type="button" data-preset="homes">Homes on land</button><button type="button" data-preset="fishers">Fishing families</button></p>
+              <div class="ticks" id="hazards"></div></fieldset>
+            <div class="pair"><label>Pays per home <input name="amount" type="number" min="1" max="1000" step="1" required value="10"></label><label>In <select name="token"><option>XLM</option><option>USDC</option></select></label></div>
+            <div class="pair"><label>At most per day <input name="daily" type="number" min="1" max="100000" step="1" required value="100"></label><label>Closes in <select name="closes"><option value="300">5 minutes, to test refunds</option><option value="86400">1 day</option><option value="7776000" selected>90 days, one season</option><option value="31536000">1 year</option></select></label></div>
+            <details><summary>More rules</summary>
+              <div class="pair"><label>Severity at least <select name="severity"><option value="2">Moderate</option><option value="3" selected>Severe</option><option value="4">Extreme</option></select></label>
+              <label>Urgency at least <select name="urgency"><option value="2" selected>Future</option><option value="3">Expected</option><option value="4">Immediate</option></select></label></div>
+              <div class="pair"><label>Certainty at least <select name="certainty"><option value="2">Possible</option><option value="3" selected>Likely</option><option value="4">Observed</option></select></label>
+              <label>Payments per home <input name="payments" type="number" min="1" max="20" required value="3"></label></div>
+              <div class="pair"><label>Days between payments <input name="cooldown" type="number" min="0" max="365" required value="7"></label>
+              <label>Late homes <select name="practice"><option value="">Refuse homes enrolled after the disaster began</option><option value="1">Practice chest: pay them too</option></select></label></div>
+              <label>Only from this alert sender, optional <input name="sender" autocomplete="off" spellcheck="false" maxlength="100"></label>
+            </details>
+            <p class="note" id="wrong" role="alert"></p>
+            <button class="main" id="create">Open this chest on testnet</button>
+            <output id="created"></output>
+          </form>
+          <aside class="result" aria-live="polite"><h3>What you are about to fix</h3><p id="summary"></p><p><b>Nobody can change these rules once the chest is open. Not you, not us.</b> The organiser can add homes, and cannot move money.</p></aside>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="one" hidden>
+    <section class="page-head">
+      <div class="wrap">
+        <p><a href="./">All chests</a></p>
+        <h1 id="name">Reading the chest</h1>
+        <p class="lead" id="sentence" role="status"></p>
+        <p class="aside" id="address"></p>
+      </div>
+    </section>
+    <section class="band" aria-labelledby="books-title">
+      <div class="wrap">
+        <div class="title"><h2 id="books-title">The books</h2><p class="mode" data-mode="live">Live testnet</p></div>
+        <dl class="figures" id="figures"></dl>
+        <div class="acts" id="acts"></div>
+        <output id="said"></output>
+      </div>
+    </section>
+    <section class="band white" aria-labelledby="homes-title">
+      <div class="wrap">
+        <h2 id="homes-title">For a home</h2>
+        <p class="lead wide">Pick a home to see what it received, and why the chest would or would not pay it for each alert above it now.</p>
+        <div class="lab">
+          <form id="pick" class="filters"><label>Home <select id="home"></select></label></form>
+          <div class="result" id="card" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+    <section class="band" aria-labelledby="donor-title">
+      <div class="wrap">
+        <h2 id="donor-title">For a donor</h2>
+        <form id="donor" class="inline"><label for="who">Your Stellar address</label><div><input id="who" autocomplete="off" spellcheck="false" placeholder="G…"><button>Find my donation</button></div><output></output></form>
+        <h3>Every movement of money</h3>
+        <div class="scroll"><table class="data"><thead><tr><th>What</th><th>Who</th><th>Amount</th><th>When</th><th>Proof</th></tr></thead><tbody id="moves"></tbody></table></div>
+        <p class="note">Stellar’s public server keeps about a week of history. Older payments stay on the ledger, and the totals above always count all of them.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<!--part:footer-->
+<script type="module" src="../src/chest.js"></script>
+</body>
+</html>
