@@ -2,11 +2,33 @@
 
 ![The storm breaks, the chest opens and one home is paid](docs/demo.jpg)
 
-**A donation chest on Stellar that opens only when an official disaster alert covers an enrolled home. If no alert comes, donors take their money back.** The alerts are real. The homes and the money here are invented.
+**A donation chest on Stellar that opens only when an official disaster alert covers an enrolled home. If no alert comes, donors take their money back.**
 
-**[Open the site](https://stormchest.vercel.app)** · [Judge demo](https://stormchest.vercel.app/judge/) · [For judges](docs/JUDGES.md) · [Evidence](docs/evidence.md) · [Limitations](docs/limitations.md) · [Architecture](docs/architecture.md) · [MIT licence](LICENSE) · Stellar testnet, test money only
+Made for **Stellar Hacks: Full Orbit**. It runs on Stellar testnet with real alerts. The homes and the money are invented.
+
+**[Open the site](https://stormchest.vercel.app)** · **[Judge demo](https://stormchest.vercel.app/judge/)** · [For judges](docs/JUDGES.md) · [Evidence](docs/evidence.md) · [Limitations](docs/limitations.md) · [Architecture](docs/architecture.md) · [MIT licence](LICENSE)
 
 [![test](https://github.com/fatmanur38/stormchest/actions/workflows/test.yml/badge.svg)](https://github.com/fatmanur38/stormchest/actions/workflows/test.yml)
+
+## What is new
+
+Weather services already sign their alerts. Our Soroban contract checks that **RSA-2048 signature itself** and reads the danger, area, time and severity from the signed text. So the message that releases the money is the official one, and not somebody's report of it. We have [not found another contract](docs/competitive-analysis.md) that does this with public disaster alerts. Our search was limited.
+
+## What works today
+
+| On testnet | Proof |
+|---|---|
+| A signed alert is checked and recorded by the contract. <!--messagesAccepted-->211<!----> messages from <!--countriesSeen-->10<!----> countries so far, of <!--countriesSupported-->28<!----> it can read | [361d6d15](https://stellar.expert/explorer/testnet/tx/361d6d15e276dd8a622c01cc5ef42f38909708083f5faf9801f7427c78fe7cec), [live run](docs/live-run.md) |
+| A home under a real alert is paid, in XLM and in Circle's test USDC, from a practice chest | [XLM](https://stellar.expert/explorer/testnet/tx/be716774300bd8b1a0225af295f5408b397904aabb3169709afb27612dbba80d), [USDC](https://stellar.expert/explorer/testnet/tx/9890cfa3057afdc48700b4cde68fa80f604f8b5ec890e71910fc978cb86c8854), [the one in our video](https://stellar.expert/explorer/testnet/tx/7da21c7f66d363fed778ee358ee34a502b5135a75c377c919676bd546d3608f7) |
+| The donor takes back what is left | [90 XLM](https://stellar.expert/explorer/testnet/tx/61736e6e9ab9477dd19b04c9b0b9748f46f3b7f97f08f39e88173536bae58daf), [90 USDC](https://stellar.expert/explorer/testnet/tx/7939f8cd0c0c7e6cb43855c3ff2a8a6f60f938470ba49c40e1af2546f9e4aeca) |
+| A gift from a real wallet to a standing chest | [Albedo](https://stellar.expert/explorer/testnet/tx/2e465956d97f1c242dc0fd44d06ca27093dff7a9fb3a856f865033cbf5b1c9a2), [Varial](https://stellar.expert/explorer/testnet/tx/6ec216b8ed7ab75286dbbd61f528685304842811b3f5d9f79918a0ce6e4988bc) |
+| A relayer carries new alerts by itself. Median <!--medianSecondsPublisherToLedger-->113<!----> seconds from the publisher's timestamp to the ledger, for alerts sent while it was running | [live run](docs/live-run.md) |
+
+A practice chest also pays homes enrolled during the alert, so that you can try it today. The standing chests refuse them. Since version 3 went live on 26 December 2026 no alert has met their rules, so they have paid nobody, and earlier versions paid homes they should not have: [what we got wrong](#what-we-got-wrong).
+
+## Try it
+
+The [judge demo](https://stormchest.vercel.app/judge/) needs one button and no wallet. From a terminal, with Node 22 and no key or account:
 
 ```sh
 npm ci
@@ -15,8 +37,6 @@ npm run judge:replay     # real alerts on the deployed contract code, offline, 1
 npm run judge            # the same, then real testnet transactions, about 5 minutes
 npm run verify:evidence  # does Stellar confirm every payment we claim?
 ```
-
-Node 22 is enough. No wallet, key or account is needed.
 
 Have a wallet? [Donate to a standing chest](https://stormchest.vercel.app/chest/?id=CC4EKF4AOF2WERUPAP2ZGQKPFPAJIX2HXAFW34T3B3A3VZKJR63A54UY#wallet) with test money from Varial or Albedo, and take back your share after it closes.
 
@@ -31,6 +51,8 @@ After a disaster, money has to be raised, approved and sent. A warning usually c
 | What if nothing happens? | It goes to the general fund | You take your share back |
 | Can I check? | Read the annual report | Every payment names the alert behind it |
 
+We [asked two organisations](docs/interviews.md) that could run a chest, in Belize and in Turkey. By their own estimates the first money takes them one to four days, mostly for raising it, checking homes and approval. The one in Belize wants it ready "before families need to borrow". Neither is a partner or a customer.
+
 ## How it works
 
 ```mermaid
@@ -43,25 +65,12 @@ flowchart LR
   C -->|after closing| D
 ```
 
-1. **An alert is checked, not reported.** The contract takes the exact text a publisher signed, verifies its RSA-2048 signature and reads the danger, area, time and severity from that text. No oracle of ours stands in between, but you do trust whoever holds the publisher's key.
+1. **An alert is checked, not reported.** The contract takes the exact text a publisher signed, verifies its RSA-2048 signature and reads the danger, area, time and severity from that text. We report nothing ourselves. You do trust whoever holds the key: a government for Canada, alert-hub.org for the other 27 countries.
 2. **A chest has fixed rules.** Which dangers count, how much a home gets, the limits, the closing date. Nobody can change them, including us. The organiser enrols homes, and a second person confirms them.
 3. **Anyone can ask for a payment.** The chest pays a home once per disaster, and only if it was enrolled and confirmed before the disaster began.
 4. **The rest goes back.** After closing, every donor takes their share.
 
 A second contract, [a loan that waits](docs/build-on-stormchest.md), uses the same alerts to show that other products can too.
-
-## What has run
-
-| On testnet, counted from the logs | |
-|---|---|
-| Official alert messages accepted | <!--messagesAccepted-->207<!----> |
-| Countries they came from, of <!--countriesSupported-->28<!----> we can read | <!--countriesSeen-->10<!----> |
-| Automatic payments to invented homes | <!--payments-->8<!----> |
-| Seconds from the publisher's timestamp to the ledger, median | <!--medianSecondsPublisherToLedger-->114<!----> |
-
-Read that last number with care. Six payments came from version 1 and **were mistakes**: a warning for small boats paid a home on land. Two came from version 2, to fishing families, for a warning to small boats. **No chest for homes on land has paid correctly on its own yet**; the replay shows one that does. Version 3 has stood since 26 December 2026. [All three versions and their logs](docs/evidence.md#the-first-version).
-
-A payment from a practice chest and its refund, on testnet: [10 test USDC to a home](https://stellar.expert/explorer/testnet/tx/9890cfa3057afdc48700b4cde68fa80f604f8b5ec890e71910fc978cb86c8854), [90 back to the donor](https://stellar.expert/explorer/testnet/tx/7939f8cd0c0c7e6cb43855c3ff2a8a6f60f938470ba49c40e1af2546f9e4aeca).
 
 ## Contracts
 
@@ -76,19 +85,22 @@ A payment from a practice chest and its refund, on testnet: [10 test USDC to a h
 
 ## Why Stellar
 
-A payment of a few dollars must cost almost nothing. Recording an alert took at most about <!--medianRecordingFeeAtMostXlm-->0.034<!----> XLM. A Stellar contract can run a whole RSA-2048 check and read a file of up to about 120 KB within one transaction, and any Stellar asset works, so a chest holds USDC as easily as XLM.
+A payment of a few dollars must cost almost nothing. Half of our recordings allowed a fee of at most <!--medianRecordingFeeAtMostXlm-->0.034<!----> XLM, and the largest alert allowed <!--largestRecordingFeeAtMostXlm-->0.32<!---->. A Stellar contract can run a whole RSA-2048 check and read a file of up to about 120 KB within one transaction, and any Stellar asset works, so a chest holds USDC as easily as XLM.
 
 ## What it does not do
 
 - It pays on a **warning, not on damage**.
-- It checks that a **home** was enrolled before the disaster began. It does not check that the money was there before; that is public, and anyone can compare. Later donors share the cost of earlier payments.
 - 27 of the 28 countries share **one key, held by alert-hub.org**. Only Canada signs with a government key.
-- It **trusts two people**, the organiser and the one who confirms, not to invent homes together. Positions are public, to about a kilometre.
+- It **trusts two people**, the organiser and the one who confirms, not to invent homes together. In our three standing chests, whose homes are invented, **we hold both keys**. Positions are public, to about a kilometre.
+- It checks that a **home** was enrolled before the disaster began. It does not check that the money was there before; that is public, and anyone can compare. Later donors share the cost of earlier payments.
+- A warning that is **renewed as a new message**, without naming the old one, counts as a new disaster.
 - It has **no audit, no endorsement, no user and no customer** yet.
 
-We [asked two organisations](docs/interviews.md) that could run a chest, in Belize and in Turkey. By their own estimates the first money takes them one to four days. Both told us what is still missing.
-
 [All limitations](docs/limitations.md). [Attacks we considered](SECURITY.md). [Who might pay for it, and what is unproven](docs/market-fit.md). [How others do it](docs/competitive-analysis.md).
+
+## What we got wrong
+
+Earlier versions made <!--payments-->8<!----> automatic payments to invented homes. Six came from version 1 and **were mistakes**: a warning for small boats paid a home on land, fog counted as severe, and four homes had joined after the rain began. Two came from version 2, to fishing families off Belize. The contract followed its rules, but the warning was a renewal of one that had begun before those homes joined. **No chest for homes on land has paid correctly on its own yet**; the replay shows one that does. [All three versions and their logs](docs/evidence.md#the-first-version).
 
 ## Tests
 

@@ -1,17 +1,17 @@
 {
  "note": "Alerts are real. Homes, donors and money are invented, on Stellar testnet. Written by scripts/evidence.js.",
  "from": "2026-12-25T22:25:39.464Z",
- "to": "2026-12-26T18:30:11.960Z",
+ "to": "2026-12-26T19:20:51.723Z",
  "metrics": {
   "countriesLookedAt": 115,
   "countriesSupported": 28,
   "countriesSeen": 10,
   "countriesPaidIn": 3,
-  "messagesAccepted": 207,
-  "blocksAccepted": 229,
-  "disasters": 46,
-  "withdrawals": 15,
-  "leftOut": 897,
+  "messagesAccepted": 211,
+  "blocksAccepted": 233,
+  "disasters": 47,
+  "withdrawals": 22,
+  "leftOut": 898,
   "refusedByContract": 0,
   "homesEnrolled": 295,
   "homesEnrolledFirstVersion": 146,
@@ -20,16 +20,17 @@
   "homesPaid": 8,
   "alertsThatPaid": 4,
   "paidOut": 40,
-  "alertsMeasured": 125,
-  "medianSecondsPublisherToLedger": 114,
+  "alertsMeasured": 129,
+  "medianSecondsPublisherToLedger": 113,
   "medianSecondsRelayerToLedger": 3,
   "medianSecondsPublisherToPayment": 63,
   "medianSecondsRecordToPayment": 8,
   "medianRecordingFeeAtMostXlm": 0.034,
+  "largestRecordingFeeAtMostXlm": 0.32,
   "feedFailures": 56,
   "repeated": 3,
   "givenUp": 0,
-  "lastAccepted": "2026-12-26T18:30:10.000Z"
+  "lastAccepted": "2026-12-26T19:20:50.000Z"
  },
  "payments": [
   {
@@ -501,6 +502,54 @@
   }
  ],
  "alerts": [
+  {
+   "version": 3,
+   "alert": "snow squall",
+   "headline": "yellow watch - snow squall - in effect",
+   "hazards": "Snow or ice",
+   "severity": "Moderate",
+   "country": "Canada",
+   "sent": "2026-12-26T19:19:06.000Z",
+   "recorded": "2026-12-26T19:20:50.000Z",
+   "hash": "361d6d15e276dd8a622c01cc5ef42f38909708083f5faf9801f7427c78fe7cec",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T19_19_06_00_00Iurn_oid_2.49.0.1.124.0555383678.2026.xml"
+  },
+  {
+   "version": 3,
+   "alert": "snow squall",
+   "headline": "yellow warning - snow squall - in effect",
+   "hazards": "Snow or ice",
+   "severity": "Moderate",
+   "country": "Canada",
+   "sent": "2026-12-26T19:16:26.000Z",
+   "recorded": "2026-12-26T19:18:50.000Z",
+   "hash": "455615cf1c174b3117b13630138891fd34d0d1cdb0ce67ecb7940a8883919e20",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T19_16_26_00_00Iurn_oid_2.49.0.1.124.1468113089.2026.xml"
+  },
+  {
+   "version": 3,
+   "alert": "snow squall",
+   "headline": "yellow warning - snow squall - in effect",
+   "hazards": "Snow or ice",
+   "severity": "Moderate",
+   "country": "Canada",
+   "sent": "2026-12-26T19:14:15.000Z",
+   "recorded": "2026-12-26T19:15:55.000Z",
+   "hash": "f634315950ac5ba89254d53f09712b6d0cd51865de6c2b0825bc021d2665bd8b",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T19_14_15_00_00Iurn_oid_2.49.0.1.124.0791592274.2026.xml"
+  },
+  {
+   "version": 3,
+   "alert": "snow squall",
+   "headline": "yellow watch - snow squall - in effect",
+   "hazards": "Snow or ice",
+   "severity": "Moderate",
+   "country": "Canada",
+   "sent": "2026-12-26T19:14:15.000Z",
+   "recorded": "2026-12-26T19:15:50.000Z",
+   "hash": "cadf22f213a26e0477d611857f4284f8dc73fcdc717a672c6a02187f95a6af79",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T19_14_15_00_00Iurn_oid_2.49.0.1.124.1418254553.2026.xml"
+  },
   {
    "version": 3,
    "alert": "coastal flooding",
@@ -1172,54 +1221,6 @@
    "recorded": "2026-12-26T12:48:40.000Z",
    "hash": "94c4e718c5b514f0b0fc2307752c1acbcf471b1741583761f1360f3837d25dbe",
    "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T12_47_07_00_00Iurn_oid_2.49.0.1.124.1523272736.2026.xml"
-  },
-  {
-   "version": 2,
-   "alert": "wind",
-   "headline": "SMALL CRAFT WARNING",
-   "hazards": "Strong wind, Danger at sea",
-   "severity": "Severe",
-   "country": "Belize",
-   "sent": "2026-12-26T12:39:04.000Z",
-   "recorded": "2026-12-26T12:39:40.000Z",
-   "hash": "a333285204751d4f0f4d0089f966280cbc2786f64d17acafba0b3825b3be67db",
-   "source": "https://cap-sources.s3.amazonaws.com/bz-nms-en/2026-12-26-12-39-04.xml"
-  },
-  {
-   "version": 2,
-   "alert": "blowing snow",
-   "headline": "yellow advisory - blowing snow - in effect",
-   "hazards": "Snow or ice",
-   "severity": "Moderate",
-   "country": "Canada",
-   "sent": "2026-12-26T11:55:08.000Z",
-   "recorded": "2026-12-26T11:56:40.000Z",
-   "hash": "ffa4ba718b7ef46b81dc9a71b816048e8fa485b19e0e2c7482b58f08c5f64013",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T11_55_08_00_00Iurn_oid_2.49.0.1.124.3928676516.2026.xml"
-  },
-  {
-   "version": 2,
-   "alert": "coastal flooding",
-   "headline": "yellow warning - coastal flooding - in effect",
-   "hazards": "Flood",
-   "severity": "Moderate",
-   "country": "Canada",
-   "sent": "2026-12-26T11:51:20.000Z",
-   "recorded": "2026-12-26T11:53:40.000Z",
-   "hash": "441d0412324d165cbb57b344f19f711250ce0265d6b511d3a445c30983868f34",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T11_51_20_00_00Iurn_oid_2.49.0.1.124.3651702104.2026.xml"
-  },
-  {
-   "version": 2,
-   "alert": "high water level",
-   "headline": "high water level warning in effect",
-   "hazards": "Flood",
-   "severity": "Moderate",
-   "country": "Canada",
-   "sent": "2026-12-26T11:45:55.000Z",
-   "recorded": "2026-12-26T11:47:40.000Z",
-   "hash": "c1c03b4e55e6a3cde07ec801caea654d2931998c03c5f2bc63fd5e4e45425ab7",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T11_45_55_00_00Iurn_oid_2.49.0.1.124.3174582731.2026.xml"
   }
  ]
 }
