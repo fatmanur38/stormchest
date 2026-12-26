@@ -1,14 +1,14 @@
 {
  "note": "Alerts are real. Homes, donors and money are invented, on Stellar testnet. Written by scripts/evidence.js.",
  "from": "2026-12-25T22:25:39.464Z",
- "to": "2026-12-26T11:35:41.998Z",
+ "to": "2026-12-26T11:41:42.873Z",
  "metrics": {
   "countriesLookedAt": 115,
   "countriesSupported": 28,
   "countriesSeen": 10,
   "countriesPaidIn": 3,
-  "messagesAccepted": 194,
-  "blocksAccepted": 215,
+  "messagesAccepted": 195,
+  "blocksAccepted": 216,
   "disasters": 42,
   "withdrawals": 0,
   "leftOut": 587,
@@ -17,7 +17,7 @@
   "homesEnrolledFirstVersion": 146,
   "payments": 6,
   "paidOut": 30,
-  "alertsMeasured": 113,
+  "alertsMeasured": 114,
   "medianSecondsPublisherToLedger": 114,
   "medianSecondsRelayerToLedger": 3,
   "medianSecondsPublisherToPayment": 70,
@@ -25,7 +25,7 @@
   "feedFailures": 48,
   "repeated": 3,
   "givenUp": 0,
-  "lastAccepted": "2026-12-26T11:35:40.000Z"
+  "lastAccepted": "2026-12-26T11:41:40.000Z"
  },
  "payments": [
   {
@@ -260,6 +260,18 @@
   }
  ],
  "alerts": [
+  {
+   "version": 2,
+   "alert": "coastal flooding",
+   "headline": "orange warning - coastal flooding - in effect",
+   "hazards": "Flood",
+   "severity": "Severe",
+   "country": "Canada",
+   "sent": "2026-12-26T11:39:29.000Z",
+   "recorded": "2026-12-26T11:41:40.000Z",
+   "hash": "73b848a96eb8643c5c624f7396ec6cd64b1e4eb19612e8728087d1cb15881455",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T11_39_29_00_00Iurn_oid_2.49.0.1.124.2602682809.2026.xml"
+  },
   {
    "version": 2,
    "alert": "wind",
@@ -967,18 +979,6 @@
    "recorded": "2026-12-26T11:14:20.000Z",
    "hash": "3363c3ddc3dbbd713fb04134237d07192f3d84f01ab757c584874ccddfdaabf0",
    "source": "https://cap-sources.s3.amazonaws.com/py-dmh-es/2026-12-25-19-55-02.xml"
-  },
-  {
-   "version": 2,
-   "alert": "Heat Stress",
-   "headline": "HEAT STRESS OVER PARTS OF NIGERIA",
-   "hazards": "Extreme heat",
-   "severity": "Moderate",
-   "country": "Nigeria",
-   "sent": "2026-12-25T19:51:58.000Z",
-   "recorded": "2026-12-26T11:14:15.000Z",
-   "hash": "293fdb3805018f9934d9ebac94394675316cb6c44e8c33ab07bcb298619af432",
-   "source": "https://cap-sources.s3.amazonaws.com/ng-nimet-en/2026-12-25-19-51-58.xml"
   }
  ]
 }

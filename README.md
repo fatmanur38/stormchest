@@ -1,6 +1,6 @@
 # Stormchest
 
-![The storm breaks, the chest opens and one home is paid](docs/demo.png)
+![The storm breaks, the chest opens and one home is paid](docs/demo.jpg)
 
 **A donation chest on Stellar that opens only when an official disaster alert covers an enrolled home. If no alert comes, donors take their money back.**
 
@@ -51,7 +51,7 @@ A second contract, [a loan that waits](docs/build-on-stormchest.md), uses the sa
 
 | On testnet, counted from the logs | |
 |---|---|
-| Official alert messages accepted | <!--messagesAccepted-->194<!----> |
+| Official alert messages accepted | <!--messagesAccepted-->195<!----> |
 | Countries they came from, of <!--countriesSupported-->28<!----> we can read | <!--countriesSeen-->10<!----> |
 | Automatic payments to invented homes | <!--payments-->6<!----> |
 | Seconds from the publisher's timestamp to the ledger, median | <!--medianSecondsPublisherToLedger-->114<!----> |

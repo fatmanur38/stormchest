@@ -108,11 +108,13 @@ for (const path of PAGES) {
     for (const width of [360, 390, 430, 768, 1024, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       const wide = await page.evaluate(() => {
-        const w = document.documentElement.clientWidth;
-        return [...document.querySelectorAll('main *, footer *, header *')].filter((e) => {
+        const root = document.documentElement;
+        const w = root.clientWidth;
+        // Decorative pictures may run off the edge, where their section clips them. Nothing may scroll sideways.
+        return [...(root.scrollWidth > w ? ['the page scrolls sideways'] : []), ...[...document.querySelectorAll('main *, footer *, header *')].filter((e) => {
           const r = e.getBoundingClientRect();
-          return r.width && !e.closest('.map, svg, pre, thead, .scroll, .track, .unseen, .film') && (r.right > w + 1 || r.left < -1);
-        }).map((e) => `${e.tagName}.${e.className}`);
+          return r.width && !e.closest('.map, svg, pre, thead, .scroll, .track, .unseen, .film, img[alt=""]') && (r.right > w + 1 || r.left < -1);
+        }).map((e) => `${e.tagName}.${e.className}`)];
       });
       expect(wide, `at ${width}`).toEqual([]);
       if (width !== 390 && width !== 1440) continue;

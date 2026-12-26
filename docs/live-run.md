@@ -4,16 +4,16 @@ Written by `npm run evidence` from the logs in [runs/](../runs). The alerts are 
 
 | | |
 |---|---|
-| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T11:35:41.998Z |
+| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T11:41:42.873Z |
 | Countries we can read, with a signature the contract checks | 28 |
 | Countries whose alerts arrived during the run | 10 |
 | Countries with an automatic payment | 3 |
-| Alert messages accepted | 194, holding 215 blocks |
+| Alert messages accepted | 195, holding 216 blocks |
 | Separate disasters among them, counted since version 2 | 42 |
 | Withdrawals recorded | 0 |
 | Invented homes enrolled now | 182 |
 | Automatic payments | 6, together 30 test XLM |
-| From the agency's own timestamp to Stellar, median of 113 alerts sent during the run | 1.9 min |
+| From the agency's own timestamp to Stellar, median of 114 alerts sent during the run | 1.9 min |
 | Of that, from our program reading the file to the ledger | 3 s |
 | From the agency's timestamp to a payment, median | 70 s |
 | Fee to record an alert, median | 0.032 XLM at most, before the unused part is refunded |
@@ -65,6 +65,7 @@ Version 1 did not look at the hazard or at when the disaster began. Version 2 re
 
 | Alert | Hazard | Country | Agency sent | On Stellar | Transaction |
 |---|---|---|---|---|---|
+| coastal flooding, Severe | Flood | Canada | 2026-12-26 11:39 | 2026-12-26 11:41 | [73b848a9](https://stellar.expert/explorer/testnet/tx/73b848a96eb8643c5c624f7396ec6cd64b1e4eb19612e8728087d1cb15881455) |
 | wind, Moderate | Strong wind | Canada | 2026-12-26 11:33 | 2026-12-26 11:35 | [85adc42a](https://stellar.expert/explorer/testnet/tx/85adc42aadf9987db33e3aad517e53fa9e6ba36eb47497b94a40c5e1e9f55e3d) |
 | wind, Moderate | Strong wind | Canada | 2026-12-26 11:30 | 2026-12-26 11:32 | [1423f889](https://stellar.expert/explorer/testnet/tx/1423f8898604ef9cc4ceb2c46ae4c82ba7543ab05a2e963b590714537cfb2dde) |
 | wind, Moderate | Strong wind | Canada | 2026-12-26 11:28 | 2026-12-26 11:29 | [ca19a01e](https://stellar.expert/explorer/testnet/tx/ca19a01e6c939d24cc4c080dd99abccfef302d958f476868be2d596824615d64) |
@@ -89,4 +90,3 @@ Version 1 did not look at the hazard or at when the disaster began. Version 2 re
 | wind, Moderate | Strong wind | Canada | 2026-12-26 09:12 | 2026-12-26 11:17 | [f1bb0afd](https://stellar.expert/explorer/testnet/tx/f1bb0afd2c3ba3d273503e24434e3a8e9928fd7701fe7f1672a3cf5ccf353f39) |
 | blowing snow, Moderate | Snow or ice | Canada | 2026-12-26 09:10 | 2026-12-26 11:17 | [cb45b1ec](https://stellar.expert/explorer/testnet/tx/cb45b1ecae37dda86553ce14ae5a112db9f19f4819ff47f3a36b53fb52a8d615) |
 | wind, Moderate | Strong wind | Canada | 2026-12-26 08:50 | 2026-12-26 11:17 | [fa486b90](https://stellar.expert/explorer/testnet/tx/fa486b906b575822eaa5e228668cd1dbe056288df5d495ad575a799adc0789fe) |
-| wind, Moderate | Strong wind | Canada | 2026-12-26 08:36 | 2026-12-26 11:17 | [0c86ab31](https://stellar.expert/explorer/testnet/tx/0c86ab31ae017e80353bdb0a567ddf55335d42f2e5c93a6c05b16086054d1964) |
