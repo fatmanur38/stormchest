@@ -94,7 +94,7 @@ async function insist(action) {
   }
 }
 
-async function carry(key, { feed, url, alert, noticed }) {
+async function carry({ feed, url, alert, noticed }) {
   const base = { url, event: alert.infos[0]?.event, sent: alert.sent.toISOString(), bytes: alert.document.length };
   const known = alert.references.length > 0 && (await heardOf(d.alerts, alert.references)).length > 0;
   const { skip, why, blocks } = plan(alert, known);
@@ -114,7 +114,7 @@ async function carry(key, { feed, url, alert, noticed }) {
     if (b.expires) status.until = Math.max(status.until, b.expires.getTime());
     try {
       if (!there.some((a) => a.info === b.n)) {
-        const r = await insist(() => record(key, d.alerts, alert.document, alert.signatures, b.n));
+        const r = await insist(async () => record(await signer(), d.alerts, alert.document, alert.signatures, b.n));
         [stored] = await stands();
         status.lastRecorded = new Date(r.at * 1000).toISOString();
         status.lastDelay = Math.round(r.at - alert.sent.getTime() / 1000);
@@ -166,11 +166,13 @@ async function watched() {
 
 const keyFile = new URL('.keys/relayer', root);
 const secret = process.env.STORMCHEST_RELAYER ?? (fs.existsSync(keyFile) ? fs.readFileSync(keyFile, 'utf8').trim() : '');
-const key = secret ? S.Keypair.fromSecret(secret) : await account();
+let key = secret ? S.Keypair.fromSecret(secret) : undefined;
+/** Without a key of its own the relayer makes a test account, but only once there is something to send. */
+const signer = async () => (key ??= await account());
 const desk = payments({
   state, save: () => save(statePath, state), log,
   send: async (job, note) => {
-    const r = await pay(key, job.contract, Buffer.from(job.alert, 'hex'), job.info, [Buffer.from(job.home, 'hex')], { alerts: d.alerts, note });
+    const r = await pay(await signer(), job.contract, Buffer.from(job.alert, 'hex'), job.info, [Buffer.from(job.home, 'hex')], { alerts: d.alerts, note });
     status.lastPaid = new Date(r.at * 1000).toISOString();
     return r;
   },
@@ -188,7 +190,7 @@ do {
       await desk.work();
     }
     if (status.rpc.ok) for (const f of await fetchNew()) {
-      try { await carry(key, f); } catch (e) { troubled = true; net.forget(f.feed); log({ what: 'will try again', url: f.url, why: e.message.slice(0, 200) }); }
+      try { await carry(f); } catch (e) { troubled = true; net.forget(f.feed); log({ what: 'will try again', url: f.url, why: e.message.slice(0, 200) }); }
     }
     if (status.rpc.ok) await desk.work();
     for (const list of [state.seen, state.paid, state.refused]) for (const [k, t] of Object.entries(list)) if (Date.now() - t > FORGET * (list === state.seen ? 1 : 5)) delete list[k];

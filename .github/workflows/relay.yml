@@ -1,8 +1,8 @@
-# Carries alerts once an hour, so the record keeps growing when no other relayer runs.
-# It needs no secret: each run makes its own test account.
+# Carries alerts from GitHub's computers, so that the chests do not depend on anybody's own.
+# It needs no secret: a run that has something to send makes its own test account. GitHub may start a run late.
 name: relay
 on:
-  schedule: [{ cron: '17 * * * *' }]
+  schedule: [{ cron: '3-59/10 * * * *' }]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,4 +16,21 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci --omit=dev
+      # What was seen, and what is still owed an answer, passes from run to run. It holds no key.
+      - uses: actions/cache/restore@v4
+        with:
+          path: runs/state.json
+          key: relay-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: relay-
+      - run: wc -l < runs/log.jsonl > lines
       - run: node relayer/run.js --once
+      - run: tail -n +$(($(cat lines) + 1)) runs/log.jsonl > new.jsonl
+        if: always()
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: runs/state.json
+          key: relay-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: log, path: new.jsonl }
