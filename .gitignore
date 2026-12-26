@@ -11,3 +11,5 @@ art/png/
 art/*.blend
 tmp/
 reports/
+runs/status.json
+runs/*.new

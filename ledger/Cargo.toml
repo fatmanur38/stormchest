@@ -9,7 +9,7 @@ description = "A one-visitor Stellar ledger that runs contract code offline, in 
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-soroban-env-host = { version = "28.0.2", features = ["recording_mode"] }
+soroban-env-host = { version = "28.0.2", features = ["recording_mode", "testutils"] }
 
 [workspace]
 

@@ -21,6 +21,9 @@ use std::{cell::RefCell, collections::BTreeMap, fmt::Write, rc::Rc};
 const PROTOCOL: u32 = 28;
 /// SHA-256 of "Stormchest offline ledger", so nothing here can be mistaken for testnet.
 const NETWORK: [u8; 32] = *b"stormchest offline ledger, local";
+/// Testnet's limits for one transaction, and below its lifetimes of stored entries.
+const MAX_CPU: u64 = 400_000_000;
+const MAX_MEMORY: u64 = 40 * 1024 * 1024;
 const SECONDS_PER_LEDGER: u64 = 5;
 
 type Entries = BTreeMap<Vec<u8>, (LedgerEntry, Option<u32>)>;
@@ -81,12 +84,12 @@ impl Ledger {
             timestamp: now,
             network_id: NETWORK,
             base_reserve: 5_000_000,
-            min_temp_entry_ttl: 17280,
-            min_persistent_entry_ttl: 120 * 17280,
-            max_entry_ttl: 180 * 17280,
+            min_temp_entry_ttl: 720,
+            min_persistent_entry_ttl: 120_960,
+            max_entry_ttl: 3_110_400,
         };
-        // Testnet's own limit for one transaction is 400 million instructions.
         let budget = Budget::default();
+        budget.reset_limits(MAX_CPU, MAX_MEMORY).expect("limits can be set");
         let failed = |code, text| Outcome { result: Err(Failure { code, text }), events: vec![], cpu: budget.get_cpu_insns_consumed().unwrap_or(0), read_bytes: 0, write_bytes: 0 };
         let ran = invoke_host_function_in_recording_mode(
             &budget, false, call, source, RecordingInvocationAuthMode::recording(false, false), info, Rc::new(self.clone()), seed, &mut vec![],

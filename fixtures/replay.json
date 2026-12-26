@@ -1,0 +1,13 @@
+{
+ "belize-small-craft": {"title":"Small craft warning, Belize","from":"NMS Belize","url":"https://cap-sources.s3.amazonaws.com/bz-nms-en/2026-12-25-23-31-57.xml"},
+ "libya-rain": {"title":"Heavy rain, northern Libya","from":"Libyan National Meteorological Center","url":"https://cap-sources.s3.amazonaws.com/ly-nmc-ar/2026-12-26-08-12-50.xml"},
+ "canada-flood": {"title":"Coastal flooding, Haida Gwaii","from":"Environment Canada","url":"http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T00_31_53_00_00Iurn_oid_2.49.0.1.124.0802373114.2026.xml"},
+ "madagascar-sea-1": {"title":"Heavy swell, southern Madagascar","from":"Météo Madagascar","url":"https://cap-sources.s3.amazonaws.com/mg-meteo-en/2026-12-23-11-52-22.xml"},
+ "madagascar-sea-2": {"title":"First update","from":"Météo Madagascar","url":"https://cap-sources.s3.amazonaws.com/mg-meteo-en/2026-12-24-12-15-35.xml"},
+ "madagascar-sea-3": {"title":"Second update","from":"Météo Madagascar","url":"https://cap-sources.s3.amazonaws.com/mg-meteo-en/2026-12-25-12-11-35.xml"},
+ "cancelled": {"title":"Extreme heat, Botswana","from":"Botswana, Department of Meteorological Services","url":"https://cap-sources.s3.amazonaws.com/bw-met-en/2026-12-10-11-34-28.xml"},
+ "cancel": {"title":"Its cancellation","from":"Botswana, Department of Meteorological Services","url":"https://cap-sources.s3.amazonaws.com/bw-met-en/2026-12-10-13-50-51.xml"},
+ "test-message": {"title":"A test message","from":"Botswana, Department of Meteorological Services","url":"https://cap-sources.s3.amazonaws.com/bw-met-en/2026-12-17-10-20-42.xml"},
+ "cameroon-flash-flood": {"title":"Flash flood, Cameroon","from":"Meteo Cameroon","url":"https://cap-sources.s3.amazonaws.com/cm-meteo-en/2026-11-04-13-06-41.xml"},
+ "jordan-fog": {"title":"Fog, Jordan","from":"Jordan Meteorological Department","url":"https://cap-sources.s3.amazonaws.com/jo-meteo-ar/2026-12-26-10-54-07.xml"}
+}
