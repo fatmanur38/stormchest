@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" alt="" width="88" align="right">
+
 # Stormchest
 
 ![The storm breaks, the chest opens and one home is paid](docs/demo.jpg)
