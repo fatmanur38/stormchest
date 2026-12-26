@@ -119,6 +119,19 @@ test('one payment can be followed from the first gift to the closing of the ches
   await expect(page.locator('#trail')).toBeFocused();
 });
 
+test('the menu marks the page it is on', async ({ page }) => {
+  const marked = page.locator('nav [aria-current]');
+  for (const [path, name] of [['', 'How it works'], ['judge/', 'Judge demo'], ['chest/', 'Chests'], ['evidence/', 'Evidence']]) {
+    await page.goto(path);
+    await expect(marked).toHaveText([name]);
+  }
+  await page.goto('');
+  await page.locator('nav').getByRole('link', { name: 'Build on it' }).click();
+  await expect(marked).toHaveText(['Build on it']);
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(marked).toHaveText(['How it works']);
+});
+
 test('evidence can be searched', async ({ page }) => {
   await page.goto('evidence/');
   await page.getByLabel('Search').fill('no such alert');

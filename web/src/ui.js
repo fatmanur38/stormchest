@@ -63,4 +63,16 @@ $('nav')?.addEventListener('click', () => { try { $('nav').hidePopover(); } catc
 // The menu lies flat at the top of a page and becomes a floating bar once the page moves.
 const bar = document.querySelector('.bar');
 const settle = () => { const top = bar.hasAttribute('data-top'); if (top ? scrollY > 24 : scrollY < 8) bar.toggleAttribute('data-top', !top); };
+// The first page holds two entries of the menu, so the mark moves when the second one is reached.
+const build = $('build');
+if (build && bar) {
+  const [how, on] = ['rules', 'build'].map((name) => bar.querySelector(`nav a[href$="#${name}"]`));
+  const mark = () => {
+    const { top, bottom } = build.getBoundingClientRect();
+    const there = top < innerHeight / 2 && bottom > innerHeight / 2;
+    how.toggleAttribute('aria-current', false); on.toggleAttribute('aria-current', false);
+    (there ? on : how).setAttribute('aria-current', there ? 'true' : 'page');
+  };
+  new IntersectionObserver(mark, { rootMargin: '-50% 0px -50% 0px' }).observe(build);
+}
 if (bar) { addEventListener('scroll', settle, { passive: true }); settle(); }
