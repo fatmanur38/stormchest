@@ -66,3 +66,9 @@ We then attacked it ourselves, with AI reviewers told to be hostile, and two thi
 | An update that had already expired was refused, and with it the news that the older alert was over | Canada ended a snow alert for Fort Severn at 09:10 UTC. In our contract it stayed in force until 18:20. It was too mild for our chests, so nobody was paid wrongly | The update is accepted as an ending |
 
 Its addresses are in [deployments/v2.json](../deployments/v2.json) and its log is [runs/v2.jsonl](../runs/v2.jsonl). The replay shows both cases.
+
+## The third version
+
+Version 3 has run since 26 December 2026. Its payments, if there are any, are in [live-run.md](live-run.md).
+
+That evening, from 19:51 UTC, we enrolled 75 more invented homes in Canada, many of them in places where blizzard and winter storm warnings are common. We did it so that a genuine warning is likelier to meet an enrolled home while the hackathon lasts. It does not loosen a rule: each home counts only from its confirmation, and a warning that began earlier does not pay it. The number of payments therefore says that the chain works, and nothing about how often a real chest would pay.
