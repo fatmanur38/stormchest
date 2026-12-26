@@ -4,7 +4,7 @@
 
 Official alerts from 28 countries are already published with a digital signature. A Stellar contract checks that signature itself and reads the alert's area, severity and expiry. No oracle, no admin and no committee decides who gets paid.
 
-![A home under a real alert in Paraguay has been paid, and four attempts to cheat were refused](docs/demo.png)
+![A home under a real alert in Costa Rica has been paid, and four attempts to cheat were refused](docs/demo.png)
 
 ## Try it
 

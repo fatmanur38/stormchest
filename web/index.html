@@ -2,16 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b49ee">
 <title>Stormchest: disaster alerts that pay</title>
 <meta name="description" content="Donations that leave only when an official disaster alert, checked by a Stellar contract, covers an enrolled home.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M7 17 16 9l9 8v7H7z' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232b49ee' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M10 10h12v12H10z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
 <header class="bar">
-  <a class="mark" href="#top">Stormchest</a>
-  <nav aria-label="Page">
+  <a class="mark" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 2h28v28H2zM11 11v10h10V11z"/></svg>Stormchest</a>
+  <button class="menu" popovertarget="nav">Menu</button>
+  <nav id="nav" popover aria-label="Page">
     <a href="#record">Live record</a>
     <a href="#rules">How it works</a>
     <a href="#limits">Limits</a>
@@ -20,21 +22,23 @@
 </header>
 <main id="top">
   <section class="desk" aria-labelledby="title">
-    <div class="map" id="map" role="application" aria-label="Map of official alerts. Use the button beside it to place a home without the map."></div>
+    <div class="map" id="map" role="application" aria-label="Globe of official alerts. Use the Find a home button to place a home without the map."></div>
     <p class="key" id="key">
-      <span><i class="moderate"></i>Moderate</span><span><i class="severe"></i>Severe</span><span><i class="extreme"></i>Extreme</span>
-      <span id="count">Reading alerts from Stellar</span>
+      <strong id="count">Reading alerts from Stellar</strong>
+      <span><i class="moderate"></i>Moderate</span><span><i class="severe"></i>Severe</span><span><i class="extreme"></i>Extreme</span><span><i class="home"></i>Home</span>
     </p>
-    <div class="panel">
+    <div class="intro">
       <h1 id="title">Disaster alerts that pay</h1>
-      <p class="lead">Donations leave only when an official alert covers an enrolled home.</p>
-
+      <p class="lead">Donations wait on Stellar. They leave only when an official alert covers an enrolled home.</p>
+    </div>
+    <div class="panel">
       <div class="choose" id="choose">
         <p id="chosen" role="status">Click the map to put a home somewhere, or let us find one under a severe alert.</p>
         <div class="actions">
           <button class="main" id="find" disabled>Find a home</button>
           <button id="run" disabled>Run it on testnet</button>
         </div>
+        <p class="note">No wallet needed. Test money only.</p>
       </div>
 
       <ol class="steps" id="steps" aria-live="polite" hidden></ol>
@@ -58,48 +62,60 @@
     </div>
   </section>
 
-  <section class="container band" id="record" aria-labelledby="record-title">
-    <h2 id="record-title">What has happened so far</h2>
-    <p>Everything here is read from Stellar testnet in your browser. The alerts are real. The homes, donors and money are invented.</p>
-    <dl class="figures">
-      <div><dt>Official alerts accepted</dt><dd id="n-alerts">…</dd></div>
-      <div><dt>Withdrawn or updated by the issuer</dt><dd id="n-gone">…</dd></div>
-      <div><dt>Payments to enrolled homes</dt><dd id="n-paid">…</dd></div>
-    </dl>
-    <div class="columns">
-      <div>
-        <h3>Payments from the standing chests</h3>
-        <div class="scroll"><table><thead><tr><th>Home</th><th>Alert</th><th>Paid</th><th>Proof</th></tr></thead><tbody id="paid"><tr><td colspan="4">Reading</td></tr></tbody></table></div>
-      </div>
-      <div>
-        <h3>Latest alerts</h3>
-        <div class="scroll"><table><thead><tr><th>Alert</th><th>Severity</th><th>Accepted</th><th>Proof</th></tr></thead><tbody id="latest"><tr><td colspan="4">Reading</td></tr></tbody></table></div>
-      </div>
+  <section class="band" id="record" aria-labelledby="record-title">
+    <div class="first">
+      <h2 id="record-title">Belize City was paid 47 seconds after the warning</h2>
+      <p>On 25 December 2026 Belize’s weather service warned small boats of strong wind. Nobody pressed a button. <a href="https://stellar.expert/explorer/testnet/tx/4d414ab5cbd03cec2bed1aad7679d03c28d2bb78be8b5b3ecff8eaff5ec239e6" target="_blank" rel="noopener">See the payment</a></p>
+      <ol class="clock">
+        <li><time datetime="2026-12-25T23:31:57Z">23:31:57</time> Warning sent</li>
+        <li><time datetime="2026-12-25T23:32:39Z">23:32:39</time> Signature checked on Stellar</li>
+        <li><time datetime="2026-12-25T23:32:44Z">23:32:44</time> 5 test XLM in the home’s account</li>
+      </ol>
     </div>
-    <div class="carry">
-      <div>
-        <h3>Carry one yourself</h3>
-        <p>Your browser can fetch an alert from its publisher and submit it. No permission is needed, and no server of ours is involved.</p>
+    <p class="tally">So far the contract has accepted <b id="n-alerts">…</b> official alerts, <b id="n-gone">…</b> of them since withdrawn or updated by the issuer, and the standing chests have made <b id="n-paid">…</b> automatic <span id="n-word">payments</span>. The alerts are real. The homes, donors and money are invented.</p>
+    <div class="columns">
+      <div class="sheet">
+        <h3>Latest alerts</h3>
+        <table><thead><tr><th>Alert</th><th>Severity</th><th>Accepted</th><th>Proof</th></tr></thead><tbody id="latest"><tr><td colspan="4">Reading from Stellar</td></tr></tbody></table>
       </div>
-      <button id="carry">Fetch and submit an alert</button>
-      <output id="carried"></output>
+      <div class="side">
+        <div class="sheet">
+          <h3>Payments from the standing chests</h3>
+          <table><thead><tr><th>Home</th><th>Alert</th><th>Paid</th><th>Proof</th></tr></thead><tbody id="paid"><tr><td colspan="4">Reading from Stellar</td></tr></tbody></table>
+        </div>
+        <div class="carry">
+          <h3>Carry an alert yourself</h3>
+          <p>Your browser can fetch an alert from its publisher and submit it. No permission is needed, and no server of ours is involved.</p>
+          <button id="carry">Fetch and submit an alert</button>
+          <output id="carried"></output>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="wash" id="rules" aria-labelledby="rules-title">
-    <div class="container band">
+    <div class="band story" data-stage="4">
       <h2 id="rules-title">How it works</h2>
-      <ol class="stages">
-        <li><h3>Donors fill a chest</h3><p>Its rules are fixed when it opens: which alerts count, how much a home gets, and when it closes.</p></li>
-        <li><h3>Homes are enrolled</h3><p>A local organiser adds homes before a disaster. The organiser cannot move the money.</p></li>
-        <li><h3>An official alert comes out</h3><p>Alerts from 28 countries already carry a digital signature. The contract checks it itself.</p></li>
-        <li><h3>Covered homes are paid</h3><p>Anyone may ask. The contract checks that the home lies inside the alert’s area.</p></li>
-        <li><h3>Donors take back the rest</h3><p>After the closing date, each donor withdraws their share of what no alert used.</p></li>
+      <svg viewBox="0 0 560 420" role="img" aria-label="Donors on the left, a chest in the middle, and six homes on an island. A storm area covers three homes, and only those three are paid.">
+        <path class="island" d="M330 60c40-34 120-38 170-8 46 28 48 96 40 160-8 70 0 130-56 164-50 30-120 22-150-12-28-32-10-76-18-130-8-58-34-138 14-174z"/>
+        <path class="storm" d="M322 62 474 34l70 84-20 104-108-26-90-44z"/>
+        <g class="donor" transform="translate(54 92)"><circle cy="-13" r="11"/><path d="M-21 24a21 21 0 0 1 42 0z"/></g><g class="donor" transform="translate(54 212)"><circle cy="-13" r="11"/><path d="M-21 24a21 21 0 0 1 42 0z"/></g><g class="donor" transform="translate(54 332)"><circle cy="-13" r="11"/><path d="M-21 24a21 21 0 0 1 42 0z"/></g>
+        <path class="lid" d="M150 164v-10c0-24 18-38 40-38h72c22 0 40 14 40 38v10z"/><g class="chest"><path d="M150 164h152v112a8 8 0 0 1-8 8H158a8 8 0 0 1-8-8z"/><path class="inside" d="M166 180h120v88H166z"/></g>
+        <path class="house h1" transform="translate(370 112)" d="M-20 2 0-18 20 2v20h-40z"/><path class="house h2" transform="translate(452 92)" d="M-20 2 0-18 20 2v20h-40z"/><path class="house h3" transform="translate(500 172)" d="M-20 2 0-18 20 2v20h-40z"/><path class="house h4" transform="translate(392 236)" d="M-20 2 0-18 20 2v20h-40z"/><path class="house h5" transform="translate(474 296)" d="M-20 2 0-18 20 2v20h-40z"/><path class="house h6" transform="translate(372 344)" d="M-20 2 0-18 20 2v20h-40z"/>
+        <g class="coin c1"><circle r="13"/><circle r="6"/></g><g class="coin c2"><circle r="13"/><circle r="6"/></g><g class="coin c3"><circle r="13"/><circle r="6"/></g><g class="coin c4"><circle r="13"/><circle r="6"/></g><g class="coin c5"><circle r="13"/><circle r="6"/></g><g class="coin c6"><circle r="13"/><circle r="6"/></g>
+        <g class="seal" transform="translate(520 52)"><circle r="21"/><path d="m-9 0 6 7L9-7"/></g>
+      </svg>
+      <ol>
+        <li><button type="button"><b>Donors fill a chest</b><span>Its rules are fixed when it opens: which alerts count, how much a home gets, and when it closes.</span></button></li>
+        <li><button type="button"><b>Homes are enrolled</b><span>A local organiser adds homes before a disaster. The organiser cannot move the money.</span></button></li>
+        <li><button type="button"><b>An official alert comes out</b><span>Alerts from 28 countries already carry a digital signature. The contract checks it itself.</span></button></li>
+        <li><button type="button"><b>Covered homes are paid</b><span>Anyone may ask. The contract checks that the home lies inside the alert’s area.</span></button></li>
+        <li><button type="button"><b>Donors take back the rest</b><span>After the closing date, each donor withdraws their share of what no alert used.</span></button></li>
       </ol>
     </div>
   </section>
 
-  <section class="container band" id="limits" aria-labelledby="limits-title">
+  <section class="band honest" id="limits" aria-labelledby="limits-title">
     <h2 id="limits-title">What it does not do</h2>
     <dl class="limits">
       <div><dt>It pays on a warning, not on damage</dt><dd>A warned home may stay dry, and a flooded one may never be warned.</dd></div>
@@ -110,32 +126,33 @@
     </dl>
   </section>
 
-  <section class="wash" id="build" aria-labelledby="build-title">
-    <div class="container band split">
+  <section class="deep" id="build" aria-labelledby="build-title">
+    <div class="band split">
       <div>
         <h2 id="build-title">Build on the alerts</h2>
         <p>The alerts contract stands alone. Insurance, payroll or a loan pause can call it with one line and get a checked alert back, or a refusal. The repository includes a small loan contract that does this.</p>
         <p class="ids" id="ids"></p>
       </div>
-<pre tabindex="0"><code>#[contractclient(name = "AlertsClient")]
+      <pre tabindex="0"><code>#[contractclient(name = "AlertsClient")]
 pub trait Alerts {
     fn active(e: Env, id: BytesN&lt;32&gt;, info: u32) -&gt; Alert;
 }
 
-// Fails unless the alert is genuine, in force
-// and not withdrawn by its issuer.
+<i>// Fails unless the alert is genuine, in force</i>
+<i>// and not withdrawn by its issuer.</i>
 let alert = AlertsClient::new(&amp;e, &amp;alerts).active(&amp;id, &amp;0);
 if alert.severity &gt;= 3 &amp;&amp; covers(&amp;alert, &amp;place) {
     pause_repayments(&amp;e, &amp;borrower);
 }</code></pre>
     </div>
+    <footer class="band">
+      <a class="mark" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 2h28v28H2zM11 11v10h10V11z"/></svg>Stormchest</a>
+      <p>Stormchest runs on Stellar testnet. It is not an official warning service. For your safety, follow your local authorities.</p>
+      <p>Town names: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0.</p>
+    </footer>
   </section>
 </main>
-<footer class="container">
-  <p>Stormchest runs on Stellar testnet. It is not an official warning service. For your safety, follow your local authorities.</p>
-  <p>Town names: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0.</p>
-</footer>
-<noscript><p class="container">This page reads Stellar with JavaScript, so it needs scripting turned on.</p></noscript>
+<noscript><p class="band">This page reads Stellar with JavaScript, so it needs scripting turned on.</p></noscript>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>

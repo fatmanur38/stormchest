@@ -1,4 +1,4 @@
-import '@fontsource-variable/epilogue';
+import '@fontsource-variable/mona-sans/wdth.css';
 import { Buffer } from 'buffer';
 import deployment from '../../deployment.json';
 import feeds from '../../relayer/feeds.json';
@@ -9,11 +9,12 @@ import { blocks, links } from '../../lib/feeds.js';
 import { ALERT_ERRORS, CHEST_ERRORS, SEVERITY, events, inside, readAlerts, record } from '../../lib/stormchest.js';
 import towns from './towns.json';
 import { createMap } from './map.js';
+import { story } from './story.js';
 import { FAR, forge, payAgain, payOutside, run, takeEarly, takeLate } from './trial.js';
 
 const $ = (id) => document.getElementById(id);
 const make = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-const proof = (hash) => make('a', { href: `https://stellar.expert/explorer/testnet/tx/${hash}`, target: '_blank', rel: 'noopener', textContent: 'Transaction' });
+const proof = (hash) => make('a', { href: `https://stellar.expert/explorer/testnet/tx/${hash}`, target: '_blank', rel: 'noopener', textContent: 'Proof', title: 'Open the transaction on stellar.expert' });
 const hex = (b) => Buffer.from(b).toString('hex');
 const ago = (t) => { const m = Math.max(0, Math.round((Date.now() / 1000 - t) / 60)); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
 const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -23,7 +24,9 @@ let home = null;
 let session = null;
 let busy = false;
 
-const map = createMap($('map'), (p) => { if (!busy && !session) choose(p); });
+$('nav').addEventListener('click', () => { try { $('nav').hidePopover(); } catch { /* already closed */ } });
+
+const map = createMap($('map'), Object.values(deployment.chests).flatMap((c) => c.homes), (p) => { if (!busy && !session) choose(p); });
 if (!map) $('map').append(make('p', { className: 'container', textContent: 'This browser cannot draw the map. The button still finds a home for you.' }));
 
 const pays = (a) => a.severity >= 3 && a.urgency >= 3 && a.certainty >= 3;
@@ -108,6 +111,7 @@ $('run').onclick = async () => {
   const alert = home.alert ?? alerts.find((a) => inForce(a) && pays(a) && !inside(FAR, a.rings));
   session = await run(deployment, alert, home.place, tell);
   busy = false;
+  if (session?.paid) map?.paid('+10 XLM');
   $('after').hidden = false;
   for (const li of document.querySelectorAll('.tries li')) {
     const needsAlert = !li.querySelector('#take');
@@ -179,6 +183,7 @@ $('reset').onclick = () => {
 };
 
 const row = (...cells) => make('tr', {}, ...cells.map((c) => make('td', {}, c)));
+const swatch = (severity) => { const s = make('span', { className: 'severity' }, make('i', { className: ['', 'minor', 'moderate', 'severe', 'extreme'][severity] ?? '' }), SEVERITY[severity] ?? ''); return s; };
 async function refresh() {
   const chests = Object.values(deployment.chests);
   const homes = new Map(chests.flatMap((c) => c.homes.map((h) => [h.id, h.town])));
@@ -191,13 +196,14 @@ async function refresh() {
   const byId = new Map(alerts.map((a) => [a.id, a]));
   const paid = all.filter((e) => e.name === 'paid').reverse();
 
-  $('count').textContent = live.length ? `${live.length} alerts in force` : 'No alert in force right now';
+  $('count').textContent = live.length ? `${live.length} alerts in force now` : 'No alert in force right now';
   $('n-alerts').textContent = unique.length;
   $('n-gone').textContent = alerts.filter((a) => a.replaced).length;
   $('n-paid').textContent = paid.length;
+  $('n-word').textContent = paid.length === 1 ? 'payment' : 'payments';
   $('paid').replaceChildren(...(paid.length ? paid.slice(0, 8).map((p) => row(homes.get(hex(p.topics[0])) ?? 'A home', capital(byId.get(hex(p.topics[1]))?.event ?? 'Expired alert'), `${Number(p.data.amount) / 1e7} XLM, ${ago(p.at)}`, proof(p.hash)))
     : [make('tr', {}, make('td', { colSpan: 4, textContent: 'No enrolled home has been under a severe alert since enrolment.' }))]));
-  $('latest').replaceChildren(...(alerts.length ? [...alerts].sort((a, b) => b.at - a.at).slice(0, 8).map((a) => row(capital(a.event), SEVERITY[a.severity], ago(a.at), proof(a.hash)))
+  $('latest').replaceChildren(...(alerts.length ? [...alerts].sort((a, b) => b.at - a.at).slice(0, 8).map((a) => row(capital(a.event), swatch(a.severity), ago(a.at), proof(a.hash)))
     : [make('tr', {}, make('td', { colSpan: 4, textContent: 'No alert in the last seven days. Submit one below.' }))]));
   $('find').disabled = false;
 }
@@ -233,6 +239,8 @@ $('carry').onclick = async () => {
 };
 
 $('ids').append('Alerts contract: ', make('a', { href: `https://stellar.expert/explorer/testnet/contract/${deployment.alerts}`, target: '_blank', rel: 'noopener', textContent: deployment.alerts }));
+
+story(document.querySelector('.story'));
 
 async function load() {
   try { await refresh(); setTimeout(load, 60000); } catch (e) {
