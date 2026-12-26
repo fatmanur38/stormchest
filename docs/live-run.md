@@ -4,16 +4,16 @@ Written by `npm run evidence` from the logs in [runs/](../runs). The alerts are 
 
 | | |
 |---|---|
-| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T18:19:44.684Z |
+| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T18:30:11.960Z |
 | Countries we can read, with a signature the contract checks | 28 |
 | Countries whose alerts arrived during the run | 10 |
 | Countries with an automatic payment | 3 |
-| Alert messages accepted | 206, holding 228 blocks |
+| Alert messages accepted | 207, holding 229 blocks |
 | Separate disasters among them, counted since version 2 | 46 |
 | Withdrawals and early endings recorded | 15 |
 | Invented homes enrolled now | 295 |
 | Automatic payments | 8 to 8 invented homes, for 4 alerts, together 40 test XLM |
-| From the agency's own timestamp to Stellar, median of 124 alerts sent during the run | 1.9 min |
+| From the agency's own timestamp to Stellar, median of 125 alerts sent during the run | 1.9 min |
 | Of that, from our program reading the file to the ledger | 3 s |
 | From the record on Stellar to a payment, median | 8 s |
 | From the agency's timestamp to a payment, median | 63 s |
@@ -40,6 +40,10 @@ Version 1 did not look at the hazard or at when the disaster began. Versions 2 a
 
 | Chest | Homes | Alert | Hazard | Why |
 |---|---|---|---|---|
+| fishers | Tripoli and 3 more | أمطار | Heavy rain | the alert is about a danger this chest does not pay for |
+| homes-world | Tripoli and 3 more | أمطار | Heavy rain | the home was enrolled after the disaster began |
+| fishers | Taolagnaro | High seas | Danger at sea | the home was enrolled after the disaster began |
+| homes-world | Tôlanaro | High seas | Danger at sea | the alert is about a danger this chest does not pay for |
 | homes-canada | Coral Harbour | blizzard | Snow or ice | the home was enrolled after the disaster began |
 | homes-world | Amman and 1 more | ضباب |  | the alert names no danger the contract knows |
 | fishers | Taolagnaro | High seas | Danger at sea | the home was enrolled after the disaster began |
@@ -71,7 +75,7 @@ Version 1 did not look at the hazard or at when the disaster began. Versions 2 a
 
 | What | Why | Times |
 |---|---|---|
-| left out | mild, over, or without an area | 783 |
+| left out | mild, over, or without an area | 784 |
 | left out | withdraws nothing recorded | 84 |
 | left out | Test, Public | 59 |
 | feed unreachable | fetch failed | 56 |
@@ -83,6 +87,7 @@ Version 1 did not look at the hazard or at when the disaster began. Versions 2 a
 
 | Alert | Hazard | Country | Agency sent | On Stellar | Transaction |
 |---|---|---|---|---|---|
+| coastal flooding, Moderate | Flood | Canada | 2026-12-26 18:28 | 2026-12-26 18:30 | [40d8dfeb](https://stellar.expert/explorer/testnet/tx/40d8dfeb6370012f7958e0ee01b7e205635ea6fb527ca899a89a54f16e0cf823) |
 | high seas, Moderate | Danger at sea | Belize | 2026-12-26 17:56 | 2026-12-26 18:15 | [8f22f2dd](https://stellar.expert/explorer/testnet/tx/8f22f2ddeb22cc4da0efb2bd17953627d5f6587193d5d839993fd44bfcd9ba77) |
 | snow squall, Moderate | Snow or ice | Canada | 2026-12-26 16:27 | 2026-12-26 18:15 | [c789c370](https://stellar.expert/explorer/testnet/tx/c789c370078f40cfabf53f754ba4c6d0fc0e61b760953731977e30ddb2007408) |
 | blizzard, Severe | Snow or ice | Canada | 2026-12-26 14:39 | 2026-12-26 18:14 | [59132384](https://stellar.expert/explorer/testnet/tx/5913238414289a5f448ad9a6bfbbd777a4d44b02673416618afbbbf3a35e8428) |
@@ -107,4 +112,3 @@ Version 1 did not look at the hazard or at when the disaster began. Versions 2 a
 | snow squall, Moderate | Snow or ice | Canada | 2026-12-26 09:34 | 2026-12-26 18:13 | [24447352](https://stellar.expert/explorer/testnet/tx/24447352d26d56dffbbe0ab0a0c02c8aa15054c405ab20ff33524dcae6172c94) |
 | blizzard, Severe | Snow or ice | Canada | 2026-12-26 09:15 | 2026-12-26 18:13 | [76a83456](https://stellar.expert/explorer/testnet/tx/76a834560df64e3bc7f754affc5997ce9791bb065930081c8337162c55eeb078) |
 | blizzard, Moderate | Snow or ice | Canada | 2026-12-26 09:13 | 2026-12-26 18:13 | [ce572bc7](https://stellar.expert/explorer/testnet/tx/ce572bc744e5d0b11caf8aa9832523b21b1c303833fd533aa00fa92539908c78) |
-| wind, Moderate | Strong wind | Canada | 2026-12-26 09:12 | 2026-12-26 18:13 | [ae7b2dc6](https://stellar.expert/explorer/testnet/tx/ae7b2dc6ec7187c8f69e223fd6b504e295dddc62e8442e8e23e13cf1b4b9c489) |

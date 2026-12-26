@@ -66,13 +66,17 @@ test('without Stellar the first page says so and points to the replay', async ({
   await expect(page.getByRole('button', { name: 'Find a home' })).toBeDisabled();
 });
 
-test('without Stellar a chest page explains itself and evidence shows the last count', async ({ page }) => {
-  await page.goto('chest/?id=CANN3GTYX7OI3YC5D5YM5EOGIW6GECCW67VCFWJL7PMBDDDT7S6XO6FY');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The chest did not answer.', { timeout: 20000 });
-  await page.goto('chest/?id=nonsense');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('That is not a chest.');
-  await page.goto('evidence/');
-  await expect(page.locator('#nowline')).toContainText('Stellar did not answer', { timeout: 20000 });
+// WebKit does not show requests of a page with a service worker to the test, so they would reach Stellar.
+test.describe('no service worker', () => {
+  test.use({ serviceWorkers: 'block' });
+  test('without Stellar a chest page explains itself and evidence shows the last count', async ({ page }) => {
+    await page.goto('chest/?id=CANN3GTYX7OI3YC5D5YM5EOGIW6GECCW67VCFWJL7PMBDDDT7S6XO6FY');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('The chest did not answer.', { timeout: 20000 });
+    await page.goto('chest/?id=nonsense');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('That is not a chest.');
+    await page.goto('evidence/');
+    await expect(page.locator('#nowline')).toContainText('Stellar did not answer', { timeout: 20000 });
+  });
 });
 
 test('a lost connection is never shown as a refusal', async ({ page }) => {

@@ -18,7 +18,7 @@ To use the Chrome you already have: `CHANNEL=chrome npm run test:e2e`.
 
 ## Other browsers
 
-`npx playwright install firefox webkit`, then `npx playwright test --project=firefox --project=webkit`. WebKit is the engine of Safari, not Safari itself. On 26 December 2026, before version 3, all 16 tests of then passed in WebKit and 15 in Firefox. The offline test is skipped in Firefox, because Playwright's offline switch stops that browser before its service worker can answer. With the server switched off instead, the page opened and kept its notes in Firefox too; that was checked once by a script, not by the suite.
+`npx playwright install firefox webkit`, then `npx playwright test --project=firefox --project=webkit`. WebKit is the engine of Safari, not Safari itself. On 26 December 2026, with version 3, all 17 tests passed in WebKit and 16 in Firefox. The offline test is skipped in Firefox, because Playwright's offline switch stops that browser before its service worker can answer. With the server switched off instead, the page opened and kept its notes in Firefox too; that was checked once by a script, not by the suite.
 
 ## Rebuilding the contracts
 

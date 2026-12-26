@@ -1,17 +1,17 @@
 {
  "note": "Alerts are real. Homes, donors and money are invented, on Stellar testnet. Written by scripts/evidence.js.",
  "from": "2026-12-25T22:25:39.464Z",
- "to": "2026-12-26T18:19:44.684Z",
+ "to": "2026-12-26T18:30:11.960Z",
  "metrics": {
   "countriesLookedAt": 115,
   "countriesSupported": 28,
   "countriesSeen": 10,
   "countriesPaidIn": 3,
-  "messagesAccepted": 206,
-  "blocksAccepted": 228,
+  "messagesAccepted": 207,
+  "blocksAccepted": 229,
   "disasters": 46,
   "withdrawals": 15,
-  "leftOut": 896,
+  "leftOut": 897,
   "refusedByContract": 0,
   "homesEnrolled": 295,
   "homesEnrolledFirstVersion": 146,
@@ -20,7 +20,7 @@
   "homesPaid": 8,
   "alertsThatPaid": 4,
   "paidOut": 40,
-  "alertsMeasured": 124,
+  "alertsMeasured": 125,
   "medianSecondsPublisherToLedger": 114,
   "medianSecondsRelayerToLedger": 3,
   "medianSecondsPublisherToPayment": 63,
@@ -29,7 +29,7 @@
   "feedFailures": 56,
   "repeated": 3,
   "givenUp": 0,
-  "lastAccepted": "2026-12-26T18:15:30.000Z"
+  "lastAccepted": "2026-12-26T18:30:10.000Z"
  },
  "payments": [
   {
@@ -458,9 +458,61 @@
    "sent": "2026-12-26T14:39:37.000Z",
    "why": "the home was enrolled after the disaster began",
    "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T14_39_37_00_00Iurn_oid_2.49.0.1.124.1955824731.2026.xml"
+  },
+  {
+   "chest": "homes-world",
+   "town": "Tôlanaro",
+   "homes": 1,
+   "alert": "High seas",
+   "hazards": "Danger at sea",
+   "sent": "2026-12-25T12:11:35.000Z",
+   "why": "the alert is about a danger this chest does not pay for",
+   "source": "https://cap-sources.s3.amazonaws.com/mg-meteo-en/2026-12-25-12-11-35.xml"
+  },
+  {
+   "chest": "fishers",
+   "town": "Taolagnaro",
+   "homes": 1,
+   "alert": "High seas",
+   "hazards": "Danger at sea",
+   "sent": "2026-12-25T12:11:35.000Z",
+   "why": "the home was enrolled after the disaster began",
+   "source": "https://cap-sources.s3.amazonaws.com/mg-meteo-en/2026-12-25-12-11-35.xml"
+  },
+  {
+   "chest": "homes-world",
+   "town": "Tripoli",
+   "homes": 4,
+   "alert": "أمطار",
+   "hazards": "Heavy rain",
+   "sent": "2026-12-26T08:12:50.000Z",
+   "why": "the home was enrolled after the disaster began",
+   "source": "https://cap-sources.s3.amazonaws.com/ly-nmc-ar/2026-12-26-08-12-50.xml"
+  },
+  {
+   "chest": "fishers",
+   "town": "Tripoli",
+   "homes": 4,
+   "alert": "أمطار",
+   "hazards": "Heavy rain",
+   "sent": "2026-12-26T08:12:50.000Z",
+   "why": "the alert is about a danger this chest does not pay for",
+   "source": "https://cap-sources.s3.amazonaws.com/ly-nmc-ar/2026-12-26-08-12-50.xml"
   }
  ],
  "alerts": [
+  {
+   "version": 3,
+   "alert": "coastal flooding",
+   "headline": "yellow warning - coastal flooding - in effect",
+   "hazards": "Flood",
+   "severity": "Moderate",
+   "country": "Canada",
+   "sent": "2026-12-26T18:28:33.000Z",
+   "recorded": "2026-12-26T18:30:10.000Z",
+   "hash": "40d8dfeb6370012f7958e0ee01b7e205635ea6fb527ca899a89a54f16e0cf823",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T18_28_33_00_00Iurn_oid_2.49.0.1.124.1425218676.2026.xml"
+  },
   {
    "version": 3,
    "alert": "high seas",
@@ -1168,18 +1220,6 @@
    "recorded": "2026-12-26T11:47:40.000Z",
    "hash": "c1c03b4e55e6a3cde07ec801caea654d2931998c03c5f2bc63fd5e4e45425ab7",
    "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T11_45_55_00_00Iurn_oid_2.49.0.1.124.3174582731.2026.xml"
-  },
-  {
-   "version": 2,
-   "alert": "coastal flooding",
-   "headline": "yellow warning - coastal flooding - in effect",
-   "hazards": "Flood",
-   "severity": "Moderate",
-   "country": "Canada",
-   "sent": "2026-12-26T11:44:27.000Z",
-   "recorded": "2026-12-26T11:46:40.000Z",
-   "hash": "3be5e3c5fd24f3dc5020e8ea5e9dd591d29261a03d3d04634994683d8f624689",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T11_44_27_00_00Iurn_oid_2.49.0.1.124.2806880641.2026.xml"
   }
  ]
 }

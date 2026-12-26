@@ -7,7 +7,9 @@ const file = new URL('../runs/log.jsonl', import.meta.url);
 const r = await fetch(from, { signal: AbortSignal.timeout(60000) });
 if (!r.ok) throw new Error(`HTTP ${r.status}`);
 const mine = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean) : [];
-const known = new Set(mine);
-const fresh = (await r.text()).split('\n').filter((l) => l && !known.has(l) && JSON.parse(l).at);
+// A relayer that starts afresh meets the same messages again, so the same news about the same message counts once.
+const same = (line) => { const { what, url, alert, info, chest, home, at } = JSON.parse(line); return url || alert ? JSON.stringify([what, url, alert, info, chest, home]) : JSON.stringify([what, at, line]); };
+const known = new Set(mine.map(same));
+const fresh = (await r.text()).split('\n').filter((l) => l && !known.has(same(l)) && known.add(same(l)));
 fs.writeFileSync(file, [...mine, ...fresh].sort((a, b) => JSON.parse(a).at.localeCompare(JSON.parse(b).at)).map((l) => `${l}\n`).join(''));
 console.log(`${fresh.length} new lines, ${mine.length + fresh.length} in all.`);
