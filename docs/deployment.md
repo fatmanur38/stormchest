@@ -42,7 +42,7 @@ It runs at https://stormchest.vercel.app, on Vercel, from [vercel.json](../verce
 npm ci && npm run build       # dist/
 ```
 
-A new version is published by hand with `vercel deploy --prod` from a clean clone. All paths are relative, so a subfolder works. The host must serve `.wasm` files; no headers are required. There is no secret in the build and `npm run check` looks for one.
+Vercel publishes every change on `main` by itself. All paths are relative, so a subfolder works. The host must serve `.wasm` files; no headers are required. There is no secret in the build and `npm run check` looks for one.
 
 ## The relayer
 
