@@ -37,12 +37,13 @@ State on 26 December 2026. *Done* means that it was run and has a check. *Open* 
 | Chrome, Firefox and WebKit engines | Done | [Other browsers](testing.md#other-browsers) |
 | Money as exact whole numbers, in the contracts and on the site | Done | `test/money.test.js` |
 | What a chest needs to pay every home once, before and after it is opened | Done | Chest page, `test/money.test.js` |
-| Wallet connection | Open. The demo makes its own test accounts | |
+| Wallet connection for donors | Done with Varial and Albedo. Organisers still use test accounts | [A real wallet](testing.md#a-real-wallet) |
 
 ## Needs other people
 
 | Work | State |
 |---|---|
-| Interviews and a pilot | Blocked: nobody has been asked. [Interview guide](templates/interview-guide.md), [in Turkish](templates/interview-guide-tr.md), [pilot plan](templates/pilot-evaluation.md) |
+| Interviews | Two done, [what they said](interviews.md) |
+| A pilot | Blocked: needs a partner, an audit and a legal review. [Interview guide](templates/interview-guide.md), [in Turkish](templates/interview-guide-tr.md), [pilot plan](templates/pilot-evaluation.md) |
 | Outside audit | Blocked |
 | Screen reader and real phone | Blocked: needs a person |

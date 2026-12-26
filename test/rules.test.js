@@ -4,7 +4,7 @@ import test from 'node:test';
 import { FOR_FISHERS, FOR_HOMES, mask } from '../lib/hazards.js';
 import { wasm } from '../lib/files.js';
 import { simulatedAgency } from '../lib/simulate.js';
-import { inside } from '../lib/stormchest.js';
+import { coarse, inside, precision } from '../lib/stormchest.js';
 import { openWorld } from '../lib/world.js';
 
 const START = Date.UTC(2030, 0, 1) / 1000;
@@ -111,4 +111,15 @@ test('the site and the contract agree about points on corners, on edges and just
     if ((said === 0) !== inside(p, [ring])) differ.push(p.join(','));
   }
   assert.deepEqual(differ, []);
+});
+
+test('a chest for villages stores homes on its own coarser grid, and refuses a finer position', async () => {
+  const w = await open();
+  const chest = await w.chest({ grid: 5000 });
+  assert.equal(await answer(w.does.enrol(w.owner, chest.id, Buffer.alloc(32, 7), [1.03, 1.03], w.ledger.account().publicKey())), 119);
+  const home = await chest.home([1.03, 1.03]);
+  w.at(START + 86400);
+  assert.equal(await answer(chest.pay(await w.record(await message('village', START + 86000)), home)), 0);
+  assert.deepEqual(coarse([1.03, 1.03], 5000), [1.05, 1.05]);
+  assert.deepEqual([precision(1000), precision(5000n)], ['to the nearest kilometre', 'to a grid of about 5 kilometres']);
 });

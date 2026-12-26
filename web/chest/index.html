@@ -56,6 +56,7 @@
               <label>Late homes <select name="practice"><option value="">Refuse homes enrolled after the disaster began</option><option value="1">Practice chest: pay them too</option></select></label></div>
               <label>Who confirms homes, besides the organiser <select name="witness"><option value="test">A second test account, kept in this tab</option><option value="address">Someone else, by address</option><option value="">Nobody: donors trust the organiser alone</option></select></label>
               <label id="witness-line" hidden>Their Stellar address <input name="witnessed" autocomplete="off" spellcheck="false" placeholder="G…"></label>
+              <label>How exactly homes are stored, for everyone to see <select name="grid"><option value="1000">About 1 km, for towns</option><option value="5000">About 5 km, for villages</option><option value="10000">About 10 km, for lone houses</option></select></label>
               <label>Only from this alert sender, optional <input name="sender" autocomplete="off" spellcheck="false" maxlength="100"></label>
             </details>
             <p class="note" id="wrong" role="alert"></p>
@@ -132,6 +133,7 @@
         </div>
         <div class="sheet"><h3>Every movement of money</h3>
         <div class="scroll"><table class="data"><thead><tr><th>What</th><th>Who</th><th>Amount</th><th>When</th><th>Proof</th></tr></thead><tbody id="moves"></tbody></table></div>
+        <p class="row"><button type="button" id="save" hidden>Save as a spreadsheet (CSV)</button></p>
         <p class="note">Stellar’s public server keeps about a week of history. Older payments stay on the ledger, and the totals above always count all of them.</p></div>
       </div>
     </section>

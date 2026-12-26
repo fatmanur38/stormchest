@@ -7,7 +7,7 @@ Everything on Stellar is public and stays public. A list of homes that receive a
 | Stored | Not stored |
 |---|---|
 | A random 32-byte number | Name, phone, family size |
-| A position rounded to a grid of about one kilometre | Street address or exact position |
+| A position rounded to a grid of about one kilometre, or coarser if the chest says so | Street address or exact position |
 | The account that receives the money | Any document or photo |
 | When it was enrolled and what it was paid | Why it was chosen |
 
@@ -15,7 +15,7 @@ The contract refuses an exact position (refusal 119), so an organiser cannot sto
 
 ## What still leaks
 
-- A one-kilometre square may hold a single house in the countryside. Use a coarser `grid`, or enrol the village centre.
+- A one-kilometre square may hold a single family in the countryside. [An organisation we asked](interviews.md) would not publish that. The form for a new chest offers about 5 and 10 km, and a village centre can stand for its homes. The coarser the grid, the more often a home at the edge of a warning is counted on the wrong side.
 - The receiving account is public. Everything it ever does can be followed, and it links two chests that pay the same account. Use a fresh account for each season.
 - An `enrolled` event shows when a home joined. Enrol in batches.
 - Whoever knows that an account belongs to a family knows what it received.

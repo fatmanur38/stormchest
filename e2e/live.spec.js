@@ -1,4 +1,5 @@
 // Real testnet transactions with throwaway accounts. Needs Stellar's testnet and, for the payment, an alert in force.
+import fs from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { Keypair, Networks, TransactionBuilder } from '@stellar/stellar-sdk';
 
@@ -34,11 +35,13 @@ for (const token of ['XLM', 'USDC']) {
     await page.goto('chest/');
     await page.locator('[name=token]').selectOption(token);
     await page.getByLabel('Closes in').selectOption('300');
+    // The XLM chest is one for villages, so it stores homes more coarsely.
+    if (token === 'XLM') await page.locator('[name=grid]').selectOption('5000', { force: true });
     await page.getByRole('button', { name: 'Open this chest on testnet' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('River valley homes', { timeout: 60000 });
     await page.getByRole('button', { name: `Donate 100 ${token}` }).click();
     await expect(page.locator('#said')).toContainText('Donated', { timeout: 60000 });
-    await page.getByLabel('Town').fill('Tripoli');
+    await page.getByLabel('Town', { exact: true }).fill('Tripoli');
     await page.getByRole('button', { name: 'Enrol a home there' }).click();
     await expect(page.locator('#said')).toContainText('A home in Tripoli is enrolled', { timeout: 60000 });
     await expect(page.locator('#card')).toContainText('not confirmed by the second person yet');
@@ -47,7 +50,11 @@ for (const token of ['XLM', 'USDC']) {
     await expect(page.locator('#card')).toContainText('Counts from');
     await page.reload();
     await expect(page.locator('#figures')).toContainText(`100 ${token}`, { timeout: 40000 });
-    await expect(page.locator('#card')).toContainText('32.89, 13.19');
+    await expect(page.locator('#card')).toContainText(token === 'XLM' ? '32.9, 13.2, to a grid of about 5 kilometres' : '32.89, 13.19, to the nearest kilometre');
+    const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save as a spreadsheet' }).click()]);
+    const rows = fs.readFileSync(await file.path(), 'utf8').trim().split('\r\n');
+    expect(rows).toHaveLength(2);
+    expect(rows[1]).toMatch(new RegExp(`"Donation","G[A-Z2-7]{55}","100","${token}","","[0-9a-f]{64}"$`));
     await page.getByRole('button', { name: 'Find my donation' }).click();
     await expect(page.locator('#donor output')).toContainText(`You gave 100 ${token}`, { timeout: 40000 });
     await page.getByRole('button', { name: 'Take my donation back' }).click();

@@ -62,7 +62,7 @@ Every screen and report says which kind it is.
 | **Innovation** | The contract verifies RSA-2048 XML signatures of official alerts and reads time, area, severity and danger from the signed text itself. The trust lies with the holder of the key, not with a reporter of ours | [architecture](architecture.md), `contracts/alerts/src` |
 | | The replay runs the deployed bytes inside Stellar's own contract host, compiled to WebAssembly, so a past disaster can be repeated in a browser | `lib/ledger.js`, `ledger/`, the Judge demo |
 | | A second contract, a loan, reads the same alerts and needs nothing from us | `npm run demo:grace`, [build on it](build-on-stormchest.md) |
-| **Market fit** | Who would use it, who would pay, what is unproven | [market fit](market-fit.md), [comparison](competitive-analysis.md) |
+| **Market fit** | Two organisations told us how they work, what they would pay and what would stop them. We changed two things after it. What is unproven stands beside it | [interviews](interviews.md), [market fit](market-fit.md), [comparison](competitive-analysis.md) |
 | **Code quality** | Contract, JavaScript and browser tests, pinned compiler, rebuildable contract hashes, no admin functions | [testing](testing.md), `.github/workflows/test.yml` |
 
 ## What we got wrong
