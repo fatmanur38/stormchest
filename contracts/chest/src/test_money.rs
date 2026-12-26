@@ -66,6 +66,7 @@ fn town(change: impl Fn(&mut Rules)) -> Town {
     let mut rules = Rules {
         name: String::from_str(&e, "Test chest"),
         organiser: organiser.clone(),
+        witness: None,
         token: e.register_stellar_asset_contract_v2(Address::generate(&e)).address(),
         alerts: e.register(AnyAlert, ()),
         signers: 1,
@@ -140,7 +141,7 @@ impl Town {
 fn refusal<T: core::fmt::Debug, C: core::fmt::Debug>(
     r: Result<Result<T, C>, Result<soroban_sdk::Error, soroban_sdk::InvokeError>>,
 ) -> Option<Error> {
-    const ALL: [Error; 19] = [
+    const ALL: [Error; 21] = [
         Error::BadRules,
         Error::Closed,
         Error::StillOpen,
@@ -160,6 +161,8 @@ fn refusal<T: core::fmt::Debug, C: core::fmt::Debug>(
         Error::UnknownHazard,
         Error::PaidForThis,
         Error::TooPrecise,
+        Error::NotConfirmed,
+        Error::AccountTaken,
     ];
     match r {
         Ok(_) => None,
@@ -272,7 +275,8 @@ fn enrolment_is_once_by_the_organiser_and_never_exact() {
     let t = town(|_| ());
     let e = &t.e;
     let payee = t.home(1);
-    let enrol = |n, lat, lon| refusal(t.chest.try_enrol(&id(e, n), &Place { lat, lon }, &payee));
+    let other = Address::generate(e);
+    let enrol = |n, lat, lon| refusal(t.chest.try_enrol(&id(e, n), &Place { lat, lon }, &other));
     assert_eq!(enrol(1, 0, 0), Some(Error::AlreadyEnrolled));
     assert_eq!(enrol(2, 100_001, 100_000), Some(Error::TooPrecise));
     assert_eq!(enrol(2, 100_000, -99_999), Some(Error::TooPrecise));
@@ -281,6 +285,9 @@ fn enrolment_is_once_by_the_organiser_and_never_exact() {
     assert_eq!(t.chest.home(&id(e, 2)).unwrap().since, NOW);
     assert_eq!(t.chest.books().homes, 2);
 
+    assert_eq!(refusal(t.chest.try_enrol(&id(e, 3), &HERE, &payee)), Some(Error::AccountTaken));
+    assert_eq!(refusal(t.chest.try_enrol(&id(e, 3), &HERE, &t.organiser)), Some(Error::AccountTaken));
+    let payee = Address::generate(e);
     let try_as = |who: &Address| {
         let args = (id(e, 3), HERE, payee.clone()).into_val(e);
         let invoke = MockAuthInvoke { contract: &t.chest.address, fn_name: "enrol", args, sub_invokes: &[] };
@@ -288,6 +295,54 @@ fn enrolment_is_once_by_the_organiser_and_never_exact() {
     };
     assert!(!try_as(&Address::generate(e)));
     assert!(try_as(&t.organiser));
+}
+
+/// With a witness, the organiser alone cannot turn homes that do not exist into money.
+#[test]
+fn a_home_counts_only_from_the_moment_the_witness_confirms_it() {
+    let witness = std::cell::RefCell::new(None);
+    let t = town(|r| {
+        let w = Address::generate(r.organiser.env());
+        *witness.borrow_mut() = Some(w.clone());
+        r.witness = Some(w);
+    });
+    let (e, witness) = (&t.e, witness.into_inner().unwrap());
+    t.give(100 * ONE);
+    t.home(1);
+    t.home(2);
+    assert_eq!(t.chest.books().homes, 0);
+    t.wait(60);
+    assert_eq!(t.pay(&t.alert(1, |_| ()), &[1]), Some(Error::NotConfirmed));
+
+    let one = vec![e, id(e, 1)];
+    let try_as = |who: &Address| {
+        let invoke = MockAuthInvoke { contract: &t.chest.address, fn_name: "confirm", args: (one.clone(),).into_val(e), sub_invokes: &[] };
+        t.chest.mock_auths(&[MockAuth { address: who, invoke: &invoke }]).try_confirm(&one).is_ok()
+    };
+    assert!(!try_as(&t.organiser));
+    assert!(try_as(&witness));
+    e.mock_all_auths();
+    assert_eq!(t.chest.books().homes, 1);
+    assert_eq!(refusal(t.chest.try_confirm(&one)), Some(Error::AlreadyEnrolled));
+    assert_eq!(refusal(t.chest.try_confirm(&vec![e, id(e, 9)])), Some(Error::NotEnrolled));
+
+    // The disaster of alert 1 had begun before the witness confirmed.
+    assert_eq!(t.pay(&id(e, 1), &[1]), Some(Error::EnrolledTooLate));
+    t.wait(60);
+    assert_eq!(t.pay(&t.alert(2, |_| ()), &[1, 2]), Some(Error::NotConfirmed));
+    assert_eq!(t.pay(&id(e, 2), &[1]), None);
+    assert_eq!(refusal(t.chest.try_enrol(&id(e, 3), &HERE, &witness)), Some(Error::AccountTaken));
+    t.balanced();
+}
+
+#[test]
+fn a_chest_without_a_witness_has_nobody_to_confirm_and_nobody_is_their_own() {
+    let t = town(|_| ());
+    t.home(1);
+    assert_eq!(refusal(t.chest.try_confirm(&vec![&t.e, id(&t.e, 1)])), Some(Error::BadRules));
+    let rules = Rules { witness: Some(t.organiser.clone()), ..t.chest.rules() };
+    let made = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| t.e.register(Chest, (rules,))));
+    assert!(made.is_err());
 }
 
 #[test]

@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import * as S from '@stellar/stellar-sdk';
 import { XLM, account, send, server } from '../lib/chain.js';
-import { createAlerts, donate, enrol, openChest } from '../lib/stormchest.js';
+import { confirm, createAlerts, donate, enrol, openChest } from '../lib/stormchest.js';
 import { FOR_FISHERS, FOR_HOMES } from '../lib/hazards.js';
 
 const root = new URL('..', import.meta.url);
@@ -13,7 +13,7 @@ const read = (path) => fs.readFileSync(new URL(path, root));
 const file = new URL('deployment.json', root);
 const git = (...args) => execFileSync('git', args, { cwd: root }).toString().trim();
 const d = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file)) : {
-  network: 'testnet', version: 2, earlier: ['deployments/v1.json'], started: new Date().toISOString(), commit: git('rev-parse', 'HEAD'),
+  network: 'testnet', version: 3, earlier: ['deployments/v1.json', 'deployments/v2.json'], started: new Date().toISOString(), commit: git('rev-parse', 'HEAD'),
   startLedger: (await server.getLatestLedger()).sequence, code: {}, chests: {},
 };
 const save = () => fs.writeFileSync(file, `${JSON.stringify(d, null, 1)}\n`);
@@ -52,10 +52,10 @@ const STANDING = {
 };
 await Promise.all(Object.entries(STANDING).map(async ([key, rules]) => {
   const c = (d.chests[key] ??= { ...rules, homes: [] });
-  const organiser = await secret(`organiser-${key}`);
+  const [organiser, witness] = [await secret(`organiser-${key}`), await secret(`witness-${key}`)];
   if (!c.id) {
     const made = await openChest(organiser, d.code.chest.sha256, {
-      ...rules, token: XLM, alerts: d.alerts, urgency: 2, amount: 5e7, payments: 10, cooldown: 86400, dailyLimit: 2e10, closes: Date.UTC(2027, 2, 31) / 1000,
+      ...rules, witness: witness.publicKey(), token: XLM, alerts: d.alerts, urgency: 2, amount: 5e7, payments: 10, cooldown: 86400, dailyLimit: 2e10, closes: Date.UTC(2027, 2, 31) / 1000,
     });
     Object.assign(c, { id: made.value, created: made.hash });
     save();
@@ -71,7 +71,15 @@ await Promise.all(Object.entries(STANDING).map(async ([key, rules]) => {
   for (const [i, [town, lat, lon]] of waiting.entries()) {
     const home = crypto.createHash('sha256').update(`stormchest invented home: ${key}, ${town}`).digest();
     const { at, hash } = await enrol(organiser, c.id, home, [lat, lon], payees[i]);
+    // Until the witness has confirmed it, `since` is only when it was written down.
     c.homes.push({ id: home.toString('hex'), town, lat, lon, payee: payees[i], since: at, enrolled: hash });
+    save();
+  }
+  // The second person vouches for the homes, thirty in one call. A home counts from then on.
+  for (let open = c.homes.filter((h) => !h.confirmed); open.length; open = c.homes.filter((h) => !h.confirmed)) {
+    const part = open.slice(0, 30);
+    const { at, hash } = await confirm(witness, c.id, part.map((h) => Buffer.from(h.id, 'hex')));
+    for (const h of part) Object.assign(h, { since: at, confirmed: hash });
     save();
   }
   console.log(key, c.id, c.homes.length, 'homes');

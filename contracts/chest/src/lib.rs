@@ -20,8 +20,11 @@ pub struct Chest;
 #[derive(Clone)]
 pub struct Rules {
     pub name: String,
-    /// Enrols homes. Cannot move money.
+    /// Enrols homes and says which account each is paid to. Has no way to withdraw.
     pub organiser: Address,
+    /// A second person who must confirm each home before it can be paid. Without one, donors
+    /// trust the organiser alone not to enrol homes that do not exist.
+    pub witness: Option<Address>,
     pub token: Address,
     pub alerts: Address,
     /// Issuers that must all have signed, as a bit mask.
@@ -52,7 +55,9 @@ pub struct Rules {
 pub struct Home {
     pub place: Place,
     pub payee: Address,
+    /// When the home was enrolled or, in a chest with a witness, confirmed.
     pub since: u64,
+    pub confirmed: bool,
     pub paid: u32,
     pub last: u64,
 }
@@ -62,6 +67,8 @@ pub enum Key {
     Rules,
     Books,
     Home(BytesN<32>),
+    /// Set once an account belongs to a home, so that no account is paid for two.
+    Payee(Address),
     /// Set once a home was paid for a disaster.
     Claim(BytesN<32>, BytesN<32>),
     Donor(Address),
@@ -78,6 +85,7 @@ pub struct Books {
     pub returned: i128,
     /// Donations whose donors have not taken their share back yet.
     pub waiting: i128,
+    /// Homes that can be paid. Those waiting for the witness are not counted.
     pub homes: u32,
     pub payments: u32,
 }
@@ -106,6 +114,8 @@ pub enum Error {
     UnknownHazard = 117,
     PaidForThis = 118,
     TooPrecise = 119,
+    NotConfirmed = 120,
+    AccountTaken = 121,
 }
 
 #[contractevent]
@@ -118,6 +128,14 @@ pub struct Donated {
 /// The organiser's public receipt for one home.
 #[contractevent]
 pub struct Enrolled {
+    #[topic]
+    pub home: BytesN<32>,
+    pub since: u64,
+}
+
+/// The witness's public receipt for one home.
+#[contractevent]
+pub struct Confirmed {
     #[topic]
     pub home: BytesN<32>,
     pub since: u64,
@@ -157,6 +175,7 @@ impl Chest {
             || rules.grid > 100_000
             || rules.name.len() > 64
             || rules.closes <= e.ledger().timestamp()
+            || rules.witness.as_ref() == Some(&rules.organiser)
         {
             panic_with_error!(&e, Error::BadRules)
         }
@@ -193,11 +212,41 @@ impl Chest {
         if e.storage().persistent().has(&key) {
             panic_with_error!(&e, Error::AlreadyEnrolled)
         }
+        let taken = Key::Payee(payee.clone());
+        if e.storage().persistent().has(&taken) || payee == rules.organiser || rules.witness.as_ref() == Some(&payee) {
+            panic_with_error!(&e, Error::AccountTaken)
+        }
+        e.storage().persistent().set(&taken, &());
+        keep(&e, &taken);
         let since = e.ledger().timestamp();
-        e.storage().persistent().set(&key, &Home { place, payee, since, paid: 0, last: 0 });
+        let confirmed = rules.witness.is_none();
+        e.storage().persistent().set(&key, &Home { place, payee, since, confirmed, paid: 0, last: 0 });
         keep(&e, &key);
-        Self::book(&e, |b| b.homes += 1);
+        if confirmed {
+            Self::book(&e, |b| b.homes += 1);
+        }
         Enrolled { home, since }.publish(&e);
+    }
+
+    /// The witness vouches for homes the organiser enrolled. They count from now on, so a
+    /// disaster that has already begun is not paid for.
+    pub fn confirm(e: Env, homes: Vec<BytesN<32>>) {
+        let rules = Self::open(&e);
+        rules.witness.unwrap_or_else(|| panic_with_error!(&e, Error::BadRules)).require_auth();
+        let since = e.ledger().timestamp();
+        for id in homes.iter() {
+            let key = Key::Home(id.clone());
+            let mut home: Home = e.storage().persistent().get(&key).unwrap_or_else(|| panic_with_error!(&e, Error::NotEnrolled));
+            if home.confirmed {
+                panic_with_error!(&e, Error::AlreadyEnrolled)
+            }
+            home.confirmed = true;
+            home.since = since;
+            e.storage().persistent().set(&key, &home);
+            keep(&e, &key);
+            Confirmed { home: id, since }.publish(&e);
+        }
+        Self::book(&e, |b| b.homes += homes.len());
     }
 
     /// Anyone can call this. All the listed homes are paid, or none.
@@ -229,6 +278,9 @@ impl Chest {
         for id in homes.iter() {
             let key = Key::Home(id.clone());
             let mut home: Home = e.storage().persistent().get(&key).unwrap_or_else(|| fail(Error::NotEnrolled));
+            if !home.confirmed {
+                fail(Error::NotConfirmed)
+            }
             if !rules.practice && home.since >= alert.began {
                 fail(Error::EnrolledTooLate)
             }
@@ -271,7 +323,8 @@ impl Chest {
     /// After closing, a donor's share of what is left. Can only go to the donor.
     ///
     /// The share is rounded down and the rest stays for the donors after, so the last
-    /// one empties the chest and no remainder is ever stuck.
+    /// one empties the chest. Only money sent to the contract without `donate`, after the
+    /// last donor left, has no owner and stays.
     pub fn take_back(e: Env, donor: Address) -> i128 {
         let rules = Self::rules(e.clone());
         if e.ledger().timestamp() < rules.closes {
