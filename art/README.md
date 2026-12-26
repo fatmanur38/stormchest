@@ -1,6 +1,6 @@
 # The model
 
-The first page shows one live model: a village, a chest, a cloud and a letter on one table. The pieces are modelled in code with Blender and drawn in the browser with three.js (`web/src/world.js`). `web/src/stage.js` moves the camera as the page scrolls.
+Every page shows one live model: a village, a chest, a cloud and a letter on one table. The pieces are modelled in code with Blender and drawn in the browser with three.js (`web/src/world.js`). `web/src/scenes.js` says what each section shows, and `web/src/stage.js` moves the camera and the model there as the page scrolls.
 
 ```sh
 blender -b --python world.py -- world.glb     # every piece, with soft shadow baked in; also writes world.json (coins and hinge)

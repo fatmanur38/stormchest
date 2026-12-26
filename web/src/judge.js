@@ -3,7 +3,29 @@ import { STORIES, replay } from '../../lib/replay.js';
 import { CHESTS, DANGERS, SCENARIOS, foresee, simulate } from '../../lib/simulate.js';
 import { REASONS } from '../../lib/stormchest.js';
 import { issuers, loadFiles, loadFixture } from './offline.js';
+import { arrivals } from './motion.js';
+import { stage } from './stage.js';
 import { $, icon, link, make, proof } from './ui.js';
+
+const table = stage($('top'));
+/** Lets the model act out what the contract just answered: money for the home, a lid that stays shut, or the rest back to the donor. */
+const STORMY = { fill: 1, dark: 1, rain: 1 };
+let scene = {};
+async function perform(name, s) {
+  const before = scene;
+  const kind = /^Refused/.test(s.got) ? 'refused' : 'done';
+  if (kind === 'refused') scene = { ...scene, lid: 0, ...(scene.letter && { tuck: 1 }) };
+  else if (/^Paid|^Now due/.test(s.got)) scene = { ...scene, tuck: scene.letter, lid: 1, pay: 1, lit: 1 };
+  else if (/returned$/.test(s.got)) scene = { fill: 1, lid: 1, take: 1, back: 1, ...(scene.pay && { pay: 1, lit: 1 }) };
+  else if (/^The chest pays for/.test(s.got)) scene = { fill: 1, lid: 1 };
+  else scene = { ...scene, ...STORMY, letter: 1, seal: 1 };
+  table.show(name, scene);
+  // A long answer is in the list already; next to the model its title is enough.
+  table.say(kind, s.got.length > 80 ? s.title : s.got);
+  // Slow enough to read along and to let the coins land. The contract itself answers in milliseconds.
+  const long = /^Paid|returned$|^Now due/.test(s.got) || (scene.letter && !before.letter);
+  await pause(STILL ? 0 : long ? 2600 : 1000);
+}
 
 const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -32,10 +54,11 @@ async function play(story) {
   c.state.textContent = 'Running';
   c.li.dataset.state = 'doing';
   c.body.open = true;
+  scene = { ...STORMY, letter: 1 };
+  table.show('replay', scene);
   const steps = await replay(story, await loadFiles(), issuers, loadFixture, async (s) => {
     c.steps.append(line(s));
-    // Slow enough to read along. The contract itself answers in milliseconds.
-    await pause(STILL ? 0 : 420);
+    await perform('replay', s);
   });
   const good = steps.filter((s) => s.ok).length;
   c.li.dataset.state = good === steps.length ? 'done' : 'failed';
@@ -60,6 +83,8 @@ async function guarded(action) {
 
 function reset() {
   for (const c of cards.values()) { c.steps.replaceChildren(); c.body.open = false; c.state.textContent = 'Not run yet'; delete c.li.dataset.state; }
+  table.show('replay');
+  table.say();
   $('bar').hidden = true;
   $('bar').value = 0;
   $('again').hidden = true;
@@ -116,12 +141,14 @@ $('knobs').onsubmit = (e) => {
   guarded(async () => {
     const { set, refusal } = chosen();
     $('simulated').replaceChildren(make('li', {}, icon('doing'), make('div', { textContent: 'Making a key and signing the alert' })));
+    scene = { fill: 1 };
     const files = await loadFiles();
     $('simulated').replaceChildren();
-    await simulate(files, set, refusal, async (s) => { $('simulated').append(line(s)); await pause(STILL ? 0 : 300); });
+    await simulate(files, set, refusal, async (s) => { $('simulated').append(line(s)); await perform('made', s); });
   });
 };
 announce();
+arrivals();
 
 /** A link to one story opens it and plays it. */
 const linked = () => { const story = STORIES.find((s) => `#${s.id}` === location.hash); if (story) guarded(() => play(story)); };

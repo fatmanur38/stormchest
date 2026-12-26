@@ -30,6 +30,18 @@ export const named = (event) => {
   return make('span', {}, capital(english || 'Alert'), make('small', { lang: 'ar', dir: 'rtl', className: 'original', textContent: event.length > 28 ? `${event.slice(0, 28)}…` : event }));
 };
 
+/** Shows the first rows of a long list and a button for the rest. */
+export function fold(rows, n) {
+  const sheet = rows.closest('.sheet');
+  sheet.querySelector('.more')?.remove();
+  const rest = [...rows.children].slice(n);
+  if (!rest.length) return;
+  for (const r of rest) r.hidden = true;
+  const more = make('button', { type: 'button', className: 'more', textContent: `Show all ${rows.children.length}` });
+  more.onclick = () => { for (const r of rest) r.hidden = false; more.remove(); rest[0].querySelector('a')?.focus({ preventScroll: true }); };
+  rows.closest('.scroll').after(more);
+}
+
 export function say(out, kind, text, hash) {
   out.dataset.kind = kind;
   out.replaceChildren(text, ...(hash ? [' ', proof(hash)] : []));

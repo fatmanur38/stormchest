@@ -8,15 +8,14 @@
 </head>
 <body>
 <!--part:menu-->
-<main id="top">
-  <div class="stage" id="stage" data-stop="0" data-sky="calm">
-    <div class="rail" aria-hidden="true"><div class="view">
-      <img src="./art/calm.webp" width="1200" height="900" alt="" class="calm" fetchpriority="high">
-      <img width="1200" height="900" alt="" class="paid" hidden>
-      <canvas></canvas>
-      <b class="tag"><i>+10 XLM</i></b>
-    </div></div>
-    <section class="hero" id="hero" aria-labelledby="title">
+<main id="top" class="stage" data-now="hero" data-paper="sky" data-sky="calm">
+  <div class="rail" aria-hidden="true"><div class="view">
+    <img src="./art/calm.webp" width="1200" height="900" alt="" class="calm" fetchpriority="high">
+    <img width="1200" height="900" alt="" class="paid" hidden>
+    <canvas></canvas>
+    <b class="tag"><i>+10 XLM</i></b>
+  </div></div>
+    <section class="hero" id="hero" data-scene="hero" aria-labelledby="title">
       <div class="wrap words">
         <h1 id="title">Donate before the storm.</h1>
         <p class="lead">The money leaves only when an official disaster alert covers an enrolled home. If no alert comes, donors take it back.</p>
@@ -29,21 +28,20 @@
     </section>
     <section class="story" id="rules" aria-labelledby="rules-title">
       <ol class="stops">
-        <li><div class="wrap"><h2 id="rules-title">Follow one donation.</h2><h3>Donors fill a chest.</h3><p>Its rules are fixed when it opens: which dangers count, how much a home gets, and when it closes.</p></div></li>
-        <li><div class="wrap"><h3>Homes are enrolled.</h3><p>A local organiser adds homes before a disaster. The organiser cannot move the money.</p></div></li>
-        <li><div class="wrap"><h3>An official alert comes out.</h3><p>Alerts from 28 countries already carry a digital signature. The contract checks it itself.</p></div></li>
-        <li><div class="wrap"><h3>Covered homes are paid.</h3><p>Anyone may ask. The contract checks the danger, the area and the time, and pays a home once per disaster.</p></div></li>
-        <li><div class="wrap"><h3>Donors take back the rest.</h3><p>After the closing date, each donor withdraws their share of what no alert used.</p></div></li>
+        <li data-scene="donors"><div class="wrap"><h2 id="rules-title">Follow one donation.</h2><h3>Donors fill a chest.</h3><p>Its rules are fixed when it opens: which dangers count, how much a home gets, and when it closes.</p></div></li>
+        <li data-scene="homes"><div class="wrap"><h3>Homes are enrolled.</h3><p>A local organiser adds homes before a disaster. The organiser cannot move the money.</p></div></li>
+        <li data-scene="alert"><div class="wrap"><h3>An official alert comes out.</h3><p>Alerts from 28 countries already carry a digital signature. The contract checks it itself.</p></div></li>
+        <li data-scene="paid"><div class="wrap"><h3>Covered homes are paid.</h3><p>Anyone may ask. The contract checks the danger, the area and the time, and pays a home once per disaster.</p></div></li>
+        <li data-scene="back"><div class="wrap"><h3>Donors take back the rest.</h3><p>After the closing date, each donor withdraws their share of what no alert used.</p></div></li>
       </ol>
     </section>
-  </div>
 
-  <section class="live" id="try" aria-labelledby="try-title">
-    <div class="wrap top">
+  <section class="live" id="try" data-scene="globe" aria-labelledby="try-title">
+    <div class="desk">
+    <div class="top">
       <h2 id="try-title" data-rise>Now try it on a real alert.</h2>
       <p class="lead">Every shape on this globe is an official alert, in force right now. Put a home under one and watch it get paid on Stellar testnet. No alert near you? <a href="./judge/">Replay a past one</a>.</p>
     </div>
-    <div class="desk" data-rise>
       <div class="map" id="map" role="application" aria-label="Globe of official alerts. Use the Find a home button to place a home without the map."></div>
       <div class="key" id="key">
         <strong id="count">Reading alerts from Stellar</strong>
@@ -88,24 +86,32 @@
     </div>
   </section>
 
-  <section class="proof" aria-labelledby="proof-title">
+  <section class="scene proof" data-scene="first" aria-labelledby="proof-title">
     <div class="wrap">
-      <h2 id="proof-title" data-rise>The first payment took 47 seconds. It was the wrong one.</h2>
-      <p>On 25 December 2026 Belize warned small boats, and our first chest paid a home on land. <a href="https://stellar.expert/explorer/testnet/tx/4d414ab5cbd03cec2bed1aad7679d03c28d2bb78be8b5b3ecff8eaff5ec239e6" target="_blank" rel="noopener">See that payment</a>. Chests now read the danger from the signed code, so this warning pays fishing families and nobody else. <a href="./judge/#belize">Replay it both ways</a>.</p>
+      <div class="words">
+        <h2 id="proof-title" data-rise>The first payment took 47 seconds. It was the wrong one.</h2>
+        <p data-rise>On 25 December 2026 Belize warned small boats, and our first chest paid a home on land. <a href="https://stellar.expert/explorer/testnet/tx/4d414ab5cbd03cec2bed1aad7679d03c28d2bb78be8b5b3ecff8eaff5ec239e6" target="_blank" rel="noopener">See that payment</a>. Chests now read the danger from the signed code, so this warning pays fishing families and nobody else. <a href="./judge/#belize">Replay it both ways</a>.</p>
+      </div>
       <div class="clock" id="clock"><p class="unseen">From the warning to the money: 47 seconds.</p><b class="run" aria-hidden="true"><span class="seconds">47</span> s</b><ol>
         <li><time datetime="2026-12-25T23:31:57Z">23:31:57</time> Warning sent</li>
         <li><time datetime="2026-12-25T23:32:39Z">23:32:39</time> Signature checked on Stellar</li>
         <li><time datetime="2026-12-25T23:32:44Z">23:32:44</time> 5 test XLM in the home’s account</li>
       </ol></div>
     </div>
-    <img src="./art/home.webp" width="800" height="760" alt="" class="big" loading="lazy" data-rise>
   </section>
 
-  <section class="record" id="record" aria-labelledby="record-title">
+  <section class="scene" id="record" data-scene="record" aria-labelledby="record-title">
     <div class="wrap">
-    <h2 id="record-title" data-rise>What has happened so far.</h2>
-    <p class="tally" data-rise>So far the contract has accepted <b id="n-alerts">…</b> official alerts, <b id="n-gone">…</b> of them since withdrawn or updated by the issuer, and the standing chests have made <b id="n-paid">…</b> automatic <span id="n-word">payments</span> under the new rules. The alerts are real. The homes, donors and money are invented.</p>
-    <div class="columns">
+      <div class="words screen">
+        <h2 id="record-title" data-rise>What has happened so far.</h2>
+        <dl class="big" data-rise>
+          <div><dt>official alerts accepted by the contract</dt><dd id="n-alerts">…</dd></div>
+          <div><dt>of them since withdrawn or updated by the issuer</dt><dd id="n-gone">…</dd></div>
+          <div><dt>automatic <span id="n-word">payments</span> from the standing chests, under the new rules</dt><dd id="n-paid">…</dd></div>
+        </dl>
+        <p data-rise>The alerts are real. The homes, donors and money are invented.</p>
+      </div>
+      <div class="columns">
       <div class="sheet" data-rise>
         <h3>Latest alerts</h3>
         <table class="four"><thead><tr><th>Alert</th><th>Danger</th><th>Accepted</th><th>Proof</th></tr></thead><tbody id="latest"><tr><td colspan="4">Reading from Stellar</td></tr></tbody></table>
@@ -116,37 +122,33 @@
           <table><thead><tr><th>Home</th><th>Alert</th><th>Paid</th><th>Proof</th></tr></thead><tbody id="paid"><tr><td colspan="4">Reading from Stellar</td></tr></tbody></table>
         </div>
         <div class="carry" data-rise>
-          <img src="./art/letter.webp" width="640" height="470" alt="" loading="lazy">
           <h3>Carry an alert yourself</h3>
           <p>Your browser can fetch an alert from its publisher and submit it. No permission is needed, and no server of ours is involved.</p>
           <button id="carry">Fetch and submit an alert</button>
           <output id="carried"></output>
         </div>
       </div>
+      </div>
     </div>
-</div>
   </section>
 
-  <section class="limits" id="limits" aria-labelledby="limits-title">
-    <div class="wrap two">
+  <section class="scene" id="limits" data-scene="limits" aria-labelledby="limits-title">
+    <div class="wrap"><div class="words screen">
       <h2 id="limits-title" data-rise>What it does not do.</h2>
-      <div>
-      <details open><summary>It pays on a warning, not on damage<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>A warned home may stay dry, and a flooded one may never be warned.</p></details>
-      <details><summary>It does not cover every country<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>Canada signs with a government key. Alerts from 27 other countries share one key, held by alert-hub.org. Most countries publish no signature we can check.</p></details>
-      <details><summary>It trusts the organiser about homes<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>The contract cannot know who lives where. Home positions are public, so a chest only stores them on a grid of about a kilometre.</p></details>
-      <details><summary>Keys do not renew themselves<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>When an agency changes its key, a new alerts contract is needed. No admin can swap a key in the old one.</p></details>
-      <details><summary>It has not been audited<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>It runs on testnet with test money. No agency or aid group has endorsed it, and it has no paying customer yet.</p></details>
+      <div class="folds" id="folds" data-rise>
+        <details name="limit" open><summary>It pays on a warning, not on damage<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>A warned home may stay dry, and a flooded one may never be warned.</p></details>
+        <details name="limit"><summary>It does not cover every country<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>Canada signs with a government key. Alerts from 27 other countries share one key, held by alert-hub.org. Most countries publish no signature we can check.</p></details>
+        <details name="limit"><summary>It trusts the organiser about homes<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>The contract cannot know who lives where. Home positions are public, so a chest only stores them on a grid of about a kilometre.</p></details>
+        <details name="limit"><summary>Keys do not renew themselves<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>When an agency changes its key, a new alerts contract is needed. No admin can swap a key in the old one.</p></details>
+        <details name="limit"><summary>It has not been audited<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>It runs on testnet with test money. No agency or aid group has endorsed it, and it has no paying customer yet.</p></details>
       </div>
-    </div>
+    </div></div>
   </section>
 
-  <section class="build" id="build" aria-labelledby="build-title">
-    <div class="wrap two">
-      <div>
-        <h2 id="build-title" data-rise>Build on the alerts</h2>
-        <p>The alerts contract stands alone. Insurance, payroll or a loan pause can call it with one line and get a checked alert back, or a refusal. The repository includes a small loan contract that does this, and <a href="./judge/#loan">you can watch it move a due date</a>.</p>
-        <p class="ids" id="ids"></p>
-      </div>
+  <section class="scene" id="build" data-scene="build" aria-labelledby="build-title">
+    <div class="wrap"><div class="words screen">
+      <h2 id="build-title" data-rise>Build on the alerts.</h2>
+      <p data-rise>The alerts contract stands alone. Insurance, payroll or a loan pause can call it with one line and get a checked alert back, or a refusal. The repository includes a small loan contract that does this, and <a href="./judge/#loan">you can watch it move a due date</a>.</p>
       <pre tabindex="0" data-rise><code>#[contractclient(name = "AlertsClient")]
 pub trait Alerts {
     fn active(e: Env, id: BytesN&lt;32&gt;, info: u32) -&gt; Alert;
@@ -159,15 +161,15 @@ if hazard::allows(FLOOD | STORM, alert.hazards)
     &amp;&amp; covers(&amp;alert, &amp;place) {
     pause_repayments(&amp;e, &amp;borrower);
 }</code></pre>
-    </div>
+      <p class="aside" id="ids"></p>
+    </div></div>
   </section>
 
-  <section class="close" aria-labelledby="close-title">
-    <div class="wrap">
-      <h2 id="close-title" data-rise>Pick a home.<br>See it paid.</h2>
-      <a class="button main" href="#try">Try it live <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="bye" id="bye" aria-hidden="true"><img src="./art/chest-closed.webp" width="800" height="700" alt="" loading="lazy"><img src="./art/chest-open.webp" width="800" height="700" alt="" loading="lazy"></div>
+  <section class="scene" id="close" data-scene="close" aria-labelledby="close-title">
+    <div class="wrap"><div class="words screen">
+      <h2 class="huge" id="close-title" data-rise>Pick a home.<br>See it paid.</h2>
+      <div class="row" data-rise><a class="button main" href="#try">Try it live <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="button plain" href="./judge/">Replay a real alert</a></div>
+    </div></div>
   </section>
 </main>
 <!--part:footer-->

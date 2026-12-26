@@ -10,7 +10,7 @@ import { REASONS, SEVERITY, coarse, inside, record } from '../../lib/stormchest.
 import { deployment, inForce, readChain, signedBy, standing } from './chain-data.js';
 import towns from './towns.json';
 import { createMap } from './map.js';
-import { arrivals, clock, count, onSight } from './motion.js';
+import { arrivals, clock, count } from './motion.js';
 import { stage } from './stage.js';
 import { FAR, chestFor, forge, payAgain, payOther, payOutside, run, takeEarly, takeLate } from './trial.js';
 import { $, ago, attempt, capital, contractLink, hex, icon, link, make, named, proof, say, when } from './ui.js';
@@ -245,10 +245,25 @@ $('carry').onclick = async () => {
 
 $('ids').append('Alerts contract: ', contractLink(deployment.alerts));
 
-stage($('stage'), $('storm'));
+const table = stage($('top'), $('storm'));
 arrivals();
-clock($('clock'));
-onSight($('bye'), () => { $('bye').dataset.open = ''; });
+// The model plays the 47 seconds along with the clock: the warning, its signature, the money.
+const WARNED = { fill: 1, dark: 1, rain: 1, letter: 1 };
+clock($('clock'), (n) => table.show('first', [WARNED, { ...WARNED, seal: 1 }][n]));
+
+// Each limit has its own picture on the table.
+const LIMITS = [
+  [{ fill: 1, dark: 1, rain: 1, lid: 1, pay: 1, lit: 1 }, { az: -6, el: 13, wide: 6.4, tall: 3.4, at: [0, 0.9, 0.1] }],
+  [{ fill: 1, dark: 1, rain: 1, letter: 1 }, { az: 8, el: 7, wide: 4.6, tall: 2.7, at: [0.1, 1.2, 0.5] }],
+  [{ fill: 1, pins: 1 }, { az: 24, el: 20, wide: 4.6, tall: 2.6, at: [-0.7, 0.5, -0.05] }],
+  [{ fill: 1, letter: 1, seal: 1 }, { az: -12, el: 5, wide: 3, tall: 1.8, at: [0.25, 1.17, 1] }],
+  [{ fill: 1 }, { az: -26, el: 14, wide: 4, tall: 2.3, at: [1.15, 0.5, 0.45] }],
+];
+const folds = [...$('folds').children];
+$('folds').addEventListener('toggle', () => {
+  const [state, shot] = LIMITS[Math.max(0, folds.findIndex((d) => d.open))];
+  table.show('limits', state, { wide: { ...shot, x: 0.25, y: 0.05 }, tall: { ...shot, wide: shot.wide * 0.6, tall: shot.tall * 1.55, x: 0, y: 0.21 } });
+}, true);
 
 // Change one letter of a signed alert and its seal breaks.
 $('line').addEventListener('input', () => { $('seal').toggleAttribute('data-broken', !!session?.alert && $('line').value !== session.alert.event); });

@@ -17,14 +17,15 @@ export function onSight(element, run, share = 0.6) {
   look.observe(element);
 }
 
-/** Plays the first payment again: 47 seconds in under five. */
-export function clock(root) {
+/** Plays the first payment again: 47 seconds in under five. `tell(n)` hears each of the three moments. */
+export function clock(root, tell = () => {}) {
   if (STILL || !root) return;
   const seconds = root.querySelector('.seconds');
   const marks = [...root.querySelectorAll('li')];
   const at = [0, 42, 47];
   root.style.setProperty('--run', 0);
   marks.forEach((m, i) => { if (i) m.dataset.wait = ''; });
+  tell(0);
   onSight(root, () => {
     let from;
     const tick = (ms) => {
@@ -32,7 +33,7 @@ export function clock(root) {
       const s = Math.min(47, (ms - from) / 100);
       root.style.setProperty('--run', s / 47);
       seconds.textContent = Math.floor(s);
-      marks.forEach((m, i) => { if (s >= at[i]) delete m.dataset.wait; });
+      marks.forEach((m, i) => { if (s >= at[i] && 'wait' in m.dataset) { delete m.dataset.wait; tell(i); } });
       if (s < 47) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

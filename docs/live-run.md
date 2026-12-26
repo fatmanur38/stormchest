@@ -4,7 +4,7 @@ Written by `npm run evidence` from the logs in [runs/](../runs). The alerts are 
 
 | | |
 |---|---|
-| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T12:52:47.027Z |
+| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T13:13:37.395Z |
 | Countries we can read, with a signature the contract checks | 28 |
 | Countries whose alerts arrived during the run | 10 |
 | Countries with an automatic payment | 3 |
@@ -59,7 +59,7 @@ Version 1 did not look at the hazard or at when the disaster began. Version 2 re
 |---|---|---|
 | left out | mild, over, or without an area | 526 |
 | left out | withdraws nothing recorded | 56 |
-| feed unreachable | fetch failed | 49 |
+| feed unreachable | fetch failed | 50 |
 | left out | Test, Public | 39 |
 | left out | update without a block in force | 11 |
 | will try again | failed on ledger | 3 |

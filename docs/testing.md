@@ -34,13 +34,13 @@ Safari, Firefox and real phones, screen readers, a person with a disability, hea
 
 ## Loading
 
-Measured once on 26 December 2026 on an Apple M4 laptop, Chrome, 1280 × 800, a local server held to 10 Mbit/s and 40 ms. Other machines and networks will differ. The first page includes the map and part of the live model, which loads after the words and weighs about 3 MB in all. The replay fetches about 0.8 MB more, compressed, when it starts.
+Measured once on 26 December 2026 on an Apple M4 laptop, Chrome, 1280 × 800, a local server held to 10 Mbit/s and 40 ms. Other machines and networks will differ. Every page includes the live model, which loads after the words, weighs about 3 MB and is fetched once for the whole site. In four seconds the first page received the map and part of the model. The replay fetches about 0.8 MB more, compressed, when it starts.
 
 | Page | Largest picture or text shown after | Layout shift | Received in 4 s |
 |---|---|---|---|
-| First page | 624 ms | 0.001 | 1579 kB |
-| judge/ | 200 ms | 0.019 | 318 kB |
-| chest/ | 160 ms | 0.017 | 365 kB |
-| evidence/ | 156 ms | 0.012 | 386 kB |
+| First page | 644 ms | 0.001 | 1584 kB |
+| judge/ | 296 ms | 0.001 | 3166 kB |
+| chest/ | 216 ms | 0.002 | 3214 kB |
+| evidence/ | 188 ms | 0.004 | 3240 kB |
 
-Scrolling through the live model ran at 52 to 59 frames a second in two runs on the same laptop, at 1440 × 900 and in a 390 × 844 window with the processor slowed four times. That window is not a real phone. Without WebGL, or with a slow software one, the page shows pictures instead.
+Scrolling through the whole first page on the same laptop, on battery, ran at 45 to 60 frames a second in every section but the first at 1440 × 900, and at 55 to 60 in a 390 × 844 window. The first section ran at 28 at 1440 × 900 while the map was still loading. With the processor slowed four times the narrow window averaged 37, with one stop of about 1.5 seconds. That window is not a real phone. Without WebGL, or with a slow software one, the page shows pictures instead.

@@ -5,10 +5,13 @@ import { explain } from '../../lib/explain.js';
 import { FOR_FISHERS, FOR_HOMES, HAZARDS, names } from '../../lib/hazards.js';
 import { CERTAINTY, REASONS, SEVERITY, URGENCY, books, donate, donation, enrol, inside, openChest, pay, readHomes, rules, takeBack } from '../../lib/stormchest.js';
 import { deployment, inForce, readChain, standing } from './chain-data.js';
+import { arrivals } from './motion.js';
+import { stage } from './stage.js';
 import towns from './towns.json';
 import { $, ago, attempt, capital, contractLink, hex, icon, make, named, proof, say, when } from './ui.js';
 
 const ONE = 10000000;
+let table;
 const units = (n) => (Number(n) / ONE).toLocaleString('en', { maximumFractionDigits: 7 });
 const short = (a) => `${a.slice(0, 5)}…${a.slice(-4)}`;
 const tokenName = (t) => (t === XLM ? 'XLM' : t === USDC ? 'USDC' : 'tokens');
@@ -48,6 +51,8 @@ function listPage() {
   const wrong = (r) => (!r.name ? 'Give the chest a name.' : new TextEncoder().encode(r.name).length > 64 ? 'The name is too long for the contract.' : !r.hazards ? 'Tick at least one danger.' : r.dailyLimit < r.amount ? 'The daily limit must allow at least one payment.' : !(r.amount > 0) ? 'The payment must be more than zero.' : '');
   function show() {
     const r = read();
+    // The chest fills with what it may pay in a day; a chest with impossible rules stays shut.
+    table.show('open', wrong(r) ? { fill: 0.4 } : { fill: Math.min(1, 0.25 + Math.log10(r.dailyLimit / ONE) / 3), lid: 1 });
     $('wrong').textContent = wrong(r);
     $('create').disabled = !!wrong(r);
     $('summary').textContent = wrong(r) ? '' : `${sentence({ ...r, min_severity: r.severity, min_urgency: r.urgency, min_certainty: r.certainty, payments_per_home: r.payments, daily_limit: r.dailyLimit })} Homes ${r.practice ? 'may join late, because this is a practice chest' : 'must be enrolled before a disaster begins'}, and are stored to the nearest kilometre. It closes in ${days(r.opens)}, and then donors take back the rest.`;
@@ -62,6 +67,7 @@ function listPage() {
       const organiser = await account();
       const { value, hash } = await openChest(organiser, deployment.code.chest.sha256, { ...r, closes: Math.floor(Date.now() / 1000) + r.opens });
       keep(value, organiser.secret());
+      table.show('open', { fill: 0 });
       say($('created'), 'done', 'Open. Taking you to its books.', hash);
       location.href = `?id=${value}`;
     });
@@ -69,8 +75,6 @@ function listPage() {
 }
 
 async function chestPage(id) {
-  $('list').hidden = true;
-  $('one').hidden = false;
   if (!S.StrKey.isValidContract(id)) { $('name').textContent = 'That is not a chest.'; $('sentence').textContent = 'The address in the link is not a contract address.'; return; }
   const known = standing.find((c) => c.id === id);
   const key = kept()[id] && S.Keypair.fromSecret(kept()[id]);
@@ -98,6 +102,7 @@ async function chestPage(id) {
     if (!h) { $('card').replaceChildren(make('p', { textContent: 'No home is enrolled yet.' })); return; }
     const over = alerts.filter((a) => inForce(a) && inside(h.place, a.rings)).map((a) => ({ a, why: explain(r, h, a) })).sort((x, y) => (x.why.code > 0) - (y.why.code > 0));
     const got = moves.filter((e) => e.name === 'paid' && hex(e.topics[0]) === h.id);
+    table.show('home', { fill: 1, pins: 1, ...(over.length && { dark: 1, rain: 1 }), ...(got.length && { lid: 1, pay: 1, lit: 1 }) });
     $('card').replaceChildren(
       make('h3', { textContent: label.get(h.id) ?? `Home ${h.id.slice(0, 8)}` }),
       make('dl', { className: 'facts' }, ...[['Received', `${units(h.paid * Number(r.amount))} ${unit} in ${h.paid} ${h.paid === 1 ? 'payment' : 'payments'}`], ['Paid to', short(h.payee)], ['Enrolled', when(h.since)], ['Stored position', `${h.place.join(', ')}, to the nearest kilometre`]].flatMap(([k, t]) => [make('dt', { textContent: k }), make('dd', { textContent: t })])),
@@ -119,6 +124,11 @@ async function chestPage(id) {
     homes = await readHomes(id, ids);
     $('figures').replaceChildren(...[[units(b.donated), 'donated'], [units(b.paid), `paid in ${b.payments} ${b.payments === 1 ? 'payment' : 'payments'}`], [units(b.returned), 'returned to donors'], [units(holds), 'in the chest now'], [b.homes, 'homes enrolled'], [closed() ? 'Closed' : closes - Date.now() / 1000 < 172800 ? new Date(closes * 1000).toLocaleTimeString('en', { timeStyle: 'short' }) : new Date(closes * 1000).toLocaleDateString('en', { dateStyle: 'medium' }), closed() ? 'donors can take back the rest' : 'is when it closes']]
       .map(([n, text]) => make('div', {}, make('dt', { textContent: `${text}` }), make('dd', { textContent: String(n) }, ...(['donated', 'returned to donors', 'in the chest now'].includes(text) || String(text).startsWith('paid in') ? [make('small', { textContent: ` ${unit}` })] : [])))));
+    // The model shows this chest: how full it is, whether it has paid, whether donors may empty it.
+    const given = Number(b.donated);
+    const state = { fill: given ? Math.max(0.15, Number(holds) / given) : 0, ...(b.payments && { lid: 1, pay: 1, lit: 1 }), ...(closed() && { lid: 1, take: 1, back: 1 }) };
+    table.show('books', state);
+    table.show('figures', { ...state, lid: 1 });
     const was = $('home').value;
     $('home').replaceChildren(...homes.map((h) => make('option', { value: h.id, textContent: `${label.get(h.id) ?? `Home ${h.id.slice(0, 8)}`}${h.paid ? ', paid' : ''}` })));
     if (was) $('home').value = was;
@@ -130,7 +140,7 @@ async function chestPage(id) {
     act();
   }
 
-  const after = async (text, hash) => { say($('said'), 'done', text, hash); await refresh(); };
+  const after = async (text, hash) => { say($('said'), 'done', text, hash); table.say('done', text); await refresh(); };
   const button = (text, waiting, action, main) => { const b = make('button', { textContent: text, className: main ? 'main' : '' }); b.onclick = () => attempt(b, $('said'), waiting, () => action().catch((e) => { if (e.code) throw failure(`Refused, because ${REASONS[e.code]}.`); throw e; })); return b; };
   function act() {
     if (document.querySelector('#acts [aria-busy="true"]')) return;
@@ -198,4 +208,7 @@ async function chestPage(id) {
 }
 
 const id = new URLSearchParams(location.search).get('id');
+if (id) { $('list').hidden = true; $('one').hidden = false; } else $('one').hidden = true;
+table = stage($('top'));
 if (id) chestPage(id.trim()); else listPage();
+arrivals();

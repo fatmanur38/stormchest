@@ -1,4 +1,4 @@
-/** The model on the first page: one table with a village, a chest, a cloud and a letter. Nothing in here knows about scrolling; it only shows a state. */
+/** The model behind every page: one table with a village, a chest, a cloud and a letter. Nothing in here knows about scrolling; it only shows a state. */
 import {
   AgXToneMapping, BackSide, BoxGeometry, CanvasTexture, Color, CylinderGeometry, DirectionalLight, DynamicDrawUsage, Euler, Group, InstancedMesh, MathUtils, Matrix4, Mesh, MeshBasicMaterial,
   MeshPhysicalMaterial, MeshStandardMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, Quaternion, RepeatWrapping, Scene, ShadowMaterial, SphereGeometry,
@@ -20,7 +20,7 @@ const part = (x, a, b) => { const t = clamp((x - a) / (b - a), 0, 1); return t *
 const spring = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-5.5 * x) * Math.cos(7 * x) * (1 - x));
 
 /** What a state may hold; every number runs from 0 to 1. */
-export const REST = { dark: 0, rain: 0, lid: 0, fill: 1, pins: 0, letter: 0, seal: 0, tuck: 0, pay: 0, lit: 0, take: 0, back: 0 };
+export const REST = { dark: 0, rain: 0, lid: 0, fill: 1, pins: 0, letter: 0, seal: 0, tuck: 0, pay: 0, lit: 0, take: 0, back: 0, no: 1 };
 
 const CHEST = new Vector3(1.22, 0.03, 0.62);
 const DOOR = new Vector3(-0.42, 0, 0.86);
@@ -192,7 +192,8 @@ export async function world(canvas) {
     stacks.forEach((to, i) => { const x = clamp((s.back * 2.1 - i * 0.072), 0, 1); arc(n + pay.length + i, Z.set(top.x - 0.25 + (i % 5) * 0.1, top.y, top.z).clone(), to, x, 0.55 + (i % 4) * 0.1, i * 1.3); });
     coins.instanceMatrix.needsUpdate = true;
 
-    lid.rotation.x = -MathUtils.degToRad(74) * spring(s.lid);
+    // A refusal rattles the lid without opening it.
+    lid.rotation.x = -MathUtils.degToRad(74) * spring(s.lid) - (s.no < 1 ? Math.abs(Math.sin(s.no * Math.PI * 4)) * (1 - s.no) * 0.11 * (1 - s.lid) : 0);
     pins.forEach((g, i) => { const x = spring(clamp(s.pins * 1.9 - i * 0.2, 0, 1)); const y = g.userData.at; g.visible = s.pins > 0.01 && x > 0; g.position.set(y.x, y.y + (1 - x) * 0.9, y.z); g.scale.setScalar(Math.min(1, x * 3)); });
 
     // The letter comes out of the cloud, is held up, then leans against the chest.
