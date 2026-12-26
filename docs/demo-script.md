@@ -6,7 +6,7 @@ Before recording: `npm run build`, open a fresh browser window at 1920 × 1080, 
 
 | Time | On screen | Words |
 |---|---|---|
-| 0:00 to 0:14 | First page. The storm film plays | "After a disaster, money has to be raised, approved and sent. The warning usually came first. What if the money was already waiting for it?" |
+| 0:00 to 0:14 | First page. The storm plays on the live model | "After a disaster, money has to be raised, approved and sent. The warning usually came first. What if the money was already waiting for it?" |
 | 0:14 to 0:28 | Scroll to the globe. Alerts in force are drawn | "Every shape here is an official disaster alert, in force right now. Agencies already sign these files. A Stellar contract checks that signature itself." |
 | 0:28 to 0:42 | **Find a home**. Open **See the alert and each rule** | "We put a home under one. The contract will check the signature, the danger, the time and the area." |
 | 0:42 to 1:08 | **Run it on testnet**. Steps finish. Cut the wait and show "waiting cut" | "A new chest opens. Nobody can change its rules, not even us. A donor gives 100 test XLM. A stranger shows the alert to the contract, and the home is paid." |

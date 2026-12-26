@@ -34,11 +34,13 @@ Safari, Firefox and real phones, screen readers, a person with a disability, hea
 
 ## Loading
 
-Measured once on 26 December 2026 on an Apple M4 laptop, Chrome, 1280 × 800, a local server held to 10 Mbit/s and 40 ms. Other machines and networks will differ. The first page includes the film and the map. The replay fetches about 0.8 MB more, compressed, when it starts.
+Measured once on 26 December 2026 on an Apple M4 laptop, Chrome, 1280 × 800, a local server held to 10 Mbit/s and 40 ms. Other machines and networks will differ. The first page includes the map and part of the live model, which loads after the words and weighs about 3 MB in all. The replay fetches about 0.8 MB more, compressed, when it starts.
 
 | Page | Largest picture or text shown after | Layout shift | Received in 4 s |
 |---|---|---|---|
-| First page | 344 ms | 0.001 | 1426 kB |
+| First page | 624 ms | 0.001 | 1579 kB |
 | judge/ | 200 ms | 0.019 | 318 kB |
 | chest/ | 160 ms | 0.017 | 365 kB |
 | evidence/ | 156 ms | 0.012 | 386 kB |
+
+Scrolling through the live model ran at 59 frames a second on the same laptop, at 1440 × 900 and in a 390 × 844 window with the processor slowed four times. That window is not a real phone. Without WebGL, or with a slow software one, the page shows pictures instead.

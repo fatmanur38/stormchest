@@ -51,9 +51,9 @@ A second contract, [a loan that waits](docs/build-on-stormchest.md), uses the sa
 
 | On testnet, counted from the logs | |
 |---|---|
-| Official alert messages accepted | <!--messagesAccepted-->197<!----> |
+| Official alert messages accepted | <!--messagesAccepted-->200<!----> |
 | Countries they came from, of <!--countriesSupported-->28<!----> we can read | <!--countriesSeen-->10<!----> |
-| Automatic payments to invented homes | <!--payments-->6<!----> |
+| Automatic payments to invented homes | <!--payments-->8<!----> |
 | Seconds from the publisher's timestamp to the ledger, median | <!--medianSecondsPublisherToLedger-->114<!----> |
 
 The first six payments were made by version 1, and **all six were mistakes**. A warning for small boats paid a home on land. Version 2 reads the danger from the signed code and would refuse all six. We kept [the old contracts and the log](docs/evidence.md#the-first-version), and the replay shows both.

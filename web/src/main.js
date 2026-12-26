@@ -10,8 +10,8 @@ import { REASONS, SEVERITY, coarse, inside, record } from '../../lib/stormchest.
 import { deployment, inForce, readChain, signedBy, standing } from './chain-data.js';
 import towns from './towns.json';
 import { createMap } from './map.js';
-import { story } from './story.js';
-import { hero } from './hero.js';
+import { arrivals, clock, count, onSight } from './motion.js';
+import { stage } from './stage.js';
 import { FAR, chestFor, forge, payAgain, payOther, payOutside, run, takeEarly, takeLate } from './trial.js';
 import { $, ago, attempt, capital, contractLink, hex, icon, link, make, named, proof, say, when } from './ui.js';
 
@@ -125,7 +125,7 @@ $('run').onclick = async () => {
   }
   $('book').hidden = !session;
   if (session) $('book').href = `./chest/?id=${session.chest}`;
-  if (session?.alert) $('line').value = session.alert.event;
+  if (session?.alert) { $('line').value = session.alert.event; $('seal').removeAttribute('data-broken'); }
   tick();
 };
 
@@ -202,9 +202,9 @@ async function refresh() {
   })));
 
   $('count').textContent = live.length ? `${live.length} alerts in force now` : 'No alert in force right now';
-  $('n-alerts').textContent = chain.accepted;
-  $('n-gone').textContent = alerts.filter((a) => a.replaced).length;
-  $('n-paid').textContent = paid.length;
+  count($('n-alerts'), chain.accepted);
+  count($('n-gone'), alerts.filter((a) => a.replaced).length);
+  count($('n-paid'), paid.length);
   $('n-word').textContent = paid.length === 1 ? 'payment' : 'payments';
   $('paid').replaceChildren(...(paid.length ? paid.slice(0, 8).map((p) => row(towns.get(hex(p.topics[0])) ?? 'A home', named(byId.get(hex(p.topics[1]))?.event ?? 'Expired alert'), `${Number(p.data.amount) / 1e7} XLM, ${ago(p.at)}`, proof(p.hash)))
     : empty(4, 'None yet. The homes were enrolled on 26 December, so only a disaster that begins after that can pay them.')));
@@ -245,8 +245,13 @@ $('carry').onclick = async () => {
 
 $('ids').append('Alerts contract: ', contractLink(deployment.alerts));
 
-story(document.querySelector('.story'));
-hero($('hero'), $('storm'));
+stage($('stage'), $('storm'));
+arrivals();
+clock($('clock'));
+onSight($('bye'), () => { $('bye').dataset.open = ''; });
+
+// Change one letter of a signed alert and its seal breaks.
+$('line').addEventListener('input', () => { $('seal').toggleAttribute('data-broken', !!session?.alert && $('line').value !== session.alert.event); });
 
 async function load() {
   try { await refresh(); setTimeout(load, 60000); } catch (e) {

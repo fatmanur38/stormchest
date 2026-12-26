@@ -113,7 +113,7 @@ for (const path of PAGES) {
         // Decorative pictures may run off the edge, where their section clips them. Nothing may scroll sideways.
         return [...(root.scrollWidth > w ? ['the page scrolls sideways'] : []), ...[...document.querySelectorAll('main *, footer *, header *')].filter((e) => {
           const r = e.getBoundingClientRect();
-          return r.width && !e.closest('.map, svg, pre, thead, .scroll, .track, .unseen, .film, img[alt=""]') && (r.right > w + 1 || r.left < -1);
+          return r.width && !e.closest('.map, svg, pre, thead, .scroll, .unseen, .view, img[alt=""]') && (r.right > w + 1 || r.left < -1);
         }).map((e) => `${e.tagName}.${e.className}`)];
       });
       expect(wide, `at ${width}`).toEqual([]);

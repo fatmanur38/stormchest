@@ -1,31 +1,31 @@
 {
  "note": "Alerts are real. Homes, donors and money are invented, on Stellar testnet. Written by scripts/evidence.js.",
  "from": "2026-12-25T22:25:39.464Z",
- "to": "2026-12-26T11:48:33.995Z",
+ "to": "2026-12-26T12:39:50.789Z",
  "metrics": {
   "countriesLookedAt": 115,
   "countriesSupported": 28,
   "countriesSeen": 10,
   "countriesPaidIn": 3,
-  "messagesAccepted": 197,
-  "blocksAccepted": 218,
-  "disasters": 42,
+  "messagesAccepted": 200,
+  "blocksAccepted": 221,
+  "disasters": 44,
   "withdrawals": 0,
-  "leftOut": 588,
+  "leftOut": 591,
   "refusedByContract": 0,
   "homesEnrolled": 182,
   "homesEnrolledFirstVersion": 146,
-  "payments": 6,
-  "paidOut": 30,
-  "alertsMeasured": 116,
+  "payments": 8,
+  "paidOut": 40,
+  "alertsMeasured": 119,
   "medianSecondsPublisherToLedger": 114,
   "medianSecondsRelayerToLedger": 3,
-  "medianSecondsPublisherToPayment": 70,
+  "medianSecondsPublisherToPayment": 65,
   "medianRecordingFeeAtMostXlm": 0.032,
   "feedFailures": 48,
   "repeated": 3,
   "givenUp": 0,
-  "lastAccepted": "2026-12-26T11:47:40.000Z"
+  "lastAccepted": "2026-12-26T12:39:40.000Z"
  },
  "payments": [
   {
@@ -135,6 +135,42 @@
    "token": "XLM",
    "chest": "CDQ6PFWOVYWTS22ZZVV557FKW6T4E2RYCSNVUZ2IEAEJZPSUZOMFA7WA",
    "hash": "6f06327f403a85e1205af350764a5c059811b9fec4d69ccef124f5f8f6f959ab"
+  },
+  {
+   "version": 2,
+   "town": "Belize City",
+   "country": "Belize",
+   "alert": "wind",
+   "headline": "SMALL CRAFT WARNING",
+   "hazards": "Strong wind, Danger at sea",
+   "publisher": "national weather service, by its feed",
+   "signature": "alert-hub.org",
+   "source": "https://cap-sources.s3.amazonaws.com/bz-nms-en/2026-12-26-12-39-04.xml",
+   "sent": "2026-12-26T12:39:04.000Z",
+   "recorded": "2026-12-26T12:39:40.000Z",
+   "paid": "2026-12-26T12:39:45.000Z",
+   "amount": 5,
+   "token": "XLM",
+   "chest": "CDTZCEXORHMTWZF2WPB7N5V76ZO45T4UUSV6AP3OOIKTE42XROQJYL5E",
+   "hash": "bb4a1b59f67bd723f8b172f73db245c866e5d8c0e64cb521c872a299a4eae864"
+  },
+  {
+   "version": 2,
+   "town": "San Pedro, Belize",
+   "country": "Belize",
+   "alert": "wind",
+   "headline": "SMALL CRAFT WARNING",
+   "hazards": "Strong wind, Danger at sea",
+   "publisher": "national weather service, by its feed",
+   "signature": "alert-hub.org",
+   "source": "https://cap-sources.s3.amazonaws.com/bz-nms-en/2026-12-26-12-39-04.xml",
+   "sent": "2026-12-26T12:39:04.000Z",
+   "recorded": "2026-12-26T12:39:40.000Z",
+   "paid": "2026-12-26T12:39:50.000Z",
+   "amount": 5,
+   "token": "XLM",
+   "chest": "CDTZCEXORHMTWZF2WPB7N5V76ZO45T4UUSV6AP3OOIKTE42XROQJYL5E",
+   "hash": "8b8f277e660ad8fa741aea7eaf9e571860b497abb83699eed9eb9f19a3f0ad6b"
   }
  ],
  "refusals": [
@@ -257,9 +293,55 @@
    "sent": "2026-12-26T10:54:07.000Z",
    "why": "the alert names no danger the contract knows",
    "source": "https://cap-sources.s3.amazonaws.com/jo-meteo-ar/2026-12-26-10-54-07.xml"
+  },
+  {
+   "chest": "homes-world",
+   "town": "Belize City",
+   "homes": 1,
+   "alert": "wind",
+   "hazards": "Strong wind, Danger at sea",
+   "sent": "2026-12-26T12:39:04.000Z",
+   "why": "the alert is about a danger this chest does not pay for",
+   "source": "https://cap-sources.s3.amazonaws.com/bz-nms-en/2026-12-26-12-39-04.xml"
   }
  ],
  "alerts": [
+  {
+   "version": 2,
+   "alert": "wind",
+   "headline": "SMALL CRAFT WARNING",
+   "hazards": "Strong wind, Danger at sea",
+   "severity": "Severe",
+   "country": "Belize",
+   "sent": "2026-12-26T12:39:04.000Z",
+   "recorded": "2026-12-26T12:39:40.000Z",
+   "hash": "a333285204751d4f0f4d0089f966280cbc2786f64d17acafba0b3825b3be67db",
+   "source": "https://cap-sources.s3.amazonaws.com/bz-nms-en/2026-12-26-12-39-04.xml"
+  },
+  {
+   "version": 2,
+   "alert": "blowing snow",
+   "headline": "yellow advisory - blowing snow - in effect",
+   "hazards": "Snow or ice",
+   "severity": "Moderate",
+   "country": "Canada",
+   "sent": "2026-12-26T11:55:08.000Z",
+   "recorded": "2026-12-26T11:56:40.000Z",
+   "hash": "ffa4ba718b7ef46b81dc9a71b816048e8fa485b19e0e2c7482b58f08c5f64013",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T11_55_08_00_00Iurn_oid_2.49.0.1.124.3928676516.2026.xml"
+  },
+  {
+   "version": 2,
+   "alert": "coastal flooding",
+   "headline": "yellow warning - coastal flooding - in effect",
+   "hazards": "Flood",
+   "severity": "Moderate",
+   "country": "Canada",
+   "sent": "2026-12-26T11:51:20.000Z",
+   "recorded": "2026-12-26T11:53:40.000Z",
+   "hash": "441d0412324d165cbb57b344f19f711250ce0265d6b511d3a445c30983868f34",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T11_51_20_00_00Iurn_oid_2.49.0.1.124.3651702104.2026.xml"
+  },
   {
    "version": 2,
    "alert": "high water level",
@@ -943,42 +1025,6 @@
    "recorded": "2026-12-26T11:14:45.000Z",
    "hash": "f2e80ac11afee16dc175822cf7b727b2e1766d5dcc5558bd7270051038862cc8",
    "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T00_24_41_00_00Iurn_oid_2.49.0.1.124.1681717727.2026.xml"
-  },
-  {
-   "version": 2,
-   "alert": "wind",
-   "headline": "yellow warning - wind - in effect",
-   "hazards": "Strong wind",
-   "severity": "Moderate",
-   "country": "Canada",
-   "sent": "2026-12-26T00:00:48.000Z",
-   "recorded": "2026-12-26T11:14:40.000Z",
-   "hash": "885a715219b1f552c6975d018a0769ea5cb9f2da1dfae1f14eca6d50a0326139",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T00_00_48_00_00Iurn_oid_2.49.0.1.124.2031909930.2026.xml"
-  },
-  {
-   "version": 2,
-   "alert": "wind",
-   "headline": "yellow warning - wind - in effect",
-   "hazards": "Strong wind",
-   "severity": "Moderate",
-   "country": "Canada",
-   "sent": "2026-12-25T23:59:24.000Z",
-   "recorded": "2026-12-26T11:14:35.000Z",
-   "hash": "e6c2ae20c8054ef5267d29f9ae1de2aa8bac6bfd52f34326c9e08f8811e7446f",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-25/2026_12_25T23_59_24_00_00Iurn_oid_2.49.0.1.124.1792262813.2026.xml"
-  },
-  {
-   "version": 2,
-   "alert": "wind",
-   "headline": "SMALL CRAFT WARNING",
-   "hazards": "Strong wind, Danger at sea",
-   "severity": "Severe",
-   "country": "Belize",
-   "sent": "2026-12-25T23:31:57.000Z",
-   "recorded": "2026-12-26T11:14:30.000Z",
-   "hash": "2af6015aed3444515a11bfe9a814b8ac2722fc4600a39b6bd98e53a8cdfc5d87",
-   "source": "https://cap-sources.s3.amazonaws.com/bz-nms-en/2026-12-25-23-31-57.xml"
   }
  ]
 }

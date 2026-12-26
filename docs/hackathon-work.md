@@ -7,7 +7,7 @@ Everything in this repository was made during Stellar Hacks: Full Orbit. The fir
 | Contracts | RSA and XML checks, alert records, disaster ids, chest, example loan |
 | Offline ledger | Stellar's contract host built for WebAssembly, with a small interface |
 | Client, relayer, judge check, evidence tools | `lib/`, `relayer/`, `scripts/` |
-| Site and pictures | `web/`, scenes modelled and rendered in Blender from `art/` |
+| Site and model | `web/`, one 3D set modelled in Blender from `art/` and drawn live with three.js |
 
 | Made by others | |
 |---|---|

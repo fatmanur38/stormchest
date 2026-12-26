@@ -9,30 +9,41 @@
 <body>
 <!--part:menu-->
 <main id="top">
-  <section class="hero" id="hero" aria-labelledby="title">
-    <div class="wrap words">
-      <h1 id="title">Donate before the storm.</h1>
-      <p class="lead">The money leaves only when an official disaster alert covers an enrolled home. If no alert comes, donors take it back.</p>
-      <div class="row">
-        <a class="button main" href="#try">Try it live <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="button plain" href="./judge/">Replay a real alert</a>
-        <p class="aside">No wallet needed. Test money only.<br><button id="storm" class="link" type="button">Send a storm</button></p>
+  <div class="stage" id="stage" data-stop="0" data-sky="calm">
+    <div class="rail" aria-hidden="true"><div class="view">
+      <img src="./art/calm.webp" width="1200" height="900" alt="" class="calm" fetchpriority="high">
+      <img width="1200" height="900" alt="" class="paid" hidden>
+      <canvas></canvas>
+      <b class="tag"><i>+10 XLM</i></b>
+    </div></div>
+    <section class="hero" id="hero" aria-labelledby="title">
+      <div class="wrap words">
+        <h1 id="title">Donate before the storm.</h1>
+        <p class="lead">The money leaves only when an official disaster alert covers an enrolled home. If no alert comes, donors take it back.</p>
+        <div class="row">
+          <a class="button main" href="#try">Try it live <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="button plain" href="./judge/">Replay a real alert</a>
+          <p class="aside">No wallet needed. Test money only.<br><button id="storm" class="link" type="button">Send a storm</button></p>
+        </div>
       </div>
-    </div>
-    <div class="film" aria-hidden="true">
-      <picture><source media="(min-width: 38rem)" srcset="./art/calm-wide.webp"><img src="./art/calm-tall.webp" width="900" height="900" alt="" class="calm" fetchpriority="high"></picture>
-      <picture><source media="(min-width: 38rem)" srcset="./art/paid-wide.webp"><img src="./art/paid-tall.webp" width="900" height="900" alt="" class="paid"></picture>
-      <video muted playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
-      <b>+10 XLM</b>
-    </div>
-  </section>
+    </section>
+    <section class="story" id="rules" aria-labelledby="rules-title">
+      <ol class="stops">
+        <li><div class="wrap"><h2 id="rules-title">Follow one donation.</h2><h3>Donors fill a chest.</h3><p>Its rules are fixed when it opens: which dangers count, how much a home gets, and when it closes.</p></div></li>
+        <li><div class="wrap"><h3>Homes are enrolled.</h3><p>A local organiser adds homes before a disaster. The organiser cannot move the money.</p></div></li>
+        <li><div class="wrap"><h3>An official alert comes out.</h3><p>Alerts from 28 countries already carry a digital signature. The contract checks it itself.</p></div></li>
+        <li><div class="wrap"><h3>Covered homes are paid.</h3><p>Anyone may ask. The contract checks the danger, the area and the time, and pays a home once per disaster.</p></div></li>
+        <li><div class="wrap"><h3>Donors take back the rest.</h3><p>After the closing date, each donor withdraws their share of what no alert used.</p></div></li>
+      </ol>
+    </section>
+  </div>
 
   <section class="live" id="try" aria-labelledby="try-title">
     <div class="wrap top">
-      <h2 id="try-title">Now try it on a real alert.</h2>
+      <h2 id="try-title" data-rise>Now try it on a real alert.</h2>
       <p class="lead">Every shape on this globe is an official alert, in force right now. Put a home under one and watch it get paid on Stellar testnet. No alert near you? <a href="./judge/">Replay a past one</a>.</p>
     </div>
-    <div class="desk">
+    <div class="desk" data-rise>
       <div class="map" id="map" role="application" aria-label="Globe of official alerts. Use the Find a home button to place a home without the map."></div>
       <div class="key" id="key">
         <strong id="count">Reading alerts from Stellar</strong>
@@ -65,7 +76,7 @@
           <li><button data-try="other">Ask a chest for other dangers</button><output></output></li>
           <li>
             <form id="forge">
-              <label for="line">Rewrite the alert’s own words</label>
+              <label for="line"><span class="seal" id="seal" aria-hidden="true"><i></i><i></i></span>Rewrite the alert’s own words</label>
               <div><input id="line" autocomplete="off" spellcheck="false"><button>Submit</button></div>
             </form><output></output>
           </li>
@@ -77,49 +88,35 @@
     </div>
   </section>
 
-  <section class="story" id="rules" aria-labelledby="rules-title">
-    <div class="pin">
-      <ol class="track" tabindex="0" aria-label="Five steps">
-        <li class="open"><h2 id="rules-title">Follow one donation.</h2><p>From the donor to the home, and back, in five stops.</p></li>
-        <li><h3>Donors fill a chest.</h3><p>Its rules are fixed when it opens: which dangers count, how much a home gets, and when it closes.</p><img src="./art/chest-open.webp" width="760" height="701" alt="" class="is-chest-open" loading="lazy"></li>
-        <li><h3>Homes are enrolled.</h3><p>A local organiser adds homes before a disaster. The organiser cannot move the money.</p><img src="./art/homes.webp" width="900" height="459" alt="" class="is-homes" loading="lazy"></li>
-        <li><h3>An official alert comes out.</h3><p>Alerts from 28 countries already carry a digital signature. The contract checks it itself.</p><img src="./art/letter.webp" width="620" height="455" alt="" class="is-letter" loading="lazy"></li>
-        <li><h3>Covered homes are paid.</h3><p>Anyone may ask. The contract checks the danger, the area and the time, and pays a home once per disaster.</p><img src="./art/house-lit.webp" width="620" height="702" alt="" class="is-house-lit" loading="lazy"></li>
-        <li><h3>Donors take back the rest.</h3><p>After the closing date, each donor withdraws their share of what no alert used.</p><img src="./art/stack.webp" width="760" height="338" alt="" class="is-stack" loading="lazy"></li>
-      </ol>
-      <div class="floor" aria-hidden="true"><img src="./art/coin-front.webp" width="260" height="260" alt="" loading="lazy"></div>
-    </div>
-  </section>
-
   <section class="proof" aria-labelledby="proof-title">
     <div class="wrap">
-      <h2 id="proof-title">The first payment took 47 seconds. It was the wrong one.</h2>
+      <h2 id="proof-title" data-rise>The first payment took 47 seconds. It was the wrong one.</h2>
       <p>On 25 December 2026 Belize warned small boats, and our first chest paid a home on land. <a href="https://stellar.expert/explorer/testnet/tx/4d414ab5cbd03cec2bed1aad7679d03c28d2bb78be8b5b3ecff8eaff5ec239e6" target="_blank" rel="noopener">See that payment</a>. Chests now read the danger from the signed code, so this warning pays fishing families and nobody else. <a href="./judge/#belize">Replay it both ways</a>.</p>
-      <ol class="clock">
+      <div class="clock" id="clock"><p class="unseen">From the warning to the money: 47 seconds.</p><b class="run" aria-hidden="true"><span class="seconds">47</span> s</b><ol>
         <li><time datetime="2026-12-25T23:31:57Z">23:31:57</time> Warning sent</li>
         <li><time datetime="2026-12-25T23:32:39Z">23:32:39</time> Signature checked on Stellar</li>
         <li><time datetime="2026-12-25T23:32:44Z">23:32:44</time> 5 test XLM in the home’s account</li>
-      </ol>
+      </ol></div>
     </div>
-    <img src="./art/house-lit.webp" width="620" height="702" alt="" class="big" loading="lazy">
+    <img src="./art/home.webp" width="800" height="760" alt="" class="big" loading="lazy" data-rise>
   </section>
 
   <section class="record" id="record" aria-labelledby="record-title">
     <div class="wrap">
-    <h2 id="record-title">What has happened so far.</h2>
-    <p class="tally">So far the contract has accepted <b id="n-alerts">…</b> official alerts, <b id="n-gone">…</b> of them since withdrawn or updated by the issuer, and the standing chests have made <b id="n-paid">…</b> automatic <span id="n-word">payments</span> under the new rules. The alerts are real. The homes, donors and money are invented.</p>
+    <h2 id="record-title" data-rise>What has happened so far.</h2>
+    <p class="tally" data-rise>So far the contract has accepted <b id="n-alerts">…</b> official alerts, <b id="n-gone">…</b> of them since withdrawn or updated by the issuer, and the standing chests have made <b id="n-paid">…</b> automatic <span id="n-word">payments</span> under the new rules. The alerts are real. The homes, donors and money are invented.</p>
     <div class="columns">
-      <div class="sheet">
+      <div class="sheet" data-rise>
         <h3>Latest alerts</h3>
         <table class="four"><thead><tr><th>Alert</th><th>Danger</th><th>Accepted</th><th>Proof</th></tr></thead><tbody id="latest"><tr><td colspan="4">Reading from Stellar</td></tr></tbody></table>
       </div>
       <div class="side">
-        <div class="sheet">
+        <div class="sheet" data-rise>
           <h3>Payments from the standing chests</h3>
           <table><thead><tr><th>Home</th><th>Alert</th><th>Paid</th><th>Proof</th></tr></thead><tbody id="paid"><tr><td colspan="4">Reading from Stellar</td></tr></tbody></table>
         </div>
-        <div class="carry">
-          <img src="./art/letter.webp" width="620" height="455" alt="" loading="lazy">
+        <div class="carry" data-rise>
+          <img src="./art/letter.webp" width="640" height="470" alt="" loading="lazy">
           <h3>Carry an alert yourself</h3>
           <p>Your browser can fetch an alert from its publisher and submit it. No permission is needed, and no server of ours is involved.</p>
           <button id="carry">Fetch and submit an alert</button>
@@ -132,7 +129,7 @@
 
   <section class="limits" id="limits" aria-labelledby="limits-title">
     <div class="wrap two">
-      <h2 id="limits-title">What it does not do.</h2>
+      <h2 id="limits-title" data-rise>What it does not do.</h2>
       <div>
       <details open><summary>It pays on a warning, not on damage<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>A warned home may stay dry, and a flooded one may never be warned.</p></details>
       <details><summary>It does not cover every country<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>Canada signs with a government key. Alerts from 27 other countries share one key, held by alert-hub.org. Most countries publish no signature we can check.</p></details>
@@ -146,11 +143,11 @@
   <section class="build" id="build" aria-labelledby="build-title">
     <div class="wrap two">
       <div>
-        <h2 id="build-title">Build on the alerts</h2>
+        <h2 id="build-title" data-rise>Build on the alerts</h2>
         <p>The alerts contract stands alone. Insurance, payroll or a loan pause can call it with one line and get a checked alert back, or a refusal. The repository includes a small loan contract that does this, and <a href="./judge/#loan">you can watch it move a due date</a>.</p>
         <p class="ids" id="ids"></p>
       </div>
-      <pre tabindex="0"><code>#[contractclient(name = "AlertsClient")]
+      <pre tabindex="0" data-rise><code>#[contractclient(name = "AlertsClient")]
 pub trait Alerts {
     fn active(e: Env, id: BytesN&lt;32&gt;, info: u32) -&gt; Alert;
 }
@@ -167,10 +164,10 @@ if hazard::allows(FLOOD | STORM, alert.hazards)
 
   <section class="close" aria-labelledby="close-title">
     <div class="wrap">
-      <h2 id="close-title">Pick a home.<br>See it paid.</h2>
+      <h2 id="close-title" data-rise>Pick a home.<br>See it paid.</h2>
       <a class="button main" href="#try">Try it live <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-    <img src="./art/chest-open.webp" width="760" height="701" alt="" class="bye" loading="lazy">
+    <div class="bye" id="bye" aria-hidden="true"><img src="./art/chest-closed.webp" width="800" height="700" alt="" loading="lazy"><img src="./art/chest-open.webp" width="800" height="700" alt="" loading="lazy"></div>
   </section>
 </main>
 <!--part:footer-->
