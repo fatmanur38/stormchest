@@ -1,20 +1,25 @@
-/** The five-step picture. It plays once when it comes into view, then follows the visitor. */
+/** Five stops that move sideways as the page scrolls. On small screens they are a strip to swipe. */
 export function story(root) {
-  const buttons = [...root.querySelectorAll('button')];
-  const go = (n) => {
-    root.dataset.stage = n;
-    buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i + 1 === n)));
+  const track = root.querySelector('.track');
+  const coin = root.querySelector('.floor img');
+  const wide = matchMedia('(min-width: 60rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference)');
+  let far = 0;
+  const move = () => {
+    if (!far) return;
+    const t = Math.min(1, Math.max(0, -root.getBoundingClientRect().top / far));
+    const x = innerWidth * (0.05 + 0.8 * t);
+    track.style.transform = `translateX(${-t * far}px)`;
+    coin.style.transform = `translateX(${x}px) rotate(${((x + t * far) / (coin.clientWidth * Math.PI)) * 360}deg)`;
   };
-  let timer;
-  const stop = () => clearInterval(timer);
-  buttons.forEach((b, i) => { b.onclick = () => { stop(); go(i + 1); }; });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { go(4); return; }
-  go(1);
-  const seen = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    seen.disconnect();
-    let n = 1;
-    timer = setInterval(() => { go(++n); if (n === 5) stop(); }, 2600);
-  }, { threshold: 0.6 });
-  seen.observe(root.querySelector('svg'));
+  const measure = () => {
+    root.classList.toggle('moves', wide.matches);
+    far = wide.matches ? Math.max(0, track.scrollWidth - innerWidth) : 0;
+    root.style.height = far ? `calc(100svh + ${far}px)` : '';
+    if (!far) track.style.transform = '';
+    move();
+  };
+  addEventListener('scroll', move, { passive: true });
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  measure();
 }

@@ -10,6 +10,7 @@ import { ALERT_ERRORS, CHEST_ERRORS, SEVERITY, events, inside, readAlerts, recor
 import towns from './towns.json';
 import { createMap } from './map.js';
 import { story } from './story.js';
+import { hero } from './hero.js';
 import { FAR, forge, payAgain, payOutside, run, takeEarly, takeLate } from './trial.js';
 
 const $ = (id) => document.getElementById(id);
@@ -37,6 +38,13 @@ const covering = (p) => alerts.filter((a) => inForce(a) && inside(p, a.rings)).s
 const signedBy = (a) => (a.signers & 2 ? 'signed by the Government of Canada' : a.signers & 4 ? 'signed by Pelmorex, Canada’s alert distributor' : 'signed with alert-hub.org’s key');
 const COUNTRY = new Intl.DisplayNames(['en'], { type: 'region' });
 const TOWNS = towns.map(([name, country, lat, lon]) => ({ name: `${name}, ${COUNTRY.of(country)}`, country, place: [lat, lon] }));
+/** Judges and donors may not read Arabic or Persian, so the tables add a plain English word. The original stays beside it. */
+const WORDS = [[/أمطار|مطرية|باران/, 'rain'], [/رياح|باد/, 'wind'], [/أمواج|امواج/, 'high waves'], [/عواصف رعدية|رعد/, 'thunderstorm'], [/ثلوج|برف/, 'snow'], [/ضباب|پدیده مه/, 'fog'], [/صقيع|انجماد/, 'frost'], [/غبار/, 'dust'], [/باردة|کاهش محسوس دما/, 'cold']];
+const named = (event) => {
+  if (!/[\u0600-\u06ff]/.test(event)) return capital(event);
+  const english = WORDS.filter(([word]) => word.test(event)).map(([, name]) => name).join(', ');
+  return make('span', {}, capital(english || 'Alert'), make('small', { lang: 'ar', dir: 'rtl', className: 'original', textContent: event.length > 28 ? `${event.slice(0, 28)}…` : event }));
+};
 const readable = (a) => !/[^\u0000-\u024f]/.test(a.event);
 
 function choose(p, zoom, town) {
@@ -201,9 +209,9 @@ async function refresh() {
   $('n-gone').textContent = alerts.filter((a) => a.replaced).length;
   $('n-paid').textContent = paid.length;
   $('n-word').textContent = paid.length === 1 ? 'payment' : 'payments';
-  $('paid').replaceChildren(...(paid.length ? paid.slice(0, 8).map((p) => row(homes.get(hex(p.topics[0])) ?? 'A home', capital(byId.get(hex(p.topics[1]))?.event ?? 'Expired alert'), `${Number(p.data.amount) / 1e7} XLM, ${ago(p.at)}`, proof(p.hash)))
+  $('paid').replaceChildren(...(paid.length ? paid.slice(0, 8).map((p) => row(homes.get(hex(p.topics[0])) ?? 'A home', named(byId.get(hex(p.topics[1]))?.event ?? 'Expired alert'), `${Number(p.data.amount) / 1e7} XLM, ${ago(p.at)}`, proof(p.hash)))
     : [make('tr', {}, make('td', { colSpan: 4, textContent: 'No enrolled home has been under a severe alert since enrolment.' }))]));
-  $('latest').replaceChildren(...(alerts.length ? [...alerts].sort((a, b) => b.at - a.at).slice(0, 8).map((a) => row(capital(a.event), swatch(a.severity), ago(a.at), proof(a.hash)))
+  $('latest').replaceChildren(...(alerts.length ? [...alerts].sort((a, b) => b.at - a.at).slice(0, 8).map((a) => row(named(a.event), swatch(a.severity), ago(a.at), proof(a.hash)))
     : [make('tr', {}, make('td', { colSpan: 4, textContent: 'No alert in the last seven days. Submit one below.' }))]));
   $('find').disabled = false;
 }
@@ -241,6 +249,7 @@ $('carry').onclick = async () => {
 $('ids').append('Alerts contract: ', make('a', { href: `https://stellar.expert/explorer/testnet/contract/${deployment.alerts}`, target: '_blank', rel: 'noopener', textContent: deployment.alerts }));
 
 story(document.querySelector('.story'));
+hero(document.getElementById('hero'), document.getElementById('storm'));
 
 async function load() {
   try { await refresh(); setTimeout(load, 60000); } catch (e) {
