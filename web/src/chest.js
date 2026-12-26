@@ -4,7 +4,7 @@ import { USDC, XLM, account, balance, buyUsdc, trustUsdc } from '../../lib/chain
 import { explain } from '../../lib/explain.js';
 import { FOR_FISHERS, FOR_HOMES, HAZARDS, names } from '../../lib/hazards.js';
 import { ONE, reachOf, units } from '../../lib/money.js';
-import { CERTAINTY, REASONS, SEVERITY, URGENCY, books, confirm, donate, donation, enrol, inside, openChest, pay, readHomes, rules, takeBack } from '../../lib/stormchest.js';
+import { CERTAINTY, REASONS, SEVERITY, URGENCY, books, confirm, donate, donation, enrol, inside, openChest, pay, precision, readHomes, rules, takeBack } from '../../lib/stormchest.js';
 import { deployment, inForce, readChain, standing } from './chain-data.js';
 import { drafts, findTown, keepPage } from './drafts.js';
 import { arrivals } from './motion.js';
@@ -60,7 +60,7 @@ function listPage() {
     return {
       name: f.get('name').trim(), signers: n('signers'), hazards: f.getAll('hazard').reduce((m, b) => m | b, 0), token: f.get('token') === 'USDC' ? USDC : XLM, alerts: deployment.alerts,
       severity: n('severity'), urgency: n('urgency'), certainty: n('certainty'), amount: whole('amount'), dailyLimit: whole('daily'), payments: n('payments'), cooldown: n('cooldown') * 86400,
-      opens: n('closes'), second: f.get('witness'), witness: f.get('witness') === 'address' ? f.get('witnessed').trim() : undefined, practice: f.get('practice') === '1', senders: f.get('sender').trim() ? [f.get('sender').trim()] : [],
+      opens: n('closes'), second: f.get('witness'), witness: f.get('witness') === 'address' ? f.get('witnessed').trim() : undefined, practice: f.get('practice') === '1', grid: n('grid'), senders: f.get('sender').trim() ? [f.get('sender').trim()] : [],
     };
   };
   const wrong = (r) => (!r.name ? 'Give the chest a name.' : new TextEncoder().encode(r.name).length > 64 ? 'The name is too long for the contract.' : !r.hazards ? 'Tick at least one danger.' : !r.amount ? 'The payment must be a whole number above zero.' : r.dailyLimit < r.amount ? 'The daily limit must allow at least one payment.' : r.second === 'address' && !S.StrKey.isValidEd25519PublicKey(r.witness) ? 'The second person’s address starts with G and has 56 characters.' : '');
@@ -73,7 +73,7 @@ function listPage() {
     $('witness-line').hidden = r.second !== 'address';
     $('two').textContent = r.second ? 'A second person must confirm each home before it counts.' : 'Nobody checks the organiser, who could enrol homes that do not exist and collect.';
     $('create').disabled = !!wrong(r);
-    $('summary').textContent = wrong(r) ? '' : `${sentence({ ...r, min_severity: r.severity, min_urgency: r.urgency, min_certainty: r.certainty, payments_per_home: r.payments, daily_limit: r.dailyLimit })} Homes ${r.practice ? 'may join late, because this is a practice chest' : 'must be enrolled before a disaster begins'}, and are stored to the nearest kilometre. To pay ${homes} homes once it needs at least ${units(r.amount * BigInt(homes))} ${tokenName(r.token)}, and it can pay ${r.dailyLimit / r.amount} of them a day. It closes in ${days(r.opens)}, and then donors take back the rest.`;
+    $('summary').textContent = wrong(r) ? '' : `${sentence({ ...r, min_severity: r.severity, min_urgency: r.urgency, min_certainty: r.certainty, payments_per_home: r.payments, daily_limit: r.dailyLimit })} Homes ${r.practice ? 'may join late, because this is a practice chest' : 'must be enrolled before a disaster begins'}, and are stored ${precision(r.grid)}. To pay ${homes} homes once it needs at least ${units(r.amount * BigInt(homes))} ${tokenName(r.token)}, and it can pay ${r.dailyLimit / r.amount} of them a day. It closes in ${days(r.opens)}, and then donors take back the rest.`;
   }
   form.oninput = show;
   show();
@@ -134,7 +134,7 @@ async function chestPage(id) {
     table.show('home', { fill: 1, pins: 1, ...(over.length && { dark: 1, rain: 1 }), ...(got.length && { lid: 1, pay: 1, lit: 1 }) });
     $('card').replaceChildren(
       make('h3', { textContent: label.get(h.id) ?? `Home ${h.id.slice(0, 8)}` }),
-      make('dl', { className: 'facts' }, ...[['Received', `${units(BigInt(h.paid) * r.amount)} ${unit} in ${h.paid} ${h.paid === 1 ? 'payment' : 'payments'}`], ['Paid to', short(h.payee)], [h.confirmed ? 'Counts from' : 'Written down', h.confirmed ? when(h.since) : `${when(h.since)}, not confirmed by the second person yet`], ['Stored position', `${h.place.join(', ')}, to the nearest kilometre`]].flatMap(([k, t]) => [make('dt', { textContent: k }), make('dd', { textContent: t })])),
+      make('dl', { className: 'facts' }, ...[['Received', `${units(BigInt(h.paid) * r.amount)} ${unit} in ${h.paid} ${h.paid === 1 ? 'payment' : 'payments'}`], ['Paid to', short(h.payee)], [h.confirmed ? 'Counts from' : 'Written down', h.confirmed ? when(h.since) : `${when(h.since)}, not confirmed by the second person yet`], ['Stored position', `${h.place.join(', ')}, ${precision(r.grid)}`]].flatMap(([k, t]) => [make('dt', { textContent: k }), make('dd', { textContent: t })])),
       ...got.map((e) => make('p', {}, `Paid ${units(e.data.amount)} ${unit} ${ago(e.at)}. `, proof(e.hash))),
       ...(over.length ? over.map(({ a, why }) => {
         const done = got.some((e) => a.incidents.length && hex(e.topics[1]) === a.id);
@@ -167,6 +167,16 @@ async function chestPage(id) {
     const WHAT = { donated: 'Donation', paid: 'Payment to a home', returned: 'Returned to a donor' };
     const money = moves.filter((e) => WHAT[e.name]).reverse();
     $('moves').replaceChildren(...(money.length ? money.slice(0, 50).map((e) => make('tr', {}, ...[WHAT[e.name], e.name === 'paid' ? label.get(hex(e.topics[0])) ?? `Home ${hex(e.topics[0]).slice(0, 8)}` : short(e.topics[0]), `${units(e.data.amount)} ${unit}`, ago(e.at), proof(e.hash)].map((c) => make('td', {}, c)))) : [make('tr', {}, make('td', { colSpan: 5, textContent: 'No money has moved in the last week.' }))]));
+    $('save').hidden = !money.length;
+    $('save').onclick = () => {
+      // Quotes around every cell, and none that a spreadsheet would run as a formula.
+      const cell = (x) => `"${String(x ?? '').replace(/"/g, '""').replace(/^[=+@-]/, "'$&")}"`;
+      const rows = [...money].reverse().map((e) => [new Date(e.at * 1000).toISOString(), WHAT[e.name], e.name === 'paid' ? hex(e.topics[0]) : e.topics[0], units(e.data.amount).replaceAll(',', ''), unit, e.name === 'paid' ? hex(e.topics[1]) : '', e.hash]);
+      const file = [['Time (UTC)', 'What', 'Home number or donor account', 'Amount', 'Token', 'Disaster', 'Transaction on Stellar testnet'], ...rows].map((row) => row.map(cell).join(',')).join('\r\n');
+      const a = make('a', { href: URL.createObjectURL(new Blob([`\ufeff${file}\r\n`], { type: 'text/csv' })), download: `stormchest-${id.slice(0, 6)}.csv` });
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    };
     act();
     purse();
   }
@@ -193,8 +203,8 @@ async function chestPage(id) {
         if (!t) throw failure('Type a town this page knows, for example Tripoli.');
         const payee = await account();
         if (unit === 'USDC') await trustUsdc(payee);
-        const { hash } = await enrol(key, id, Buffer.from(S.Keypair.random().rawPublicKey()), [t[2], t[3]], payee.publicKey());
-        await after(`A home in ${t[0]} is enrolled, to the nearest kilometre.${r.witness ? ' It counts once the second person has confirmed it.' : ''}`, hash);
+        const { hash } = await enrol(key, id, Buffer.from(S.Keypair.random().rawPublicKey()), [t[2], t[3]], payee.publicKey(), undefined, Number(r.grid));
+        await after(`A home in ${t[0]} is enrolled, ${precision(r.grid)}.${r.witness ? ' It counts once the second person has confirmed it.' : ''}`, hash);
       });
       list.push(make('div', { className: 'inline' }, make('label', { htmlFor: 'town', textContent: 'Town' }), make('div', {}, town, add)));
     }

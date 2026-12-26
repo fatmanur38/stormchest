@@ -1,6 +1,6 @@
 # Interview guide for small organisers
 
-Not used yet. No interview has taken place.
+Used with an association in Belize. [What it said](../interviews.md).
 
 **Who:** someone who raised money for one region in the last two years. **Length:** 30 minutes. **Before:** ask for consent to take notes, and offer to send them.
 

@@ -86,6 +86,8 @@ A payment of a few dollars must cost almost nothing. Recording an alert took at 
 - It **trusts two people**, the organiser and the one who confirms, not to invent homes together. Positions are public, to about a kilometre.
 - It has **no audit, no endorsement, no user and no customer** yet.
 
+We [asked two organisations](docs/interviews.md) that could run a chest, in Belize and in Turkey. By their own estimates the first money takes them one to four days. Both told us what is still missing.
+
 [All limitations](docs/limitations.md). [Attacks we considered](SECURITY.md). [Who might pay for it, and what is unproven](docs/market-fit.md). [How others do it](docs/competitive-analysis.md).
 
 ## Tests

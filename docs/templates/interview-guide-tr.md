@@ -1,6 +1,6 @@
 # Görüşme şablonu: üniversite afet birimi
 
-**Bu görüşme yapılmadı.** Şablon, Erciyes Üniversitesi Afet ve Acil Durum Koordinatörlüğü gibi bir birimle konuşmak için hazırlandı. Kimseyle temas kurulmadı ve bir ortaklık yok.
+Şablon, Erciyes Üniversitesi Afet ve Acil Durum Koordinatörlüğü gibi bir birim için hazırlandı. **Üniversiteyle görüşülmedi** ve bir ortaklık yok. Aynı sorular Kayseri’deki bir tarım kooperatifine soruldu: [yanıtlar](../interviews.md).
 
 **Baştan söylenecekler:** Stormchest bir deneme sürümüdür ve test parasıyla çalışır. Türkiye için imzalı bir uyarı kaynağı bulamadık. Bu yüzden Türkiye’de gerçek uyarıyla ödeme yapamaz ve bunu vaat etmiyoruz.
 

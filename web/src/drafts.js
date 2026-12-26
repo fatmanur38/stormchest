@@ -38,10 +38,12 @@ const tell = (d) => ({
 /** Shows the notes when there is a key to send them with, or notes from before. */
 export async function drafts(chest, key, enrolled) {
   const [out, go] = [$('noted'), $('send')];
+  // A chest's rules never change, so the grid read before a note is sent is the one it is stored on.
+  let grid;
   const desk = {
-    save, now: () => Date.now() / 1000, rules: () => rules(chest), home: async (d) => (await readHomes(chest, [d.id]))[0],
+    save, now: () => Date.now() / 1000, rules: async () => { const r = await rules(chest); grid = Number(r.grid); return r; }, home: async (d) => (await readHomes(chest, [d.id]))[0],
     payee: async (_, { token }) => { const home = await account(); if (token !== XLM) await trustUsdc(home); return home.publicKey(); },
-    enrol: (d, note) => enrol(key, chest, Buffer.from(d.id, 'hex'), d.place, d.payee, note),
+    enrol: (d, note) => enrol(key, chest, Buffer.from(d.id, 'hex'), d.place, d.payee, note, grid),
   };
   const open = (d) => !['confirmed', 'refused'].includes(d.state);
   async function show() {

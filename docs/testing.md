@@ -37,9 +37,11 @@ They matched on macOS on 26 December 2026 with Stellar CLI 28.0.0 and Rust 1.98.
 
 On 26 December 2026 a new Albedo account, made for the test, connected to the fishing families' chest, was filled by the test faucet and [gave 25 test XLM](https://stellar.expert/explorer/testnet/tx/2e465956d97f1c242dc0fd44d06ca27093dff7a9fb3a856f865033cbf5b1c9a2). Closing Albedo's window instead gave a clear answer on the page. It was done once by a script in Chrome on a laptop. It is not part of the suite, because Albedo is somebody else's site.
 
+The same evening the author gave [10 test XLM](https://stellar.expert/explorer/testnet/tx/6ec216b8ed7ab75286dbbd61f528685304842811b3f5d9f79918a0ce6e4988bc) with the real Varial extension, on the public site, to the chest for homes in 27 countries.
+
 ## Not tested
 
-A real Varial extension (the suite uses a stand-in), Albedo on a phone, tablets, the Safari application itself, screen readers, a person with a disability, heavy load, and a full season. Automatic accessibility rules find only part of the problems.
+Albedo on a phone, tablets, the Safari application itself, screen readers, a person with a disability, heavy load, and a full season. Automatic accessibility rules find only part of the problems.
 
 ## Loading
 
