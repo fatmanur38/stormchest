@@ -393,3 +393,7 @@
 {"at":"2026-12-26T18:17:57.183Z","what":"feed unreachable","feed":"https://cap-sources.s3.amazonaws.com/tz-tma-en/rss.xml","why":"fetch failed"}
 {"at":"2026-12-26T18:17:57.207Z","what":"feed unreachable","feed":"https://cap-sources.s3.amazonaws.com/tz-tma-sw/rss.xml","why":"fetch failed"}
 {"at":"2026-12-26T18:17:57.209Z","what":"feed unreachable","feed":"https://cap-sources.s3.amazonaws.com/tc-gov-en/rss.xml","why":"fetch failed"}
+{"at":"2026-12-26T18:19:44.463Z","what":"feed back","feed":"https://cap-sources.s3.amazonaws.com/tc-gov-ht/rss.xml"}
+{"at":"2026-12-26T18:19:44.500Z","what":"feed back","feed":"https://cap-sources.s3.amazonaws.com/tz-tma-sw/rss.xml"}
+{"at":"2026-12-26T18:19:44.509Z","what":"feed back","feed":"https://cap-sources.s3.amazonaws.com/tc-gov-en/rss.xml"}
+{"at":"2026-12-26T18:19:44.684Z","what":"feed back","feed":"https://cap-sources.s3.amazonaws.com/tz-tma-en/rss.xml"}
