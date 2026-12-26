@@ -8,9 +8,9 @@ Report a problem through GitHub's private vulnerability reporting on this reposi
 
 1. Money leaves a chest in two ways only: the fixed amount to an enrolled home under a matching alert, or a donor's share after closing.
 2. In a chest with a second person, no home is paid that this person has not confirmed.
-2. Nobody can change a rule, a key or the code after creation. There is no admin and no pause.
-3. A home is paid once per disaster, and not at all if it was enrolled after the disaster began. A practice chest skips the second part and says so.
-4. An alert counts only if a key fixed at deployment signed exactly that text.
+3. Nobody can change a rule, a key or the code after creation. There is no admin and no pause.
+4. A home is paid once per disaster, and not at all if it was enrolled after the disaster began. A practice chest skips the second part and says so.
+5. An alert counts only if a key fixed at deployment signed exactly that text.
 
 ## Attacks we considered
 
@@ -23,7 +23,7 @@ Report a problem through GitHub's private vulnerability reporting on this reposi
 | Record with fewer signatures, to weaken an alert | Signatures add up and are never removed; a chest names the keys it needs | Replay |
 | Withdraw another agency's alert | Only the same sender with the same key can | Contract tests |
 | Use an update to collect twice | Updates share one disaster id | Replay |
-| Enrol a home once the alert is out | The earliest message of the disaster decides | Replay |
+| Enrol a home once the alert is out | The earliest message of the disaster decides. Not stopped if the agency renews the warning without naming the old one | Replay |
 | Use a warning about something else | Every danger named must be covered, unknown is refused | Replay, simulation |
 | Invent homes and collect as the organiser | A second person must confirm each home, and an account counts once. Not stopped if the two work together | Replay, live demo |
 | Let an alert outlive its own ending | An update retires what it names, even when it has expired or has no area | Replay, contract tests |
@@ -35,7 +35,7 @@ Report a problem through GitHub's private vulnerability reporting on this reposi
 ## What we accept
 
 - A stolen publisher key can create false alerts. The limits of each chest bound the loss.
-- The organiser and the second person together are trusted to enrol real homes. A chest can be opened without a second person, and then says so. See [privacy and enrolment](docs/privacy-and-enrollment.md).
+- The organiser and the second person together are trusted to enrol real homes. A chest can be opened without a second person, and then says so. In our standing chests we hold both keys. See [privacy and enrolment](docs/privacy-and-enrollment.md).
 - Anyone can submit an alert, so anyone can pay for storing many genuine ones. They cost the sender, not the chest.
 
 ## Keys

@@ -4,7 +4,7 @@ What is known, what we believe, and what nobody has confirmed yet are kept apart
 
 ## Known
 
-- Early money works. OCHA, FAO and WFP's review reports that [a dollar spent before a shock can avoid up to seven dollars of loss](https://www.wfp.org/publications/2025-saving-lives-time-and-money-evidence-anticipatory-action), depending on place and hazard. A [randomised trial in Nepal and Bangladesh](https://www.nber.org/papers/w34414) found that cash within days of a flood did more good than the same cash weeks later.
+- Early money works. OCHA, FAO and WFP's review reports that [a dollar spent before a shock can avoid up to seven dollars of loss](https://www.wfp.org/publications/2025-saving-lives-time-and-money-evidence-anticipatory-action), depending on place and hazard. A [randomised trial in Nepal and Bangladesh](https://www.nber.org/papers/w34414) found that cash within days of a flood did more good than the same cash a month or more later.
 - Institutions already pay on triggers. The UN's emergency fund had [124.7 million dollars pre-arranged by November 2025](https://cerf.un.org/sites/default/files/resources/Overview%20of%20CERF%20support%20to%20Anticipatory%20Action%20November%202025_0.pdf). The Red Cross and Red Crescent [agree funding in advance and release it at a threshold](https://www.ifrc.org/happening-now/emergencies/anticipatory-pillar-dref).
 - Machine-readable alerts are becoming the norm. The WMO [made the Common Alerting Protocol a recommended practice in 2023](https://wmo.int/resources/meteoworld/meteoworld-march-2025/common-alerting-protocol-milestones-of-early-warnings-all) and reports fast growth in Africa.
 - Aid already moves on Stellar. UNHCR has sent [4.6 million dollars to about 2,500 households in Ukraine](https://stellar.org/blog/foundation-news/stellar-aid-assist-2-year-anniversary) with Stellar's tools.
@@ -49,7 +49,7 @@ What we do not know: every severe alert from Belize we have seen was a warning t
 
 Our hypothesis is a fixed fee per season for running a chest: enrolment, reminders, keeping the relayer alive and a report for donors. The contracts take no cut, so a donation is never reduced on its way. The alerts contract is free to call.
 
-A rough size of the cost side, measured on testnet: recording an alert cost at most about 0.03 XLM in our run. One organisation said it would consider 100 to 250 dollars a season, against direct expenses it puts at 400 to 950 dollars for a campaign of 10,000. That is one opinion, not a sale.
+A rough size of the cost side, measured on testnet: half of the alerts were recorded for at most about 0.03 XLM, and large files cost more, up to a limit of about 0.32. One organisation said it would consider 100 to 250 dollars a season, against direct expenses it puts at 400 to 950 dollars for a campaign of 10,000. That is one opinion, not a sale.
 
 ## What could be wrong
 

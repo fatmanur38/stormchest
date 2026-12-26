@@ -54,7 +54,11 @@ The old contracts still stand at the addresses in [deployments/v1.json](../deplo
 
 ## The second version
 
-Version 2 ran on 26 December 2026. It made two automatic payments, both right by its rules: a real warning to small boats off Belize paid two invented fishing families. Its chests for homes on land paid nobody. We then attacked it ourselves, with AI reviewers told to be hostile, and two things were found:
+Version 2 ran on 26 December 2026. It made two automatic payments: a real warning to small boats off Belize paid two invented fishing families. Its chests for homes on land paid nobody.
+
+The contract followed its rules, but we would not call those two payments right. At 11:14 UTC the same chest had refused both homes, because they were enrolled after the warning of 25 December, 23:31, had begun. At 12:39 the weather service renewed that warning as a fresh message that did not name the old one. The contract took it for a new disaster and paid. A person would have called it the same rough sea. Version 3 would do the same, see [limitations](limitations.md#what-it-does-not-do).
+
+We then attacked it ourselves, with AI reviewers told to be hostile, and two things were found:
 
 | Found | What could happen | What version 3 does |
 |---|---|---|

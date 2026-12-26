@@ -10,6 +10,7 @@ Who says that a disaster is happening, and what can a donor check afterwards?
 |---|---|---|---|
 | **Stormchest** | The publisher's own signature on a public alert | The signature itself, then danger, area, time and severity from the signed text | Returns to donors after closing |
 | [DryTrigger](https://github.com/josiasdev/drytrigger), drought insurance on Stellar | An authorised worker that reads two weather services | The worker's signature, freshness and how far the two sources differ | Insurance pool |
+| [Sentinel](https://github.com/SentinelFi/core) and [Refract](https://github.com/refract-protocol/refract-contracts), parametric insurance on Stellar | An oracle contract fed with outside data | The oracle's report. Sentinel can ask for attestations from trusted providers | Insurance pool |
 | [Standby](https://github.com/nightloom-dev/standby), a family credit line on Stellar | Two watchers it runs, which read two earthquake agencies | The watchers' signatures and that they agree | Stays with the family |
 | [PLEDGE](https://github.com/Prashant-thakur77/pledge), an invoice register on Stellar | A signed invoice | An RSA-2048 signature inside the contract, as here. Its public demo signs with a test key | Not about donations |
 | Signed bank emails, [No Fake Alert](https://github.com/Gbangbolaoluwagbemiga/no-fake-alert) and [We Regret](https://github.com/CoKeFish/stellar-hacks-full-orbit) | The sender's mail server | A zero-knowledge proof of the mail's signature | Returns to the payer, by their rules |
@@ -32,6 +33,6 @@ So a contract that checks a public signature is not new, and neither is a paymen
 
 ## Where Stormchest differs
 
-The fact that releases the money carries the signature of the body that made it, and the contract checks that signature. Nobody we operate, name or pay stands between the publisher and the payment. The cost is dependence on who holds the key: the government for Canada, alert-hub.org for the other 27. [Limitations](limitations.md) says what that means.
+The fact that releases the money carries the signature of the body that made it, and the contract checks that signature. Nobody we operate or pay reports what happened: a relayer only carries the message, and anyone can run one. The cost is dependence on who holds the key: the government for Canada, alert-hub.org for the other 27. [Limitations](limitations.md) says what that means.
 
 These approaches fit together. A chest could pay into an agency's voucher programme, and the Disbursement Platform could pay when the alerts contract confirms an alert.

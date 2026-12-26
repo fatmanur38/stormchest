@@ -7,25 +7,26 @@
 | Canada | The government's key (`*.weather.gc.ca`), and a second by the distributor, Pelmorex | The government of Canada |
 | 27 countries, from Paraguay to Vanuatu | One key, held by alert-hub.org | That alert-hub signs only what the national service entered |
 
-We looked at 115 countries. In 86 of them the alerts we sampled carried no signature. The United States signs only some tsunami messages, with an older method. Those countries cannot be used yet.
+We looked at 115 countries. In 86 of them the alerts we sampled carried no signature. That was a hand count: the samples are not in this repository, so take it as our word. The United States signs only some tsunami messages, with an older method. Those countries cannot be used yet.
 
 If alert-hub's key were stolen, a thief could write alerts for the 27 countries. Per-home limits, the daily limit and the closing date bound the loss of each chest.
 
 ## What it does not do
 
 - **It pays on a warning, not on damage.** A warned home may stay dry, and a flooded one may never be warned. Insurers call this basis risk. A withdrawn alert does not take a payment back.
-- **The danger is as good as the publisher's code.** We studied 754 alert blocks. 732 carried a code the contract knows; the rest never pay. Publishers also make mistakes: we saw wind coded as snow. One severe alert for a whole province covers homes that will never feel it.
-- **It trusts two people about homes.** The organiser cannot withdraw, but says which account each home is paid to. So an organiser alone could once enrol accounts of their own and collect at the next storm. Now a chest can name a second person who must confirm each home, and our standing chests do. If the two work together, or if one person holds both keys, the contract cannot tell. The daily limit then only slows the loss. In a chest opened without a second person, donors trust the organiser with all of it. See [privacy and enrolment](privacy-and-enrollment.md).
+- **The danger is as good as the publisher's code.** We studied 754 alert blocks, which are not in this repository. 732 carried a code the contract knows; the rest never pay. Publishers also make mistakes: we saw wind coded as snow. One severe alert for a whole province covers homes that will never feel it.
+- **It trusts two people about homes.** The organiser cannot withdraw, but says which account each home is paid to. So an organiser alone could once enrol accounts of their own and collect at the next storm. Now a chest can name a second person who must confirm each home, and our standing chests do. If the two work together, or if one person holds both keys, the contract cannot tell. **In our three standing chests we hold both keys**: their homes are invented, and they show the rule, not independent control. The daily limit then only slows the loss. In a chest opened without a second person, donors trust the organiser with all of it. See [privacy and enrolment](privacy-and-enrollment.md).
 - **It does not demand early money.** A chest that was opened and enrolled in time, but filled only after the alert, still pays while the alert is in force. We test this and say it, because "fund before disaster" is what a chest is for and not what the contract enforces. Every gift has a public time.
 - **A gift joins everything that is left.** Later gifts are not kept apart: they pay for the same disasters as earlier ones, and what is left is shared by amount, not by date. Whoever gives after a payment therefore bears part of it. The chest page says what share of a gift would come back today.
 - **A short chest is not fair.** It pays in the order the calls arrive. When money or the daily limit runs out, the other homes wait or get nothing. The chest page shows for how many homes the money is enough.
 - **The rough position can be wrong at the border.** A home is stored to about a kilometre, so one at the edge of an area may be counted on the wrong side.
 - **Only the newest 40 references of an update are followed.** The longest history among our saved alerts is 13. An older message beyond them would stay in force until it runs out. The relayer writes it down when it meets one.
-- **Two unlinked messages count as two disasters.** An agency that publishes in two languages as separate alerts can cause two payments, within the chest's limits.
+- **Two unlinked messages count as two disasters.** An agency that publishes in two languages as separate alerts can cause two payments, within the chest's limits. The same happens when an agency renews a warning as a fresh message. Belize does this with its warnings to small boats: homes our second version had refused as late were [paid on the renewal](evidence.md#the-second-version). Version 3 has the same limit. The waiting time between payments, the daily limit and the closing date bound the cost.
 - **Keys do not renew themselves.** When an agency changes its key, a new alerts contract and new chests are needed. Canada's government certificate runs to May 2027 and the distributor's to January 2027. [What to do then](deployment.md#when-an-agency-changes-its-key).
 - **An alert must reach the chain.** If nobody carries it, nobody is paid. The same goes for a withdrawal: a payment made before it arrives is final. Feeds and Stellar's public server can be down. A file over about 120 KB does not fit in one transaction; in our Canadian sample that was 4 of 100.
 - **Areas.** Only polygons count. An alert that gives a circle, or names a district only by its code, has no area here and is refused.
 - **Storage must be paid for.** Homes and donations are stored for 120 days after they were last touched. After that anyone can restore them for a fee. The money is not affected.
+- **A home cannot be removed or moved to another account.** If a family leaves or loses its key, the entry stays until the chest closes. A replacement would be a new home.
 - **An account must be able to hold the token.** A home that cannot hold USDC yet is not paid. The call fails, nothing is lost, and it can be repeated.
 
 ## What is not proven

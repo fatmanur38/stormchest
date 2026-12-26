@@ -65,6 +65,7 @@ const data = {
     medianSecondsRelayerToLedger: seconds(during, 'noticed', 'onChain'),
     ...spans(paid),
     medianRecordingFeeAtMostXlm: Number(median(recorded.map((l) => l.fee))?.toFixed(3)),
+    largestRecordingFeeAtMostXlm: Number(Math.max(...recorded.map((l) => l.fee)).toFixed(3)),
     feedFailures: of('feed unreachable').length,
     repeated: of('will try again').length,
     givenUp: of('given up').length,
@@ -101,7 +102,7 @@ Written by \`npm run evidence\` from the logs in [runs/](../runs). The alerts ar
 | Of that, from our program reading the file to the ledger | ${span(m.medianSecondsRelayerToLedger)} |
 | From the record on Stellar to a payment, median | ${span(m.medianSecondsRecordToPayment)} |
 | From the agency's timestamp to a payment, median | ${span(m.medianSecondsPublisherToPayment)} |
-| Fee to record an alert, median | ${m.medianRecordingFeeAtMostXlm} XLM at most, before the unused part is refunded |
+| Fee to record an alert, median | ${m.medianRecordingFeeAtMostXlm} XLM at most, before the unused part is refunded. The largest: ${m.largestRecordingFeeAtMostXlm} XLM |
 
 A message can hold several blocks, for several areas or languages. They are not separate disasters.
 

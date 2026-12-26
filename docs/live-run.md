@@ -4,20 +4,20 @@ Written by `npm run evidence` from the logs in [runs/](../runs). The alerts are 
 
 | | |
 |---|---|
-| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T18:30:11.960Z |
+| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T19:20:51.723Z |
 | Countries we can read, with a signature the contract checks | 28 |
 | Countries whose alerts arrived during the run | 10 |
 | Countries with an automatic payment | 3 |
-| Alert messages accepted | 207, holding 229 blocks |
-| Separate disasters among them, counted since version 2 | 46 |
-| Withdrawals and early endings recorded | 15 |
+| Alert messages accepted | 211, holding 233 blocks |
+| Separate disasters among them, counted since version 2 | 47 |
+| Withdrawals and early endings recorded | 22 |
 | Invented homes enrolled now | 295 |
 | Automatic payments | 8 to 8 invented homes, for 4 alerts, together 40 test XLM |
-| From the agency's own timestamp to Stellar, median of 125 alerts sent during the run | 1.9 min |
+| From the agency's own timestamp to Stellar, median of 129 alerts sent during the run | 1.9 min |
 | Of that, from our program reading the file to the ledger | 3 s |
 | From the record on Stellar to a payment, median | 8 s |
 | From the agency's timestamp to a payment, median | 63 s |
-| Fee to record an alert, median | 0.034 XLM at most, before the unused part is refunded |
+| Fee to record an alert, median | 0.034 XLM at most, before the unused part is refunded. The largest: 0.32 XLM |
 
 A message can hold several blocks, for several areas or languages. They are not separate disasters.
 
@@ -75,7 +75,7 @@ Version 1 did not look at the hazard or at when the disaster began. Versions 2 a
 
 | What | Why | Times |
 |---|---|---|
-| left out | mild, over, or without an area | 784 |
+| left out | mild, over, or without an area | 785 |
 | left out | withdraws nothing recorded | 84 |
 | left out | Test, Public | 59 |
 | feed unreachable | fetch failed | 56 |
@@ -87,6 +87,10 @@ Version 1 did not look at the hazard or at when the disaster began. Versions 2 a
 
 | Alert | Hazard | Country | Agency sent | On Stellar | Transaction |
 |---|---|---|---|---|---|
+| snow squall, Moderate | Snow or ice | Canada | 2026-12-26 19:19 | 2026-12-26 19:20 | [361d6d15](https://stellar.expert/explorer/testnet/tx/361d6d15e276dd8a622c01cc5ef42f38909708083f5faf9801f7427c78fe7cec) |
+| snow squall, Moderate | Snow or ice | Canada | 2026-12-26 19:16 | 2026-12-26 19:18 | [455615cf](https://stellar.expert/explorer/testnet/tx/455615cf1c174b3117b13630138891fd34d0d1cdb0ce67ecb7940a8883919e20) |
+| snow squall, Moderate | Snow or ice | Canada | 2026-12-26 19:14 | 2026-12-26 19:15 | [f6343159](https://stellar.expert/explorer/testnet/tx/f634315950ac5ba89254d53f09712b6d0cd51865de6c2b0825bc021d2665bd8b) |
+| snow squall, Moderate | Snow or ice | Canada | 2026-12-26 19:14 | 2026-12-26 19:15 | [cadf22f2](https://stellar.expert/explorer/testnet/tx/cadf22f213a26e0477d611857f4284f8dc73fcdc717a672c6a02187f95a6af79) |
 | coastal flooding, Moderate | Flood | Canada | 2026-12-26 18:28 | 2026-12-26 18:30 | [40d8dfeb](https://stellar.expert/explorer/testnet/tx/40d8dfeb6370012f7958e0ee01b7e205635ea6fb527ca899a89a54f16e0cf823) |
 | high seas, Moderate | Danger at sea | Belize | 2026-12-26 17:56 | 2026-12-26 18:15 | [8f22f2dd](https://stellar.expert/explorer/testnet/tx/8f22f2ddeb22cc4da0efb2bd17953627d5f6587193d5d839993fd44bfcd9ba77) |
 | snow squall, Moderate | Snow or ice | Canada | 2026-12-26 16:27 | 2026-12-26 18:15 | [c789c370](https://stellar.expert/explorer/testnet/tx/c789c370078f40cfabf53f754ba4c6d0fc0e61b760953731977e30ddb2007408) |
@@ -108,7 +112,3 @@ Version 1 did not look at the hazard or at when the disaster began. Versions 2 a
 | Strong wind, Moderate | Heavy rain | Madagascar | 2026-12-26 10:48 | 2026-12-26 18:13 | [fb954857](https://stellar.expert/explorer/testnet/tx/fb954857a8323af43bfb98268b16359d0fb237db5a3c9b6478751a321b0c4427) |
 | غبار, Moderate |  | Jordan | 2026-12-26 10:48 | 2026-12-26 18:13 | [c4240b9a](https://stellar.expert/explorer/testnet/tx/c4240b9aa7ac8902c31597dc027a4225fc0e6ec67a4aedb725edd48b98e01198) |
 | storm surge, Moderate | Flood | Canada | 2026-12-26 09:47 | 2026-12-26 18:13 | [e9774c2a](https://stellar.expert/explorer/testnet/tx/e9774c2a58f19c310c7cd3e45152d5b3d074296c68bfafa7f2affa13dca08991) |
-| blizzard, Moderate | Snow or ice | Canada | 2026-12-26 09:35 | 2026-12-26 18:13 | [5b91105e](https://stellar.expert/explorer/testnet/tx/5b91105ef86f7e815655664dafa4ba402603fc26866465ba551662c582145f66) |
-| snow squall, Moderate | Snow or ice | Canada | 2026-12-26 09:34 | 2026-12-26 18:13 | [24447352](https://stellar.expert/explorer/testnet/tx/24447352d26d56dffbbe0ab0a0c02c8aa15054c405ab20ff33524dcae6172c94) |
-| blizzard, Severe | Snow or ice | Canada | 2026-12-26 09:15 | 2026-12-26 18:13 | [76a83456](https://stellar.expert/explorer/testnet/tx/76a834560df64e3bc7f754affc5997ce9791bb065930081c8337162c55eeb078) |
-| blizzard, Moderate | Snow or ice | Canada | 2026-12-26 09:13 | 2026-12-26 18:13 | [ce572bc7](https://stellar.expert/explorer/testnet/tx/ce572bc744e5d0b11caf8aa9832523b21b1c303833fd533aa00fa92539908c78) |
