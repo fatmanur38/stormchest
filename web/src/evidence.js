@@ -1,5 +1,6 @@
 import evidence from '../../docs/evidence.json';
 import first from '../../deployments/v1.json';
+import verified from '../../docs/verified.json';
 import { deployment, inForce, readChain, standing } from './chain-data.js';
 import { arrivals } from './motion.js';
 import { stage } from './stage.js';
@@ -14,12 +15,35 @@ const none = (n, text) => make('tr', {}, make('td', { colSpan: n, textContent: t
 $('span').textContent = `Counted from ${day(evidence.from)} to ${day(evidence.to)}, your time.`;
 $('figures').append(...[
   [m.messagesAccepted, 'official messages accepted'], [m.countriesSeen, 'countries they came from'], [m.disasters, 'separate disasters'],
-  [m.homesEnrolled, 'invented homes enrolled'], [m.payments, 'automatic payments'], [m.withdrawals, 'withdrawn by the issuer'],
+  [m.homesEnrolled, 'invented homes enrolled'], [m.payments, `automatic payments, for ${m.alertsThatPaid} alerts`], [m.withdrawals, 'withdrawn by the issuer'],
 ].map(([n, text]) => make('div', {}, make('dt', { textContent: text }), make('dd', { textContent: n.toLocaleString('en') }))));
 
 const old = evidence.payments.filter((p) => p.version === 1).length;
 $('paynote').textContent = `${old ? `The first ${old} came from our first version, which did not read the danger. The current contracts would refuse all of them. ` : ''}${evidence.payments.length === old ? 'The current version has not paid yet: its homes were enrolled on 26 December, and it only pays for a disaster that begins after that.' : ''}`;
-$('payments').append(...(evidence.payments.length ? evidence.payments.map((p) => row(`${p.town}, ${p.country}`, link(p.source, p.headline || p.alert), day(p.sent), `${p.amount} ${p.token}`, `Version ${p.version}`, proof(p.hash))) : [none(6, 'None yet.')]));
+/** One payment from the first gift to the closing of its chest. Every step says whether it is real, invented or test money. */
+const facts = new Map(verified.payments.map((v) => [v.hash, v]));
+function follow(p) {
+  const v = facts.get(p.hash);
+  const [key, chest] = Object.entries((p.version === 1 ? first : deployment).chests).find(([, c]) => c.id === p.chest);
+  const at = (t) => (t ? `${new Date(t).toISOString().slice(0, 16).replace('T', ' ')} UTC` : 'Time not checked');
+  const step = (time, title, text, real, ...links) => make('li', {}, make('time', { textContent: at(time) }), make('div', {}, make('b', { textContent: title }), make('span', { className: 'real', textContent: real }), make('p', {}, text, ...links.flatMap((l) => [' ', l]))));
+  const steps = [
+    [v?.funded, 'Donors filled the chest', `Before this alert, in ${chest.name ?? key}.`, 'Test money', proof(chest.donations[0], 'First gift')],
+    [v?.enrolled, 'The home was enrolled', `${p.town}. Stored to the nearest kilometre.`, 'Invented', contractLink(p.chest, 'The chest and its rules')],
+    [p.sent, `${p.headline || p.alert}`, `Sent by the ${p.publisher}. Danger: ${p.hazards.toLowerCase()}.`, 'Real alert', link(p.source, 'The original file')],
+    [p.recorded, 'The contract checked the signature', `Signed with the key of ${p.signature}.`, 'Real signature', proof(p.recordedIn, 'The record')],
+    [p.paid, `The chest paid ${p.amount} ${p.token}`, v ? `${v.payee.slice(0, 6)}… received exactly ${v.amount} ${p.token}. Stellar’s fee was ${v.feeCharged} XLM, paid by whoever asked.` : 'Not checked again since.', 'Test money', proof(p.hash, 'The payment')],
+    [chest.closes * 1000, 'The chest closes', 'From then on, donors can take back what is left.', 'Test money'],
+  ].sort((a, b) => Date.parse(a[0] ?? 0) - Date.parse(b[0] ?? 0) || 0);
+  $('trail').replaceChildren(make('h3', { textContent: `${p.town}, step by step` }), make('ol', { className: 'trail' }, ...steps.map((s) => step(...s))),
+    make('p', { className: 'note', textContent: `${p.version === 1 ? 'Our first version made this payment. The current contracts would refuse it. ' : ''}${v ? `Checked against Stellar’s own history on ${day(verified.checked)}.` : ''} Check all of them yourself with npm run verify:evidence.` }));
+  $('trail').hidden = false;
+  $('trail').focus({ preventScroll: true });
+  $('trail').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+const following = (p) => { const b = make('button', { type: 'button', className: 'follow', textContent: 'Follow it', ariaLabel: `Follow the payment to ${p.town}` }); b.onclick = () => follow(p); return b; };
+
+$('payments').append(...(evidence.payments.length ? evidence.payments.map((p) => row(p.town.includes(p.country) ? p.town : `${p.town}, ${p.country}`, link(p.source, p.headline || p.alert), day(p.sent), `${p.amount} ${p.token}`, `Version ${p.version}`, make('span', { className: 'pair' }, proof(p.hash), following(p)))) : [none(6, 'None yet.')]));
 $('refusals').append(...(evidence.refusals.length ? evidence.refusals.map((r) => row(standing.find((c) => c.key === r.chest)?.name ?? r.chest, link(r.source, r.alert), r.hazards, make('span', { textContent: r.homes }, make('span', { className: 'narrow', textContent: r.homes === 1 ? ' home' : ' homes' })), r.why)) : [none(5, 'None yet.')]));
 fold($('payments'), 8);
 fold($('refusals'), 8);

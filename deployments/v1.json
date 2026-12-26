@@ -408,7 +408,9 @@
    "donations": [
     "7a8e750b8e9d59566f7868a9a2e9c3169785c1b69fd68a2be489df1d0d9bac6f",
     "37b66e89c7f9c1a1ee36c0b51a642c203802973a50d47b68eea334a470427d90"
-   ]
+   ],
+   "closes": 1806451200,
+   "kind": "standard"
   },
   "world": {
    "homes": [
@@ -1185,7 +1187,9 @@
    "donations": [
     "14797424fefacdfa2ad0dc2820a30266b9b5685332149f0ff893b457e927854f",
     "c147870d2302cc41f3beabd0adad753369456878498810705037d00e7bfb3826"
-   ]
+   ],
+   "closes": 1806451200,
+   "kind": "standard"
   }
  },
  "alertsWasm": "a5b6ee851d2f7c51004e5f582b1eeca5ce96f9a0fced07456be42ac4ee0628fc",

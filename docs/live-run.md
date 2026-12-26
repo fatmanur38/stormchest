@@ -4,7 +4,7 @@ Written by `npm run evidence` from the logs in [runs/](../runs). The alerts are 
 
 | | |
 |---|---|
-| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T13:21:32.842Z |
+| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T13:54:24.816Z |
 | Countries we can read, with a signature the contract checks | 28 |
 | Countries whose alerts arrived during the run | 10 |
 | Countries with an automatic payment | 3 |
@@ -12,10 +12,11 @@ Written by `npm run evidence` from the logs in [runs/](../runs). The alerts are 
 | Separate disasters among them, counted since version 2 | 44 |
 | Withdrawals recorded | 0 |
 | Invented homes enrolled now | 182 |
-| Automatic payments | 8, together 40 test XLM |
+| Automatic payments | 8 to 8 invented homes, for 4 alerts, together 40 test XLM |
 | From the agency's own timestamp to Stellar, median of 122 alerts sent during the run | 1.9 min |
 | Of that, from our program reading the file to the ledger | 3 s |
-| From the agency's timestamp to a payment, median | 65 s |
+| From the record on Stellar to a payment, median | 8 s |
+| From the agency's timestamp to a payment, median | 63 s |
 | Fee to record an alert, median | 0.032 XLM at most, before the unused part is refunded |
 
 A message can hold several blocks, for several areas or languages. They are not separate disasters.
@@ -26,12 +27,12 @@ A message can hold several blocks, for several areas or languages. They are not 
 |---|---|---|---|---|---|---|
 | 2 | San Pedro, Belize, Belize | SMALL CRAFT WARNING | 2026-12-26 12:39 | 2026-12-26 12:39 | 2026-12-26 12:39 | [8b8f277e](https://stellar.expert/explorer/testnet/tx/8b8f277e660ad8fa741aea7eaf9e571860b497abb83699eed9eb9f19a3f0ad6b) |
 | 2 | Belize City, Belize | SMALL CRAFT WARNING | 2026-12-26 12:39 | 2026-12-26 12:39 | 2026-12-26 12:39 | [bb4a1b59](https://stellar.expert/explorer/testnet/tx/bb4a1b59f67bd723f8b172f73db245c866e5d8c0e64cb521c872a299a4eae864) |
-| 1 | Amman, Jordan | ضباب | 2026-12-26 10:54 | 2026-12-26 11:18 | 2026-12-26 10:55 | [6f06327f](https://stellar.expert/explorer/testnet/tx/6f06327f403a85e1205af350764a5c059811b9fec4d69ccef124f5f8f6f959ab) |
-| 1 | Derna, Libya | امطار غزيرة  على مناطق الشمال الشرقى مع اجواء باردة | 2026-12-26 08:12 | 2026-12-26 11:17 | 2026-12-26 08:14 | [2e560132](https://stellar.expert/explorer/testnet/tx/2e56013257f5868e203e62834b3c1179294364ef3e7d803f16135bf4dc23ee4f) |
-| 1 | Misrata, Libya | امطار غزيرة  على مناطق الشمال الشرقى مع اجواء باردة | 2026-12-26 08:12 | 2026-12-26 11:17 | 2026-12-26 08:14 | [f6563e48](https://stellar.expert/explorer/testnet/tx/f6563e48006a829f8e59623f3114dc5176bc8d8fb11f512d6283e3de7238a93e) |
-| 1 | Benghazi, Libya | امطار غزيرة  على مناطق الشمال الشرقى مع اجواء باردة | 2026-12-26 08:12 | 2026-12-26 11:17 | 2026-12-26 08:13 | [8200975d](https://stellar.expert/explorer/testnet/tx/8200975decd30b1a0cff5d485dccb25176d1104ee5e431d2c50922bf38b888d3) |
-| 1 | Tripoli, Libya | امطار غزيرة  على مناطق الشمال الشرقى مع اجواء باردة | 2026-12-26 08:12 | 2026-12-26 11:17 | 2026-12-26 08:13 | [f6415c1c](https://stellar.expert/explorer/testnet/tx/f6415c1c616449632d66740753892eed16a3bf7da12127de97a533df18166a7a) |
-| 1 | Belize City, Belize | SMALL CRAFT WARNING | 2026-12-25 23:31 | 2026-12-26 11:14 | 2026-12-25 23:32 | [4d414ab5](https://stellar.expert/explorer/testnet/tx/4d414ab5cbd03cec2bed1aad7679d03c28d2bb78be8b5b3ecff8eaff5ec239e6) |
+| 1 | Amman, Jordan | ضباب | 2026-12-26 10:54 | 2026-12-26 10:55 | 2026-12-26 10:55 | [6f06327f](https://stellar.expert/explorer/testnet/tx/6f06327f403a85e1205af350764a5c059811b9fec4d69ccef124f5f8f6f959ab) |
+| 1 | Derna, Libya | امطار غزيرة  على مناطق الشمال الشرقى مع اجواء باردة | 2026-12-26 08:12 | 2026-12-26 08:13 | 2026-12-26 08:14 | [2e560132](https://stellar.expert/explorer/testnet/tx/2e56013257f5868e203e62834b3c1179294364ef3e7d803f16135bf4dc23ee4f) |
+| 1 | Misrata, Libya | امطار غزيرة  على مناطق الشمال الشرقى مع اجواء باردة | 2026-12-26 08:12 | 2026-12-26 08:13 | 2026-12-26 08:14 | [f6563e48](https://stellar.expert/explorer/testnet/tx/f6563e48006a829f8e59623f3114dc5176bc8d8fb11f512d6283e3de7238a93e) |
+| 1 | Benghazi, Libya | امطار غزيرة  على مناطق الشمال الشرقى مع اجواء باردة | 2026-12-26 08:12 | 2026-12-26 08:13 | 2026-12-26 08:13 | [8200975d](https://stellar.expert/explorer/testnet/tx/8200975decd30b1a0cff5d485dccb25176d1104ee5e431d2c50922bf38b888d3) |
+| 1 | Tripoli, Libya | امطار غزيرة  على مناطق الشمال الشرقى مع اجواء باردة | 2026-12-26 08:12 | 2026-12-26 08:13 | 2026-12-26 08:13 | [f6415c1c](https://stellar.expert/explorer/testnet/tx/f6415c1c616449632d66740753892eed16a3bf7da12127de97a533df18166a7a) |
+| 1 | Belize City, Belize | SMALL CRAFT WARNING | 2026-12-25 23:31 | 2026-12-25 23:32 | 2026-12-25 23:32 | [4d414ab5](https://stellar.expert/explorer/testnet/tx/4d414ab5cbd03cec2bed1aad7679d03c28d2bb78be8b5b3ecff8eaff5ec239e6) |
 
 Version 1 did not look at the hazard or at when the disaster began. Version 2 refuses the alerts it paid on up to 26 December: Belize warned small boats, Jordan warned of fog without a hazard code, and in Libya the rain had begun before the homes were enrolled. `npm run judge:replay` shows all three with the original messages.
 
@@ -59,7 +60,7 @@ Version 1 did not look at the hazard or at when the disaster began. Version 2 re
 |---|---|---|
 | left out | mild, over, or without an area | 526 |
 | left out | withdraws nothing recorded | 56 |
-| feed unreachable | fetch failed | 51 |
+| feed unreachable | fetch failed | 52 |
 | left out | Test, Public | 39 |
 | left out | update without a block in force | 11 |
 | will try again | failed on ledger | 3 |

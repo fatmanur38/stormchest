@@ -406,3 +406,62 @@ fn books_balance_whatever_happens() {
         assert_eq!(t.token.balance(&t.chest.address), 0);
     }
 }
+
+/// Not a promise of the contract: it checks when a home was enrolled, not when money came.
+/// The time of every gift is public, so anyone can see which came first.
+#[test]
+fn money_given_after_the_alert_pays_a_home_enrolled_before_it() {
+    let t = town(|_| ());
+    let payee = t.home(1);
+    t.wait(60);
+    let alert = t.alert(1, |_| ());
+    t.wait(3600);
+    t.give(100 * ONE);
+    assert_eq!(t.pay(&alert, &[1]), None);
+    assert_eq!(t.token.balance(&payee), 10 * ONE);
+    t.balanced();
+}
+
+#[test]
+fn a_home_named_twice_in_one_call_pays_nobody() {
+    let t = town(|_| ());
+    t.give(100 * ONE);
+    let payees = [t.home(1), t.home(2)];
+    t.wait(60);
+    let alert = t.alert(1, |_| ());
+    assert_eq!(t.pay(&alert, &[1, 2, 1]), Some(Error::PaidForThis));
+    assert!(payees.iter().all(|p| t.token.balance(p) == 0));
+    assert_eq!((t.chest.books().payments, t.chest.home(&id(&t.e, 1)).unwrap().paid), (0, 0));
+    assert_eq!(t.pay(&alert, &[1, 2]), None);
+    t.balanced();
+}
+
+#[test]
+fn the_last_second_pays_and_the_closing_second_refunds() {
+    let t = town(|r| r.closes = NOW + 1000);
+    let donor = t.give(100 * ONE);
+    (t.home(1), t.home(2));
+    t.wait(999);
+    let alert = t.alert(1, |_| ());
+    assert_eq!(t.pay(&alert, &[1]), None);
+    assert_eq!(refusal(t.chest.try_take_back(&donor)), Some(Error::StillOpen));
+    t.wait(1);
+    assert_eq!(t.pay(&alert, &[2]), Some(Error::Closed));
+    assert_eq!(t.chest.take_back(&donor), 90 * ONE);
+    assert_eq!(refusal(t.chest.try_take_back(&donor)), Some(Error::NothingToTake));
+    t.balanced();
+}
+
+/// A chest with less money than homes pays in the order of the calls. That is a fact, not fairness.
+#[test]
+fn a_short_chest_pays_whoever_is_asked_for_first() {
+    let t = town(|_| ());
+    t.give(25 * ONE);
+    let payees = [t.home(1), t.home(2), t.home(3)];
+    t.wait(60);
+    let alert = t.alert(1, |_| ());
+    assert_eq!((t.pay(&alert, &[3]), t.pay(&alert, &[1])), (None, None));
+    assert!(t.chest.try_pay(&alert, &0, &vec![&t.e, id(&t.e, 2)]).is_err());
+    assert_eq!(payees.map(|p| t.token.balance(&p)), [10 * ONE, 0, 10 * ONE]);
+    t.balanced();
+}

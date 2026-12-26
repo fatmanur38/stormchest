@@ -14,8 +14,9 @@ export const when = (t) => new Date(t * 1000).toLocaleString('en', { dateStyle: 
 
 const ICON = {
   waiting: '<circle cx="9" cy="9" r="7"/>', doing: '<path d="M9 2a7 7 0 1 1-7 7"/>', done: '<path d="m3 9.5 4 4 8-9"/>', refused: '<path d="m4 4 10 10M14 4 4 14"/>', failed: '<path d="M9 3v8M9 14.5v.5"/>',
+  held: '<path d="M9 2l6 2.2v4.3c0 3.6-2.5 6-6 7.5-3.5-1.5-6-3.9-6-7.5V4.2z"/><path d="m6.3 9 1.9 1.9 3.5-3.8"/>', unsure: '<path d="M6.5 6.5a2.5 2.5 0 1 1 3.3 2.4c-.6.3-.8.7-.8 1.6M9 14.3v.2"/>',
 };
-const SAID = { waiting: 'Waiting', doing: 'Working', done: 'Done', refused: 'Refused', failed: 'Failed' };
+const SAID = { waiting: 'Waiting', doing: 'Working', done: 'Done', refused: 'Refused', failed: 'Failed', held: 'Refused, as it should be', unsure: 'No answer' };
 export function icon(state) {
   const svg = make('span', { className: 'dot', innerHTML: `<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[state]}</svg>` });
   svg.append(make('span', { className: 'unseen', textContent: SAID[state] }));
@@ -46,12 +47,14 @@ export function say(out, kind, text, hash) {
   out.dataset.kind = kind;
   out.replaceChildren(text, ...(hash ? [' ', proof(hash)] : []));
 }
-/** Runs an action once at a time and puts a network failure into plain words. */
+/** A connection that broke says nothing about the rules, so it never looks like a refusal. */
+export const noAnswer = () => (navigator.onLine === false ? 'This device is offline, so Stellar was not asked. Please try again when it is back.' : 'Stellar testnet did not answer, so nothing is known yet. Please try again.');
+/** Runs an action once at a time. An error with `plain` is our own sentence; anything else is a lost connection. */
 export async function attempt(button, out, waiting, action) {
   if (button.ariaBusy === 'true') return;
   button.ariaBusy = 'true';
   say(out, '', waiting);
-  try { await action(); } catch (e) { say(out, 'refused', e.message.length < 140 && e.plain ? e.message : 'Stellar testnet did not answer. Please try again.'); console.error(e); }
+  try { await action(); } catch (e) { say(out, e.plain ? 'refused' : 'unsure', e.plain ? e.message : noAnswer()); console.error(e); }
   button.ariaBusy = 'false';
 }
 

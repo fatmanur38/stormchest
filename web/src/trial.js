@@ -3,6 +3,7 @@ import { Buffer } from 'buffer';
 import { FOR_FISHERS, FOR_HOMES, allows, mask } from '../../lib/hazards.js';
 import { XLM, account, balance, v, view } from '../../lib/chain.js';
 import { coarse, donate, enrol, openChest, pay, signed, submitted, takeBack } from '../../lib/stormchest.js';
+import { noAnswer } from './ui.js';
 
 const ONE = 10000000;
 export const FAR = [51.1, 17.0];
@@ -27,7 +28,7 @@ export async function run(deployment, alert, place, tell) {
     const signers = alert ? (alert.signers & 2 ? 2 : alert.signers) : 1;
     const opened = await openChest(donor, deployment.code.chest.sha256, { ...chestFor(alert), token: XLM, alerts: deployment.alerts, signers, urgency: 2, payments: 5, cooldown: 0, amount: 10 * ONE, dailyLimit: 100 * ONE, closes, practice: true });
     const chest = opened.value;
-    tell(step, 'done', `${chestFor(alert).name}. 10 XLM per home, severe alerts only`, opened.hash);
+    tell(step, 'done', `${chestFor(alert).name}. A practice chest: this home joins after the alert, which a standard chest refuses`, opened.hash);
 
     step = 'home';
     tell(step, 'doing');
@@ -48,13 +49,13 @@ export async function run(deployment, alert, place, tell) {
     // The second home is only needed for the refusal below, so it does not hold up the payment.
     session.outside = enrol(donor, chest, FAR_ID, FAR, far.publicKey()).then(() => true, () => false);
     if (!alert) {
-      tell(step, 'refused', 'No severe alert is in force anywhere right now, so there is nothing to show the contract.');
+      tell(step, 'unsure', 'No suitable alert is in force right now, so the contract was not asked. The replay shows a past one.');
       return session;
     }
     const before = await balance(near.publicKey());
     const start = Date.now();
     try {
-      const paid = await pay(stranger, chest, Buffer.from(alert.id, 'hex'), alert.info, [NEAR_ID]);
+      const paid = await pay(stranger, chest, Buffer.from(alert.id, 'hex'), alert.info, [NEAR_ID], { alerts: deployment.alerts });
       const got = Number((await balance(near.publicKey())) - before) / ONE;
       session.paid = true;
       tell(step, 'done', `The home’s balance rose by ${got} XLM. A stranger asked for it, and it took ${((Date.now() - start) / 1000).toFixed(0)} seconds.`, paid.hash);
@@ -64,7 +65,8 @@ export async function run(deployment, alert, place, tell) {
     }
     return session;
   } catch (e) {
-    tell(step, 'failed', /friendbot|fetch|no result|not accepted|NetworkError|Load failed/i.test(e.message) ? 'The test network did not answer. Please try again.' : e.message.slice(0, 160));
+    const lost = ['away', 'busy', 'unknown'].includes(e.kind) || /fetch|NetworkError|Load failed/i.test(e.message);
+    tell(step, lost ? 'unsure' : 'failed', lost ? noAnswer() : e.message.slice(0, 160));
     return null;
   }
 }

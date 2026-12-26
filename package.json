@@ -31,6 +31,7 @@
     "judge": "node scripts/judge.js",
     "evidence": "node scripts/evidence.js",
     "judge:replay": "node scripts/judge.js --replay",
+    "judge:live": "node scripts/judge.js --live",
     "judge:usdc": "node scripts/judge.js --live --usdc",
     "relay:once": "node relayer/run.js --once",
     "relay:health": "node relayer/health.js",
@@ -39,6 +40,7 @@
     "evidence:check": "node scripts/evidence.js --check",
     "test:e2e": "vite build && playwright test --project=offline",
     "test:e2e:live": "vite build && playwright test --project=live",
+    "verify:evidence": "node scripts/verify-evidence.js",
     "check": "node scripts/check.js"
   }
 }

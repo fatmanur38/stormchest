@@ -2,6 +2,7 @@
 // npm run evidence:check    fails when the committed files or the README say something else
 // Every number is counted from the logs. Nothing is typed in by hand.
 import fs from 'node:fs';
+import { blockKey, distinct, first, median, paymentKey, seconds, spans } from './metrics.js';
 
 const root = new URL('..', import.meta.url);
 const text = (path) => fs.readFileSync(new URL(path, root), 'utf8');
@@ -18,25 +19,22 @@ const lines = runs.flatMap((r) => {
   return text(r.log).trim().split('\n').filter(Boolean).map((l) => ({ v: r.version, ...JSON.parse(l) })).map((l) => ({ ...l, contract: l.contract ?? chests[l.chest]?.id }));
 });
 const of = (...what) => lines.filter((l) => what.includes(l.what));
-const median = (list) => (list.length ? [...list].sort((a, b) => a - b)[list.length >> 1] : null);
 const country = (url) => { const code = /amazonaws\.com\/([a-z]{2})-/.exec(url ?? '')?.[1]?.toUpperCase() ?? (/naad/.test(url ?? '') ? 'CA' : null); return code && COUNTRY.of(code); };
-const distinct = (list, key) => new Set(list.map(key)).size;
-const ms = (a, b) => Date.parse(b) - Date.parse(a);
 
-// One alert block counts once per contract, even when it was sent again.
-const recorded = [...new Map(of('recorded').reverse().map((l) => [`${l.v}.${l.id}.${l.info}`, l])).values()].reverse();
-const urlOf = new Map(recorded.map((l) => [l.id, l]));
+const recorded = first(of('recorded'), blockKey);
+// Both versions may have recorded the same message, each at its own time.
+const urlOf = new Map([...recorded].reverse().map((l) => [`${l.v}.${l.id}`, l]));
 // Alerts that were already out when a relayer started say nothing about its speed.
 const start = Object.fromEntries(runs.map((r) => [r.version, lines.find((l) => l.v === r.version)?.at]));
 const during = recorded.filter((l) => l.sent > start[l.v]);
-const paid = of('paid').map((p) => {
-  const alert = urlOf.get(p.alert);
+const paid = first(of('paid'), paymentKey).map((p) => {
+  const alert = urlOf.get(`${p.v}.${p.alert}`);
   return {
-    version: p.v, town: p.town, country: country(alert?.url), alert: p.event, headline: alert?.headline ?? '', hazards: p.hazards ?? HAZARD_OF_V1, publisher: /naad/.test(alert?.url ?? '') ? 'Government of Canada' : 'national weather service, by its feed',
-    signature: /naad/.test(alert?.url ?? '') ? 'Government of Canada and Pelmorex' : 'alert-hub.org', source: alert?.url, sent: p.sent, recorded: alert?.onChain, paid: p.onChain, amount: Number(p.amount ?? 5), token: p.token ?? 'XLM', chest: p.contract, hash: p.hash,
+    version: p.v, homeId: p.home, alertId: p.alert, town: p.town, country: country(alert?.url), alert: p.event, headline: alert?.headline ?? '', hazards: p.hazards ?? HAZARD_OF_V1, publisher: /naad/.test(alert?.url ?? '') ? 'Government of Canada' : 'national weather service, by its feed',
+    signature: /naad/.test(alert?.url ?? '') ? 'Government of Canada and Pelmorex' : 'alert-hub.org', source: alert?.url, sent: p.sent, recorded: alert?.onChain, paid: p.onChain, amount: Number(p.amount ?? 5), token: p.token ?? 'XLM', chest: p.contract, hash: p.hash, recordedIn: alert?.hash,
   };
 });
-const refusals = of('not paid').map((l) => ({ chest: l.chest, town: l.town, homes: l.homes, alert: l.event, hazards: l.hazards, sent: l.sent, why: l.why, source: urlOf.get(l.alert)?.url }));
+const refusals = of('not paid').map((l) => ({ chest: l.chest, town: l.town, homes: l.homes, alert: l.event, hazards: l.hazards, sent: l.sent, why: l.why, source: urlOf.get(`${l.v}.${l.alert}`)?.url }));
 const feeds = json('relayer/feeds.json');
 const [v1, v2] = [json('deployments/v1.json'), json('deployment.json')];
 
@@ -57,11 +55,13 @@ const data = {
     homesEnrolled: Object.values(v2.chests).reduce((n, c) => n + c.homes.length, 0),
     homesEnrolledFirstVersion: Object.values(v1.chests).reduce((n, c) => n + c.homes.length, 0),
     payments: paid.length,
+    homesPaid: distinct(paid, (p) => `${p.version}.${p.homeId}`),
+    alertsThatPaid: distinct(paid, (p) => p.alertId),
     paidOut: paid.reduce((n, p) => n + p.amount, 0),
     alertsMeasured: during.length,
-    medianSecondsPublisherToLedger: Math.round((median(during.map((l) => ms(l.sent, l.onChain))) ?? 0) / 1000) || null,
-    medianSecondsRelayerToLedger: Math.round((median(during.map((l) => ms(l.noticed, l.onChain))) ?? 0) / 1000) || null,
-    medianSecondsPublisherToPayment: Math.round((median(paid.map((p) => ms(p.sent, p.paid))) ?? 0) / 1000) || null,
+    medianSecondsPublisherToLedger: seconds(during, 'sent', 'onChain'),
+    medianSecondsRelayerToLedger: seconds(during, 'noticed', 'onChain'),
+    ...spans(paid),
     medianRecordingFeeAtMostXlm: Number(median(recorded.map((l) => l.fee))?.toFixed(3)),
     feedFailures: of('feed unreachable').length,
     repeated: of('will try again').length,
@@ -94,9 +94,10 @@ Written by \`npm run evidence\` from the logs in [runs/](../runs). The alerts ar
 | Separate disasters among them, counted since version 2 | ${m.disasters} |
 | Withdrawals recorded | ${m.withdrawals} |
 | Invented homes enrolled now | ${m.homesEnrolled} |
-| Automatic payments | ${m.payments}, together ${m.paidOut} test XLM |
+| Automatic payments | ${m.payments} to ${m.homesPaid} invented homes, for ${m.alertsThatPaid} alerts, together ${m.paidOut} test XLM |
 | From the agency's own timestamp to Stellar, median of ${m.alertsMeasured} alerts sent during the run | ${span(m.medianSecondsPublisherToLedger)} |
 | Of that, from our program reading the file to the ledger | ${span(m.medianSecondsRelayerToLedger)} |
+| From the record on Stellar to a payment, median | ${span(m.medianSecondsRecordToPayment)} |
 | From the agency's timestamp to a payment, median | ${span(m.medianSecondsPublisherToPayment)} |
 | Fee to record an alert, median | ${m.medianRecordingFeeAtMostXlm} XLM at most, before the unused part is refunded |
 

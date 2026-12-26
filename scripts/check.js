@@ -29,6 +29,16 @@ for (const [name, { sha256 }] of Object.entries(deployment.code)) {
   if (createHash('sha256').update(fs.readFileSync(at(`wasm/${name}.wasm`))).digest('hex') !== sha256) wrong.push(`wasm/${name}.wasm is not the deployed code`);
 }
 
+// The code itself says what built it, so the deployment file must say the same.
+for (const name of Object.keys(deployment.code)) {
+  const meta = WebAssembly.Module.customSections(new WebAssembly.Module(fs.readFileSync(at(`wasm/${name}.wasm`))), 'contractmetav0').map((s) => Buffer.from(s).toString('latin1')).join();
+  const { rustc, sorobanSdk, stellarCli } = deployment.built;
+  for (const said of [rustc, `${sorobanSdk}#`, `${stellarCli}#`]) if (!meta.includes(said)) wrong.push(`wasm/${name}.wasm was not built with ${said}`);
+}
+// The checked copy of the evidence must cover every payment that is claimed.
+const verified = new Set(JSON.parse(fs.readFileSync(at('docs/verified.json'))).payments.filter((p) => p.state === 'confirmed').map((p) => p.hash));
+for (const p of JSON.parse(fs.readFileSync(at('docs/evidence.json'))).payments) if (!verified.has(p.hash)) wrong.push(`payment ${p.hash.slice(0, 8)} is not in docs/verified.json; run npm run verify:evidence -- --save`);
+
 const secret = /\bS[A-D][A-Z2-7]{54}\b/;
 if (fs.existsSync(at('dist'))) {
   for (const page of ['index.html', 'judge/index.html', 'chest/index.html', 'evidence/index.html']) {

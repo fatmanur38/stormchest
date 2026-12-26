@@ -483,7 +483,9 @@
    "donations": [
     "54571ecb92212b8aec8d3d4b412045e1f350af1925c20e8d7dedf2b845faf326",
     "e199cc11181e6c7eefcfe209e62383aaa9ded4284deae81e9daa155a93e9feec"
-   ]
+   ],
+   "closes": 1806451200,
+   "kind": "standard"
   },
   "homes-world": {
    "name": "Homes in 27 countries",
@@ -1360,7 +1362,9 @@
    "donations": [
     "06d4b3fa28ebc5b468004e28d86d85b0db8d9ee976ae1dc9fb95f17acd65e65e",
     "6f4808f17c5670ffd441f684c9b48d56dd728a2684837b8d83bf02e9d909c41b"
-   ]
+   ],
+   "closes": 1806451200,
+   "kind": "standard"
   },
   "fishers": {
    "name": "Fishing families",
@@ -1697,7 +1701,9 @@
    "donations": [
     "acb4467504805802237b0f52439b8d2162a44890aecb563914a03c58229c3e9c",
     "bc26b91772a2a2c6b0eaadb762afd9899ca75a3c8bc7d59339e0f1ea760919cf"
-   ]
+   ],
+   "closes": 1806451200,
+   "kind": "standard"
   }
  },
  "alerts": "CBWRPHXSEXVALGSY5ZPYNXREUBGNICA7YTRLDDJTWUBNBCOT5GLZCEJN",
@@ -1705,5 +1711,11 @@
   "hash": "4aee7f722bb6508790bc81868f0029fd85b3ec2ac93452599f0f43a8507fcdf3",
   "at": "2026-12-26T11:02:00.000Z"
  },
- "finished": "2026-12-26T11:11:55.434Z"
+ "finished": "2026-12-26T11:11:55.434Z",
+ "built": {
+  "rustc": "1.98.1",
+  "sorobanSdk": "28.0.0",
+  "stellarCli": "28.0.0",
+  "target": "wasm32v1-none"
+ }
 }

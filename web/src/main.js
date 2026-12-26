@@ -13,7 +13,7 @@ import { createMap } from './map.js';
 import { arrivals, clock, count } from './motion.js';
 import { stage } from './stage.js';
 import { FAR, chestFor, forge, payAgain, payOther, payOutside, run, takeEarly, takeLate } from './trial.js';
-import { $, ago, attempt, capital, contractLink, hex, icon, link, make, named, proof, say, when } from './ui.js';
+import { $, ago, attempt, capital, contractLink, hex, icon, link, make, named, noAnswer, proof, say, when } from './ui.js';
 
 let alerts = [];
 let home = null;
@@ -90,8 +90,11 @@ $('named').onsubmit = (e) => {
   else $('chosen').textContent = `“${$('town').value}” is not among the ${TOWNS.length.toLocaleString('en')} towns this page knows. Try a larger one nearby.`;
 };
 
+let foretold;
 const STEPS = { accounts: 'Make test accounts', open: 'Open a chest that nobody can change', home: 'Enrol the home', donate: 'Donate 100 XLM', pay: 'Show the contract the official alert' };
 function tell(step, state, text, hash) {
+  // A refusal that the rules foretold is the contract doing its work.
+  if (state === 'refused' && text === foretold) state = 'held';
   const li = $(`step-${step}`);
   li.dataset.state = state;
   li.querySelector('.dot').replaceWith(icon(state));
@@ -115,6 +118,7 @@ $('run').onclick = async () => {
   }));
   // With no alert over the home, show the contract one from elsewhere and let it refuse.
   const alert = home.alert ?? alerts.find((a) => inForce(a) && strong(a) && !inside(FAR, a.rings) && !inside(coarse(home.place), a.rings));
+  foretold = alert && judge(alert, home.place).code;
   session = await run(deployment, alert, home.place, tell);
   busy = false;
   if (session?.paid) map?.paid('+10 XLM');
@@ -129,17 +133,19 @@ $('run').onclick = async () => {
   tick();
 };
 
-const verdict = (out, code) => (code ? say(out, 'refused', `Refused, because ${REASONS[code] ?? `of rule ${code}`}.`) : say(out, 'done', 'Accepted: nothing was changed, so it is still the genuine alert.'));
-const CHEATS = { again: payAgain, outside: payOutside, other: payOther };
+/** Green only when the contract itself gave the reason that this attempt should meet. */
+const verdict = (out, code, wanted) => (code === wanted ? say(out, code ? 'held' : 'done', code ? `Refused, as it should be: ${REASONS[code]}.` : 'Accepted: nothing was changed, so it is still the genuine alert.')
+  : say(out, 'refused', code ? `Refused, but for another reason than expected: ${REASONS[code] ?? `rule ${code}`}.` : 'The contract would accept this. That should not happen.'));
+const CHEATS = { again: [payAgain, 118], outside: [payOutside, 110], other: [payOther, 116] };
 document.querySelector('.tries').addEventListener('click', (e) => {
   const button = e.target.closest('[data-try]');
   if (!button) return;
   const out = button.parentElement.querySelector('output');
   attempt(button, out, 'Asking the contract', async () => {
-    if (CHEATS[button.dataset.try]) { verdict(out, await CHEATS[button.dataset.try](session)); return; }
+    if (CHEATS[button.dataset.try]) { const [cheat, wanted] = CHEATS[button.dataset.try]; verdict(out, await cheat(session), wanted); return; }
     if (Date.now() / 1000 < session.closes + 6) {
       const code = await takeEarly(session);
-      if (code) { verdict(out, code); return; }
+      if (code) { verdict(out, code, 103); return; }
     }
     const { value, hash } = await takeLate(session);
     session.taken = true;
@@ -149,7 +155,7 @@ document.querySelector('.tries').addEventListener('click', (e) => {
 $('forge').onsubmit = (e) => {
   e.preventDefault();
   const out = e.target.parentElement.querySelector('output');
-  attempt(e.submitter ?? e.target.querySelector('button'), out, 'Asking the contract', async () => verdict(out, await forge(deployment, session.alert, $('line').value)));
+  attempt(e.submitter ?? e.target.querySelector('button'), out, 'Asking the contract', async () => { const words = $('line').value; verdict(out, await forge(deployment, session.alert, words), words === session.alert.event ? 0 : 1); });
 };
 let timer;
 function tick() {
@@ -217,12 +223,14 @@ $('carry').onclick = async () => {
   const [button, out] = [$('carry'), $('carried')];
   if (button.ariaBusy === 'true') return;
   button.ariaBusy = 'true';
+  let answered = 0;
   try {
     say(out, '', 'Looking for an alert in force at the publishers');
     const known = new Set(alerts.map((a) => a.id));
     const found = (await Promise.all(feeds.world.map(async (feed) => {
       try {
         const urls = links(await (await fetch(feed)).text()).slice(0, 4);
+        answered++;
         return (await Promise.all(urls.map(async (url) => {
           try {
             const alert = read(Buffer.from(await (await fetch(url)).arrayBuffer()), issuers);
@@ -232,14 +240,14 @@ $('carry').onclick = async () => {
         }))).filter(Boolean);
       } catch { return []; }
     }))).flat().sort((a, b) => known.has(a.alert.id) - known.has(b.alert.id) || b.alert.sent - a.alert.sent);
-    if (!found.length) { say(out, 'refused', 'No publisher that a browser may read has an alert in force right now.'); return; }
+    if (!found.length) { say(out, 'unsure', answered ? `No suitable alert: ${answered} publishers answered and none of them has one in force.` : 'No publisher answered, so whether an alert is in force is not known.'); return; }
     const { alert, block } = found[0];
     say(out, '', `Submitting “${block.event}”`);
     const r = await record(await account(), deployment.alerts, alert.document, alert.signatures, block.n);
     say(out, 'done', `The contract accepted “${block.event}”, sent ${ago(alert.sent / 1000)}.${known.has(alert.id) ? ' It was already known, so the record was renewed.' : ''}`, r.hash);
     await refresh();
   } catch (e) {
-    say(out, 'refused', e.code ? `The contract refused it, because ${REASONS[e.code]}.` : 'The network did not answer. Please try again.');
+    say(out, e.code ? 'refused' : 'unsure', e.code ? `The contract refused it, because ${REASONS[e.code]}.` : noAnswer());
   } finally { button.ariaBusy = 'false'; }
 };
 

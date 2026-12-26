@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm run judge
+      - run: npm run judge:live
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: judge-results, path: reports }

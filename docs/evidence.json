@@ -1,7 +1,7 @@
 {
  "note": "Alerts are real. Homes, donors and money are invented, on Stellar testnet. Written by scripts/evidence.js.",
  "from": "2026-12-25T22:25:39.464Z",
- "to": "2026-12-26T13:21:32.842Z",
+ "to": "2026-12-26T13:54:24.816Z",
  "metrics": {
   "countriesLookedAt": 115,
   "countriesSupported": 28,
@@ -16,13 +16,16 @@
   "homesEnrolled": 182,
   "homesEnrolledFirstVersion": 146,
   "payments": 8,
+  "homesPaid": 8,
+  "alertsThatPaid": 4,
   "paidOut": 40,
   "alertsMeasured": 122,
   "medianSecondsPublisherToLedger": 114,
   "medianSecondsRelayerToLedger": 3,
-  "medianSecondsPublisherToPayment": 65,
+  "medianSecondsPublisherToPayment": 63,
+  "medianSecondsRecordToPayment": 8,
   "medianRecordingFeeAtMostXlm": 0.032,
-  "feedFailures": 51,
+  "feedFailures": 52,
   "repeated": 3,
   "givenUp": 0,
   "lastAccepted": "2026-12-26T12:52:45.000Z"
@@ -30,6 +33,8 @@
  "payments": [
   {
    "version": 1,
+   "homeId": "5297b4560e667f692187ea45ea0aaf72cbee01926ef507fcb7483d6d6ffffdd2",
+   "alertId": "9c5db088b56b519b5a9dd668282bf4999b943ddfd5cfab351c98f165341e2838",
    "town": "Belize City",
    "country": "Belize",
    "alert": "wind",
@@ -39,15 +44,18 @@
    "signature": "alert-hub.org",
    "source": "https://cap-sources.s3.amazonaws.com/bz-nms-en/2026-12-25-23-31-57.xml",
    "sent": "2026-12-25T23:31:57.000Z",
-   "recorded": "2026-12-26T11:14:30.000Z",
+   "recorded": "2026-12-25T23:32:39.000Z",
    "paid": "2026-12-25T23:32:44.000Z",
    "amount": 5,
    "token": "XLM",
    "chest": "CDQ6PFWOVYWTS22ZZVV557FKW6T4E2RYCSNVUZ2IEAEJZPSUZOMFA7WA",
-   "hash": "4d414ab5cbd03cec2bed1aad7679d03c28d2bb78be8b5b3ecff8eaff5ec239e6"
+   "hash": "4d414ab5cbd03cec2bed1aad7679d03c28d2bb78be8b5b3ecff8eaff5ec239e6",
+   "recordedIn": "1a8fbc9b212070d6e066ebcf8acb20d806222186550336f1962cc50e3465f329"
   },
   {
    "version": 1,
+   "homeId": "dff7106657805996fa07c6a7a958a44d8b25a7c816501434428a0b32af002f4e",
+   "alertId": "1c8971943826601c0c23813ff5f5255b99ef8a9e9f5b080378cb561d1a2ee486",
    "town": "Tripoli",
    "country": "Libya",
    "alert": "أمطار",
@@ -57,15 +65,18 @@
    "signature": "alert-hub.org",
    "source": "https://cap-sources.s3.amazonaws.com/ly-nmc-ar/2026-12-26-08-12-50.xml",
    "sent": "2026-12-26T08:12:50.000Z",
-   "recorded": "2026-12-26T11:17:05.000Z",
+   "recorded": "2026-12-26T08:13:45.000Z",
    "paid": "2026-12-26T08:13:50.000Z",
    "amount": 5,
    "token": "XLM",
    "chest": "CDQ6PFWOVYWTS22ZZVV557FKW6T4E2RYCSNVUZ2IEAEJZPSUZOMFA7WA",
-   "hash": "f6415c1c616449632d66740753892eed16a3bf7da12127de97a533df18166a7a"
+   "hash": "f6415c1c616449632d66740753892eed16a3bf7da12127de97a533df18166a7a",
+   "recordedIn": "eda11ada11601476fcd919955a254408d231ddf0f94607dafa36758ddb2bb65d"
   },
   {
    "version": 1,
+   "homeId": "e5dca20e746a702a094fd0e3207d7cf8409ad45cc075e437fd22401782a6479f",
+   "alertId": "1c8971943826601c0c23813ff5f5255b99ef8a9e9f5b080378cb561d1a2ee486",
    "town": "Benghazi",
    "country": "Libya",
    "alert": "أمطار",
@@ -75,15 +86,18 @@
    "signature": "alert-hub.org",
    "source": "https://cap-sources.s3.amazonaws.com/ly-nmc-ar/2026-12-26-08-12-50.xml",
    "sent": "2026-12-26T08:12:50.000Z",
-   "recorded": "2026-12-26T11:17:05.000Z",
+   "recorded": "2026-12-26T08:13:45.000Z",
    "paid": "2026-12-26T08:13:55.000Z",
    "amount": 5,
    "token": "XLM",
    "chest": "CDQ6PFWOVYWTS22ZZVV557FKW6T4E2RYCSNVUZ2IEAEJZPSUZOMFA7WA",
-   "hash": "8200975decd30b1a0cff5d485dccb25176d1104ee5e431d2c50922bf38b888d3"
+   "hash": "8200975decd30b1a0cff5d485dccb25176d1104ee5e431d2c50922bf38b888d3",
+   "recordedIn": "eda11ada11601476fcd919955a254408d231ddf0f94607dafa36758ddb2bb65d"
   },
   {
    "version": 1,
+   "homeId": "6f6e80988fece141fef89b224e4f4905f028e8593a274568fac79a9c93ec0ca0",
+   "alertId": "1c8971943826601c0c23813ff5f5255b99ef8a9e9f5b080378cb561d1a2ee486",
    "town": "Misrata",
    "country": "Libya",
    "alert": "أمطار",
@@ -93,15 +107,18 @@
    "signature": "alert-hub.org",
    "source": "https://cap-sources.s3.amazonaws.com/ly-nmc-ar/2026-12-26-08-12-50.xml",
    "sent": "2026-12-26T08:12:50.000Z",
-   "recorded": "2026-12-26T11:17:05.000Z",
+   "recorded": "2026-12-26T08:13:45.000Z",
    "paid": "2026-12-26T08:14:00.000Z",
    "amount": 5,
    "token": "XLM",
    "chest": "CDQ6PFWOVYWTS22ZZVV557FKW6T4E2RYCSNVUZ2IEAEJZPSUZOMFA7WA",
-   "hash": "f6563e48006a829f8e59623f3114dc5176bc8d8fb11f512d6283e3de7238a93e"
+   "hash": "f6563e48006a829f8e59623f3114dc5176bc8d8fb11f512d6283e3de7238a93e",
+   "recordedIn": "eda11ada11601476fcd919955a254408d231ddf0f94607dafa36758ddb2bb65d"
   },
   {
    "version": 1,
+   "homeId": "4e1d7a58dd253afb96121c01888101ec6c54044abf4596a31a8b7860bf99541b",
+   "alertId": "1c8971943826601c0c23813ff5f5255b99ef8a9e9f5b080378cb561d1a2ee486",
    "town": "Derna",
    "country": "Libya",
    "alert": "أمطار",
@@ -111,15 +128,18 @@
    "signature": "alert-hub.org",
    "source": "https://cap-sources.s3.amazonaws.com/ly-nmc-ar/2026-12-26-08-12-50.xml",
    "sent": "2026-12-26T08:12:50.000Z",
-   "recorded": "2026-12-26T11:17:05.000Z",
+   "recorded": "2026-12-26T08:13:45.000Z",
    "paid": "2026-12-26T08:14:05.000Z",
    "amount": 5,
    "token": "XLM",
    "chest": "CDQ6PFWOVYWTS22ZZVV557FKW6T4E2RYCSNVUZ2IEAEJZPSUZOMFA7WA",
-   "hash": "2e56013257f5868e203e62834b3c1179294364ef3e7d803f16135bf4dc23ee4f"
+   "hash": "2e56013257f5868e203e62834b3c1179294364ef3e7d803f16135bf4dc23ee4f",
+   "recordedIn": "eda11ada11601476fcd919955a254408d231ddf0f94607dafa36758ddb2bb65d"
   },
   {
    "version": 1,
+   "homeId": "e09d1ff2559c737175290088a76383f72434d8b0534c9984399cff6446f187b0",
+   "alertId": "e56e914caf5901ccac643277004d23d34d6d88efe84712f0ed9ebd36f8807cba",
    "town": "Amman",
    "country": "Jordan",
    "alert": "ضباب",
@@ -129,15 +149,18 @@
    "signature": "alert-hub.org",
    "source": "https://cap-sources.s3.amazonaws.com/jo-meteo-ar/2026-12-26-10-54-07.xml",
    "sent": "2026-12-26T10:54:07.000Z",
-   "recorded": "2026-12-26T11:18:25.000Z",
+   "recorded": "2026-12-26T10:55:25.000Z",
    "paid": "2026-12-26T10:55:30.000Z",
    "amount": 5,
    "token": "XLM",
    "chest": "CDQ6PFWOVYWTS22ZZVV557FKW6T4E2RYCSNVUZ2IEAEJZPSUZOMFA7WA",
-   "hash": "6f06327f403a85e1205af350764a5c059811b9fec4d69ccef124f5f8f6f959ab"
+   "hash": "6f06327f403a85e1205af350764a5c059811b9fec4d69ccef124f5f8f6f959ab",
+   "recordedIn": "d225f800469bf35726843b65507d35d7383e904318905857905ad91513828541"
   },
   {
    "version": 2,
+   "homeId": "f0856e4ca378a3643767a321c948da567709fd8b47d3afb7494581cedbd87b3e",
+   "alertId": "38615fa8dc51e6aa461b9ec1d4dc4a2d61f8020bb7fe20ee5b547b701712d2cc",
    "town": "Belize City",
    "country": "Belize",
    "alert": "wind",
@@ -152,10 +175,13 @@
    "amount": 5,
    "token": "XLM",
    "chest": "CDTZCEXORHMTWZF2WPB7N5V76ZO45T4UUSV6AP3OOIKTE42XROQJYL5E",
-   "hash": "bb4a1b59f67bd723f8b172f73db245c866e5d8c0e64cb521c872a299a4eae864"
+   "hash": "bb4a1b59f67bd723f8b172f73db245c866e5d8c0e64cb521c872a299a4eae864",
+   "recordedIn": "a333285204751d4f0f4d0089f966280cbc2786f64d17acafba0b3825b3be67db"
   },
   {
    "version": 2,
+   "homeId": "bf7fd8a05704c73eddf43dfcf2a9d07b1ff66106b7eebce38ae25882617d6e1f",
+   "alertId": "38615fa8dc51e6aa461b9ec1d4dc4a2d61f8020bb7fe20ee5b547b701712d2cc",
    "town": "San Pedro, Belize",
    "country": "Belize",
    "alert": "wind",
@@ -170,7 +196,8 @@
    "amount": 5,
    "token": "XLM",
    "chest": "CDTZCEXORHMTWZF2WPB7N5V76ZO45T4UUSV6AP3OOIKTE42XROQJYL5E",
-   "hash": "8b8f277e660ad8fa741aea7eaf9e571860b497abb83699eed9eb9f19a3f0ad6b"
+   "hash": "8b8f277e660ad8fa741aea7eaf9e571860b497abb83699eed9eb9f19a3f0ad6b",
+   "recordedIn": "a333285204751d4f0f4d0089f966280cbc2786f64d17acafba0b3825b3be67db"
   }
  ],
  "refusals": [
@@ -281,8 +308,7 @@
    "alert": "High seas",
    "hazards": "Danger at sea",
    "sent": "2026-12-26T10:51:26.000Z",
-   "why": "the home was enrolled after the disaster began",
-   "source": "https://cap-sources.s3.amazonaws.com/mg-meteo-en/2026-12-26-10-51-26.xml"
+   "why": "the home was enrolled after the disaster began"
   },
   {
    "chest": "homes-world",

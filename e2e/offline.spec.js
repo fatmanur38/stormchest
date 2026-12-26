@@ -72,6 +72,19 @@ test('without Stellar a chest page explains itself and evidence shows the last c
   await expect(page.locator('#nowline')).toContainText('Stellar did not answer', { timeout: 20000 });
 });
 
+test('a lost connection is never shown as a refusal', async ({ page }) => {
+  await page.goto('');
+  await page.getByLabel('Or type a town').fill('tripoli');
+  await page.getByRole('button', { name: 'Go', exact: true }).click();
+  await page.getByRole('button', { name: 'Run it on testnet' }).click();
+  await expect(page.locator('#step-accounts')).toHaveAttribute('data-state', 'unsure', { timeout: 40000 });
+  await expect(page.locator('#step-accounts')).toContainText('nothing is known yet');
+  await expect(page.locator('[data-state="refused"], [data-state="held"], [data-kind="refused"], [data-kind="held"]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Fetch and submit an alert' }).click();
+  await expect(page.locator('#carried')).toHaveText('No publisher answered, so whether an alert is in force is not known.', { timeout: 20000 });
+  await expect(page.locator('#carried')).toHaveAttribute('data-kind', 'unsure');
+});
+
 test('a browser without a map can still name a town', async ({ page }) => {
   await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
   await page.goto('');
@@ -90,6 +103,17 @@ test('the chest form explains the rules and stops impossible ones', async ({ pag
   await page.getByLabel('At most per day').fill('5');
   await expect(page.getByRole('alert')).toHaveText('The daily limit must allow at least one payment.');
   await expect(page.getByRole('button', { name: 'Open this chest on testnet' })).toBeDisabled();
+});
+
+test('one payment can be followed from the first gift to the closing of the chest', async ({ page }) => {
+  await page.goto('evidence/');
+  await page.getByRole('button', { name: /^Follow the payment/ }).last().click();
+  const steps = page.locator('#trail li');
+  await expect(steps).toHaveCount(6);
+  await expect(steps.first()).toContainText('Donors filled the chest');
+  await expect(steps.last()).toContainText('The chest closes');
+  await expect(steps.filter({ hasText: 'Real alert' }).getByRole('link', { name: 'The original file' })).toHaveAttribute('href', /^https?:/);
+  await expect(page.locator('#trail')).toBeFocused();
 });
 
 test('evidence can be searched', async ({ page }) => {

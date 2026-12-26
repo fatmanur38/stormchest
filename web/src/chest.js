@@ -8,7 +8,7 @@ import { deployment, inForce, readChain, standing } from './chain-data.js';
 import { arrivals } from './motion.js';
 import { stage } from './stage.js';
 import towns from './towns.json';
-import { $, ago, attempt, capital, contractLink, hex, icon, make, named, proof, say, when } from './ui.js';
+import { $, ago, attempt, capital, contractLink, hex, icon, make, named, noAnswer, proof, say, when } from './ui.js';
 
 const ONE = 10000000;
 let table;
@@ -174,7 +174,7 @@ async function chestPage(id) {
       let why;
       for (const { a, to } of due) {
         for (const h of to) {
-          try { const { hash } = await pay(asker, id, Buffer.from(a.id, 'hex'), a.info, [Buffer.from(h.id, 'hex')]); await after('Paid. A new account asked for it, because anyone may.', hash); return; } catch (e) { if (!e.code) throw e; why = e; }
+          try { const { hash } = await pay(asker, id, Buffer.from(a.id, 'hex'), a.info, [Buffer.from(h.id, 'hex')], { alerts: r.alerts }); await after('Paid. A new account asked for it, because anyone may.', hash); return; } catch (e) { if (!e.code) throw e; why = e; }
         }
       }
       throw why;
@@ -200,7 +200,7 @@ async function chestPage(id) {
   const load = async () => {
     try { await refresh(); if ($('said').dataset.kind === 'wait') $('said').replaceChildren(); setTimeout(load, 60000); } catch (e) {
       console.error(e);
-      say($('said'), 'wait', 'Stellar did not answer. Trying again.');
+      say($('said'), 'wait', `${noAnswer().replace(/ Please.*/, '')} Trying again.`);
       setTimeout(load, 8000);
     }
   };

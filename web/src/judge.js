@@ -88,6 +88,7 @@ function reset() {
   $('bar').hidden = true;
   $('bar').value = 0;
   $('again').hidden = true;
+  $('proofs').hidden = true;
   $('start').textContent = 'Start the replay';
   $('progress').textContent = 'Needs no wallet, no network and no luck with the weather.';
 }
@@ -112,6 +113,7 @@ $('start').onclick = () => guarded(async () => {
   $('progress').textContent = good === all ? `Done. All ${all} answers were as expected.` : `${good} of ${all} answers were as expected.`;
   $('start').textContent = 'Replay again';
   $('again').hidden = false;
+  $('proofs').hidden = false;
   scrollTo({ top: 0, behavior: STILL ? 'auto' : 'smooth' });
 });
 
