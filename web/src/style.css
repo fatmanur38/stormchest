@@ -68,12 +68,13 @@ input { width: 100%; min-width: 0; min-height: 3.25rem; padding-inline: 1.2rem; 
 .mark svg { width: 1.5rem; height: 1.5rem; color: var(--blue); border-radius: 5px; }
 .bar .button, .bar .menu { min-height: 2.75rem; padding-inline: 1.2rem; }
 .bar .menu { width: 2.75rem; padding: 0; }
+nav a[aria-current] { background: rgb(21 32 58 / .1); color: var(--ink); }
 @media (max-width: 23.5rem) { .bar .button { display: none; } }
 nav a { display: flex; align-items: center; min-height: 2.75rem; padding-inline: .9rem; border-radius: var(--round); font-weight: 560; text-decoration: none; white-space: nowrap; }
 nav[popover] { inset: 5.25rem .75rem auto auto; margin: 0; padding: var(--s3); border: 0; border-radius: 1.1rem; background: #fff; color: var(--ink); box-shadow: var(--lift); min-width: 14rem; }
 @media (min-width: 52rem) { .bar .menu { display: none; } nav[popover] { all: unset; display: flex; } }
 @media (min-width: 52rem) and (max-width: 60rem) { nav a { padding-inline: .6rem; } .bar { font-size: .98rem; } }
-@media (hover: hover) { nav a:hover { background: var(--soft); } }
+@media (hover: hover) { nav a:not([aria-current]):hover { background: var(--soft); } }
 
 @property --fade { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
 /* Every page is one stage: a live model behind the sections, and a backdrop that changes colour with them.

@@ -10,7 +10,11 @@ const parts = {
     order: 'pre',
     handler: (html, { path }) => {
       const up = '../'.repeat(path.split('/').length - 2);
-      return html.replace(/<!--part:(\w+)-->/g, (_, name) => fs.readFileSync(page(`parts/${name}.html`), 'utf8')).replaceAll('~/', up || './');
+      return html.replace(/<!--part:(\w+)-->/g, (_, name) => fs.readFileSync(page(`parts/${name}.html`), 'utf8'))
+        // The menu names the page it is on. The first page is "How it works".
+        .replace(`<a href="~${path.replace('index.html', '')}"`, (link) => `${link} aria-current="page"`)
+        .replace(...(up ? ['', ''] : ['<a href="~/#rules"', '<a href="~/#rules" aria-current="page"']))
+        .replaceAll('~/', up || './');
     },
   },
 };
