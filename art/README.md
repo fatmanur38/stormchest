@@ -1,11 +1,16 @@
-# Pictures
+# The model
 
-The village, the chest and the cloud are modelled in code and rendered with Blender's Cycles.
+The first page shows one live model: a village, a chest, a cloud and a letter on one table. The pieces are modelled in code with Blender and drawn in the browser with three.js (`web/src/world.js`). `web/src/stage.js` moves the camera as the page scrolls.
 
 ```sh
-blender -b --factory-startup -P scene.py -- wide 1600 900 32 all    # the film, one picture per frame
-blender -b --factory-startup -P scene.py -- tall 900 900 24 all     # the same for phones
-blender -b --factory-startup -P objects.py -- 64                    # single objects
+blender -b --python world.py -- world.glb     # every piece, with soft shadow baked in; also writes world.json (coins and hinge)
+blender -b --python clouds.py -- clouds       # the cloud: calm, dark and lit by lightning
+node pack.mjs world.glb out tex               # shrinks the model and its textures for web/art/world
+node clouds.mjs clouds out
 ```
 
-`heap.json` holds where each coin came to rest, so that every render is the same. The scripts expect three free (CC0) files from [Poly Haven](https://polyhaven.com) in `art/tex/`: the textures "Ash Veneer" and "White Plaster 02" as 2K JPG (`ash_veneer_diff.jpg`, `ash_veneer_nor_gl.jpg`, `white_plaster_02_nor_gl.jpg`), and an indoor environment saved as `hall.hdr`.
+The two `.mjs` files need `@gltf-transform/core`, `@gltf-transform/extensions`, `@gltf-transform/functions`, `meshoptimizer` and `sharp`. The site itself does not. `world.json` goes to `web/src`.
+
+`scene.py` holds the shared shapes, such as the chest. `heap.json` holds where each coin came to rest. `web/art/*.webp` are pictures of the same live model, for browsers without WebGL and for the smaller sections.
+
+The scripts expect free (CC0) files from [Poly Haven](https://polyhaven.com) in `art/tex/`: the textures "Ash Veneer" and "White Plaster 02" as 2K JPG (`ash_veneer_diff.jpg`, `ash_veneer_nor_gl.jpg`, `white_plaster_02_nor_gl.jpg`), and an indoor environment saved as `hall.hdr`.
