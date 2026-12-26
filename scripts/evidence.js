@@ -2,6 +2,7 @@
 // npm run evidence:check    fails when the committed files or the README say something else
 // Every number is counted from the logs. Nothing is typed in by hand.
 import fs from 'node:fs';
+import { FOR_HOMES, names } from '../lib/hazards.js';
 import { blockKey, distinct, first, median, paymentKey, seconds, spans } from './metrics.js';
 
 const root = new URL('..', import.meta.url);
@@ -35,6 +36,10 @@ const paid = first(of('paid'), paymentKey).map((p) => {
     signature: /naad/.test(alert?.url ?? '') ? 'Government of Canada and Pelmorex' : 'alert-hub.org', source: alert?.url, sent: p.sent, recorded: alert?.onChain, paid: p.onChain, amount: Number(p.amount ?? 5), token: p.token ?? 'XLM', chest: p.contract, hash: p.hash, recordedIn: alert?.hash,
   };
 });
+// How often a rule for homes on land would let money go, by the danger and severity in the message. Version 1 did not log the danger.
+const graded = [...new Map(recorded.filter((l) => l.v > 1 && l.severity && l.kind !== 'Cancel').map((l) => [`${l.id}.${l.info}`, l])).values()];
+const severe = graded.filter((l) => ['Severe', 'Extreme'].includes(l.severity));
+const forHomes = severe.filter((l) => l.hazards && l.hazards.split(', ').every((h) => names(FOR_HOMES).includes(h)));
 const refusals = of('not paid').map((l) => ({ chest: l.chest, town: l.town, homes: l.homes, alert: l.event, hazards: l.hazards, sent: l.sent, why: l.why, source: urlOf.get(`${l.v}.${l.alert}`)?.url }));
 const feeds = json('relayer/feeds.json');
 const [v1, v2, v3] = [json('deployments/v1.json'), json('deployments/v2.json'), json('deployment.json')];
@@ -66,6 +71,9 @@ const data = {
     ...spans(paid),
     medianRecordingFeeAtMostXlm: Number(median(recorded.map((l) => l.fee))?.toFixed(3)),
     largestRecordingFeeAtMostXlm: Number(Math.max(...recorded.map((l) => l.fee)).toFixed(3)),
+    blocksGraded: graded.length,
+    blocksSevere: severe.length,
+    blocksForHomes: forHomes.length,
     feedFailures: of('feed unreachable').length,
     repeated: of('will try again').length,
     givenUp: of('given up').length,
@@ -103,6 +111,7 @@ Written by \`npm run evidence\` from the logs in [runs/](../runs). The alerts ar
 | From the record on Stellar to a payment, median | ${span(m.medianSecondsRecordToPayment)} |
 | From the agency's timestamp to a payment, median | ${span(m.medianSecondsPublisherToPayment)} |
 | Fee to record an alert, median | ${m.medianRecordingFeeAtMostXlm} XLM at most, before the unused part is refunded. The largest: ${m.largestRecordingFeeAtMostXlm} XLM |
+| Alert blocks since version 2, by danger and severity | ${m.blocksGraded}, of which ${m.blocksSevere} severe or worse, and ${m.blocksForHomes} of those about a danger to homes on land |
 
 A message can hold several blocks, for several areas or languages. They are not separate disasters.
 

@@ -4,20 +4,21 @@ Written by `npm run evidence` from the logs in [runs/](../runs). The alerts are 
 
 | | |
 |---|---|
-| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T19:20:51.723Z |
+| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T19:57:34.258Z |
 | Countries we can read, with a signature the contract checks | 28 |
 | Countries whose alerts arrived during the run | 10 |
 | Countries with an automatic payment | 3 |
 | Alert messages accepted | 211, holding 233 blocks |
 | Separate disasters among them, counted since version 2 | 47 |
-| Withdrawals and early endings recorded | 22 |
-| Invented homes enrolled now | 295 |
+| Withdrawals and early endings recorded | 23 |
+| Invented homes enrolled now | 370 |
 | Automatic payments | 8 to 8 invented homes, for 4 alerts, together 40 test XLM |
 | From the agency's own timestamp to Stellar, median of 129 alerts sent during the run | 1.9 min |
 | Of that, from our program reading the file to the ledger | 3 s |
 | From the record on Stellar to a payment, median | 8 s |
 | From the agency's timestamp to a payment, median | 63 s |
 | Fee to record an alert, median | 0.034 XLM at most, before the unused part is refunded. The largest: 0.32 XLM |
+| Alert blocks since version 2, by danger and severity | 92, of which 22 severe or worse, and 15 of those about a danger to homes on land |
 
 A message can hold several blocks, for several areas or languages. They are not separate disasters.
 
@@ -78,10 +79,11 @@ Version 1 did not look at the hazard or at when the disaster began. Versions 2 a
 | left out | mild, over, or without an area | 785 |
 | left out | withdraws nothing recorded | 84 |
 | left out | Test, Public | 59 |
-| feed unreachable | fetch failed | 56 |
+| feed unreachable | fetch failed | 57 |
 | left out | update without a block in force | 11 |
 | needed after all | what it retires is now on Stellar | 9 |
 | will try again | failed on ledger | 3 |
+| feed unreachable | HTTP 500 | 1 |
 
 ## Latest alerts
 
