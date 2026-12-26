@@ -33,6 +33,8 @@
     "judge": "node scripts/judge.js",
     "evidence": "node scripts/evidence.js",
     "evidence:pull": "node scripts/pull-log.js",
+    "judge:all": "npm run test:js && npm run judge && npm run verify:evidence",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"lib/**\" --test-coverage-include=\"relayer/**\" --test-coverage-include=scripts/metrics.js \"test/*.test.js\"",
     "judge:replay": "node scripts/judge.js --replay",
     "judge:live": "node scripts/judge.js --live",
     "judge:usdc": "node scripts/judge.js --live --usdc",
