@@ -1,6 +1,6 @@
 # Two interviews
 
-We spoke with two organisations that could run a chest: an agricultural cooperative in Kayseri, Turkey, and an association on the coast of Belize that supports low-income households, small producers and fishing families. They answered our [interview guides](templates/interview-guide.md). Neither is a partner, a customer or a user, and neither has endorsed Stormchest. We do not name them here.
+We spoke with two organisations that could run a chest: an agricultural cooperative in Kayseri, Turkey, and an association on the coast of Belize that supports low-income households, small producers and fishing families. They answered our [interview guides](templates/interview-guide.md). Neither is a partner, a customer or a user, and neither has endorsed Stormchest. Both agreed that their answers may be published without their names.
 
 Two conversations are not a study. The times and costs below are their own estimates, not measurements.
 
