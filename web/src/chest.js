@@ -4,11 +4,12 @@ import { USDC, XLM, account, balance, buyUsdc, trustUsdc } from '../../lib/chain
 import { explain } from '../../lib/explain.js';
 import { FOR_FISHERS, FOR_HOMES, HAZARDS, names } from '../../lib/hazards.js';
 import { ONE, reachOf, units } from '../../lib/money.js';
-import { CERTAINTY, REASONS, SEVERITY, URGENCY, books, donate, donation, enrol, inside, openChest, pay, readHomes, rules, takeBack } from '../../lib/stormchest.js';
+import { CERTAINTY, REASONS, SEVERITY, URGENCY, books, confirm, donate, donation, enrol, inside, openChest, pay, readHomes, rules, takeBack } from '../../lib/stormchest.js';
 import { deployment, inForce, readChain, standing } from './chain-data.js';
 import { drafts, findTown, keepPage } from './drafts.js';
 import { arrivals } from './motion.js';
 import { stage } from './stage.js';
+import { connect } from './wallet.js';
 import { $, ago, attempt, capital, contractLink, hex, icon, make, named, noAnswer, proof, say, when } from './ui.js';
 
 let table;
@@ -25,6 +26,8 @@ const days = (s) => (s < 3600 ? `${Math.round(s / 60)} minutes` : s < 172800 ? `
 const sentence = (r) => `Pays ${units(r.amount)} ${tokenName(r.token)} to each enrolled home for ${names(r.hazards).join(', ').toLowerCase()}, when an alert is at least ${SEVERITY[r.min_severity].toLowerCase()}, “${URGENCY[r.min_urgency].toLowerCase()}” and “${CERTAINTY[r.min_certainty].toLowerCase()}”. One payment per disaster, at most ${r.payments_per_home} per home${Number(r.cooldown) ? ` and ${days(Number(r.cooldown))} apart` : ''}, and no more than ${units(r.daily_limit)} ${tokenName(r.token)} a day.`;
 
 const KEYS = [[1, 'the key of alert-hub.org, which signs for 27 countries'], [2, 'the signature of the Government of Canada'], [4, 'the signature of Pelmorex, Canada’s distributor']];
+/** An amount someone typed, in units of the token, or 0n when it is not one. */
+const typed = (text) => { const m = /^(\d{1,9})(?:\.(\d{1,7}))?$/.exec(text.trim()); return m ? BigInt(m[1]) * ONE + BigInt((m[2] ?? '').padEnd(7, '0')) : 0n; };
 const signature = (mask) => KEYS.filter(([bit]) => mask & bit).map(([, name]) => name).join(' and ');
 /** How far the money goes. A chest pays in the order it is asked, so a short one leaves homes without. */
 function reach(r, holds, homes, open) {
@@ -57,16 +60,18 @@ function listPage() {
     return {
       name: f.get('name').trim(), signers: n('signers'), hazards: f.getAll('hazard').reduce((m, b) => m | b, 0), token: f.get('token') === 'USDC' ? USDC : XLM, alerts: deployment.alerts,
       severity: n('severity'), urgency: n('urgency'), certainty: n('certainty'), amount: whole('amount'), dailyLimit: whole('daily'), payments: n('payments'), cooldown: n('cooldown') * 86400,
-      opens: n('closes'), practice: f.get('practice') === '1', senders: f.get('sender').trim() ? [f.get('sender').trim()] : [],
+      opens: n('closes'), second: f.get('witness'), witness: f.get('witness') === 'address' ? f.get('witnessed').trim() : undefined, practice: f.get('practice') === '1', senders: f.get('sender').trim() ? [f.get('sender').trim()] : [],
     };
   };
-  const wrong = (r) => (!r.name ? 'Give the chest a name.' : new TextEncoder().encode(r.name).length > 64 ? 'The name is too long for the contract.' : !r.hazards ? 'Tick at least one danger.' : !r.amount ? 'The payment must be a whole number above zero.' : r.dailyLimit < r.amount ? 'The daily limit must allow at least one payment.' : '');
+  const wrong = (r) => (!r.name ? 'Give the chest a name.' : new TextEncoder().encode(r.name).length > 64 ? 'The name is too long for the contract.' : !r.hazards ? 'Tick at least one danger.' : !r.amount ? 'The payment must be a whole number above zero.' : r.dailyLimit < r.amount ? 'The daily limit must allow at least one payment.' : r.second === 'address' && !S.StrKey.isValidEd25519PublicKey(r.witness) ? 'The second person’s address starts with G and has 56 characters.' : '');
   function show() {
     const r = read();
     const homes = Math.max(1, Math.floor(Number(form.elements.expect.value)) || 1);
     // The chest fills with what it may pay in a day; a chest with impossible rules stays shut.
     table.show('open', wrong(r) ? { fill: 0.4 } : { fill: Math.min(1, 0.25 + Math.log10(Number(r.dailyLimit / ONE)) / 3), lid: 1 });
     $('wrong').textContent = wrong(r);
+    $('witness-line').hidden = r.second !== 'address';
+    $('two').textContent = r.second ? 'A second person must confirm each home before it counts.' : 'Nobody checks the organiser, who could enrol homes that do not exist and collect.';
     $('create').disabled = !!wrong(r);
     $('summary').textContent = wrong(r) ? '' : `${sentence({ ...r, min_severity: r.severity, min_urgency: r.urgency, min_certainty: r.certainty, payments_per_home: r.payments, daily_limit: r.dailyLimit })} Homes ${r.practice ? 'may join late, because this is a practice chest' : 'must be enrolled before a disaster begins'}, and are stored to the nearest kilometre. To pay ${homes} homes once it needs at least ${units(r.amount * BigInt(homes))} ${tokenName(r.token)}, and it can pay ${r.dailyLimit / r.amount} of them a day. It closes in ${days(r.opens)}, and then donors take back the rest.`;
   }
@@ -77,9 +82,10 @@ function listPage() {
     const r = read();
     if (wrong(r)) return;
     attempt($('create'), $('created'), 'Making a test organiser and opening the chest, about 15 seconds', async () => {
-      const organiser = await account();
-      const { value, hash } = await openChest(organiser, deployment.code.chest.sha256, { ...r, closes: Math.floor(Date.now() / 1000) + r.opens });
+      const [organiser, second] = await Promise.all([account(), r.second === 'test' ? account() : undefined]);
+      const { value, hash } = await openChest(organiser, deployment.code.chest.sha256, { ...r, witness: second?.publicKey() ?? r.witness, closes: Math.floor(Date.now() / 1000) + r.opens });
       keep(value, organiser.secret());
+      if (second) keep(`${value}.witness`, second.secret());
       table.show('open', { fill: 0 });
       say($('created'), 'done', 'Open. Taking you to its books.', hash);
       location.href = `?id=${value}`;
@@ -91,6 +97,8 @@ async function chestPage(id) {
   if (!S.StrKey.isValidContract(id)) { $('name').textContent = 'That is not a chest.'; $('sentence').textContent = 'The address in the link is not a contract address.'; return; }
   const known = standing.find((c) => c.id === id);
   const key = kept()[id] && S.Keypair.fromSecret(kept()[id]);
+  const second = kept()[`${id}.witness`] && S.Keypair.fromSecret(kept()[`${id}.witness`]);
+  let wallet;
   const label = new Map(known?.homes.map((h) => [h.id, h.town]));
   $('address').append('Contract ', contractLink(id));
   keepPage();
@@ -113,7 +121,7 @@ async function chestPage(id) {
   $('name').textContent = r.name;
   $('sentence').textContent = sentence(r);
   // Read from the chest itself, never from our own list of chests.
-  $('trust').textContent = `${r.practice ? 'Practice chest: it also pays homes enrolled after the disaster began.' : 'Standard chest: a home must be enrolled before the disaster began.'} It needs ${signature(Number(r.signers))}${r.senders.length ? `, and only listens to ${r.senders.map((s) => new TextDecoder().decode(s)).join(', ')}` : ''}.${r.alerts === deployment.alerts ? '' : ' Careful: this chest asks another alerts contract than this page does, so the answers below may not be its answers.'}`;
+  $('trust').textContent = `${r.practice ? 'Practice chest: it also pays homes enrolled after the disaster began.' : 'Standard chest: a home must be enrolled before the disaster began.'} ${r.witness ? `A second person, ${short(r.witness)}, must confirm each home.` : 'Nobody but the organiser vouches for its homes.'} It needs ${signature(Number(r.signers))}${r.senders.length ? `, and only listens to ${r.senders.map((s) => new TextDecoder().decode(s)).join(', ')}` : ''}.${r.alerts === deployment.alerts ? '' : ' Careful: this chest asks another alerts contract than this page does, so the answers below may not be its answers.'}`;
   let homes = [];
   let alerts = [];
   let moves = [];
@@ -126,7 +134,7 @@ async function chestPage(id) {
     table.show('home', { fill: 1, pins: 1, ...(over.length && { dark: 1, rain: 1 }), ...(got.length && { lid: 1, pay: 1, lit: 1 }) });
     $('card').replaceChildren(
       make('h3', { textContent: label.get(h.id) ?? `Home ${h.id.slice(0, 8)}` }),
-      make('dl', { className: 'facts' }, ...[['Received', `${units(BigInt(h.paid) * r.amount)} ${unit} in ${h.paid} ${h.paid === 1 ? 'payment' : 'payments'}`], ['Paid to', short(h.payee)], ['Enrolled', when(h.since)], ['Stored position', `${h.place.join(', ')}, to the nearest kilometre`]].flatMap(([k, t]) => [make('dt', { textContent: k }), make('dd', { textContent: t })])),
+      make('dl', { className: 'facts' }, ...[['Received', `${units(BigInt(h.paid) * r.amount)} ${unit} in ${h.paid} ${h.paid === 1 ? 'payment' : 'payments'}`], ['Paid to', short(h.payee)], [h.confirmed ? 'Counts from' : 'Written down', h.confirmed ? when(h.since) : `${when(h.since)}, not confirmed by the second person yet`], ['Stored position', `${h.place.join(', ')}, to the nearest kilometre`]].flatMap(([k, t]) => [make('dt', { textContent: k }), make('dd', { textContent: t })])),
       ...got.map((e) => make('p', {}, `Paid ${units(e.data.amount)} ${unit} ${ago(e.at)}. `, proof(e.hash))),
       ...(over.length ? over.map(({ a, why }) => {
         const done = got.some((e) => a.incidents.length && hex(e.topics[1]) === a.id);
@@ -160,6 +168,7 @@ async function chestPage(id) {
     const money = moves.filter((e) => WHAT[e.name]).reverse();
     $('moves').replaceChildren(...(money.length ? money.slice(0, 50).map((e) => make('tr', {}, ...[WHAT[e.name], e.name === 'paid' ? label.get(hex(e.topics[0])) ?? `Home ${hex(e.topics[0]).slice(0, 8)}` : short(e.topics[0]), `${units(e.data.amount)} ${unit}`, ago(e.at), proof(e.hash)].map((c) => make('td', {}, c)))) : [make('tr', {}, make('td', { colSpan: 5, textContent: 'No money has moved in the last week.' }))]));
     act();
+    purse();
   }
 
   read = refresh;
@@ -185,10 +194,11 @@ async function chestPage(id) {
         const payee = await account();
         if (unit === 'USDC') await trustUsdc(payee);
         const { hash } = await enrol(key, id, Buffer.from(S.Keypair.random().rawPublicKey()), [t[2], t[3]], payee.publicKey());
-        await after(`A home in ${t[0]} is enrolled, to the nearest kilometre.`, hash);
+        await after(`A home in ${t[0]} is enrolled, to the nearest kilometre.${r.witness ? ' It counts once the second person has confirmed it.' : ''}`, hash);
       });
       list.push(make('div', { className: 'inline' }, make('label', { htmlFor: 'town', textContent: 'Town' }), make('div', {}, town, add)));
     }
+    if (open && second) { const b = confirming(second, $('said'), after); if (b) list.push(b); }
     if (open) list.push(button('Pay every home the rules allow', 'Asking the contract', async () => {
       const due = alerts.filter(inForce).map((a) => ({ a, to: homes.filter((h) => !explain(r, h, a).code) })).filter((x) => x.to.length);
       if (!due.length) throw failure('Nothing to pay: no alert in force passes this chest’s rules over one of its homes.');
@@ -206,6 +216,81 @@ async function chestPage(id) {
     $('acts').replaceChildren(...list);
   }
 
+  /** For whoever holds the second person's key: a test account of this tab, or a connected wallet. */
+  function confirming(who, out, done) {
+    const waiting = homes.filter((h) => !h.confirmed);
+    if (!waiting.length || who.publicKey() !== r.witness) return null;
+    const b = make('button', { type: 'button', textContent: `Confirm ${waiting.length} ${waiting.length === 1 ? 'home' : 'homes'} as the second person` });
+    b.onclick = () => attempt(b, out, 'Confirming on Stellar', async () => {
+      const { hash } = await confirm(who, id, waiting.slice(0, 30).map((h) => Buffer.from(h.id, 'hex'))).catch(refused);
+      await done('Confirmed. These homes count from now on, for disasters that begin later.', hash);
+    });
+    return b;
+  }
+
+  const refused = (e) => { throw e.kind === 'changed' ? failure('The wallet returned another transaction than the one it was given, so nothing was sent.') : e.code ? failure(`Refused, because ${REASONS[e.code]}.`) : e.kind === 'poor' ? failure('Your account does not hold enough XLM for this.') : e; };
+  /** Waits for a click before a wallet opens its window, unless one has just been made. */
+  const ready = (text) => new Promise((ok) => {
+    if (navigator.userActivation?.isActive) { ok(); return; }
+    const b = make('button', { type: 'button', className: 'main', textContent: text });
+    b.onclick = () => { b.remove(); ok(); };
+    $('gave').after(b);
+    b.focus();
+  });
+  async function purse() {
+    const open = !closed();
+    // What every donor has a claim to now. A chest that already paid gives late donors less than they gave.
+    const [b, holds] = [await books(id), await balance(id, r.token)];
+    const rate = b.waiting ? Number((holds * 1000n) / b.waiting) / 10 : 100;
+    $('share').textContent = !open ? 'This chest is closed. It takes no more donations.' : `Donors share what is left when it closes on ${when(closes)}. ${rate < 100 ? `It has already paid homes, so a donor would get back ${rate}% of a gift today, also of a new one.` : 'It has paid nobody yet, so today that would be all of it.'}`;
+    $('give').hidden = !wallet || !open;
+    $('give').querySelector('label').textContent = `Donate, in ${unit === 'tokens' ? 'this chest’s token' : `test ${unit}`}`;
+    if (!wallet) return;
+    const me = wallet.publicKey();
+    const [has, given] = await Promise.all([balance(me, r.token).catch((e) => { if (e.kind) throw e; return null; }), donation(id, me)]);
+    $('mine').textContent = `${wallet.name}, ${short(me)}. It holds ${has === null ? `no test ${unit}` : `${units(has)} ${unit}`}${given ? ` and has ${units(given)} ${unit} in this chest` : ''}.`;
+    const gave = async (text, hash) => { say($('gave'), 'done', text, hash); await refresh(); };
+    const own = [open && confirming(wallet, $('gave'), gave)];
+    if (has === null || (r.token === XLM && has < 20n * ONE)) {
+      const fill = make('button', { type: 'button', textContent: 'Get free test XLM' });
+      fill.onclick = () => attempt(fill, $('gave'), 'Asking Stellar’s test faucet', async () => {
+        const got = await fetch(`https://friendbot.stellar.org/?addr=${me}`);
+        if (!got.ok) throw failure('The faucet gives each account test XLM once, and this one has had it.');
+        await gave('Your account now holds 10,000 test XLM.');
+      });
+      own.push(fill);
+    }
+    if (given) {
+      const back = make('button', { type: 'button', textContent: 'Take my donation back' });
+      back.onclick = () => attempt(back, $('gave'), 'Asking the contract', async () => { const { value, hash } = await takeBack(wallet, id).catch(refused); await gave(`${units(value)} ${unit} went back to your wallet.`, hash); });
+      own.push(back);
+    }
+    if (!document.querySelector('#own [aria-busy="true"]')) $('own').replaceChildren(...own.filter(Boolean));
+  }
+  $('wallets').onclick = (e) => {
+    const b = e.target.closest('[data-wallet]');
+    if (b) attempt(b, $('gave'), 'Waiting for the wallet', async () => {
+      wallet = await connect(b.dataset.wallet, ready);
+      $('which-wallet').hidden = true;
+      $('wallets').hidden = true;
+      $('who').value = wallet.publicKey();
+      await purse();
+      say($('gave'), '', '');
+    });
+  };
+  $('give').onsubmit = (e) => {
+    e.preventDefault();
+    attempt(e.target.querySelector('button'), $('gave'), 'Preparing the donation, then your wallet asks you', async () => {
+      const amount = typed($('sum').value);
+      if (!amount) throw failure('Type an amount above zero, with at most seven decimals.');
+      const has = await balance(wallet.publicKey(), r.token).catch((x) => { if (x.kind) throw x; return null; });
+      if (has === null || has < amount) throw failure(`Your wallet does not hold that much ${unit === 'tokens' ? 'of this token' : `test ${unit}`}.`);
+      const { hash } = await donate(wallet, id, amount).catch(refused);
+      say($('gave'), 'done', `Donated ${units(amount)} ${unit} from your wallet. The chest can only pay enrolled homes or give it back to you.`, hash);
+      await refresh();
+    });
+  };
+
   $('donor').onsubmit = (e) => {
     e.preventDefault();
     const [who, out] = [$('who').value.trim(), e.target.querySelector('output')];
@@ -219,8 +304,10 @@ async function chestPage(id) {
   const donorKey = key ?? (kept()[`${id}.donor`] && S.Keypair.fromSecret(kept()[`${id}.donor`]));
   if (donorKey) $('who').value = donorKey.publicKey();
 
+  // The page is empty until the chest has answered, so a link to a part of it is followed then.
+  let linked = location.hash && document.getElementById(location.hash.slice(1));
   const load = async () => {
-    try { await refresh(); if ($('said').dataset.kind === 'wait') $('said').replaceChildren(); setTimeout(load, 60000); } catch (e) {
+    try { await refresh(); linked?.scrollIntoView(); linked = null; if ($('said').dataset.kind === 'wait') $('said').replaceChildren(); setTimeout(load, 60000); } catch (e) {
       console.error(e);
       say($('said'), 'wait', `${noAnswer().replace(/ Please.*/, '')} Trying again.`);
       setTimeout(load, 8000);

@@ -4,13 +4,13 @@
 |---|---|---|
 | `npm run test:contracts` | Signatures, parsing, forged and hostile messages, rules, limits, refunds, random sequences of donations and refunds | Rust |
 | `npm run test:js` | Reader, hazard table, every replay three times over, the rules of a chest as a table, the relayer with a connection that breaks before and after a payment, limits and stale answers of publishers, how the evidence is counted, notes sent after a lost connection, and that the site's explanation of a refusal equals the contract's answer | Node 22 |
-| `npm run judge:replay` | 9 stories on real alerts and 13 invented cases on the deployed bytes | Node 22 |
+| `npm run judge:replay` | 11 stories on real alerts and 13 invented cases on the deployed bytes | Node 22 |
 | `npm run test:e2e` | The built site in Chromium with every outside address blocked: replay, simulation, forms, search, keyboard only, no Stellar, no map, homes written down with the browser offline, 7 screen widths from 360 to 1920, automatic WCAG 2.2 AA rules | Node 22, `npx playwright install chromium` |
 | `npm run check` | Links in the documents, deployed hashes, unfilled pages, secret keys in the built site or the repository | A build |
 | `npm run evidence:check` | Documents and README agree with the logs | Node 22 |
 | `npm run verify:evidence` | Each claimed payment on Stellar's history server: network, chest, function, alert, home, amount, and that the chest was funded first | Testnet |
 | `npm run judge:live` | The deployed code, a payment asked for by two strangers at once, refusals and a refund, with fresh accounts | Testnet, a publisher |
-| `npm run test:e2e:live` | A payment, five attempts to cheat and a refund through the site, and opening a chest in XLM and USDC, and a home written down offline and enrolled once when the connection is back | Testnet, an alert in force |
+| `npm run test:e2e:live` | A payment, seven attempts to cheat and a refund through the site, and opening a chest in XLM and USDC, and a home written down offline and enrolled once when the connection is back, and a donation from a wallet: a stand-in for the Varial extension, which refuses, answers from the wrong network or returns another transaction | Testnet, an alert in force |
 
 CI runs everything that is repeatable on each push. The checks that depend on testnet run by hand in `live.yml`, so that a quiet day or a slow server is never mistaken for broken code.
 
@@ -18,7 +18,7 @@ To use the Chrome you already have: `CHANNEL=chrome npm run test:e2e`.
 
 ## Other browsers
 
-`npx playwright install firefox webkit`, then `npx playwright test --project=firefox --project=webkit`. WebKit is the engine of Safari, not Safari itself. On 26 December 2026 all 16 tests passed in WebKit and 15 in Firefox. The offline test is skipped in Firefox, because Playwright's offline switch stops that browser before its service worker can answer. With the server switched off instead, the page opened and kept its notes in Firefox too; that was checked once by a script, not by the suite.
+`npx playwright install firefox webkit`, then `npx playwright test --project=firefox --project=webkit`. WebKit is the engine of Safari, not Safari itself. On 26 December 2026, before version 3, all 16 tests of then passed in WebKit and 15 in Firefox. The offline test is skipped in Firefox, because Playwright's offline switch stops that browser before its service worker can answer. With the server switched off instead, the page opened and kept its notes in Firefox too; that was checked once by a script, not by the suite.
 
 ## Rebuilding the contracts
 
@@ -33,9 +33,13 @@ shasum -a 256 target/wasm32v1-none/release/*.wasm
 
 They matched on macOS on 26 December 2026 with Stellar CLI 28.0.0 and Rust 1.98.1. CI builds them again on Linux with the same versions on every push and fails if a byte differs.
 
+## A real wallet
+
+On 26 December 2026 a new Albedo account, made for the test, connected to the fishing families' chest, was filled by the test faucet and [gave 25 test XLM](https://stellar.expert/explorer/testnet/tx/2e465956d97f1c242dc0fd44d06ca27093dff7a9fb3a856f865033cbf5b1c9a2). Closing Albedo's window instead gave a clear answer on the page. It was done once by a script in Chrome on a laptop. It is not part of the suite, because Albedo is somebody else's site.
+
 ## Not tested
 
-Real phones and tablets, the Safari application itself, screen readers, a person with a disability, heavy load, and a full season. Automatic accessibility rules find only part of the problems.
+A real Varial extension (the suite uses a stand-in), Albedo on a phone, tablets, the Safari application itself, screen readers, a person with a disability, heavy load, and a full season. Automatic accessibility rules find only part of the problems.
 
 ## Loading
 

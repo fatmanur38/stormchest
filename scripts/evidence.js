@@ -12,7 +12,8 @@ const HAZARD_OF_V1 = 'not read by this version';
 
 const runs = [
   { version: 1, log: 'runs/v1.jsonl', deployment: 'deployments/v1.json' },
-  { version: 2, log: 'runs/log.jsonl', deployment: 'deployment.json' },
+  { version: 2, log: 'runs/v2.jsonl', deployment: 'deployments/v2.json' },
+  { version: 3, log: 'runs/log.jsonl', deployment: 'deployment.json' },
 ].filter((r) => fs.existsSync(new URL(r.log, root)));
 const lines = runs.flatMap((r) => {
   const chests = json(r.deployment).chests;
@@ -22,7 +23,7 @@ const of = (...what) => lines.filter((l) => what.includes(l.what));
 const country = (url) => { const code = /amazonaws\.com\/([a-z]{2})-/.exec(url ?? '')?.[1]?.toUpperCase() ?? (/naad/.test(url ?? '') ? 'CA' : null); return code && COUNTRY.of(code); };
 
 const recorded = first(of('recorded'), blockKey);
-// Both versions may have recorded the same message, each at its own time.
+// Several versions may have recorded the same message, each at its own time.
 const urlOf = new Map([...recorded].reverse().map((l) => [`${l.v}.${l.id}`, l]));
 // Alerts that were already out when a relayer started say nothing about its speed.
 const start = Object.fromEntries(runs.map((r) => [r.version, lines.find((l) => l.v === r.version)?.at]));
@@ -36,7 +37,7 @@ const paid = first(of('paid'), paymentKey).map((p) => {
 });
 const refusals = of('not paid').map((l) => ({ chest: l.chest, town: l.town, homes: l.homes, alert: l.event, hazards: l.hazards, sent: l.sent, why: l.why, source: urlOf.get(`${l.v}.${l.alert}`)?.url }));
 const feeds = json('relayer/feeds.json');
-const [v1, v2] = [json('deployments/v1.json'), json('deployment.json')];
+const [v1, v2, v3] = [json('deployments/v1.json'), json('deployments/v2.json'), json('deployment.json')];
 
 const data = {
   note: 'Alerts are real. Homes, donors and money are invented, on Stellar testnet. Written by scripts/evidence.js.',
@@ -52,8 +53,9 @@ const data = {
     withdrawals: of('withdrawn').length,
     leftOut: distinct(of('left out', 'too large', 'not usable'), (l) => `${l.v} ${l.url}`),
     refusedByContract: of('refused').length,
-    homesEnrolled: Object.values(v2.chests).reduce((n, c) => n + c.homes.length, 0),
+    homesEnrolled: Object.values(v3.chests).reduce((n, c) => n + c.homes.length, 0),
     homesEnrolledFirstVersion: Object.values(v1.chests).reduce((n, c) => n + c.homes.length, 0),
+    homesEnrolledSecondVersion: Object.values(v2.chests).reduce((n, c) => n + c.homes.length, 0),
     payments: paid.length,
     homesPaid: distinct(paid, (p) => `${p.version}.${p.homeId}`),
     alertsThatPaid: distinct(paid, (p) => p.alertId),
@@ -92,7 +94,7 @@ Written by \`npm run evidence\` from the logs in [runs/](../runs). The alerts ar
 | Countries with an automatic payment | ${m.countriesPaidIn} |
 | Alert messages accepted | ${m.messagesAccepted}, holding ${m.blocksAccepted} blocks |
 | Separate disasters among them, counted since version 2 | ${m.disasters} |
-| Withdrawals recorded | ${m.withdrawals} |
+| Withdrawals and early endings recorded | ${m.withdrawals} |
 | Invented homes enrolled now | ${m.homesEnrolled} |
 | Automatic payments | ${m.payments} to ${m.homesPaid} invented homes, for ${m.alertsThatPaid} alerts, together ${m.paidOut} test XLM |
 | From the agency's own timestamp to Stellar, median of ${m.alertsMeasured} alerts sent during the run | ${span(m.medianSecondsPublisherToLedger)} |
@@ -109,7 +111,7 @@ A message can hold several blocks, for several areas or languages. They are not 
 |---|---|---|---|---|---|---|
 ${paid.slice(-60).reverse().map((p) => `| ${p.version} | ${p.town}, ${p.country} | ${cell(p.headline || p.alert)} | ${minute(p.sent)} | ${minute(p.recorded ?? '')} | ${minute(p.paid)} | ${tx(p.hash)} |`).join('\n')}
 
-Version 1 did not look at the hazard or at when the disaster began. Version 2 refuses the alerts it paid on up to 26 December: Belize warned small boats, Jordan warned of fog without a hazard code, and in Libya the rain had begun before the homes were enrolled. \`npm run judge:replay\` shows all three with the original messages.
+Version 1 did not look at the hazard or at when the disaster began. Versions 2 and 3 refuse the alerts it paid on: Belize warned small boats, Jordan warned of fog without a hazard code, and in Libya the rain had begun before the homes were enrolled. \`npm run judge:replay\` shows all three with the original messages. Version 2 paid two fishing families for a warning to small boats, which is what that chest is for.
 
 ## Homes under a severe alert that were not paid
 

@@ -107,9 +107,10 @@ async function carry({ feed, url, alert, noticed }) {
   }
   if (alert.references.length > MAX_REFERENCES) log({ what: 'long history', ...base, why: `${alert.references.length} references, the contract follows the newest ${MAX_REFERENCES}` });
   // Someone else, or an earlier run, may have carried it already.
-  const there = alert.kind === 'Cancel' ? [] : await readAlerts(d.alerts, blocks.map((b) => ({ id: alert.id, info: b.n })));
+  const ends = alert.kind === 'Cancel' || blocks[0].ends;
+  const there = ends ? [] : await readAlerts(d.alerts, blocks.map((b) => ({ id: alert.id, info: b.n })));
   for (const b of blocks) {
-    const stands = () => (alert.kind === 'Cancel' ? [] : readAlerts(d.alerts, [{ id: alert.id, info: b.n }]));
+    const stands = () => (ends ? [] : readAlerts(d.alerts, [{ id: alert.id, info: b.n }]));
     let stored = there.find((a) => a.info === b.n);
     if (b.expires) status.until = Math.max(status.until, b.expires.getTime());
     try {
@@ -118,14 +119,14 @@ async function carry({ feed, url, alert, noticed }) {
         [stored] = await stands();
         status.lastRecorded = new Date(r.at * 1000).toISOString();
         status.lastDelay = Math.round(r.at - alert.sent.getTime() / 1000);
-        log({ what: alert.kind === 'Cancel' ? 'withdrawn' : 'recorded', ...base, event: b.event, id: alert.id, info: b.n, kind: alert.kind, incident: stored?.incidents[0], hazards: names(b.hazards ?? 0).join(', '), severity: b.severity, headline: b.headline,
+        log({ what: ends ? 'withdrawn' : 'recorded', ...base, event: b.event, id: alert.id, info: b.n, kind: alert.kind, incident: stored?.incidents[0], hazards: names(b.hazards ?? 0).join(', '), severity: b.severity, headline: b.headline,
           area: b.areas?.slice(0, 3).join('; ').slice(0, 160), hash: r.hash, fee: r.fee, noticed: new Date(noticed).toISOString(), onChain: new Date(r.at * 1000).toISOString() });
       }
       if (stored && !stored.replaced) askFor(alert, b, stored);
     } catch (e) {
       if (e.code) { log({ what: 'refused', ...base, info: b.n, code: e.code, publisher: alert.sender, id: alert.id, why: REASONS[e.code] }); continue; }
       const n = (state.tries[url]?.n ?? 0) + 1;
-      state.tries[url] = { n, withdrawal: alert.kind === 'Cancel' };
+      state.tries[url] = { n, withdrawal: ends };
       // While Stellar is away nothing is given up, and a message that retires another one never is.
       const stay = n < 5 || !status.rpc.ok || known;
       log({ what: stay ? 'will try again' : 'given up', ...base, info: b.n, publisher: alert.sender, id: alert.id, tries: n, why: e.message.slice(0, 200) });

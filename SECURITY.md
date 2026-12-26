@@ -7,6 +7,7 @@ Report a problem through GitHub's private vulnerability reporting on this reposi
 ## What the contracts promise
 
 1. Money leaves a chest in two ways only: the fixed amount to an enrolled home under a matching alert, or a donor's share after closing.
+2. In a chest with a second person, no home is paid that this person has not confirmed.
 2. Nobody can change a rule, a key or the code after creation. There is no admin and no pause.
 3. A home is paid once per disaster, and not at all if it was enrolled after the disaster began. A practice chest skips the second part and says so.
 4. An alert counts only if a key fixed at deployment signed exactly that text.
@@ -24,6 +25,8 @@ Report a problem through GitHub's private vulnerability reporting on this reposi
 | Use an update to collect twice | Updates share one disaster id | Replay |
 | Enrol a home once the alert is out | The earliest message of the disaster decides | Replay |
 | Use a warning about something else | Every danger named must be covered, unknown is refused | Replay, simulation |
+| Invent homes and collect as the organiser | A second person must confirm each home, and an account counts once. Not stopped if the two work together | Replay, live demo |
+| Let an alert outlive its own ending | An update retires what it names, even when it has expired or has no area | Replay, contract tests |
 | Drain a chest through many homes | Daily limit, payment limit and waiting time | Contract tests |
 | Take another donor's share, or gain by rounding | Paid to the donor only, rounded down, the last donor empties the chest | Random sequences in contract tests |
 | Hide a false field in a comment or an attribute | The signed text is in canonical form, which has no comments and escapes `<`, so a tag found in it is a real tag | Contract tests |
@@ -32,9 +35,9 @@ Report a problem through GitHub's private vulnerability reporting on this reposi
 ## What we accept
 
 - A stolen publisher key can create false alerts. The limits of each chest bound the loss.
-- The organiser is trusted to enrol real homes. See [privacy and enrolment](docs/privacy-and-enrollment.md).
+- The organiser and the second person together are trusted to enrol real homes. A chest can be opened without a second person, and then says so. See [privacy and enrolment](docs/privacy-and-enrollment.md).
 - Anyone can submit an alert, so anyone can pay for storing many genuine ones. They cost the sender, not the chest.
 
 ## Keys
 
-No key is in the repository or in the site. The site makes throwaway testnet accounts. Keys of chests opened there stay in the browser tab's session storage, so that a reload does not lose them, and are gone when the tab closes. Notes on homes written down offline hold no key. The site never asks for a secret key or a recovery phrase. `npm run check` fails when a Stellar secret key appears in the built site or in the repository's text files.
+No key is in the repository or in the site. The site makes throwaway testnet accounts. Keys of chests opened there stay in the browser tab's session storage, so that a reload does not lose them, and are gone when the tab closes. Notes on homes written down offline hold no key. The site never asks for a secret key or a recovery phrase. A connected wallet signs by itself; the page sends what comes back only if it is exactly the transaction it asked for. `npm run check` fails when a Stellar secret key appears in the built site or in the repository's text files.

@@ -187,9 +187,16 @@ impl Alerts {
                 linked.push_back(earlier);
             }
         }
-        if cancel {
+        // Failing would undo the marks above. So an update that cannot be paid on is still
+        // accepted when it retires something: it ties the messages together and stores no alert.
+        let retires = linked.len() > 1;
+        let only_retire = |linked: Vec<BytesN<32>>| {
+            Self::join(&e, linked, began);
             Recorded { id: id.clone(), info, severity: 0, hazards: 0, expires: 0 }.publish(&e);
-            return id;
+            id.clone()
+        };
+        if cancel {
+            return only_retire(linked);
         }
 
         let mut from = 0;
@@ -201,6 +208,9 @@ impl Alerts {
         }
         let expires = cap::time(&need(cap::text(block, &prefix, b"expires"))).unwrap_or_else(|| fail(Error::Malformed));
         if expires <= now {
+            if retires {
+                return only_retire(linked);
+            }
             fail(Error::Expired)
         }
         let mut areas = Vec::new(&e);
@@ -211,6 +221,9 @@ impl Alerts {
             at = end;
         }
         if areas.is_empty() {
+            if retires {
+                return only_retire(linked);
+            }
             fail(Error::NoArea)
         }
 

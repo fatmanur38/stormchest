@@ -1,5 +1,6 @@
 // Real testnet transactions with throwaway accounts. Needs Stellar's testnet and, for the payment, an alert in force.
 import { expect, test } from '@playwright/test';
+import { Keypair, Networks, TransactionBuilder } from '@stellar/stellar-sdk';
 
 const PROOF = /stellar\.expert\/explorer\/testnet\/tx\/[0-9a-f]{64}/;
 
@@ -14,9 +15,10 @@ test('a home under a real alert is paid, cheating fails, and the donor gets the 
   await expect(page.locator('#step-pay')).toHaveAttribute('data-state', 'done', { timeout: 120000 });
   await expect(page.locator('#step-pay')).toContainText('rose by 10 XLM');
   await expect(page.locator('#step-pay a')).toHaveAttribute('href', PROOF);
-  for (const [name, reason] of [['Pay the same home again', 'already paid for this disaster'], ['Pay a home outside the alert', 'outside the alert area'], ['Ask a chest for other dangers', 'a danger this chest does not pay for']]) {
+  for (const [name, reason] of [['Pay the same home again', 'already paid for this disaster'], ['Pay a home outside the alert', 'outside the alert area'], ['Ask a chest for other dangers', 'a danger this chest does not pay for'],
+    ['Pay a home that joined after the alert', 'enrolled after the disaster began'], ['Pay a home only the organiser vouched for', 'second person has not confirmed']]) {
     await page.getByRole('button', { name }).click();
-    await expect(page.locator('.tries li', { hasText: name }).locator('output')).toContainText(reason, { timeout: 40000 });
+    await expect(page.locator('.tries li', { hasText: name }).locator('output')).toContainText(reason, { timeout: 60000 });
   }
   await page.getByLabel('Rewrite the alert’s own words').fill('Hurricane');
   await page.getByRole('button', { name: 'Submit', exact: true }).click();
@@ -39,6 +41,10 @@ for (const token of ['XLM', 'USDC']) {
     await page.getByLabel('Town').fill('Tripoli');
     await page.getByRole('button', { name: 'Enrol a home there' }).click();
     await expect(page.locator('#said')).toContainText('A home in Tripoli is enrolled', { timeout: 60000 });
+    await expect(page.locator('#card')).toContainText('not confirmed by the second person yet');
+    await page.getByRole('button', { name: 'Confirm 1 home as the second person' }).click();
+    await expect(page.locator('#said')).toContainText('These homes count from now on', { timeout: 60000 });
+    await expect(page.locator('#card')).toContainText('Counts from');
     await page.reload();
     await expect(page.locator('#figures')).toContainText(`100 ${token}`, { timeout: 40000 });
     await expect(page.locator('#card')).toContainText('32.89, 13.19');
@@ -68,10 +74,66 @@ test('homes written down offline are enrolled once, at the ledger’s time, afte
   await page.getByRole('button', { name: 'Enrol 1 home' }).dblclick();
   await expect(page.locator('#notes li')).toContainText('Enrolled on the ledger', { timeout: 90000 });
   await expect(page.locator('#notes li a')).toHaveAttribute('href', PROOF);
-  const since = /Counts from (.*), the ledger/.exec(await page.locator('#notes li').textContent())[1];
+  await expect(page.locator('#notes li')).toContainText('It counts once the second person has confirmed it');
+  await expect(page.locator('#home option')).toHaveCount(1, { timeout: 40000 });
+  const since = /Written down(.*?), not confirmed/.exec(await page.locator('#card').textContent())[1];
   expect(new Date(since.replace(' at ', ' ')).getTime()).toBeGreaterThanOrEqual(back);
   await expect(page.locator('#home option')).toHaveCount(1, { timeout: 40000 });
   await page.reload();
   await expect(page.locator('#home option')).toHaveCount(1, { timeout: 40000 });
   await expect(page.locator('#send')).toBeHidden();
+});
+
+/**
+ * Stands in for the Varial extension, which cannot be installed here. It speaks the extension's own messages to the
+ * page and signs with a throwaway key outside of it. What it does not prove is how the real extension looks and asks.
+ */
+async function extension(page) {
+  const [key, mood] = [Keypair.random(), { network: Networks.PUBLIC, answer: 'sign' }];
+  await page.exposeFunction('extensionAnswers', (m) => {
+    if (m.type === 'REQUEST_CONNECTION_STATUS') return { isConnected: true };
+    if (m.type === 'REQUEST_ACCESS') return { publicKey: key.publicKey() };
+    if (m.type === 'REQUEST_NETWORK_DETAILS') return { networkDetails: { network: 'X', networkPassphrase: mood.network } };
+    if (m.type !== 'SUBMIT_TRANSACTION') return {};
+    if (mood.answer === 'no') return { apiError: { code: -4, message: 'The user rejected this request.' } };
+    const tx = mood.answer === 'other' ? TransactionBuilder.cloneFrom(TransactionBuilder.fromXDR(m.transactionXdr, Networks.TESTNET), { fee: '999' }).build() : TransactionBuilder.fromXDR(m.transactionXdr, Networks.TESTNET);
+    tx.sign(key);
+    return { signedTransaction: tx.toXDR(), signerAddress: key.publicKey() };
+  });
+  await page.addInitScript(() => addEventListener('message', async ({ data }) => {
+    if (data?.source === 'FREIGHTER_EXTERNAL_MSG_REQUEST') postMessage({ source: 'FREIGHTER_EXTERNAL_MSG_RESPONSE', messagedId: data.messageId, ...await window.extensionAnswers(data) }, location.origin);
+  }));
+  return { key, mood };
+}
+
+test('a donor gives from a wallet of their own, and nothing moves without its signature', async ({ page }) => {
+  const { key, mood } = await extension(page);
+  await page.goto('chest/');
+  await page.getByLabel('Closes in').selectOption('300');
+  await page.getByRole('button', { name: 'Open this chest on testnet' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('River valley homes', { timeout: 60000 });
+  const [out, wallet, give] = [page.locator('#gave'), page.locator('#mine'), page.locator('#give button')];
+  await page.getByRole('button', { name: 'Connect Varial' }).click();
+  await expect(out).toContainText('set to another network');
+  mood.network = Networks.TESTNET;
+  await page.getByRole('button', { name: 'Connect Varial' }).click();
+  await expect(wallet).toContainText('no test XLM', { timeout: 40000 });
+  await page.getByRole('button', { name: 'Get free test XLM' }).click();
+  await expect(wallet).toContainText('10,000 XLM', { timeout: 60000 });
+  await page.locator('#sum').fill('25.5');
+  mood.answer = 'no';
+  await give.click();
+  await expect(out).toContainText('did not sign, so nothing was sent', { timeout: 40000 });
+  mood.answer = 'other';
+  await give.click();
+  await expect(out).toHaveAttribute('data-kind', 'refused', { timeout: 40000 });
+  await expect(out).toContainText('returned another transaction', { timeout: 40000 });
+  mood.answer = 'sign';
+  await give.click();
+  await expect(out).toContainText('Donated 25.5 XLM from your wallet', { timeout: 60000 });
+  await expect(out.locator('a')).toHaveAttribute('href', PROOF);
+  await expect(wallet).toContainText('has 25.5 XLM in this chest', { timeout: 40000 });
+  await page.locator('#own').getByRole('button', { name: 'Take my donation back' }).click();
+  await expect(out).toContainText('still open', { timeout: 40000 });
+  expect(await page.evaluate(() => JSON.stringify({ ...sessionStorage, ...localStorage }))).not.toContain(key.secret());
 });

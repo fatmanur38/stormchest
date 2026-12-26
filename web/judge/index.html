@@ -18,16 +18,16 @@
   <section class="scene" data-scene="check">
     <div class="wrap"><div class="words screen">
       <h1>Check it yourself.</h1>
-      <p class="lead">Real alerts, replayed at the moment they were sent, against the same contract code that runs on Stellar. The first story takes 25 seconds, all nine about a minute and a half.</p>
+      <p class="lead">Real alerts, replayed at the moment they were sent, against the same contract code that runs on Stellar. The first story takes 25 seconds, all eleven about two minutes.</p>
       <div class="row"><button class="main" id="start">Start the replay</button><button class="plain" id="again" hidden>Reset</button><a class="button plain" id="proofs" href="../evidence/" hidden>See the evidence</a><p class="aside" id="progress" role="status">Needs no wallet, no network and no luck with the weather.</p></div>
-      <progress id="bar" max="9" value="0" aria-label="Stories replayed" hidden></progress>
+      <progress id="bar" max="11" value="0" aria-label="Stories replayed" hidden></progress>
     </div></div>
   </section>
 
   <section class="scene" data-scene="replay" aria-labelledby="replay-title">
     <div class="wrap"><div class="words">
       <p class="mode" data-mode="replay">Historical Replay</p>
-      <h2 id="replay-title" data-rise>Nine stories, real alerts.</h2>
+      <h2 id="replay-title" data-rise>Eleven stories, real alerts.</h2>
       <p data-rise>Real: the alert files, their signatures, the contract code. Invented: the homes, the donors, the money and the clock, which is set to the hour of the alert. Nothing is sent to a network.</p>
       <div class="gap"></div>
       <ol class="stories" id="stories"></ol>
@@ -63,7 +63,7 @@
       <h3>Or from a terminal</h3>
       <pre tabindex="0"><code>git clone https://github.com/fatmanur38/stormchest
 cd stormchest &amp;&amp; npm ci
-npm run judge:replay   <i># this page, about 10 seconds, offline</i>
+npm run judge:replay   <i># this page, 10 to 40 seconds, offline</i>
 npm run judge          <i># this, then real testnet transactions</i></code></pre>
     </div></div>
   </section>

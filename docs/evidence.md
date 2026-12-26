@@ -6,10 +6,10 @@
 
 | Number | Counted as |
 |---|---|
-| Messages accepted | Different alert ids that the contract recorded, both versions |
+| Messages accepted | Different alert ids that the contract recorded, all versions |
 | Blocks accepted | A message may hold several blocks for languages or areas. Not separate alerts |
 | Disasters | Different disaster ids the contract assigned, since version 2 |
-| Homes enrolled | Invented homes in the standing chests of version 2 |
+| Homes enrolled | Invented homes in the standing chests of version 3 |
 | Payments | Made by the relayer's request, without a person pressing a button. One per transaction and home |
 | Alerts that paid | Different alert ids among those payments. One alert can pay several homes |
 | Medians | The middle value, or the mean of the two middle ones. Publisher to ledger, ledger to payment and publisher to payment are separate lists |
@@ -30,22 +30,35 @@ Times rest on the publisher's clock. Alerts already out when the relayer started
 
 ## Full checks on testnet
 
-26 December 2026, by `npm run judge:usdc` and `npm run judge -- --live`:
+26 December 2026, by `npm run judge:live` (19 checks) and `npm run judge:usdc` (21 checks), with version 3:
 
 | Step | XLM | Circle's test USDC |
 |---|---|---|
-| Donor buys USDC on Stellar's exchange | | [075f4801](https://stellar.expert/explorer/testnet/tx/075f48010e996ff968d3468938ab8f7a3efb6ce12378945d60d89204c80ddf8b) |
-| A home under a real alert is paid 10 | [461bbe28](https://stellar.expert/explorer/testnet/tx/461bbe28a9f3051243ea92d9d91b4c7ed63f6e84bfce37891f2141a639249e37) | [e36569e7](https://stellar.expert/explorer/testnet/tx/e36569e7e844ea85c4f87c9f0a4acd8b3afbc349e9bf8e504f3bd384bd4e081a) |
-| The donor takes back the other 90 | [b794cb19](https://stellar.expert/explorer/testnet/tx/b794cb199223a19e4aff5915a861354dc5264a3602921da23038e0be46c7d3d6) | [65c06fc7](https://stellar.expert/explorer/testnet/tx/65c06fc797a91d108b216c259f5d1ec4b876d48ca1d6f8460dc0bd4f938c06a8) |
+| Donor buys USDC on Stellar's exchange | | [517110c6](https://stellar.expert/explorer/testnet/tx/517110c6119c352b8d544ead99460a879a1c52b633f927001a2b162af3ace817) |
+| A home under a real alert is paid 10, from a practice chest | [be716774](https://stellar.expert/explorer/testnet/tx/be716774300bd8b1a0225af295f5408b397904aabb3169709afb27612dbba80d) | [9890cfa3](https://stellar.expert/explorer/testnet/tx/9890cfa3057afdc48700b4cde68fa80f604f8b5ec890e71910fc978cb86c8854) |
+| The donor takes back the other 90 | [61736e6e](https://stellar.expert/explorer/testnet/tx/61736e6e9ab9477dd19b04c9b0b9748f46f3b7f97f08f39e88173536bae58daf) | [7939f8cd](https://stellar.expert/explorer/testnet/tx/7939f8cd0c0c7e6cb43855c3ff2a8a6f60f938470ba49c40e1af2546f9e4aeca) |
+
+A gift of 25 test XLM from a real Albedo wallet to a standing chest: [2e465956](https://stellar.expert/explorer/testnet/tx/2e465956d97f1c242dc0fd44d06ca27093dff7a9fb3a856f865033cbf5b1c9a2).
 
 ## The first version
 
 Version 1 ran from 25 December 2026, 22:25 UTC to 26 December. It paid six invented homes on its own, the first [47 seconds](https://stellar.expert/explorer/testnet/tx/4d414ab5cbd03cec2bed1aad7679d03c28d2bb78be8b5b3ecff8eaff5ec239e6) after the publisher's timestamp. The plumbing worked. The judgement did not:
 
-| Paid | Why it was wrong | What version 2 does |
+| Paid | Why it was wrong | What the versions after it do |
 |---|---|---|
 | Belize City | A warning for small boats | Reads "danger at sea" and refuses a chest for homes (116) |
 | Amman | Fog marked severe, with no danger code | Refuses what it cannot classify (117) |
 | Tripoli, Benghazi, Misrata, Derna | The rain began before the homes were enrolled | Follows the updates to the first message (111) |
 
-The old contracts still stand at the addresses in [deployments/v1.json](../deployments/v1.json), and their log is [runs/v1.jsonl](../runs/v1.jsonl). `npm run judge:replay` runs these alerts against version 2.
+The old contracts still stand at the addresses in [deployments/v1.json](../deployments/v1.json), and their log is [runs/v1.jsonl](../runs/v1.jsonl). `npm run judge:replay` runs these alerts against today's contracts.
+
+## The second version
+
+Version 2 ran on 26 December 2026. It made two automatic payments, both right by its rules: a real warning to small boats off Belize paid two invented fishing families. Its chests for homes on land paid nobody. We then attacked it ourselves, with AI reviewers told to be hostile, and two things were found:
+
+| Found | What could happen | What version 3 does |
+|---|---|---|
+| The organiser names the account of each home | An organiser enrols accounts of their own and collects at the next storm | A second person must confirm each home (120), and an account counts once (121) |
+| An update that had already expired was refused, and with it the news that the older alert was over | Canada ended a snow alert for Fort Severn at 09:10 UTC. In our contract it stayed in force until 18:20. It was too mild for our chests, so nobody was paid wrongly | The update is accepted as an ending |
+
+Its addresses are in [deployments/v2.json](../deployments/v2.json) and its log is [runs/v2.jsonl](../runs/v2.jsonl). The replay shows both cases.

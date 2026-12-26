@@ -39,7 +39,7 @@ test('a feed with unfinished work is read in full', async (t) => {
 
 test('limits, server trouble and silence pass; a missing file does not', async (t) => {
   const p = await publisher(t, [{ status: 429, headers: { 'retry-after': '120' } }, { status: 503 }, { status: 404 }, { hang: true }]);
-  const f = fetcher(300);
+  const f = fetcher(1500);
   const fail = () => f.get(p.url).then(() => assert.fail('must fail'), (e) => e);
   const limited = await fail();
   assert.deepEqual([limited.passing, limited.retryAfter], [true, 120]);

@@ -27,6 +27,14 @@ test('a mild update of a known alert is carried, because it retires the older on
   assert.equal(plan(mild, false, NOW).skip, 'left out');
 });
 
+test('an update that is over, or names no area, is carried only to end a known alert', () => {
+  for (const more of [{ expires: new Date(NOW - 1) }, { rings: [] }]) {
+    const update = alert({ kind: 'Update', infos: [block(more)] });
+    assert.deepEqual(plan(update, true, NOW).blocks.map((b) => [b.n, b.ends]), [[0, true]]);
+    assert.equal(plan(update, false, NOW).skip, 'left out');
+  }
+});
+
 test('a withdrawal is carried only when it withdraws something on Stellar', () => {
   assert.equal(plan(alert({ kind: 'Cancel' }), true, NOW).blocks[0].event, 'withdrawal');
   assert.match(plan(alert({ kind: 'Cancel' }), false, NOW).why, /nothing recorded/);

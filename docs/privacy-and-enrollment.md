@@ -22,10 +22,11 @@ The contract refuses an exact position (refusal 119), so an organiser cannot sto
 
 ## Who decides which homes are in
 
-The organiser. The contract cannot know who lives where, and we do not claim that it does. What it does guarantee: the organiser cannot take money, cannot change an amount, cannot stop a payment and cannot add a home after a disaster began and have it paid.
+The organiser proposes, and in a chest with a second person that person confirms. The contract cannot know who lives where, and we do not claim that it does. What it does guarantee: the organiser cannot withdraw, cannot change an amount, cannot stop a payment and cannot add a home after a disaster began and have it paid.
 
-A dishonest organiser could enrol homes that do not exist. Three things make this harder:
+A dishonest organiser could enrol homes that do not exist, name accounts of their own, and collect at the next storm. Four things make this harder:
 
+1. A second person must confirm each home, if the chest was opened that way. An account can belong to one home only, and not to the organiser or the second person. Someone with many accounts gets around that last rule, but not around the second person.
 1. Every enrolment is public, with its time and rough position, so a community can count its own homes.
 2. Limits per home and per day are fixed before the first donation.
 3. Donors can ask for an organiser account that needs several signers. Stellar accounts support this without any change to the contract.
@@ -34,7 +35,7 @@ A dishonest organiser could enrol homes that do not exist. Three things make thi
 
 1. The community and the organiser agree on who is eligible, in public.
 2. Each family gets an account and a random number. The organiser keeps the link between name and number off the chain, encrypted, and deletes it after the season.
-3. Two people from the community co-sign the enrolment.
+3. A second person, from the community and not from the association, confirms each home on the ledger.
 4. Families confirm with a small test payment that the account is theirs.
 5. The list closes before the season starts.
 

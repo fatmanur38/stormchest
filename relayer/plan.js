@@ -16,7 +16,9 @@ export function plan(alert, known, now = Date.now()) {
   } else {
     // An update of something on Stellar always goes in, even a mild one, because it retires the older alert.
     chosen = blocks(alert, known ? 0 : MODERATE, now);
-    if (!chosen.length) return { skip: 'left out', why: known ? 'update without a block in force' : 'mild, over, or without an area' };
+    // One that is already over or names no area still ends what came before it.
+    if (!chosen.length && known && alert.infos.length) chosen = [{ n: 0, rings: [], event: alert.infos[0].event, ends: true }];
+    if (!chosen.length) return { skip: 'left out', why: 'mild, over, or without an area' };
   }
   if (alert.document.length > MAX_BYTES) return { skip: 'too large', why: `${alert.document.length} bytes` };
   return { blocks: chosen };

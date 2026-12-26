@@ -1,11 +1,11 @@
 // npm run example -- 32.89 13.19
 // The smallest useful thing to build on Stormchest: is there a signed, official alert over this place now?
-// It only reads. No key, no fee, no account. Works with alerts contract version 2 (see deployment.json).
+// It only reads. No key, no fee, no account. Works with alerts contract version 3 (see deployment.json).
 import deployment from '../deployment.json' with { type: 'json' };
 import { names } from '../lib/hazards.js';
 import { SEVERITY, events, inside, readAlerts } from '../lib/stormchest.js';
 
-if (deployment.version !== 2) throw new Error('This example was written for version 2 of the alerts contract.');
+if (deployment.version !== 3) throw new Error('This example was written for version 3 of the alerts contract.');
 
 /** Alerts that are in force, not withdrawn, at least severe, and over `place`. `alerts` is what `readAlerts` returns. */
 export const over = (alerts, place, now = Date.now() / 1000) => alerts.filter((a) => !a.replaced && a.expires > now && a.severity >= 3 && inside(place, a.rings));

@@ -1,9 +1,10 @@
 // One visitor's own chest on testnet. The keys live only in this tab.
+import { Keypair } from '@stellar/stellar-sdk';
 import { Buffer } from 'buffer';
 import { FOR_FISHERS, FOR_HOMES, allows, mask } from '../../lib/hazards.js';
 import { ONE, units } from '../../lib/money.js';
 import { XLM, account, balance, v, view } from '../../lib/chain.js';
-import { coarse, donate, enrol, openChest, pay, signed, submitted, takeBack } from '../../lib/stormchest.js';
+import { coarse, confirm, donate, enrol, openChest, pay, signed, submitted, takeBack } from '../../lib/stormchest.js';
 import { noAnswer } from './ui.js';
 
 export const FAR = [51.1, 17.0];
@@ -48,6 +49,15 @@ export async function run(deployment, alert, place, tell) {
     session.other = openChest(far, deployment.code.chest.sha256, { name: 'Other dangers', hazards: others, token: XLM, alerts: deployment.alerts, signers, urgency: 2, amount: 10n * ONE, dailyLimit: 100n * ONE, closes: closes + 3600, practice: true }).then((r) => r.value, () => null);
     // The second home is only needed for the refusal below, so it does not hold up the payment.
     session.outside = enrol(donor, chest, FAR_ID, FAR, far.publicKey()).then(() => true, () => false);
+    // A standard chest with a second person, as the standing ones are. Its two homes join now, after the alert began,
+    // and only the first is confirmed. Nothing is ever paid from it, so nobody needs the homes' keys.
+    session.strict = (async () => {
+      const [organiser, witness] = await Promise.all([account(), account()]);
+      const { value } = await openChest(organiser, deployment.code.chest.sha256, { ...chestFor(alert), witness: witness.publicKey(), token: XLM, alerts: deployment.alerts, signers, urgency: 2, amount: 10n * ONE, dailyLimit: 100n * ONE, closes: closes + 3600 });
+      for (const id of [NEAR_ID, FAR_ID]) await enrol(organiser, value, id, place, Keypair.random().publicKey());
+      await confirm(witness, value, [NEAR_ID]);
+      return value;
+    })().catch((e) => { console.error(e); return null; });
     if (!alert) {
       tell(step, 'unsure', 'No suitable alert is in force right now, so the contract was not asked. The replay shows a past one.');
       return session;
@@ -86,6 +96,14 @@ export async function payOther(s) {
   if (!chest) throw new Error('the second chest could not be opened');
   return ask(chest, 'pay', [v.bytes(Buffer.from(s.alert.id, 'hex')), v.u32(s.alert.info), list(NEAR_ID)]);
 }
+/** `id` is the confirmed home that came too late, or the one nobody confirmed. */
+async function payStrict(s, id) {
+  const chest = await s.strict;
+  if (!chest) throw new Error('the standard chest could not be opened');
+  return ask(chest, 'pay', [v.bytes(Buffer.from(s.alert.id, 'hex')), v.u32(s.alert.info), list(id)]);
+}
+export const payLate = (s) => payStrict(s, NEAR_ID);
+export const payAlone = (s) => payStrict(s, FAR_ID);
 export const takeEarly = (s) => ask(s.chest, 'take_back', [v.address(s.donor.publicKey())]);
 export const takeLate = (s) => takeBack(s.donor, s.chest);
 

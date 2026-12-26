@@ -7,8 +7,10 @@
     "node": ">=22"
   },
   "dependencies": {
+    "@albedo-link/intent": "^0.12.0",
     "@fontsource-variable/mona-sans": "^6.0.0",
     "@stellar/stellar-sdk": "^17.5.0",
+    "@stellar/varial-sdk": "^7.0.0",
     "@xmldom/xmldom": "^0.8.15",
     "buffer": "^6.0.3",
     "maplibre-gl": "^6.23.1",
@@ -30,6 +32,7 @@
     "test": "npm run test:js && npm run test:contracts",
     "judge": "node scripts/judge.js",
     "evidence": "node scripts/evidence.js",
+    "evidence:pull": "node scripts/pull-log.js",
     "judge:replay": "node scripts/judge.js --replay",
     "judge:live": "node scripts/judge.js --live",
     "judge:usdc": "node scripts/judge.js --live --usdc",

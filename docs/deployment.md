@@ -1,17 +1,17 @@
 # Deployment
 
-Stellar testnet, version 2, 26 December 2026. [deployment.json](../deployment.json) is the source the site, the relayer and the checks read. It holds the code hashes, the creating transactions and every enrolled home.
+Stellar testnet, version 3, 26 December 2026. [deployment.json](../deployment.json) is the source the site, the relayer and the checks read. It holds the code hashes, the creating transactions and every enrolled home.
 
 | | |
 |---|---|
-| Alerts | [`CBWRPHXSEXVALGSY5ZPYNXREUBGNICA7YTRLDDJTWUBNBCOT5GLZCEJN`](https://stellar.expert/explorer/testnet/contract/CBWRPHXSEXVALGSY5ZPYNXREUBGNICA7YTRLDDJTWUBNBCOT5GLZCEJN) |
-| Chest, homes in Canada, 50 homes | [`CCIWGWGGYENZALRA4B5PUFM7HILZJ7BAP4CPU6H5NLUOEBKDBRBWOQCS`](https://stellar.expert/explorer/testnet/contract/CCIWGWGGYENZALRA4B5PUFM7HILZJ7BAP4CPU6H5NLUOEBKDBRBWOQCS) |
-| Chest, homes in 27 countries, 96 homes | [`CDEVHCLGURZCOSIYGBRK6XHBAUVO64657HSIQXSRQGWWKEIR3F5SUMPV`](https://stellar.expert/explorer/testnet/contract/CDEVHCLGURZCOSIYGBRK6XHBAUVO64657HSIQXSRQGWWKEIR3F5SUMPV) |
-| Chest, fishing families, 36 homes | [`CDTZCEXORHMTWZF2WPB7N5V76ZO45T4UUSV6AP3OOIKTE42XROQJYL5E`](https://stellar.expert/explorer/testnet/contract/CDTZCEXORHMTWZF2WPB7N5V76ZO45T4UUSV6AP3OOIKTE42XROQJYL5E) |
-| Alerts code, SHA-256 | `e643739aa889b4855f17a042bed8e6f88d584e023189d45179b9539250b62194` |
-| Chest code, SHA-256 | `7fa17d51975d7adff76fcba70bfd282fa76ce47b63cd41245b039d5ef0e784ba` |
+| Alerts | [`CDWSNHMVH5OKOMEAPNQQV27GZVQI2YNIJPKKYOTB6DWSS2SM5TNRQRUP`](https://stellar.expert/explorer/testnet/contract/CDWSNHMVH5OKOMEAPNQQV27GZVQI2YNIJPKKYOTB6DWSS2SM5TNRQRUP) |
+| Chest, homes in Canada, 75 homes | [`CAIN2TVCHPA4Z6HQCVXRDUS2UTUBG25XPLDEKIG7CCCR7K3G62STJK5U`](https://stellar.expert/explorer/testnet/contract/CAIN2TVCHPA4Z6HQCVXRDUS2UTUBG25XPLDEKIG7CCCR7K3G62STJK5U) |
+| Chest, homes in 27 countries, 184 homes | [`CC4EKF4AOF2WERUPAP2ZGQKPFPAJIX2HXAFW34T3B3A3VZKJR63A54UY`](https://stellar.expert/explorer/testnet/contract/CC4EKF4AOF2WERUPAP2ZGQKPFPAJIX2HXAFW34T3B3A3VZKJR63A54UY) |
+| Chest, fishing families, 36 homes | [`CANN3GTYX7OI3YC5D5YM5EOGIW6GECCW67VCFWJL7PMBDDDT7S6XO6FY`](https://stellar.expert/explorer/testnet/contract/CANN3GTYX7OI3YC5D5YM5EOGIW6GECCW67VCFWJL7PMBDDDT7S6XO6FY) |
+| Alerts code, SHA-256 | `deae5d40703959883488169395df3135c9f9d534eda339087b5874f871d1f798` |
+| Chest code, SHA-256 | `67212605f2b0859c4a3ecc1780deffee5efc3431ec5837a769024ea74f94dcbe` |
 
-Version 1 is in [deployments/v1.json](../deployments/v1.json). Contracts here are never upgraded. A change means new addresses, and the old ones keep their promise to whoever used them.
+Versions 1 and 2 are in [deployments/](../deployments). Contracts here are never upgraded. A change means new addresses, and the old ones keep their promise to whoever used them.
 
 ## Deploying your own
 
@@ -20,7 +20,7 @@ rm deployment.json            # keep a copy: this forgets the present addresses
 node scripts/deploy.js        # makes testnet accounts, deploys, opens the chests, enrols the homes
 ```
 
-It takes about ten minutes, can be started again after a break, and keeps its testnet keys in `.keys/`, which Git ignores. After it, set `runs/` aside, because the evidence belongs to a deployment.
+It takes about half an hour, can be started again after a break, and keeps its testnet keys in `.keys/`, which Git ignores. After it, set `runs/` aside, because the evidence belongs to a deployment.
 
 ## After a testnet reset
 
@@ -74,4 +74,4 @@ The relayer makes a testnet account when it has something to send and no account
 
 ## Before mainnet
 
-An outside audit, a wallet connection, a legal review of holding donations, keys that several people hold for the organiser, a relayer run by at least two parties, and a plan for the day an agency changes its key. None of it is done.
+An outside audit, wallets for the organiser and the second person, a legal review of holding donations, keys that several people hold for the organiser, a relayer run by at least two parties, and a plan for the day an agency changes its key. None of it is done.

@@ -11,7 +11,7 @@ What is known, what we believe, and what nobody has confirmed yet are kept apart
 
 ## The gap we aim at
 
-Those systems work because one trusted institution holds the money and declares the trigger. A diaspora group, a cooperative or a town that raises money from people who do not know each other has no such institution. Its donors must trust the organiser with three things: when to pay, whom to pay, and what happens to the rest. Stormchest takes away the first and the third, and makes the second public.
+Those systems work because one trusted institution holds the money and declares the trigger. A diaspora group, a cooperative or a town that raises money from people who do not know each other has no such institution. Its donors must trust the organiser with three things: when to pay, whom to pay, and what happens to the rest. Stormchest takes away the first and the third. For the second it asks for two people instead of one, and makes their list public.
 
 ## Who
 
@@ -28,10 +28,20 @@ An association abroad that collects for the region its members come from, or a c
 | | Our answer | State |
 |---|---|---|
 | Who pays for it? | The association, from its running costs, never from the donations | Belief |
-| Who enrols the homes? | The association, with two people from the place who co-sign the list | Belief |
-| How does a family get cash? | A Stellar wallet, then an exchange or a cash-out partner in the country. Without such a partner there is no pilot there | Not solved |
+| Who enrols the homes? | The association, and a second person from the place who confirms each home | The contract can demand it, whether people would do it is belief |
+| How does a family get cash? | In a chest that holds USDC, through [MoneyGram Ramps](https://developers.stellar.org/docs/tools/ramps/moneygram): the family's wallet sends the USDC, and a shop pays out cash against an ID. See the first corridor below | Exists, not tested by us |
 | Who bears a false or unlucky alert? | The donors, up to the limits they agreed to. A paid family keeps the money | Fixed in the contract |
 | Where does it work? | Canada and 27 countries whose signed alerts we have tested. Nowhere else, including Turkey | Known |
+
+## The first corridor we would try: Ecuador
+
+Ecuador is one of our 27 countries, and Stellar's foundation names it among [the countries that use MoneyGram's cash service on Stellar most](https://stellar.org/blog/foundation-news/three-years-with-moneygram). So the path for a family there would be:
+
+1. The association opens a chest in USDC. The family gets an account that can hold USDC, in a wallet that offers MoneyGram.
+2. An alert covers the home, and the chest pays.
+3. The family asks its wallet for a cash withdrawal, and collects it at a shop with an ID.
+
+What we do not know: the fee for a small amount, whether shops stay open in the disaster itself, and how many families have an ID that is accepted. A family without a phone needs somebody they trust. We have paid test USDC on testnet, and never cashed anything out.
 
 ## How it could earn
 

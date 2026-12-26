@@ -82,6 +82,7 @@ fn chest(w: &World, change: impl Fn(&mut Rules)) -> Setup {
         hazards: hazard::ALL,
         grid: 1,
         organiser: Address::generate(e),
+        witness: None,
         token: sac.address(),
         alerts: w.alerts.address.clone(),
         signers: 1,
@@ -347,6 +348,51 @@ fn a_withdrawal_that_arrives_first_still_counts() {
     assert_eq!(submit(&e, &alerts, 0, storm), 0);
     let id = e.crypto().sha256(&Bytes::from_slice(&e, storm.0)).to_bytes();
     assert_eq!(code(alerts.try_active(&id, &0)), 10);
+}
+
+/// Agencies often end an alert with an update that expires at once or names no area.
+#[test]
+fn an_update_that_cannot_be_paid_on_still_retires_the_alert_before_it() {
+    for end in [made_up!("over", "a"), made_up!("no-area", "a")] {
+        for update_first in [false, true] {
+            let (e, alerts) = two_agencies();
+            let storm = made_up!("storm", "a");
+            let order = if update_first { [end, storm] } else { [storm, end] };
+            order.iter().for_each(|m| assert_eq!(submit(&e, &alerts, 0, *m), 0));
+            let id = |m: (&[u8], &[u8])| e.crypto().sha256(&Bytes::from_slice(&e, m.0)).to_bytes();
+            assert_eq!(code(alerts.try_active(&id(storm), &0)), 10);
+            assert_eq!(code(alerts.try_active(&id(end), &0)), 9);
+        }
+    }
+    // One that retires nothing is still refused.
+    let (e, alerts) = two_agencies();
+    assert_eq!(submit(&e, &alerts, 0, made_up!("no-area-alone", "a")), 8);
+}
+
+/// Canada, Fort Severn: the update expired the second it was sent, nine hours before the alert it ended.
+#[test]
+fn a_real_alert_that_ended_early_is_over() {
+    let w = world(1798276237 + 60); // 2026-12-26T09:10:37Z
+    let (doc, sigs) = load(&w.e, file!("canada-snow"));
+    let id = w.alerts.record(&doc, &sigs, &0);
+    assert_eq!(code(w.alerts.try_active(&id, &0)), 0);
+    let (doc, sigs) = load(&w.e, file!("canada-snow-over"));
+    let end = w.alerts.record(&doc, &sigs, &0);
+    assert_eq!(code(w.alerts.try_active(&id, &0)), 10);
+    assert_eq!(code(w.alerts.try_active(&end, &0)), 9);
+}
+
+/// The third message names only the second, which stores no alert. All three are one disaster.
+#[test]
+fn an_update_without_an_area_keeps_a_disaster_together() {
+    let (e, alerts) = two_agencies();
+    let (storm, last) = (made_up!("storm", "a"), made_up!("after-no-area", "a"));
+    assert_eq!(submit(&e, &alerts, 0, storm), 0);
+    let first = alerts.active(&e.crypto().sha256(&Bytes::from_slice(&e, storm.0)).to_bytes(), &0);
+    assert_eq!(submit(&e, &alerts, 0, made_up!("no-area", "a")), 0);
+    assert_eq!(submit(&e, &alerts, 0, last), 0);
+    let after = alerts.active(&e.crypto().sha256(&Bytes::from_slice(&e, last.0)).to_bytes(), &0);
+    assert_eq!(after.incidents, first.incidents);
 }
 
 #[test]
