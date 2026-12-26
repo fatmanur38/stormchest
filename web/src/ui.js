@@ -44,3 +44,8 @@ export async function attempt(button, out, waiting, action) {
 }
 
 $('nav')?.addEventListener('click', () => { try { $('nav').hidePopover(); } catch { /* already closed */ } });
+
+// The menu lies flat at the top of a page and becomes a floating bar once the page moves.
+const bar = document.querySelector('.bar');
+const settle = () => { const top = bar.hasAttribute('data-top'); if (top ? scrollY > 24 : scrollY < 8) bar.toggleAttribute('data-top', !top); };
+if (bar) { addEventListener('scroll', settle, { passive: true }); settle(); }

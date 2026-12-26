@@ -1,14 +1,14 @@
 {
  "note": "Alerts are real. Homes, donors and money are invented, on Stellar testnet. Written by scripts/evidence.js.",
  "from": "2026-12-25T22:25:39.464Z",
- "to": "2026-12-26T12:39:50.789Z",
+ "to": "2026-12-26T12:52:47.027Z",
  "metrics": {
   "countriesLookedAt": 115,
   "countriesSupported": 28,
   "countriesSeen": 10,
   "countriesPaidIn": 3,
-  "messagesAccepted": 200,
-  "blocksAccepted": 221,
+  "messagesAccepted": 202,
+  "blocksAccepted": 224,
   "disasters": 44,
   "withdrawals": 0,
   "leftOut": 591,
@@ -17,15 +17,15 @@
   "homesEnrolledFirstVersion": 146,
   "payments": 8,
   "paidOut": 40,
-  "alertsMeasured": 119,
+  "alertsMeasured": 122,
   "medianSecondsPublisherToLedger": 114,
   "medianSecondsRelayerToLedger": 3,
   "medianSecondsPublisherToPayment": 65,
   "medianRecordingFeeAtMostXlm": 0.032,
-  "feedFailures": 48,
+  "feedFailures": 49,
   "repeated": 3,
   "givenUp": 0,
-  "lastAccepted": "2026-12-26T12:39:40.000Z"
+  "lastAccepted": "2026-12-26T12:52:45.000Z"
  },
  "payments": [
   {
@@ -306,6 +306,42 @@
   }
  ],
  "alerts": [
+  {
+   "version": 2,
+   "alert": "blizzard",
+   "headline": "orange warning - blizzard - ended",
+   "hazards": "Snow or ice",
+   "severity": "Minor",
+   "country": "Canada",
+   "sent": "2026-12-26T12:50:27.000Z",
+   "recorded": "2026-12-26T12:52:45.000Z",
+   "hash": "91b9614846a3ef081e297f3028421f41bfc5fa02e9f58cb147d4262e232127e0",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T12_50_27_00_00Iurn_oid_2.49.0.1.124.2007967852.2026.xml"
+  },
+  {
+   "version": 2,
+   "alert": "blizzard",
+   "headline": "orange warning - blizzard - in effect",
+   "hazards": "Snow or ice",
+   "severity": "Severe",
+   "country": "Canada",
+   "sent": "2026-12-26T12:50:27.000Z",
+   "recorded": "2026-12-26T12:52:40.000Z",
+   "hash": "859571b21df7dc0a17fcbf0809f68e0967ad375aa0244ab8003977282afeca57",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T12_50_27_00_00Iurn_oid_2.49.0.1.124.2007967852.2026.xml"
+  },
+  {
+   "version": 2,
+   "alert": "blizzard",
+   "headline": "orange warning - blizzard - ended",
+   "hazards": "Snow or ice",
+   "severity": "Minor",
+   "country": "Canada",
+   "sent": "2026-12-26T12:47:07.000Z",
+   "recorded": "2026-12-26T12:48:40.000Z",
+   "hash": "94c4e718c5b514f0b0fc2307752c1acbcf471b1741583761f1360f3837d25dbe",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T12_47_07_00_00Iurn_oid_2.49.0.1.124.1523272736.2026.xml"
+  },
   {
    "version": 2,
    "alert": "wind",
@@ -989,42 +1025,6 @@
    "recorded": "2026-12-26T11:15:00.000Z",
    "hash": "ecbe24f3765bcedfe8cddbb209bbc8feccdc7a4c93e1c34764e77da9e73e6cee",
    "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T00_35_47_00_00Iurn_oid_2.49.0.1.124.1908764804.2026.xml"
-  },
-  {
-   "version": 2,
-   "alert": "coastal flooding",
-   "headline": "orange warning - coastal flooding - in effect",
-   "hazards": "Flood",
-   "severity": "Severe",
-   "country": "Canada",
-   "sent": "2026-12-26T00:31:53.000Z",
-   "recorded": "2026-12-26T11:14:55.000Z",
-   "hash": "df7e5fa8789143b7b20c9cc07c01a671a935a7fb533514341b0b6f7ebde3ef3c",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T00_31_53_00_00Iurn_oid_2.49.0.1.124.0802373114.2026.xml"
-  },
-  {
-   "version": 2,
-   "alert": "wind",
-   "headline": "yellow warning - wind - in effect",
-   "hazards": "Strong wind",
-   "severity": "Moderate",
-   "country": "Canada",
-   "sent": "2026-12-26T00:26:37.000Z",
-   "recorded": "2026-12-26T11:14:50.000Z",
-   "hash": "62504b7aa5f2497f4e93a03066ab85584cf7e95abd136d56a8fc06d464596670",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T00_26_37_00_00Iurn_oid_2.49.0.1.124.1954767570.2026.xml"
-  },
-  {
-   "version": 2,
-   "alert": "wind",
-   "headline": "yellow warning - wind - in effect",
-   "hazards": "Strong wind",
-   "severity": "Moderate",
-   "country": "Canada",
-   "sent": "2026-12-26T00:24:41.000Z",
-   "recorded": "2026-12-26T11:14:45.000Z",
-   "hash": "f2e80ac11afee16dc175822cf7b727b2e1766d5dcc5558bd7270051038862cc8",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T00_24_41_00_00Iurn_oid_2.49.0.1.124.1681717727.2026.xml"
   }
  ]
 }

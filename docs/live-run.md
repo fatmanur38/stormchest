@@ -4,16 +4,16 @@ Written by `npm run evidence` from the logs in [runs/](../runs). The alerts are 
 
 | | |
 |---|---|
-| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T12:39:50.789Z |
+| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T12:52:47.027Z |
 | Countries we can read, with a signature the contract checks | 28 |
 | Countries whose alerts arrived during the run | 10 |
 | Countries with an automatic payment | 3 |
-| Alert messages accepted | 200, holding 221 blocks |
+| Alert messages accepted | 202, holding 224 blocks |
 | Separate disasters among them, counted since version 2 | 44 |
 | Withdrawals recorded | 0 |
 | Invented homes enrolled now | 182 |
 | Automatic payments | 8, together 40 test XLM |
-| From the agency's own timestamp to Stellar, median of 119 alerts sent during the run | 1.9 min |
+| From the agency's own timestamp to Stellar, median of 122 alerts sent during the run | 1.9 min |
 | Of that, from our program reading the file to the ledger | 3 s |
 | From the agency's timestamp to a payment, median | 65 s |
 | Fee to record an alert, median | 0.032 XLM at most, before the unused part is refunded |
@@ -59,7 +59,7 @@ Version 1 did not look at the hazard or at when the disaster began. Version 2 re
 |---|---|---|
 | left out | mild, over, or without an area | 526 |
 | left out | withdraws nothing recorded | 56 |
-| feed unreachable | fetch failed | 48 |
+| feed unreachable | fetch failed | 49 |
 | left out | Test, Public | 39 |
 | left out | update without a block in force | 11 |
 | will try again | failed on ledger | 3 |
@@ -68,6 +68,9 @@ Version 1 did not look at the hazard or at when the disaster began. Version 2 re
 
 | Alert | Hazard | Country | Agency sent | On Stellar | Transaction |
 |---|---|---|---|---|---|
+| blizzard, Minor | Snow or ice | Canada | 2026-12-26 12:50 | 2026-12-26 12:52 | [91b96148](https://stellar.expert/explorer/testnet/tx/91b9614846a3ef081e297f3028421f41bfc5fa02e9f58cb147d4262e232127e0) |
+| blizzard, Severe | Snow or ice | Canada | 2026-12-26 12:50 | 2026-12-26 12:52 | [859571b2](https://stellar.expert/explorer/testnet/tx/859571b21df7dc0a17fcbf0809f68e0967ad375aa0244ab8003977282afeca57) |
+| blizzard, Minor | Snow or ice | Canada | 2026-12-26 12:47 | 2026-12-26 12:48 | [94c4e718](https://stellar.expert/explorer/testnet/tx/94c4e718c5b514f0b0fc2307752c1acbcf471b1741583761f1360f3837d25dbe) |
 | wind, Severe | Strong wind, Danger at sea | Belize | 2026-12-26 12:39 | 2026-12-26 12:39 | [a3332852](https://stellar.expert/explorer/testnet/tx/a333285204751d4f0f4d0089f966280cbc2786f64d17acafba0b3825b3be67db) |
 | blowing snow, Moderate | Snow or ice | Canada | 2026-12-26 11:55 | 2026-12-26 11:56 | [ffa4ba71](https://stellar.expert/explorer/testnet/tx/ffa4ba718b7ef46b81dc9a71b816048e8fa485b19e0e2c7482b58f08c5f64013) |
 | coastal flooding, Moderate | Flood | Canada | 2026-12-26 11:51 | 2026-12-26 11:53 | [441d0412](https://stellar.expert/explorer/testnet/tx/441d0412324d165cbb57b344f19f711250ce0265d6b511d3a445c30983868f34) |
@@ -90,6 +93,3 @@ Version 1 did not look at the hazard or at when the disaster began. Version 2 re
 | storm surge, Moderate | Flood | Canada | 2026-12-26 09:47 | 2026-12-26 11:18 | [c6663669](https://stellar.expert/explorer/testnet/tx/c666366979c2178085449bf5d37800608f9f2f3182ce45975d673c8871891178) |
 | blizzard, Severe | Snow or ice | Canada | 2026-12-26 09:37 | 2026-12-26 11:18 | [25124bb6](https://stellar.expert/explorer/testnet/tx/25124bb674230c1ea5fbc1c672bb34eb19a2896827f3df9a38bd1558d4b04681) |
 | blizzard, Moderate | Snow or ice | Canada | 2026-12-26 09:35 | 2026-12-26 11:18 | [cee38708](https://stellar.expert/explorer/testnet/tx/cee38708a5e1b81944e9a862aba78f400b4d49b2d414f9d6c4366b7713f9794b) |
-| snow squall, Moderate | Snow or ice | Canada | 2026-12-26 09:34 | 2026-12-26 11:17 | [fd5c1b8d](https://stellar.expert/explorer/testnet/tx/fd5c1b8d5290b512208686b733416d8da7dd6c9bc72ae62477ce4b1ab7338267) |
-| blizzard, Severe | Snow or ice | Canada | 2026-12-26 09:25 | 2026-12-26 11:17 | [12e62fac](https://stellar.expert/explorer/testnet/tx/12e62fac99bbe43a6172bf582e87f709e433a45beaa14d7aacc123fcc3263604) |
-| blizzard, Severe | Snow or ice | Canada | 2026-12-26 09:15 | 2026-12-26 11:17 | [299176d9](https://stellar.expert/explorer/testnet/tx/299176d960a7a49feade5b8cd504514b6bd35b1c69c02ad38147ae430fac3321) |
