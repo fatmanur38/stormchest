@@ -1,7 +1,7 @@
 {
  "note": "Alerts are real. Homes, donors and money are invented, on Stellar testnet. Written by scripts/evidence.js.",
  "from": "2026-12-25T22:25:39.464Z",
- "to": "2026-12-26T14:41:20.941Z",
+ "to": "2026-12-26T15:01:18.303Z",
  "metrics": {
   "countriesLookedAt": 115,
   "countriesSupported": 28,
@@ -11,7 +11,7 @@
   "blocksAccepted": 226,
   "disasters": 44,
   "withdrawals": 0,
-  "leftOut": 591,
+  "leftOut": 592,
   "refusedByContract": 0,
   "homesEnrolled": 182,
   "homesEnrolledFirstVersion": 146,

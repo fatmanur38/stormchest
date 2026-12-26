@@ -46,6 +46,7 @@
               <div class="ticks" id="hazards"></div></fieldset>
             <div class="pair"><label>Pays per home <input name="amount" type="number" min="1" max="1000" step="1" required value="10"></label><label>In <select name="token"><option>XLM</option><option>USDC</option></select></label></div>
             <div class="pair"><label>At most per day <input name="daily" type="number" min="1" max="100000" step="1" required value="100"></label><label>Closes in <select name="closes"><option value="300">5 minutes, to test refunds</option><option value="86400">1 day</option><option value="7776000" selected>90 days, one season</option><option value="31536000">1 year</option></select></label></div>
+            <label>Homes you expect, only to work out the sum <input name="expect" type="number" min="1" max="100000" step="1" value="20"></label>
             <details><summary>More rules</summary>
               <div class="pair"><label>Severity at least <select name="severity"><option value="2">Moderate</option><option value="3" selected>Severe</option><option value="4">Extreme</option></select></label>
               <label>Urgency at least <select name="urgency"><option value="2" selected>Future</option><option value="3">Expected</option><option value="4">Immediate</option></select></label></div>

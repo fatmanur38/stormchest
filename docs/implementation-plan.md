@@ -35,7 +35,8 @@ State on 26 December 2026. *Done* means that it was run and has a check. *Open* 
 | Loan on the same alerts, and a read-only example | Done, the loan runs only on the offline ledger | `npm run demo:grace`, `npm run example` |
 | Map and model loaded when needed | Done | [Loading](testing.md#loading) |
 | Chrome, Firefox and WebKit engines | Done | [Other browsers](testing.md#other-browsers) |
-| Money as exact whole numbers in the site's own sums | Open. The contracts use whole numbers; some labels on the site go through ordinary numbers, which are exact up to 900 million tokens | |
+| Money as exact whole numbers, in the contracts and on the site | Done | `test/money.test.js` |
+| What a chest needs to pay every home once, before and after it is opened | Done | Chest page, `test/money.test.js` |
 | Wallet connection | Open. The demo makes its own test accounts | |
 
 ## Needs other people

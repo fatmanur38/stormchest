@@ -6,6 +6,7 @@ import { read } from '../../lib/cap.js';
 import { explain } from '../../lib/explain.js';
 import { blocks, links } from '../../lib/feeds.js';
 import { names } from '../../lib/hazards.js';
+import { units } from '../../lib/money.js';
 import { REASONS, SEVERITY, coarse, inside, record } from '../../lib/stormchest.js';
 import { deployment, inForce, readChain, signedBy, standing } from './chain-data.js';
 import towns from './towns.json';
@@ -148,7 +149,7 @@ document.querySelector('.tries').addEventListener('click', (e) => {
     }
     const { value, hash } = await takeLate(session);
     session.taken = true;
-    say(out, 'done', `${Number(value) / 1e7} XLM went back to the donor.`, hash);
+    say(out, 'done', `${units(value)} XLM went back to the donor.`, hash);
   });
 });
 $('forge').onsubmit = (e) => {
@@ -211,7 +212,7 @@ async function refresh() {
   count($('n-gone'), alerts.filter((a) => a.replaced).length);
   count($('n-paid'), paid.length);
   $('n-word').textContent = paid.length === 1 ? 'payment' : 'payments';
-  $('paid').replaceChildren(...(paid.length ? paid.slice(0, 8).map((p) => row(towns.get(hex(p.topics[0])) ?? 'A home', named(byId.get(hex(p.topics[1]))?.event ?? 'Expired alert'), `${Number(p.data.amount) / 1e7} XLM, ${ago(p.at)}`, proof(p.hash)))
+  $('paid').replaceChildren(...(paid.length ? paid.slice(0, 8).map((p) => row(towns.get(hex(p.topics[0])) ?? 'A home', named(byId.get(hex(p.topics[1]))?.event ?? 'Expired alert'), `${units(p.data.amount)} XLM, ${ago(p.at)}`, proof(p.hash)))
     : empty(4, 'None yet. The homes were enrolled on 26 December, so only a disaster that begins after that can pay them.')));
   $('latest').replaceChildren(...(alerts.length ? [...alerts].sort((a, b) => b.at - a.at).slice(0, 8).map((a) => row(named(a.event), make('span', {}, dangers(a), make('small', { className: 'original', textContent: SEVERITY[a.severity] })), ago(a.at), proof(a.hash)))
     : empty(4, 'No alert in the last seven days. Submit one below.')));
