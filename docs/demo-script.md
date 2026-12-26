@@ -18,4 +18,6 @@ Before recording: `npm run build`, open a fresh browser window at 1920 × 1080, 
 
 If no severe alert is in force, leave out 1:36 to 1:50 and hold the loan and the limits longer. Do not show an older live run as if it were new.
 
+The replay may be recorded with longer pauses between the answers, so that the words fit. Its answers stay as they come. Captions must not cover the answer they talk about.
+
 Keep the payment's transaction hash with the video, so that anyone can look it up.
