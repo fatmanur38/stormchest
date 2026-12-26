@@ -17,6 +17,8 @@
     "axios": "^1.23.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "vite": "^8.4.6"
   },
   "scripts": {
@@ -33,6 +35,9 @@
     "relay:health": "node relayer/health.js",
     "test:js": "node --test \"test/*.test.js\"",
     "test:contracts": "cargo test --workspace",
-    "evidence:check": "node scripts/evidence.js --check"
+    "evidence:check": "node scripts/evidence.js --check",
+    "test:e2e": "vite build && playwright test --project=offline",
+    "test:e2e:live": "vite build && playwright test --project=live",
+    "check": "node scripts/check.js"
   }
 }

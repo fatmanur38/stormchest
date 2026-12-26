@@ -1,0 +1,123 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import { STORIES } from '../lib/replay.js';
+import { SCENARIOS } from '../lib/simulate.js';
+
+const PAGES = ['', 'judge/', 'chest/', 'evidence/'];
+
+test.use({ contextOptions: { reducedMotion: 'reduce' } });
+test.beforeEach(async ({ page }) => {
+  await page.route((url) => url.hostname !== 'localhost', (route) => route.abort());
+  page.on('pageerror', (e) => { throw e; });
+});
+
+test('a judge replays every real alert with one button, and can reset and repeat', async ({ page }) => {
+  await page.goto('judge/');
+  const start = page.getByRole('button', { name: 'Start the replay' });
+  await start.click();
+  await expect(page.locator('#progress')).toHaveText(/^Done\. All \d+ answers were as expected\.$/, { timeout: 50000 });
+  await expect(page.locator('.stories > li[data-state="done"]')).toHaveCount(STORIES.length);
+  await expect(page.locator('.stories .no')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(page.locator('.stories > li[data-state]')).toHaveCount(0);
+  await expect(start).toBeFocused();
+  await page.goto('judge/#jordan');
+  await page.reload();
+  await expect(page.locator('#jordan .state')).toHaveText('2 of 2 as expected');
+});
+
+test('every ready-made simulation answers as the rules say', async ({ page }) => {
+  await page.goto('judge/');
+  for (const s of SCENARIOS) {
+    await page.getByLabel('Ready-made case').selectOption(s.id);
+    await page.getByRole('button', { name: 'Ask the contract' }).click();
+    await expect(page.getByRole('button', { name: 'Ask the contract' }), s.title).toBeEnabled();
+    await expect(page.locator('#simulated .no'), s.title).toHaveCount(0);
+    expect(await page.locator('#simulated .yes').count(), s.title).toBeGreaterThan(1);
+  }
+});
+
+test('a free simulation refuses a home outside the area', async ({ page }) => {
+  await page.goto('judge/');
+  await page.getByLabel('The home is').selectOption('out');
+  await expect(page.locator('#expected')).toContainText('outside the alert area');
+  await page.getByRole('button', { name: 'Ask the contract' }).click();
+  await expect(page.locator('#simulated')).toContainText('Refused: the home is outside the alert area');
+});
+
+test('the replay works from the keyboard alone', async ({ page }) => {
+  await page.goto('judge/');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Skip to the content' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Start the replay' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#progress')).toHaveText(/^Done/, { timeout: 50000 });
+});
+
+test('without Stellar the first page says so and points to the replay', async ({ page }) => {
+  await page.goto('');
+  await expect(page.locator('#count')).toContainText('Stellar did not answer', { timeout: 20000 });
+  await expect(page.locator('#count').getByRole('link')).toHaveAttribute('href', /judge/);
+  await expect(page.getByRole('button', { name: 'Find a home' })).toBeDisabled();
+});
+
+test('without Stellar a chest page explains itself and evidence shows the last count', async ({ page }) => {
+  await page.goto('chest/?id=CDTZCEXORHMTWZF2WPB7N5V76ZO45T4UUSV6AP3OOIKTE42XROQJYL5E');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The chest did not answer.', { timeout: 20000 });
+  await page.goto('chest/?id=nonsense');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('That is not a chest.');
+  await page.goto('evidence/');
+  await expect(page.locator('#nowline')).toContainText('Stellar did not answer', { timeout: 20000 });
+});
+
+test('a browser without a map can still name a town', async ({ page }) => {
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+  await page.goto('');
+  await expect(page.getByText('This browser cannot draw the map')).toBeVisible();
+  await page.getByLabel('Or type a town').fill('tripoli');
+  await page.getByRole('button', { name: 'Go', exact: true }).click();
+  await expect(page.locator('#chosen')).toContainText('Tripoli, Libya');
+  await expect(page.getByRole('button', { name: 'Run it on testnet' })).toBeEnabled();
+});
+
+test('the chest form explains the rules and stops impossible ones', async ({ page }) => {
+  await page.goto('chest/');
+  await expect(page.locator('#summary')).toContainText('Pays 10 XLM to each enrolled home');
+  await page.getByRole('button', { name: 'Fishing families' }).click();
+  await expect(page.locator('#summary')).toContainText('danger at sea');
+  await page.getByLabel('At most per day').fill('5');
+  await expect(page.getByRole('alert')).toHaveText('The daily limit must allow at least one payment.');
+  await expect(page.getByRole('button', { name: 'Open this chest on testnet' })).toBeDisabled();
+});
+
+test('evidence can be searched', async ({ page }) => {
+  await page.goto('evidence/');
+  await page.getByLabel('Search').fill('no such alert');
+  await expect(page.locator('#alerts')).toHaveText('No alert matches.');
+  await page.getByLabel('Search').fill('');
+  await page.getByLabel('Danger').selectOption({ index: 1 });
+  await expect(page.locator('#found')).toContainText('of the latest');
+  expect(await page.locator('#payments a').count()).toBeGreaterThan(0);
+});
+
+for (const path of PAGES) {
+  test(`/${path} fits every screen and passes the accessibility rules`, async ({ page }) => {
+    await page.goto(path);
+    for (const width of [360, 390, 430, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const wide = await page.evaluate(() => {
+        const w = document.documentElement.clientWidth;
+        return [...document.querySelectorAll('main *, footer *, header *')].filter((e) => {
+          const r = e.getBoundingClientRect();
+          return r.width && !e.closest('.map, svg, pre, thead, .scroll, .track, .unseen, .film') && (r.right > w + 1 || r.left < -1);
+        }).map((e) => `${e.tagName}.${e.className}`);
+      });
+      expect(wide, `at ${width}`).toEqual([]);
+      if (width !== 390 && width !== 1440) continue;
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).exclude('.map').analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target).join(' | ')}`), `at ${width}`).toEqual([]);
+    }
+  });
+}
