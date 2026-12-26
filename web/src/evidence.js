@@ -41,7 +41,7 @@ function follow(p) {
   $('trail').focus({ preventScroll: true });
   $('trail').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
-const following = (p) => { const b = make('button', { type: 'button', className: 'follow', textContent: 'Follow it', ariaLabel: `Follow the payment to ${p.town}` }); b.onclick = () => follow(p); return b; };
+const following = (p) => { const b = make('button', { type: 'button', className: 'follow', textContent: 'Follow it', ariaLabel: `Follow it, the payment to ${p.town}` }); b.onclick = () => follow(p); return b; };
 
 $('payments').append(...(evidence.payments.length ? evidence.payments.map((p) => row(p.town.includes(p.country) ? p.town : `${p.town}, ${p.country}`, link(p.source, p.headline || p.alert), day(p.sent), `${p.amount} ${p.token}`, `Version ${p.version}`, make('span', { className: 'pair' }, proof(p.hash), following(p)))) : [none(6, 'None yet.')]));
 $('refusals').append(...(evidence.refusals.length ? evidence.refusals.map((r) => row(standing.find((c) => c.key === r.chest)?.name ?? r.chest, link(r.source, r.alert), r.hazards, make('span', { textContent: r.homes }, make('span', { className: 'narrow', textContent: r.homes === 1 ? ' home' : ' homes' })), r.why)) : [none(5, 'None yet.')]));

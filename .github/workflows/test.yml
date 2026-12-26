@@ -22,6 +22,25 @@ jobs:
       - run: cargo fmt --all -- --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
+      # The deployed code must come out of this source, byte for byte.
+      - uses: stellar/stellar-cli@v28.0.0
+      - run: stellar contract build --out-dir built
+      - run: for n in alerts chest grace; do cmp built/stormchest_$n.wasm wasm/$n.wasm; done
+  logic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix: { node: [22, 24] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ matrix.node }}', cache: npm }
+      - run: npm ci
+      - run: npm run test:js
+      - run: node scripts/hazards.js --check
+      - run: npm run judge:replay
+      - run: npm run demo:grace
+      - run: npm run evidence:check
   site:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -30,11 +49,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm run test:js
-      - run: node scripts/hazards.js --check
-      - run: npm run judge:replay
-      - run: npm run evidence:check
+      - run: npm run build
+      - run: npm run check
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
-      - run: npm run check
       - run: npm audit --audit-level=high

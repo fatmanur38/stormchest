@@ -107,7 +107,7 @@ test('the chest form explains the rules and stops impossible ones', async ({ pag
 
 test('one payment can be followed from the first gift to the closing of the chest', async ({ page }) => {
   await page.goto('evidence/');
-  await page.getByRole('button', { name: /^Follow the payment/ }).last().click();
+  await page.getByRole('button', { name: /^Follow it, the payment/ }).last().click();
   const steps = page.locator('#trail li');
   await expect(steps).toHaveCount(6);
   await expect(steps.first()).toContainText('Donors filled the chest');

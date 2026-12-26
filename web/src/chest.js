@@ -25,6 +25,19 @@ const keep = (id, secret) => { try { sessionStorage.setItem(store, JSON.stringif
 const days = (s) => (s < 3600 ? `${Math.round(s / 60)} minutes` : s < 172800 ? `${Math.round(s / 3600)} hours` : `${Math.round(s / 86400)} days`);
 const sentence = (r) => `Pays ${units(r.amount)} ${tokenName(r.token)} to each enrolled home for ${names(r.hazards).join(', ').toLowerCase()}, when an alert is at least ${SEVERITY[r.min_severity].toLowerCase()}, “${URGENCY[r.min_urgency].toLowerCase()}” and “${CERTAINTY[r.min_certainty].toLowerCase()}”. One payment per disaster, at most ${r.payments_per_home} per home${Number(r.cooldown) ? ` and ${days(Number(r.cooldown))} apart` : ''}, and no more than ${units(r.daily_limit)} ${tokenName(r.token)} a day.`;
 
+const KEYS = [[1, 'the key of alert-hub.org, which signs for 27 countries'], [2, 'the signature of the Government of Canada'], [4, 'the signature of Pelmorex, Canada’s distributor']];
+const signature = (mask) => KEYS.filter(([bit]) => mask & bit).map(([, name]) => name).join(' and ');
+/** How far the money goes. A chest pays in the order it is asked, so a short one leaves homes without. */
+function reach(r, holds, homes, open) {
+  const [amount, daily] = [Number(r.amount), Number(r.daily_limit)];
+  const [now, day] = [Math.floor(Number(holds) / amount), Math.floor(daily / amount)];
+  if (!open) return 'It is closed, so it pays no more homes.';
+  if (!homes) return `The money is enough for ${now} payments, at most ${day} a day.`;
+  const short = homes - now;
+  return short > 0 ? `The money is enough for ${now} of the ${homes} homes. If one disaster covered them all, ${short} would get nothing. Homes are paid in the order they are asked for.`
+    : `The money is enough for every home${day < homes ? `, but only ${day} a day. The others can be paid on the next day, while the alert is in force` : ''}.`;
+}
+
 function listPage() {
   $('standing').append(...standing.map((c) => make('li', {}, make('a', { href: `?id=${c.id}` }, make('b', { textContent: c.name }), make('span', { textContent: `${c.homes.length} homes. ${names(c.hazards).join(', ')}.` })))));
   $('look').onsubmit = (e) => {
@@ -93,6 +106,8 @@ async function chestPage(id) {
   document.title = `${r.name}: Stormchest`;
   $('name').textContent = r.name;
   $('sentence').textContent = sentence(r);
+  // Read from the chest itself, never from our own list of chests.
+  $('trust').textContent = `${r.practice ? 'Practice chest: it also pays homes enrolled after the disaster began.' : 'Standard chest: a home must be enrolled before the disaster began.'} It needs ${signature(Number(r.signers))}${r.senders.length ? `, and only listens to ${r.senders.map((s) => new TextDecoder().decode(s)).join(', ')}` : ''}.${r.alerts === deployment.alerts ? '' : ' Careful: this chest asks another alerts contract than this page does, so the answers below may not be its answers.'}`;
   let homes = [];
   let alerts = [];
   let moves = [];
@@ -124,6 +139,7 @@ async function chestPage(id) {
     homes = await readHomes(id, ids);
     $('figures').replaceChildren(...[[units(b.donated), 'donated'], [units(b.paid), `paid in ${b.payments} ${b.payments === 1 ? 'payment' : 'payments'}`], [units(b.returned), 'returned to donors'], [units(holds), 'in the chest now'], [b.homes, 'homes enrolled'], [closed() ? 'Closed' : closes - Date.now() / 1000 < 172800 ? new Date(closes * 1000).toLocaleTimeString('en', { timeStyle: 'short' }) : new Date(closes * 1000).toLocaleDateString('en', { dateStyle: 'medium' }), closed() ? 'donors can take back the rest' : 'is when it closes']]
       .map(([n, text]) => make('div', {}, make('dt', { textContent: `${text}` }), make('dd', { textContent: String(n) }, ...(['donated', 'returned to donors', 'in the chest now'].includes(text) || String(text).startsWith('paid in') ? [make('small', { textContent: ` ${unit}` })] : [])))));
+    $('reach').textContent = reach(r, holds, Number(b.homes), !closed());
     // The model shows this chest: how full it is, whether it has paid, whether donors may empty it.
     const given = Number(b.donated);
     const state = { fill: given ? Math.max(0.15, Number(holds) / given) : 0, ...(b.payments && { lid: 1, pay: 1, lit: 1 }), ...(closed() && { lid: 1, take: 1, back: 1 }) };
