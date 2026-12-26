@@ -33,6 +33,7 @@
     "judge:replay": "node scripts/judge.js --replay",
     "judge:live": "node scripts/judge.js --live",
     "judge:usdc": "node scripts/judge.js --live --usdc",
+    "relay:serve": "node relayer/serve.js",
     "relay:once": "node relayer/run.js --once",
     "relay:health": "node relayer/health.js",
     "test:js": "node --test \"test/*.test.js\"",
