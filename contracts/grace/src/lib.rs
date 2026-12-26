@@ -36,11 +36,11 @@ pub enum Key {
 #[contracterror]
 #[derive(Copy, Clone, Debug, PartialEq)]
 pub enum Error {
-    NotCovered = 1,
-    AlreadyUsed = 2,
-    NoneLeft = 3,
-    TooLate = 4,
-    OtherHazard = 5,
+    NotCovered = 201,
+    AlreadyUsed = 202,
+    NoneLeft = 203,
+    TooLate = 204,
+    OtherHazard = 205,
 }
 
 #[contractevent]

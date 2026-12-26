@@ -1,0 +1,22 @@
+{
+ "network": "testnet",
+ "version": 2,
+ "earlier": [
+  "deployments/v1.json"
+ ],
+ "started": "2026-12-26T11:01:33.977Z",
+ "commit": "c4ee39ff5d91bd81da74e799efa63f91ef278955",
+ "startLedger": 6451846,
+ "code": {
+  "alerts": {
+   "sha256": "e643739aa889b4855f17a042bed8e6f88d584e023189d45179b9539250b62194",
+   "uploaded": "a91048e87841474bd7367dfd0d28fde0338c79ccae22feee7e90710c15ab8b18"
+  }
+ },
+ "chests": {},
+ "alerts": "CBWRPHXSEXVALGSY5ZPYNXREUBGNICA7YTRLDDJTWUBNBCOT5GLZCEJN",
+ "alertsCreated": {
+  "hash": "4aee7f722bb6508790bc81868f0029fd85b3ec2ac93452599f0f43a8507fcdf3",
+  "at": "2026-12-26T11:02:00.000Z"
+ }
+}

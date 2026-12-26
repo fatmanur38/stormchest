@@ -145,7 +145,7 @@ fn refusal<T: core::fmt::Debug, C: core::fmt::Debug>(r: Result<Result<T, C>, Res
     ];
     match r {
         Ok(_) => None,
-        Err(Ok(err)) if err.is_type(soroban_sdk::xdr::ScErrorType::Contract) => Some(ALL[err.get_code() as usize - 1]),
+        Err(Ok(err)) if err.is_type(soroban_sdk::xdr::ScErrorType::Contract) => Some(ALL[err.get_code() as usize - 101]),
         Err(other) => panic!("not a refusal by the chest: {other:?}"),
     }
 }

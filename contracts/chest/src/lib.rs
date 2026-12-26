@@ -82,28 +82,30 @@ pub struct Books {
     pub payments: u32,
 }
 
+/// Numbered from 101, because a refusal by the alerts contract passes through `pay`
+/// with its own number, 1 to 10.
 #[contracterror]
 #[derive(Copy, Clone, Debug, PartialEq)]
 pub enum Error {
-    BadRules = 1,
-    Closed = 2,
-    StillOpen = 3,
-    BadAmount = 4,
-    AlreadyEnrolled = 5,
-    NotEnrolled = 6,
-    NotSignedByAll = 7,
-    OtherSender = 8,
-    TooMild = 9,
-    Outside = 10,
-    EnrolledTooLate = 11,
-    PaidEnough = 12,
-    TooSoon = 13,
-    DailyLimit = 14,
-    NothingToTake = 15,
-    OtherHazard = 16,
-    UnknownHazard = 17,
-    PaidForThis = 18,
-    TooPrecise = 19,
+    BadRules = 101,
+    Closed = 102,
+    StillOpen = 103,
+    BadAmount = 104,
+    AlreadyEnrolled = 105,
+    NotEnrolled = 106,
+    NotSignedByAll = 107,
+    OtherSender = 108,
+    TooMild = 109,
+    Outside = 110,
+    EnrolledTooLate = 111,
+    PaidEnough = 112,
+    TooSoon = 113,
+    DailyLimit = 114,
+    NothingToTake = 115,
+    OtherHazard = 116,
+    UnknownHazard = 117,
+    PaidForThis = 118,
+    TooPrecise = 119,
 }
 
 #[contractevent]
