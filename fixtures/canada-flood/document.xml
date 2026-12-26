@@ -1,0 +1,314 @@
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+    <identifier>urn:oid:2.49.0.1.124.0802373114.2026</identifier>
+    <sender>cap-pac@canada.ca</sender>
+    <sent>2026-12-26T00:31:53-00:00</sent>
+    <status>Actual</status>
+    <msgType>Alert</msgType>
+    <source>Env. Can. - Can. Met. Ctr. – Montréal</source>
+    <scope>Public</scope>
+    <code>profile:CAP-CP:0.4</code>
+    <code>layer:SOREM:1.0</code>
+    <code>layer:EC-MSC-SMC:1.0</code>
+    <code>layer:EC-MSC-SMC:1.1</code>
+    <code>layer:SOREM:2.0</code>
+    <note>Service Notice – October 2026: The Environment and Climate Change Canada (ECCC) CAP Service undergoes changes from time to time as the business of alerting evolves. For Fall 2026, changes are expected to include... 1) Coastal flooding alerts will start to be issued in Northern Ontario (along the Hudson Bay/James Bay coast) and in Northern Quebec, 2) Time zones will be updated for Yukon, British Columbia, Alberta, Manitoba and Northwest Territories following the changes that are happening in Western Canada, 3) A new parameter will be available to represent the risk-colour of the alert in its previous state, 4) The event values are updated for the following alert types: Tropical Cyclone Statement, Marine Weather Advisory, Coastal Flooding Warning, and Coastal Flooding Statement, 5) the ECCC Signature Certificate of the CAP posted in Pelmorex NAADS feed is getting an update by end of November, 2026 and 6) other minor improvements and corrections. For more information on these changes: https://comm.collab.science.gc.ca/mailman3/hyperkitty/list/dd_info@comm.collab.science.gc.ca/ | Notification de service – octobre 2026: Le service du PAC d’Environnement et Changement climatique Canada (ECCC) subit périodiquement des changements à mesure que le système d’alerte évolue. Pour l’automne 2026, il y aura des changements incluant... 1) Des alertes de submersion côtière commenceront à être émises dans le nord de l’Ontario (le long des côtes de la baie d’Hudson et de la baie James) ainsi que dans le nord du Québec, 2) Les fuseaux horaires seront mis à jour pour le Yukon, la Colombie-Britannique, l’Alberta, le Manitoba et les Territoires du Nord-Ouest afin de tenir compte des changements qui ont lieu dans l’Ouest canadien, 3) Un nouveau paramètre sera disponible afin de représenter la couleur de risque de l’alerte dans son état précédent, 4) Les valeurs d’événement seront mises à jour pour les types d’alertes suivants : bulletin sur les cyclones tropicaux, avis météorologique maritime, avertissement de submersion côtière et bulletin de submersion côtière, 5) Le certificat de signature d’ECCC pour le PAC, publié dans le flux NAADS de Pelmorex, sera mis à jour d’ici la fin novembre 2026 et 6) d’autres améliorations et corrections mineures. Pour plus d’informations sur ces changements: https://comm.collab.science.gc.ca/mailman3/hyperkitty/list/dd_info@comm.collab.science.gc.ca/</note>
+    <references></references>
+    <info>
+        <language>en-CA</language>
+        <category>Env</category>
+        <category>Met</category>
+        <event>coastal flooding</event>
+        <responseType>Monitor</responseType>
+        <urgency>Future</urgency>
+        <severity>Severe</severity>
+        <certainty>Likely</certainty>
+        <audience>general public</audience>
+        <eventCode>
+            <valueName>profile:CAP-CP:Event:0.4</valueName>
+            <value>flood</value>
+        </eventCode>
+        <eventCode>
+            <valueName>SAME</valueName>
+            <value>SSW</value>
+        </eventCode>
+        <effective>2026-12-26T00:31:53-00:00</effective>
+        <onset>2026-12-26T20:00:00-00:00</onset>
+        <expires>2026-12-26T16:31:53-00:00</expires>
+        <senderName>Environment Canada</senderName>
+        <headline>orange warning - coastal flooding - in effect</headline>
+        <description>
+This warning is in effect for parts of the coast due to the following hazard(s): 
+- High storm surge
+- Large waves
+- Very high tides
+- Higher than normal water levels
+
+###
+
+Unsafe driving conditions due to flooded roads and/or debris, such as driftwood and rocks, is likely. Coastal erosion is likely in sensitive areas, such as tidal flats, estuaries, dunes, beaches or barrier islands.
+
+Please continue to monitor alerts and forecasts issued by Environment Canada. To report severe weather, send an email to BCstorm@ec.gc.ca or post reports on social media using #BCStorm.
+</description>
+        <instruction>
+Do not attempt to travel across flooded roads as even shallow, fast-moving water can sweep a vehicle away.
+</instruction>
+        <web>https://weather.gc.ca/</web>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.0:Alert_Type</valueName>
+            <value>warning</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.0:Broadcast_Intrusive</valueName>
+            <value>no</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:SOREM:1.0:Broadcast_Immediately</valueName>
+            <value>No</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:Parent_URI</valueName>
+            <value>msc/alert/environment/hazard/alert-3.0-ascii/consolidated-xml-2.0/20261226003153099/WC_11_71_CWVR/CFW/1035531082740828202612260518_WC_11_71_CWVR/actual/en_proper_complete_c-fr_not_present_u/NinJo</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:CAP_count</valueName>
+            <value>A:26279 M:134946 C:154647</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.0:Alert_Location_Status</valueName>
+            <value>active</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.0:Alert_Name</valueName>
+            <value>orange warning - coastal flooding</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.0:Alert_Coverage</valueName>
+            <value>Coastal British Columbia</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:Designation_Code</valueName>
+            <value>WC_11_71_CWVR</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:SOREM:2.0:WirelessImmediate</valueName>
+            <value>No</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:Alert_Location_Status</valueName>
+            <value>active</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:Newly_Active_Areas</valueName>
+            <value>080102,080103</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:Event_End_Time</valueName>
+            <value>2026-12-27T04:00:00.000Z</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:MSC_Risk_Tiered_Ranking</valueName>
+            <value>4</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:MSC_Impact</valueName>
+            <value>high</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:MSC_Confidence</valueName>
+            <value>high</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:Colour</valueName>
+            <value>orange</value>
+        </parameter>
+        <area>
+            <areaDesc>Eastern Coastline of Haida Gwaii from Rose Spit to Cumshewa Island</areaDesc>
+            <polygon>53.6842,-132.801 53.9154,-131.9287 54.2106,-131.5586 54.0374,-131.5923 53.6393,-131.8136 53.3455,-131.8308 53.1619,-131.6019 53.029,-131.5112 53.0076,-131.6034 53.0256,-131.7425 53.0501,-131.8274 53.0362,-131.9215 52.9818,-132.0567 53.1637,-132.3455 53.3509,-132.3227 53.6064,-132.7257 53.6842,-132.801</polygon>
+            <geocode>
+                <valueName>layer:EC-MSC-SMC:1.0:CLC</valueName>
+                <value>080102</value>
+            </geocode>
+            <geocode>
+                <valueName>profile:CAP-CP:Location:0.3</valueName>
+                <value>5947026</value>
+            </geocode>
+            <geocode>
+                <valueName>profile:CAP-CP:Location:0.3</valueName>
+                <value>5947027</value>
+            </geocode>
+            <geocode>
+                <valueName>profile:CAP-CP:Location:0.3</valueName>
+                <value>5947030</value>
+            </geocode>
+            <geocode>
+                <valueName>profile:CAP-CP:Location:0.3</valueName>
+                <value>5947032</value>
+            </geocode>
+            <geocode>
+                <valueName>profile:CAP-CP:Location:0.3</valueName>
+                <value>5947804</value>
+            </geocode>
+        </area>
+        <area>
+            <areaDesc>Eastern Coastline of Haida Gwaii from Cumshewa Island to Cape St. James</areaDesc>
+            <polygon>52.9818,-132.0567 53.0362,-131.9215 53.0501,-131.8274 53.0256,-131.7425 53.0076,-131.6034 53.029,-131.5112 52.5062,-131.1608 52.2005,-130.88 52.072,-130.8239 51.8881,-131.0326 52.1071,-131.0849 52.1412,-131.141 52.2439,-131.281 52.2536,-131.313 52.4124,-131.494 52.4739,-131.6211 52.86,-132.0236 52.97,-132.0381 52.9818,-132.0567</polygon>
+            <geocode>
+                <valueName>layer:EC-MSC-SMC:1.0:CLC</valueName>
+                <value>080103</value>
+            </geocode>
+            <geocode>
+                <valueName>profile:CAP-CP:Location:0.3</valueName>
+                <value>5947032</value>
+            </geocode>
+        </area>
+    </info>
+    <info>
+        <language>fr-CA</language>
+        <category>Env</category>
+        <category>Met</category>
+        <event>submersion côtière</event>
+        <responseType>Monitor</responseType>
+        <urgency>Future</urgency>
+        <severity>Severe</severity>
+        <certainty>Likely</certainty>
+        <audience>grand public</audience>
+        <eventCode>
+            <valueName>profile:CAP-CP:Event:0.4</valueName>
+            <value>flood</value>
+        </eventCode>
+        <eventCode>
+            <valueName>SAME</valueName>
+            <value>SSW</value>
+        </eventCode>
+        <effective>2026-12-26T00:31:53-00:00</effective>
+        <onset>2026-12-26T20:00:00-00:00</onset>
+        <expires>2026-12-26T16:31:53-00:00</expires>
+        <senderName>Environnement Canada</senderName>
+        <headline>avertissement orange - submersion côtière - en vigueur</headline>
+        <description>
+Cet avertissement est en vigueur pour certaines parties de la côte en raison des dangers suivants :
+- Onde de tempête elevée
+- Vagues grandes
+- Marées très hautes
+- Niveaux d'eau plus élevés que la normale
+
+###
+
+Des conditions routières dangereuses sont probables en raison des routes inondées ou de la présence de débris, tels que du bois flotté et des rochers. De l’érosion côtière est probable dans les zones vulnérables, telles que les battures, les estuaires, les dunes, les plages ou les îles-barrières.
+
+Veuillez continuer à surveiller les alertes et les prévisions émises par Environnement Canada. Pour signaler du temps violent, envoyez un courriel à meteoBC@ec.gc.ca ou publiez un message sur les réseaux sociaux en utilisant #BCMeteo.
+</description>
+        <instruction>
+Ne tentez pas de traverser des routes inondées, car même des eaux peu profondes se déplaçant rapidement peuvent emporter un véhicule.
+</instruction>
+        <web>https://meteo.gc.ca/</web>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.0:Alert_Type</valueName>
+            <value>warning</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.0:Broadcast_Intrusive</valueName>
+            <value>no</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:SOREM:1.0:Broadcast_Immediately</valueName>
+            <value>No</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:Parent_URI</valueName>
+            <value>msc/alert/environment/hazard/alert-3.0-ascii/consolidated-xml-2.0/20261226003153099/WC_11_71_CWVR/CFW/1035531082740828202612260518_WC_11_71_CWVR/actual/en_proper_complete_c-fr_not_present_u/NinJo</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:CAP_count</valueName>
+            <value>A:26279 M:134946 C:154647</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.0:Alert_Location_Status</valueName>
+            <value>active</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.0:Alert_Name</valueName>
+            <value>avertissement orange - submersion côtière</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.0:Alert_Coverage</valueName>
+            <value>côte de la Colombie-Britannique</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:Designation_Code</valueName>
+            <value>WC_11_71_CWVR</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:SOREM:2.0:WirelessImmediate</valueName>
+            <value>No</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:Alert_Location_Status</valueName>
+            <value>active</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:Newly_Active_Areas</valueName>
+            <value>080102,080103</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:Event_End_Time</valueName>
+            <value>2026-12-27T04:00:00.000Z</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:MSC_Risk_Tiered_Ranking</valueName>
+            <value>4</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:MSC_Impact</valueName>
+            <value>élevé</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:MSC_Confidence</valueName>
+            <value>élevée</value>
+        </parameter>
+        <parameter>
+            <valueName>layer:EC-MSC-SMC:1.1:Colour</valueName>
+            <value>orange</value>
+        </parameter>
+        <area>
+            <areaDesc>littoral est de Haida Gwaii de la flèche Rose à l'île Cumshewa</areaDesc>
+            <polygon>53.6842,-132.801 53.9154,-131.9287 54.2106,-131.5586 54.0374,-131.5923 53.6393,-131.8136 53.3455,-131.8308 53.1619,-131.6019 53.029,-131.5112 53.0076,-131.6034 53.0256,-131.7425 53.0501,-131.8274 53.0362,-131.9215 52.9818,-132.0567 53.1637,-132.3455 53.3509,-132.3227 53.6064,-132.7257 53.6842,-132.801</polygon>
+            <geocode>
+                <valueName>layer:EC-MSC-SMC:1.0:CLC</valueName>
+                <value>080102</value>
+            </geocode>
+            <geocode>
+                <valueName>profile:CAP-CP:Location:0.3</valueName>
+                <value>5947026</value>
+            </geocode>
+            <geocode>
+                <valueName>profile:CAP-CP:Location:0.3</valueName>
+                <value>5947027</value>
+            </geocode>
+            <geocode>
+                <valueName>profile:CAP-CP:Location:0.3</valueName>
+                <value>5947030</value>
+            </geocode>
+            <geocode>
+                <valueName>profile:CAP-CP:Location:0.3</valueName>
+                <value>5947032</value>
+            </geocode>
+            <geocode>
+                <valueName>profile:CAP-CP:Location:0.3</valueName>
+                <value>5947804</value>
+            </geocode>
+        </area>
+        <area>
+            <areaDesc>littoral est de Haida Gwaii de l'île Cumshewa au cap St. James</areaDesc>
+            <polygon>52.9818,-132.0567 53.0362,-131.9215 53.0501,-131.8274 53.0256,-131.7425 53.0076,-131.6034 53.029,-131.5112 52.5062,-131.1608 52.2005,-130.88 52.072,-130.8239 51.8881,-131.0326 52.1071,-131.0849 52.1412,-131.141 52.2439,-131.281 52.2536,-131.313 52.4124,-131.494 52.4739,-131.6211 52.86,-132.0236 52.97,-132.0381 52.9818,-132.0567</polygon>
+            <geocode>
+                <valueName>layer:EC-MSC-SMC:1.0:CLC</valueName>
+                <value>080103</value>
+            </geocode>
+            <geocode>
+                <valueName>profile:CAP-CP:Location:0.3</valueName>
+                <value>5947032</value>
+            </geocode>
+        </area>
+    </info>
+</alert>

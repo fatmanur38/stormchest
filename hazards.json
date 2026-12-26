@@ -1,0 +1,27 @@
+{
+ "note": "Which signed event codes mean which hazard. Codes that are missing here are unknown to the contract, and an unknown hazard never pays. scripts/hazards.js writes the Rust table from this file.",
+ "sources": {
+  "OET:v1.2": "https://docs.oasis-open.org/emergency/cap-etl/v1.2/cap-etl-v1.2.html",
+  "profile:CAP-CP:Event:0.4": "https://www.publicsafety.gc.ca/cnt/rsrcs/pblctns/capcp-vnt-rfrncs/index2-en.aspx"
+ },
+ "hazards": [
+  { "key": "flood", "label": "Flood", "OET:v1.2": ["042", "052", "067", "079", "081", "121", "140", "189"], "profile:CAP-CP:Event:0.4": ["flood", "stormSurge", "highWater", "flashFlood", "damOverflow"] },
+  { "key": "rain", "label": "Heavy rain", "OET:v1.2": ["132", "159"], "profile:CAP-CP:Event:0.4": ["rainfall"] },
+  { "key": "storm", "label": "Storm or tornado", "OET:v1.2": ["095", "122", "186", "187", "194", "196"], "profile:CAP-CP:Event:0.4": ["storm", "thunderstorm", "tornado"] },
+  { "key": "cyclone", "label": "Hurricane or cyclone", "OET:v1.2": ["051", "106", "201", "202", "204"], "profile:CAP-CP:Event:0.4": ["hurricane", "tropStorm"] },
+  { "key": "wind", "label": "Strong wind", "OET:v1.2": ["218"], "profile:CAP-CP:Event:0.4": ["wind"] },
+  { "key": "winter", "label": "Snow or ice", "OET:v1.2": ["023", "026", "088", "089", "107", "109", "116", "181", "182", "183", "222", "223"], "profile:CAP-CP:Event:0.4": ["blizzard", "blowingSnow", "freezeDrzl", "freezeRain", "snowfall", "snowSquall", "winterStorm"] },
+  { "key": "cold", "label": "Extreme cold", "OET:v1.2": ["016", "043", "044", "080", "087", "091", "220"], "profile:CAP-CP:Event:0.4": ["arcticOut", "coldWave", "flashFreeze", "frost"] },
+  { "key": "heat", "label": "Extreme heat", "OET:v1.2": ["098"], "profile:CAP-CP:Event:0.4": ["heatWave", "heatHumidity"] },
+  { "key": "wildfire", "label": "Wildfire", "OET:v1.2": ["033", "086", "094", "217"], "profile:CAP-CP:Event:0.4": ["wildFire", "forestFire"] },
+  { "key": "drought", "label": "Drought", "OET:v1.2": ["063"], "profile:CAP-CP:Event:0.4": [] },
+  { "key": "landslide", "label": "Landslide or avalanche", "OET:v1.2": ["018", "056", "119", "133"], "profile:CAP-CP:Event:0.4": ["avalanche", "landslide"] },
+  { "key": "earthquake", "label": "Earthquake", "OET:v1.2": ["068"], "profile:CAP-CP:Event:0.4": ["earthquake"] },
+  { "key": "tsunami", "label": "Tsunami", "OET:v1.2": ["203"], "profile:CAP-CP:Event:0.4": ["tsunami"] },
+  { "key": "volcano", "label": "Volcano", "OET:v1.2": ["017", "153", "208", "209", "210", "211"], "profile:CAP-CP:Event:0.4": ["lahar", "lavaFlow", "pyroclasFlow", "pyroclaSurge", "volcano", "volcanicAsh"] },
+  { "key": "marine", "label": "Danger at sea", "OET:v1.2": ["021", "090", "096", "100", "101", "102", "108", "110", "117", "160", "164", "168", "191", "195", "215"], "profile:CAP-CP:Event:0.4": ["marine", "freezngSpray", "galeWind", "hurricFrcWnd", "iceberg", "icePressure", "rpdCloseLead", "spclIce", "spclMarine", "squall", "stormFrcWnd", "strongWind", "waterspout"] },
+  { "key": "dust", "label": "Dust or sand", "OET:v1.2": ["025", "066", "170"], "profile:CAP-CP:Event:0.4": ["dustStorm"] },
+  { "key": "fog", "label": "Fog", "OET:v1.2": ["058", "082"], "profile:CAP-CP:Event:0.4": [] },
+  { "key": "air", "label": "Bad air or smoke", "OET:v1.2": ["004", "006", "059"], "profile:CAP-CP:Event:0.4": ["airQuality"] }
+ ]
+}

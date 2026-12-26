@@ -9,3 +9,5 @@ runs/state.json
 .hallmark/
 art/png/
 art/*.blend
+tmp/
+reports/

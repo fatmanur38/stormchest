@@ -4,26 +4,26 @@ Written by `npm run evidence` from [runs/log.jsonl](../runs/log.jsonl). The aler
 
 | | |
 |---|---|
-| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T08:29:46.037Z |
-| Alert blocks accepted by the contract | 186 |
+| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-26T10:35:25.103Z |
+| Alert blocks accepted by the contract | 191 |
 | Withdrawals recorded | 0 |
 | Homes paid by the standing chests | 5 |
-| Median time from the agency's own timestamp to Stellar, 94 alerts sent during the run | 1.9 min |
+| Median time from the agency's own timestamp to Stellar, 99 alerts sent during the run | 1.9 min |
 | Of that, from our program reading the file to the ledger | 3 s |
 | Median cost of recording an alert | 0.029 XLM at most, before the unused part is refunded |
 
-Sources: Canada 162, py 5, mg 5, ly 5, pa 3, pk 2, bz 2, cr 1, ng 1.
+Sources: Canada 167, py 5, mg 5, ly 5, pa 3, pk 2, bz 2, cr 1, ng 1.
 
 ## What went wrong or was left out
 
 | What | Why | Times |
 |---|---|---|
-| left out | mild, over, or without an area | 275 |
+| left out | mild, over, or without an area | 278 |
 | left out | withdraws nothing recorded | 28 |
-| left out | Test, Public | 20 |
-| left out | update without a block in force | 5 |
+| left out | Test, Public | 21 |
+| left out | update without a block in force | 6 |
 | will try again | failed on ledger | 3 |
-| feed unreachable | fetch failed | 3 |
+| feed unreachable | fetch failed | 41 |
 
 ## Payments
 
@@ -39,11 +39,6 @@ Sources: Canada 162, py 5, mg 5, ly 5, pa 3, pk 2, bz 2, cr 1, ng 1.
 
 | Alert | Agency sent | On Stellar | Transaction |
 |---|---|---|---|
-| rainfall, Moderate | 2026-12-26T03:13 | 2026-12-26T03:15 | [4aaea026](https://stellar.expert/explorer/testnet/tx/4aaea0267b503efe11862f536b5e39c957c4c96401997a177ee621811ee9f2e8) |
-| rainfall, Minor | 2026-12-26T03:13 | 2026-12-26T03:15 | [23d21cf8](https://stellar.expert/explorer/testnet/tx/23d21cf8f3c0f721eeed69eb4d6481807fd65914710cd7cf2e95077c94103c06) |
-| snow squall, Moderate | 2026-12-26T03:14 | 2026-12-26T03:16 | [014c2475](https://stellar.expert/explorer/testnet/tx/014c2475e668f3e198e11ebe4a50175c46cb17e1f7d4587bde18e24b9fb8d763) |
-| blizzard, Moderate | 2026-12-26T03:14 | 2026-12-26T03:16 | [4900b304](https://stellar.expert/explorer/testnet/tx/4900b30482a785907828177fb644bb9ed68675bcbe6129db9bc4432411a246bb) |
-| blizzard, Severe | 2026-12-26T03:15 | 2026-12-26T03:16 | [ffc8eac0](https://stellar.expert/explorer/testnet/tx/ffc8eac0675d8e503aae5825ca0bb13f6cb95874659fab9f91e443efebda2455) |
 | wind, Moderate | 2026-12-26T03:15 | 2026-12-26T03:17 | [3f392643](https://stellar.expert/explorer/testnet/tx/3f392643ab7a22bfafe67453665659cd32d47b719fd3ca1b60a33a6916f3b301) |
 | wind, Moderate | 2026-12-26T03:16 | 2026-12-26T03:17 | [05d507e4](https://stellar.expert/explorer/testnet/tx/05d507e4f5d74cc07ca5e7939fe7422781951b41f8a9d3a7bee9b8e731a5c800) |
 | storm surge, Moderate | 2026-12-26T03:22 | 2026-12-26T03:24 | [2788783d](https://stellar.expert/explorer/testnet/tx/2788783da9130176a1dfa9cab436baad21efd5ba648f3955f953668d5c581b12) |
@@ -64,3 +59,8 @@ Sources: Canada 162, py 5, mg 5, ly 5, pa 3, pk 2, bz 2, cr 1, ng 1.
 | أمطار, Severe | 2026-12-26T08:12 | 2026-12-26T08:13 | [eda11ada](https://stellar.expert/explorer/testnet/tx/eda11ada11601476fcd919955a254408d231ddf0f94607dafa36758ddb2bb65d) |
 | اجواء باردة وأمطار, Moderate | 2026-12-26T08:23 | 2026-12-26T08:24 | [4b22f4e4](https://stellar.expert/explorer/testnet/tx/4b22f4e47b6708dcdbc119002899113c6f8372bb675a2e14cd214bef1da2d952) |
 | rainfall, Minor | 2026-12-26T08:28 | 2026-12-26T08:29 | [81141c53](https://stellar.expert/explorer/testnet/tx/81141c53e2fc9365eecce881fb3132927dbc7864092f7fa0b1171c03c81573fc) |
+| wind, Moderate | 2026-12-26T08:36 | 2026-12-26T08:38 | [38c22b8d](https://stellar.expert/explorer/testnet/tx/38c22b8d42a079bb5d3e773031b824a5cd2f105df4b71d1a593f10dd68b7ec8d) |
+| wind, Moderate | 2026-12-26T08:50 | 2026-12-26T08:52 | [ea10e1ce](https://stellar.expert/explorer/testnet/tx/ea10e1cee2e68032edf12d2d9353140e35e550800266897d2ab0b5ee3e21ccb4) |
+| wind, Minor | 2026-12-26T08:50 | 2026-12-26T08:52 | [551382c0](https://stellar.expert/explorer/testnet/tx/551382c0c8e9f6658f4b854a83f317743c8228a7012cb5ee76c645eab1b1c7e8) |
+| blizzard, Minor | 2026-12-26T09:25 | 2026-12-26T10:10 | [71fe2dc9](https://stellar.expert/explorer/testnet/tx/71fe2dc966b7cb10863e5ecb63354c13446c115a3f365480abccc7ddb414eba5) |
+| wind, Minor | 2026-12-26T10:18 | 2026-12-26T10:20 | [3b5baeaf](https://stellar.expert/explorer/testnet/tx/3b5baeaf423b7b6ac464c8576e9d2811280e879c64c93923ec88f07546a249ac) |

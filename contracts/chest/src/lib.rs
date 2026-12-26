@@ -3,9 +3,9 @@
 //! Whatever no alert has used goes back to the donors after the season.
 use soroban_sdk::{
     contract, contractclient, contracterror, contractevent, contractimpl, contracttype, panic_with_error,
-    token::TokenClient, Address, Bytes, BytesN, Env, Vec,
+    token::TokenClient, Address, Bytes, BytesN, Env, String, Vec, I256,
 };
-pub use stormchest_shared::{covers, Alert, Place};
+pub use stormchest_shared::{covers, hazard, Alert, Place};
 
 #[contractclient(name = "AlertsClient")]
 pub trait AlertsInterface {
@@ -19,6 +19,7 @@ pub struct Chest;
 #[contracttype]
 #[derive(Clone)]
 pub struct Rules {
+    pub name: String,
     /// Enrols homes. Cannot move money.
     pub organiser: Address,
     pub token: Address,
@@ -27,6 +28,8 @@ pub struct Rules {
     pub signers: u32,
     /// Alert senders that count. Empty means any sender of those issuers.
     pub senders: Vec<Bytes>,
+    /// Hazards this chest pays for, as a bit mask of `hazard`. An alert must be about these only.
+    pub hazards: u32,
     pub min_severity: u32,
     pub min_urgency: u32,
     pub min_certainty: u32,
@@ -37,7 +40,10 @@ pub struct Rules {
     pub daily_limit: i128,
     /// Payments stop and donors can take back what is left.
     pub closes: u64,
-    /// A practice chest also pays homes enrolled after the alert was sent.
+    /// Homes may only be stored on a grid this coarse, in 1e-5 degrees. 1000 is about a
+    /// kilometre, so the public ledger never holds a front door.
+    pub grid: u32,
+    /// A practice chest also pays homes enrolled after the disaster began.
     pub practice: bool,
 }
 
@@ -54,11 +60,26 @@ pub struct Home {
 #[contracttype]
 pub enum Key {
     Rules,
-    Total,
-    Left,
+    Books,
     Home(BytesN<32>),
+    /// Set once a home was paid for a disaster.
+    Claim(BytesN<32>, BytesN<32>),
     Donor(Address),
     Day(u64),
+}
+
+/// Everything that went in and out. At any time, with no gifts sent to the contract
+/// directly: donated = paid + returned + what the contract holds.
+#[contracttype]
+#[derive(Clone, Default, Debug, PartialEq)]
+pub struct Books {
+    pub donated: i128,
+    pub paid: i128,
+    pub returned: i128,
+    /// Donations whose donors have not taken their share back yet.
+    pub waiting: i128,
+    pub homes: u32,
+    pub payments: u32,
 }
 
 #[contracterror]
@@ -79,6 +100,10 @@ pub enum Error {
     TooSoon = 13,
     DailyLimit = 14,
     NothingToTake = 15,
+    OtherHazard = 16,
+    UnknownHazard = 17,
+    PaidForThis = 18,
+    TooPrecise = 19,
 }
 
 #[contractevent]
@@ -86,6 +111,14 @@ pub struct Donated {
     #[topic]
     pub donor: Address,
     pub amount: i128,
+}
+
+/// The organiser's public receipt for one home.
+#[contractevent]
+pub struct Enrolled {
+    #[topic]
+    pub home: BytesN<32>,
+    pub since: u64,
 }
 
 #[contractevent]
@@ -117,12 +150,16 @@ impl Chest {
             || rules.daily_limit < rules.amount
             || rules.payments_per_home == 0
             || rules.signers == 0
+            || !hazard::allows(hazard::ALL, rules.hazards)
+            || rules.grid == 0
+            || rules.grid > 100_000
+            || rules.name.len() > 64
             || rules.closes <= e.ledger().timestamp()
         {
             panic_with_error!(&e, Error::BadRules)
         }
         e.storage().instance().set(&Key::Rules, &rules);
-        e.storage().instance().set(&Key::Total, &0i128);
+        e.storage().instance().set(&Key::Books, &Books::default());
     }
 
     pub fn donate(e: Env, donor: Address, amount: i128) {
@@ -135,25 +172,35 @@ impl Chest {
         let given: i128 = e.storage().persistent().get(&key).unwrap_or(0);
         e.storage().persistent().set(&key, &(given + amount));
         keep(&e, &key);
-        let total: i128 = e.storage().instance().get(&Key::Total).unwrap();
-        e.storage().instance().set(&Key::Total, &(total + amount));
+        Self::book(&e, |b| {
+            b.donated += amount;
+            b.waiting += amount;
+        });
         TokenClient::new(&e, &rules.token).transfer(&donor, &e.current_contract_address(), &amount);
         Donated { donor, amount }.publish(&e);
     }
 
+    /// `home` is a random number, never a name. Everything here is public.
     pub fn enrol(e: Env, home: BytesN<32>, place: Place, payee: Address) {
         let rules = Self::open(&e);
         rules.organiser.require_auth();
-        let key = Key::Home(home);
+        if place.lat % rules.grid as i32 != 0 || place.lon % rules.grid as i32 != 0 {
+            panic_with_error!(&e, Error::TooPrecise)
+        }
+        let key = Key::Home(home.clone());
         if e.storage().persistent().has(&key) {
             panic_with_error!(&e, Error::AlreadyEnrolled)
         }
         let since = e.ledger().timestamp();
         e.storage().persistent().set(&key, &Home { place, payee, since, paid: 0, last: 0 });
         keep(&e, &key);
+        Self::book(&e, |b| b.homes += 1);
+        Enrolled { home, since }.publish(&e);
     }
 
     /// Anyone can call this. All the listed homes are paid, or none.
+    ///
+    /// A home is paid once per disaster, however many updates the publisher sends.
     pub fn pay(e: Env, alert_id: BytesN<32>, info: u32, homes: Vec<BytesN<32>>) {
         let fail = |err: Error| -> ! { panic_with_error!(&e, err) };
         let rules = Self::open(&e);
@@ -163,6 +210,12 @@ impl Chest {
         }
         if !rules.senders.is_empty() && !rules.senders.contains(&alert.sender) {
             fail(Error::OtherSender)
+        }
+        if alert.hazards == 0 {
+            fail(Error::UnknownHazard)
+        }
+        if !hazard::allows(rules.hazards, alert.hazards) {
+            fail(Error::OtherHazard)
         }
         if alert.severity < rules.min_severity || alert.urgency < rules.min_urgency || alert.certainty < rules.min_certainty {
             fail(Error::TooMild)
@@ -174,13 +227,21 @@ impl Chest {
         for id in homes.iter() {
             let key = Key::Home(id.clone());
             let mut home: Home = e.storage().persistent().get(&key).unwrap_or_else(|| fail(Error::NotEnrolled));
-            if !rules.practice && home.since >= alert.sent {
+            if !rules.practice && home.since >= alert.began {
                 fail(Error::EnrolledTooLate)
+            }
+            for i in alert.incidents.iter() {
+                let claim = Key::Claim(id.clone(), i);
+                if e.storage().persistent().has(&claim) {
+                    fail(Error::PaidForThis)
+                }
+                e.storage().persistent().set(&claim, &now);
+                keep(&e, &claim);
             }
             if home.paid >= rules.payments_per_home {
                 fail(Error::PaidEnough)
             }
-            if home.paid > 0 && now < home.last + rules.cooldown {
+            if home.paid > 0 && now < home.last.saturating_add(rules.cooldown) {
                 fail(Error::TooSoon)
             }
             if !covers(&alert, &home.place) {
@@ -197,11 +258,18 @@ impl Chest {
             token.transfer(&e.current_contract_address(), &home.payee, &rules.amount);
             Paid { home: id, alert: alert_id.clone(), amount: rules.amount }.publish(&e);
         }
+        Self::book(&e, |b| {
+            b.payments += homes.len();
+            b.paid += rules.amount * homes.len() as i128;
+        });
         e.storage().temporary().set(&day, &spent);
         e.storage().temporary().extend_ttl(&day, 2 * DAY, 2 * DAY);
     }
 
     /// After closing, a donor's share of what is left. Can only go to the donor.
+    ///
+    /// The share is rounded down and the rest stays for the donors after, so the last
+    /// one empties the chest and no remainder is ever stuck.
     pub fn take_back(e: Env, donor: Address) -> i128 {
         let rules = Self::rules(e.clone());
         if e.ledger().timestamp() < rules.closes {
@@ -211,14 +279,14 @@ impl Chest {
         let given: i128 = e.storage().persistent().get(&key).unwrap_or_else(|| panic_with_error!(&e, Error::NothingToTake));
         let token = TokenClient::new(&e, &rules.token);
         let this = e.current_contract_address();
-        let left: i128 = e.storage().instance().get(&Key::Left).unwrap_or_else(|| {
-            let left = token.balance(&this);
-            e.storage().instance().set(&Key::Left, &left);
-            left
-        });
-        let total: i128 = e.storage().instance().get(&Key::Total).unwrap();
-        let amount = given * left / total;
+        let wide = |n: i128| I256::from_i128(&e, n);
+        let waiting = Self::books(e.clone()).waiting;
+        let amount = wide(given).mul(&wide(token.balance(&this))).div(&wide(waiting)).to_i128().unwrap();
         e.storage().persistent().remove(&key);
+        Self::book(&e, |b| {
+            b.waiting -= given;
+            b.returned += amount;
+        });
         if amount > 0 {
             token.transfer(&this, &donor, &amount);
         }
@@ -235,12 +303,23 @@ impl Chest {
         e.storage().persistent().get(&Key::Home(home))
     }
 
-    pub fn total(e: Env) -> i128 {
-        e.storage().instance().get(&Key::Total).unwrap()
+    /// What a donor gave and has not taken back.
+    pub fn donation(e: Env, donor: Address) -> i128 {
+        e.storage().persistent().get(&Key::Donor(donor)).unwrap_or(0)
+    }
+
+    pub fn books(e: Env) -> Books {
+        e.storage().instance().get(&Key::Books).unwrap()
     }
 }
 
 impl Chest {
+    fn book(e: &Env, change: impl FnOnce(&mut Books)) {
+        let mut books = Self::books(e.clone());
+        change(&mut books);
+        e.storage().instance().set(&Key::Books, &books);
+    }
+
     fn open(e: &Env) -> Rules {
         let rules = Self::rules(e.clone());
         if e.ledger().timestamp() >= rules.closes {
@@ -252,3 +331,5 @@ impl Chest {
 
 #[cfg(test)]
 mod test;
+#[cfg(test)]
+mod test_money;

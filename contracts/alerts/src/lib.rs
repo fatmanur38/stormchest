@@ -11,7 +11,7 @@ use soroban_sdk::{
 };
 
 mod rsa;
-pub use stormchest_shared::{cap, Alert};
+pub use stormchest_shared::{cap, hazard, Alert};
 
 #[contract]
 pub struct Alerts;
@@ -41,6 +41,16 @@ pub enum Key {
     Alert(BytesN<32>, u32),
     /// Which issuers signed the withdrawal of this alert, as a bit mask.
     Replaced(BytesN<32>),
+    /// Which disaster a message belongs to, by the message's reference.
+    Story(BytesN<32>),
+}
+
+/// Ties updates to the first message about the same disaster.
+#[contracttype]
+#[derive(Clone)]
+pub struct Story {
+    pub incidents: Vec<BytesN<32>>,
+    pub began: u64,
 }
 
 #[contracterror]
@@ -64,6 +74,7 @@ pub struct Recorded {
     pub id: BytesN<32>,
     pub info: u32,
     pub severity: u32,
+    pub hazards: u32,
     pub expires: u64,
 }
 
@@ -151,6 +162,15 @@ impl Alerts {
             fail(Error::Malformed)
         }
         let id = digest.to_bytes();
+        let mut reference = sender.clone();
+        reference.push(b',');
+        reference.extend_from_slice(&identifier);
+        reference.push(b',');
+        reference.extend_from_slice(&sent_text);
+        let reference = e.crypto().sha256(&Bytes::from_slice(&e, &reference)).to_bytes();
+        // This message and the earlier ones it continues, newest first.
+        let mut linked = Vec::from_array(&e, [reference.clone()]);
+        let mut began = sent;
 
         // An update or a cancellation retires the alerts it names, but only alerts
         // of the same sender, signed by a key that also signed this one.
@@ -158,14 +178,20 @@ impl Alerts {
             let named = cap::text(head, &prefix, b"references").unwrap_or(&[]);
             let own = |r: &&[u8]| r.strip_prefix(sender.as_slice()).is_some_and(|rest| rest.starts_with(b","));
             for r in named.split(|c| c.is_ascii_whitespace()).filter(own).rev().take(MAX_REFERENCES) {
-                let key = Key::Replaced(e.crypto().sha256(&Bytes::from_slice(&e, r)).to_bytes());
+                let earlier = e.crypto().sha256(&Bytes::from_slice(&e, r)).to_bytes();
+                let key = Key::Replaced(earlier.clone());
                 let by: u32 = e.storage().temporary().get(&key).unwrap_or(0);
                 e.storage().temporary().set(&key, &(by | signers));
                 e.storage().temporary().extend_ttl(&key, REMEMBER, REMEMBER);
+                // The reference ends with the time the earlier message was sent.
+                if let Some(t) = r.rsplit(|c| *c == b',').next().and_then(cap::time) {
+                    began = began.min(t);
+                }
+                linked.push_back(earlier);
             }
         }
         if cancel {
-            Recorded { id: id.clone(), info, severity: 0, expires: 0 }.publish(&e);
+            Recorded { id: id.clone(), info, severity: 0, hazards: 0, expires: 0 }.publish(&e);
             return id;
         }
 
@@ -191,20 +217,20 @@ impl Alerts {
             fail(Error::NoArea)
         }
 
-        let mut reference = sender.clone();
-        reference.push(b',');
-        reference.extend_from_slice(&identifier);
-        reference.push(b',');
-        reference.extend_from_slice(&sent_text);
+        let story = Self::join(&e, linked, began);
+        let hazards = hazard::of(block, &prefix);
         let severity = grade(&need(cap::text(block, &prefix, b"severity")), [b"Minor", b"Moderate", b"Severe", b"Extreme"]);
         let key = Key::Alert(id.clone(), info);
         // Sending the alert again with fewer signatures must not weaken the record.
         let known: Option<Alert> = e.storage().temporary().get(&key);
         let alert = Alert {
             signers: signers | known.map_or(0, |a| a.signers),
-            reference: e.crypto().sha256(&Bytes::from_slice(&e, &reference)).to_bytes(),
+            reference,
             sender: Bytes::from_slice(&e, &sender),
             event: Bytes::from_slice(&e, &need(cap::text(block, &prefix, b"event"))),
+            hazards,
+            incidents: story.incidents,
+            began: story.began,
             sent,
             expires,
             severity,
@@ -214,7 +240,7 @@ impl Alerts {
         };
         e.storage().temporary().set(&key, &alert);
         e.storage().temporary().extend_ttl(&key, 7 * DAY, 7 * DAY);
-        Recorded { id: id.clone(), info, severity, expires }.publish(&e);
+        Recorded { id: id.clone(), info, severity, hazards, expires }.publish(&e);
         id
     }
 
@@ -237,5 +263,33 @@ impl Alerts {
 
     pub fn issuers(e: Env) -> Vec<Issuer> {
         e.storage().instance().get(&Key::Issuers).unwrap()
+    }
+}
+
+impl Alerts {
+    /// Finds the disaster the linked messages belong to and remembers it for each of them.
+    ///
+    /// Messages may arrive in any order. If they were known as separate disasters, the
+    /// result names all of them, so a payment for any one of them still counts.
+    fn join(e: &Env, linked: Vec<BytesN<32>>, began: u64) -> Story {
+        let store = e.storage().temporary();
+        let mut story = Story { incidents: Vec::new(e), began };
+        for m in linked.iter() {
+            if let Some(known) = store.get::<_, Story>(&Key::Story(m)) {
+                story.began = story.began.min(known.began);
+                for i in known.incidents.iter().filter(|i| !story.incidents.contains(i)).collect::<alloc::vec::Vec<_>>() {
+                    story.incidents.push_back(i);
+                }
+            }
+        }
+        if story.incidents.is_empty() {
+            story.incidents.push_back(linked.last_unchecked());
+        }
+        for m in linked.iter() {
+            let key = Key::Story(m);
+            store.set(&key, &story);
+            store.extend_ttl(&key, REMEMBER, REMEMBER);
+        }
+        story
     }
 }
