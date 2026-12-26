@@ -49,10 +49,18 @@ Vercel publishes every change on `main` by itself. All paths are relative, so a 
 ```sh
 npm run relay                 # every minute
 npm run relay:once            # one round, for cron or CI
+npm run relay:serve           # every minute, with a page that says how it is doing
 npm run relay:health          # exit code 0 when working, 1 when it needs attention
 ```
 
-One copy runs on GitHub's computers, started every ten minutes by [relay.yml](../.github/workflows/relay.yml). GitHub may start it later than that, sometimes much later, so an alert can take longer to arrive than the times in [evidence](evidence.md), which come from a copy that looks every minute. It holds no secret, passes its state from run to run, and keeps the log of each run as a file on the run's page. GitHub stops the schedule after 60 days without a commit.
+Two copies run without anybody's own computer. Neither holds a secret.
+
+| Where | How often | Good to know |
+|---|---|---|
+| Render, a free web service, `npm run relay:serve` | Every minute | https://stormchest-relayer.onrender.com says how it is doing. A free service stops when nobody visits it, so it asks its own address every ten minutes until 15 January 2027. After that it sleeps between visits, unless `STAY_AWAKE_UNTIL` is moved. Its state is lost when Render restarts it, and it then reads the chain again |
+| GitHub, [relay.yml](../.github/workflows/relay.yml) | Meant for every ten minutes | GitHub starts it late, often by hours. It is the reserve, and it wakes the one on Render. Its state passes from run to run, and the log of each run is a file on the run's page. GitHub stops the schedule after 60 days without a commit |
+
+The times in [evidence](evidence.md) come from a copy that looks every minute.
 
 The relayer makes a testnet account when it has something to send and no account, or uses `STORMCHEST_RELAYER`. It keeps its state in `runs/state.json`: files seen, payments it still owes an answer, and withdrawals to carry. A payment is written down before it is sent. After a crash or a lost answer the relayer looks the transaction up and sends again only when the old one can no longer land. A refusal by a chest is final; a lost connection, an empty chest and a daily limit are not. Servers that answer 429 are left alone for as long as they ask. A failing feed is left alone for longer each time and does not hold up the others. Several relayers can run at once: the contract refuses the second payment.
 

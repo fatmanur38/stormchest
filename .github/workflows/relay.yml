@@ -24,6 +24,9 @@ jobs:
           restore-keys: relay-
       - run: wc -l < runs/log.jsonl > lines
       - run: node relayer/run.js --once
+      # Wakes the copy that looks every minute, in case its host put it to sleep.
+      - run: curl -sS --max-time 90 https://stormchest-relayer.onrender.com || true
+        if: always()
       - run: tail -n +$(($(cat lines) + 1)) runs/log.jsonl > new.jsonl
         if: always()
       - uses: actions/cache/save@v4
