@@ -88,7 +88,8 @@ nav[popover] { inset: 5.25rem .75rem auto auto; margin: 0; padding: var(--s3); b
 .h1 { left: 3cqw; } .h2 { left: 26cqw; bottom: 3rem !important; } .h3 { display: none; }
 .stage .chest { width: calc(43 * var(--u)); right: 2cqw; bottom: 1.4rem; aspect-ratio: var(--chest); }
 .chest img, .cloud img { position: absolute; inset: 0; width: 100%; opacity: 0; }
-.h2 img { width: 100%; } .h2 .lit { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
+.stage .home img { position: relative; display: block; width: 100%; }
+.stage :is(.home, .chest)::before { content: ""; position: absolute; inset: auto -4% -3.5%; height: 15%; background: radial-gradient(closest-side, rgb(18 62 52 / .42), rgb(18 62 52 / .16) 60%, transparent); } .stage .h2 .lit { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
 .h2 b { position: absolute; left: 50%; bottom: calc(100% + .4rem); padding: .3rem .8rem; border-radius: 99px; background: #fff; box-shadow: var(--lift); white-space: nowrap; opacity: 0; transform: translate(-50%, 1rem) scale(.6); transition: opacity .3s, transform .6s var(--out); }
 .stage .cloud { width: calc(36 * var(--u)); aspect-ratio: var(--cloud); left: 56cqw; top: 0; transition: left 1.2s var(--out), top 1.2s var(--out); animation: drift 7s ease-in-out infinite alternate; }
 .cloud img { transition: opacity .7s; }
@@ -112,7 +113,7 @@ nav[popover] { inset: 5.25rem .75rem auto auto; margin: 0; padding: var(--s3); b
   .aside { flex-basis: auto; margin-left: var(--s3); }
   .stage .home { width: calc(10.5 * var(--u)); bottom: 6.2rem; }
   .h1 { left: calc(var(--edge) + 0cqw); } .h3 { display: block; left: calc(var(--edge) + 16cqw); bottom: 6.9rem !important; } .h2 { left: auto; right: calc(var(--edge) + 35.7 * var(--u)); bottom: 5.6rem !important; }
-  .stage .chest { width: calc(34 * var(--u)); right: var(--edge); bottom: 3.2rem; }
+  .stage .chest { width: calc(32 * var(--u)); right: var(--edge); bottom: 3.2rem; }
   .stage .cloud { width: calc(21 * var(--u)); left: auto; right: calc(var(--edge) + 14 * var(--u)); top: 15cqh; transition-property: right, top; }
   .hero:is([data-sky="storm"], [data-sky="open"], [data-sky="paid"]) .cloud { left: auto; right: calc(var(--edge) + 29.5 * var(--u)); top: 40cqh; }
   .hero[data-sky="paid"] .cloud { top: 27cqh; }
@@ -222,7 +223,7 @@ output[data-kind="done"] { color: var(--good); }
 /* The first payment */
 .proof { position: relative; overflow: clip; padding-block: var(--section); background: var(--sun); }
 .proof h2 { max-width: 13ch; margin-bottom: var(--s5); }
-.proof .big { position: absolute; right: var(--edge); top: clamp(3rem, 7vw, 6rem); width: clamp(13rem, 26vw, 24rem); display: none; }
+.proof .big { position: absolute; right: var(--edge); top: clamp(5.5rem, 8vw, 7.5rem); width: clamp(12rem, 23vw, 21rem); display: none; }
 @media (min-width: 52rem) { .proof .big { display: block; } .proof p { max-width: 44ch; } }
 .clock { position: relative; height: 11.5rem; margin-top: var(--s6); line-height: 1.3; }
 .clock::before { content: ''; position: absolute; inset: 4.6rem 0 auto; height: 1.5rem; border-radius: 99px; background: linear-gradient(90deg, #fff 0 89.4%, var(--blue) 0); }
