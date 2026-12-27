@@ -1,6 +1,6 @@
 {
  "note": "What Stellar’s own history server said about each payment on this date. Written by npm run verify:evidence -- --save.",
- "checked": "2026-12-26T18:11:10.219Z",
+ "checked": "2026-12-27T08:35:10.821Z",
  "network": "Test SDF Network ; September 2015",
  "payments": [
   {
@@ -114,6 +114,48 @@
    "funded": "2026-12-26T11:03:35Z",
    "enrolled": "2026-12-26T11:04:00.000Z",
    "feeCharged": 0.0310094
+  },
+  {
+   "hash": "1ca983d93a8f4a126eb309903f2fbbf18ec14b916f82a5ce32b9fc616cef71ee",
+   "town": "Gizo",
+   "version": 3,
+   "state": "confirmed",
+   "problems": [],
+   "ledger": 6459831,
+   "at": "2026-12-26T22:06:55Z",
+   "amount": 5,
+   "payee": "GDZ3RT2QVKZ3XWTIRZI566AU74DDRYL2SBSVECFWVYA4DB2TTUKN23MX",
+   "funded": "2026-12-26T17:53:35Z",
+   "enrolled": "2026-12-26T18:09:35.000Z",
+   "feeCharged": 0.0311681
+  },
+  {
+   "hash": "150e71df7df0ca7af1eb0c2cec5cb55d8d9d33cbca95a6392d1454e9e5914a6d",
+   "town": "Auki",
+   "version": 3,
+   "state": "confirmed",
+   "problems": [],
+   "ledger": 6459832,
+   "at": "2026-12-26T22:07:00Z",
+   "amount": 5,
+   "payee": "GD7P7BVB4K4EPU2TKHLA5GEDGGNK7NQSPAIRLRRTCRA2XDTEITSXJTFO",
+   "funded": "2026-12-26T17:53:35Z",
+   "enrolled": "2026-12-26T18:09:35.000Z",
+   "feeCharged": 0.031013
+  },
+  {
+   "hash": "9034c4290122268eaf0cd135cb77e4fcc1a475dae13b3f1bf04f7c0f9502e842",
+   "town": "Noro",
+   "version": 3,
+   "state": "confirmed",
+   "problems": [],
+   "ledger": 6459833,
+   "at": "2026-12-26T22:07:05Z",
+   "amount": 5,
+   "payee": "GDIS433VYWBI6KSWFI4HGTFL4DFAJGJPEXQLVLVTDNHJBW2C6X54VWJL",
+   "funded": "2026-12-26T17:53:35Z",
+   "enrolled": "2026-12-26T18:10:00.000Z",
+   "feeCharged": 0.031013
   }
  ]
 }
