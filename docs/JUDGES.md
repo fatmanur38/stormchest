@@ -4,6 +4,8 @@
 
 **In 30 seconds.** Weather services already sign their disaster alerts. Stormchest is a donation chest on Stellar that checks that signature itself. The money leaves only when a genuine alert, about a danger the donors chose, covers a home that two people vouched for before the disaster began. If nothing happens, the donors take it back. No admin or committee can release, stop or redirect a payment. What you do trust is the holder of the publisher's key and, for the list of homes, those two people.
 
+[Standard V3 proof and 50-home benchmark](standard-v3.md) · Run `npm run proof:v3` after installation. An independent renewal without links can trigger a second payment.
+
 ## Two minutes
 
 1. Open the [Judge demo](https://stormchest.vercel.app/judge/) and choose **Start the replay**. The first story is the whole product in 25 seconds: two donors fill one standard chest a week before the rain, one neighbour is paid, the other is refused, and the 90 that are left go back as 54 and 36. Nothing needs the network or today's weather.
@@ -44,7 +46,7 @@ The judge commands write `reports/judge-results.md` and `.json`. The core and th
 
 ## Standard and practice chests
 
-A **standard chest** refuses homes enrolled after the disaster began. The replay and our three standing chests are standard. A **practice chest** pays them too, and says so in its public rules. The live demo needs one, because your home is enrolled while the alert is already out. The payment at the end of our video comes from such a chest.
+A **standard chest** refuses homes enrolled after the disaster began. The replay and our three standing chests are standard. A **practice chest** pays them too, and says so in its public rules. The live demo needs one, because your home is enrolled while the alert is already out. The Costa Rica payment in our video comes from such a chest.
 
 ## Four kinds of evidence
 
@@ -70,12 +72,12 @@ Every screen and report says which kind it is.
 
 ## What we got wrong
 
-Our first version paid six homes automatically within a day. All six were mistakes of design: a warning for small boats paid a home on land, a fog warning paid because it was marked severe, and four homes in Libya were enrolled after the rain had begun. Version 2 reads the danger from the signed code, traces updates back to the first message and pays once per disaster. Version 3 came after we attacked version 2 ourselves, with AI reviewers told to be hostile. They found that an organiser could enrol accounts of their own, and that an update which had already expired did not end the alert before it. Both are fixed, and each has its own story in the replay. Version 2 paid two invented fishing families off Belize on a renewed warning: the earlier one had begun before they joined, but the new message did not name it, so the contract saw a new disaster. That is [still so](limitations.md#what-it-does-not-do). The first version, its transactions and its log are [still here](evidence.md#the-first-version). The replay shows each case both ways.
+Our first version paid six homes automatically within a day. All six were mistakes of design: a warning for small boats paid a home on land, a fog warning paid because it was marked severe, and four homes in Libya were enrolled after the rain had begun. Version 2 reads the danger from the signed code, traces updates back to the first message and pays once per linked alert chain. Version 3 came after we attacked version 2 ourselves, with AI reviewers told to be hostile. They found that an organiser could enrol accounts of their own, and that an update which had already expired did not end the alert before it. Both are fixed, and each has its own story in the replay. Version 2 paid two invented fishing families off Belize on a renewed warning: the earlier one had begun before they joined, but the new message did not name it, so the contract saw a new disaster. That is [still so](limitations.md#what-it-does-not-do). The first version, its transactions and its log are [still here](evidence.md#the-first-version). The replay shows each case both ways.
 
 ## What to know before scoring
 
 - Homes, donors and money are invented. Nobody has received real help through this.
 - 27 of the 28 countries share one signing key, held by alert-hub.org. Only Canada signs with a government key. [More](limitations.md#whose-signature-it-is).
 - There is no audit, no endorsement by any agency or aid group, and no paying customer.
-- The standing chests pay only for disasters that begin after their homes were confirmed, on 26 December 2026. No chest for homes on land has paid correctly on its own yet. The live demo pays a home of your own at any time an alert is in force.
+- The standing chests pay only for disasters that begin after their homes were confirmed, on 26 December 2026. So far one alert has met their rules: heavy rain in the Solomon Islands, which paid [Gizo](https://stellar.expert/explorer/testnet/tx/1ca983d93a8f4a126eb309903f2fbbf18ec14b916f82a5ce32b9fc616cef71ee), [Auki](https://stellar.expert/explorer/testnet/tx/150e71df7df0ca7af1eb0c2cec5cb55d8d9d33cbca95a6392d1454e9e5914a6d) and [Noro](https://stellar.expert/explorer/testnet/tx/9034c4290122268eaf0cd135cb77e4fcc1a475dae13b3f1bf04f7c0f9502e842) [on its own](evidence.md#the-third-version). The live demo pays a home of your own at any time an alert is in force.
 - Stellar resets testnet now and then. [verified.json](verified.json) keeps what its history server said about each payment, with the date, and [deployment.md](deployment.md#after-a-testnet-reset) says how to set everything up again.
