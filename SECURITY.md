@@ -9,7 +9,7 @@ Report a problem through GitHub's private vulnerability reporting on this reposi
 1. Money leaves a chest in two ways only: the fixed amount to an enrolled home under a matching alert, or a donor's share after closing.
 2. In a chest with a second person, no home is paid that this person has not confirmed.
 3. Nobody can change a rule, a key or the code after creation. There is no admin and no pause.
-4. A home is paid once per disaster, and not at all if it was enrolled after the disaster began. A practice chest skips the second part and says so.
+4. A home is paid once per linked alert chain, and not at all if it was enrolled after the disaster began. A practice chest allows late enrolment. An unlinked renewal can pay again in either mode.
 5. An alert counts only if a key fixed at deployment signed exactly that text.
 
 ## Attacks we considered
@@ -22,7 +22,7 @@ Report a problem through GitHub's private vulnerability reporting on this reposi
 | Send a withdrawn alert again | Withdrawals are remembered for 60 days | Replay |
 | Record with fewer signatures, to weaken an alert | Signatures add up and are never removed; a chest names the keys it needs | Replay |
 | Withdraw another agency's alert | Only the same sender with the same key can | Contract tests |
-| Use an update to collect twice | Updates share one disaster id | Replay |
+| Use an update to collect twice | Linked updates share an incident id | Replay |
 | Enrol a home once the alert is out | The earliest message of the disaster decides. Not stopped if the agency renews the warning without naming the old one | Replay |
 | Use a warning about something else | Every danger named must be covered, unknown is refused | Replay, simulation |
 | Invent homes and collect as the organiser | A second person must confirm each home, and an account counts once. Not stopped if the two work together | Replay, live demo |

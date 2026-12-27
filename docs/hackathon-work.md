@@ -23,4 +23,4 @@ Code, texts and pictures were made with Claude, under the direction of the autho
 
 ## In three versions
 
-Version 1 was deployed on 25 December and paid six invented homes on its own. Looking at those payments showed that all six were mistakes. Version 2, deployed on 26 December, reads the danger, follows updates and pays once per disaster. Version 3, deployed the same evening, adds the second person and lets an expired update end an older alert. [Evidence](evidence.md#the-first-version) has all three.
+Version 1 was deployed on 25 December and paid six invented homes on its own. Looking at those payments showed that all six were mistakes. Version 2, deployed on 26 December, reads the danger, follows updates and pays once per linked alert chain. Version 3, deployed the same evening, adds the second person and lets an expired update end an older alert. [Evidence](evidence.md#the-first-version) has all three.

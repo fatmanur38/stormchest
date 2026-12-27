@@ -1,0 +1,2124 @@
+{
+  "mode": "Offline V3 replay, simulated ledger time, no live payments",
+  "node": "v22.23.5",
+  "platform": "darwin",
+  "arch": "arm64",
+  "hashes": {
+    "alerts": "deae5d40703959883488169395df3135c9f9d534eda339087b5874f871d1f798",
+    "chest": "67212605f2b0859c4a3ecc1780deffee5efc3431ec5837a769024ea74f94dcbe",
+    "grace": "fef723c54e1d4d30a022b091665ff6c70d503c87feae3288e6f5851547e3f391"
+  },
+  "steps": [
+    {
+      "title": "19 December. Two donors give 60 and 40",
+      "expected": "100 in a standard chest, before any alert",
+      "got": "The chest holds 100 test XLM. Practice mode is off. The organiser enrolled the homes and a second key confirmed them",
+      "ok": true,
+      "code": 0,
+      "ms": 4
+    },
+    {
+      "title": "25 December. A warning for small boats, from Belize",
+      "expected": "refused, not a danger to homes",
+      "got": "Refused: the alert is about a danger this chest does not pay for",
+      "ok": true,
+      "code": 116,
+      "ms": 6
+    },
+    {
+      "title": "26 December. Heavy rain in Libya, signed with alert-hub.org’s key",
+      "expected": "accepted, and it began on 24 December",
+      "got": "Accepted. Heavy rain, began 2026-12-24 09:03 UTC",
+      "ok": true,
+      "code": 0,
+      "ms": 68
+    },
+    {
+      "title": "A home in Tripoli, enrolled on 19 December",
+      "expected": "pays 10",
+      "got": "Paid. The home holds 10 test XLM",
+      "ok": true,
+      "code": 0,
+      "ms": 7
+    },
+    {
+      "title": "Its neighbour, enrolled on 25 December",
+      "expected": "refused, the rain had already begun",
+      "got": "Refused: the home was enrolled after the disaster began",
+      "ok": true,
+      "code": 111,
+      "ms": 6
+    },
+    {
+      "title": "A home in Sabha, 660 km to the south",
+      "expected": "refused, outside",
+      "got": "Refused: the home is outside the alert area",
+      "ok": true,
+      "code": 110,
+      "ms": 5
+    },
+    {
+      "title": "The first home again",
+      "expected": "refused, once per linked alert chain",
+      "got": "Refused: this home was already paid for this alert chain",
+      "ok": true,
+      "code": 118,
+      "ms": 5
+    },
+    {
+      "title": "A donor wants the money back now",
+      "expected": "refused, still open",
+      "got": "Refused: the chest is still open",
+      "ok": true,
+      "code": 103,
+      "ms": 2
+    },
+    {
+      "title": "What did the five refusals move?",
+      "expected": "nothing",
+      "got": "The chest still holds 90, the other homes 0",
+      "ok": true,
+      "code": 0,
+      "ms": 1
+    },
+    {
+      "title": "The season ends. Each donor takes back a share",
+      "expected": "54 and 36 of the 90 left",
+      "got": "54 and 36 test XLM returned",
+      "ok": true,
+      "code": 0,
+      "ms": 6
+    },
+    {
+      "title": "Another contract had read the same alert: a loan in Tripoli",
+      "expected": "due 30 days later",
+      "got": "Now due 2027-01-30 00:00 UTC, not 2026-12-31 00:00 UTC",
+      "ok": true,
+      "code": 0,
+      "ms": 1
+    }
+  ],
+  "runs": [
+    {
+      "round": 1,
+      "budget": 500,
+      "recordMs": 57,
+      "firstMs": 5.75,
+      "lastPaidMs": 258.9,
+      "totalMs": 258.9,
+      "paid": 50,
+      "unfunded": 0,
+      "attempts": [
+        {
+          "home": 1,
+          "code": 0,
+          "elapsedMs": 5.75,
+          "callMs": 5.75
+        },
+        {
+          "home": 2,
+          "code": 0,
+          "elapsedMs": 10.94,
+          "callMs": 5.18
+        },
+        {
+          "home": 3,
+          "code": 0,
+          "elapsedMs": 15.74,
+          "callMs": 4.79
+        },
+        {
+          "home": 4,
+          "code": 0,
+          "elapsedMs": 21.2,
+          "callMs": 5.46
+        },
+        {
+          "home": 5,
+          "code": 0,
+          "elapsedMs": 26.46,
+          "callMs": 5.25
+        },
+        {
+          "home": 6,
+          "code": 0,
+          "elapsedMs": 31.34,
+          "callMs": 4.88
+        },
+        {
+          "home": 7,
+          "code": 0,
+          "elapsedMs": 36.42,
+          "callMs": 5.08
+        },
+        {
+          "home": 8,
+          "code": 0,
+          "elapsedMs": 41.53,
+          "callMs": 5.1
+        },
+        {
+          "home": 9,
+          "code": 0,
+          "elapsedMs": 46.3,
+          "callMs": 4.77
+        },
+        {
+          "home": 10,
+          "code": 0,
+          "elapsedMs": 51.05,
+          "callMs": 4.75
+        },
+        {
+          "home": 11,
+          "code": 0,
+          "elapsedMs": 56.47,
+          "callMs": 5.41
+        },
+        {
+          "home": 12,
+          "code": 0,
+          "elapsedMs": 61.49,
+          "callMs": 5.02
+        },
+        {
+          "home": 13,
+          "code": 0,
+          "elapsedMs": 66.28,
+          "callMs": 4.79
+        },
+        {
+          "home": 14,
+          "code": 0,
+          "elapsedMs": 71.66,
+          "callMs": 5.37
+        },
+        {
+          "home": 15,
+          "code": 0,
+          "elapsedMs": 76.7,
+          "callMs": 5.04
+        },
+        {
+          "home": 16,
+          "code": 0,
+          "elapsedMs": 81.51,
+          "callMs": 4.81
+        },
+        {
+          "home": 17,
+          "code": 0,
+          "elapsedMs": 86.35,
+          "callMs": 4.84
+        },
+        {
+          "home": 18,
+          "code": 0,
+          "elapsedMs": 91.65,
+          "callMs": 5.29
+        },
+        {
+          "home": 19,
+          "code": 0,
+          "elapsedMs": 96.5,
+          "callMs": 4.84
+        },
+        {
+          "home": 20,
+          "code": 0,
+          "elapsedMs": 101.23,
+          "callMs": 4.73
+        },
+        {
+          "home": 21,
+          "code": 0,
+          "elapsedMs": 106.73,
+          "callMs": 5.49
+        },
+        {
+          "home": 22,
+          "code": 0,
+          "elapsedMs": 111.6,
+          "callMs": 4.87
+        },
+        {
+          "home": 23,
+          "code": 0,
+          "elapsedMs": 116.28,
+          "callMs": 4.67
+        },
+        {
+          "home": 24,
+          "code": 0,
+          "elapsedMs": 121.87,
+          "callMs": 5.42
+        },
+        {
+          "home": 25,
+          "code": 0,
+          "elapsedMs": 126.8,
+          "callMs": 4.92
+        },
+        {
+          "home": 26,
+          "code": 0,
+          "elapsedMs": 131.56,
+          "callMs": 4.76
+        },
+        {
+          "home": 27,
+          "code": 0,
+          "elapsedMs": 136.32,
+          "callMs": 4.76
+        },
+        {
+          "home": 28,
+          "code": 0,
+          "elapsedMs": 141.66,
+          "callMs": 5.34
+        },
+        {
+          "home": 29,
+          "code": 0,
+          "elapsedMs": 146.53,
+          "callMs": 4.87
+        },
+        {
+          "home": 30,
+          "code": 0,
+          "elapsedMs": 151.3,
+          "callMs": 4.77
+        },
+        {
+          "home": 31,
+          "code": 0,
+          "elapsedMs": 157.52,
+          "callMs": 6.22
+        },
+        {
+          "home": 32,
+          "code": 0,
+          "elapsedMs": 162.64,
+          "callMs": 5.12
+        },
+        {
+          "home": 33,
+          "code": 0,
+          "elapsedMs": 167.86,
+          "callMs": 5.22
+        },
+        {
+          "home": 34,
+          "code": 0,
+          "elapsedMs": 173.79,
+          "callMs": 5.94
+        },
+        {
+          "home": 35,
+          "code": 0,
+          "elapsedMs": 179.09,
+          "callMs": 5.29
+        },
+        {
+          "home": 36,
+          "code": 0,
+          "elapsedMs": 184.09,
+          "callMs": 5
+        },
+        {
+          "home": 37,
+          "code": 0,
+          "elapsedMs": 189.94,
+          "callMs": 5.86
+        },
+        {
+          "home": 38,
+          "code": 0,
+          "elapsedMs": 196.28,
+          "callMs": 6.33
+        },
+        {
+          "home": 39,
+          "code": 0,
+          "elapsedMs": 201.55,
+          "callMs": 5.27
+        },
+        {
+          "home": 40,
+          "code": 0,
+          "elapsedMs": 207.41,
+          "callMs": 5.86
+        },
+        {
+          "home": 41,
+          "code": 0,
+          "elapsedMs": 212.44,
+          "callMs": 5.03
+        },
+        {
+          "home": 42,
+          "code": 0,
+          "elapsedMs": 217.2,
+          "callMs": 4.76
+        },
+        {
+          "home": 43,
+          "code": 0,
+          "elapsedMs": 222.94,
+          "callMs": 5.74
+        },
+        {
+          "home": 44,
+          "code": 0,
+          "elapsedMs": 228.02,
+          "callMs": 5.08
+        },
+        {
+          "home": 45,
+          "code": 0,
+          "elapsedMs": 232.84,
+          "callMs": 4.82
+        },
+        {
+          "home": 46,
+          "code": 0,
+          "elapsedMs": 238.41,
+          "callMs": 5.57
+        },
+        {
+          "home": 47,
+          "code": 0,
+          "elapsedMs": 243.69,
+          "callMs": 5.28
+        },
+        {
+          "home": 48,
+          "code": 0,
+          "elapsedMs": 248.58,
+          "callMs": 4.89
+        },
+        {
+          "home": 49,
+          "code": 0,
+          "elapsedMs": 253.27,
+          "callMs": 4.69
+        },
+        {
+          "home": 50,
+          "code": 0,
+          "elapsedMs": 258.9,
+          "callMs": 5.63
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "budget": 300,
+      "recordMs": 56.93,
+      "firstMs": 5.25,
+      "lastPaidMs": 145.8,
+      "totalMs": 293.11,
+      "paid": 30,
+      "unfunded": 20,
+      "attempts": [
+        {
+          "home": 1,
+          "code": 0,
+          "elapsedMs": 5.25,
+          "callMs": 5.25
+        },
+        {
+          "home": 2,
+          "code": 0,
+          "elapsedMs": 9.99,
+          "callMs": 4.74
+        },
+        {
+          "home": 3,
+          "code": 0,
+          "elapsedMs": 15.29,
+          "callMs": 5.3
+        },
+        {
+          "home": 4,
+          "code": 0,
+          "elapsedMs": 20.57,
+          "callMs": 5.27
+        },
+        {
+          "home": 5,
+          "code": 0,
+          "elapsedMs": 25.33,
+          "callMs": 4.76
+        },
+        {
+          "home": 6,
+          "code": 0,
+          "elapsedMs": 29.96,
+          "callMs": 4.62
+        },
+        {
+          "home": 7,
+          "code": 0,
+          "elapsedMs": 35.18,
+          "callMs": 5.22
+        },
+        {
+          "home": 8,
+          "code": 0,
+          "elapsedMs": 39.89,
+          "callMs": 4.71
+        },
+        {
+          "home": 9,
+          "code": 0,
+          "elapsedMs": 44.47,
+          "callMs": 4.58
+        },
+        {
+          "home": 10,
+          "code": 0,
+          "elapsedMs": 49.59,
+          "callMs": 5.12
+        },
+        {
+          "home": 11,
+          "code": 0,
+          "elapsedMs": 54.53,
+          "callMs": 4.94
+        },
+        {
+          "home": 12,
+          "code": 0,
+          "elapsedMs": 59.76,
+          "callMs": 5.22
+        },
+        {
+          "home": 13,
+          "code": 0,
+          "elapsedMs": 64.7,
+          "callMs": 4.94
+        },
+        {
+          "home": 14,
+          "code": 0,
+          "elapsedMs": 69.5,
+          "callMs": 4.8
+        },
+        {
+          "home": 15,
+          "code": 0,
+          "elapsedMs": 74.13,
+          "callMs": 4.63
+        },
+        {
+          "home": 16,
+          "code": 0,
+          "elapsedMs": 78.65,
+          "callMs": 4.52
+        },
+        {
+          "home": 17,
+          "code": 0,
+          "elapsedMs": 83.83,
+          "callMs": 5.18
+        },
+        {
+          "home": 18,
+          "code": 0,
+          "elapsedMs": 88.74,
+          "callMs": 4.91
+        },
+        {
+          "home": 19,
+          "code": 0,
+          "elapsedMs": 93.42,
+          "callMs": 4.68
+        },
+        {
+          "home": 20,
+          "code": 0,
+          "elapsedMs": 98.49,
+          "callMs": 5.07
+        },
+        {
+          "home": 21,
+          "code": 0,
+          "elapsedMs": 103.27,
+          "callMs": 4.78
+        },
+        {
+          "home": 22,
+          "code": 0,
+          "elapsedMs": 107.88,
+          "callMs": 4.61
+        },
+        {
+          "home": 23,
+          "code": 0,
+          "elapsedMs": 112.41,
+          "callMs": 4.53
+        },
+        {
+          "home": 24,
+          "code": 0,
+          "elapsedMs": 117.61,
+          "callMs": 5.2
+        },
+        {
+          "home": 25,
+          "code": 0,
+          "elapsedMs": 122.33,
+          "callMs": 4.71
+        },
+        {
+          "home": 26,
+          "code": 0,
+          "elapsedMs": 126.88,
+          "callMs": 4.56
+        },
+        {
+          "home": 27,
+          "code": 0,
+          "elapsedMs": 131.96,
+          "callMs": 5.08
+        },
+        {
+          "home": 28,
+          "code": 0,
+          "elapsedMs": 136.67,
+          "callMs": 4.71
+        },
+        {
+          "home": 29,
+          "code": 0,
+          "elapsedMs": 141.25,
+          "callMs": 4.58
+        },
+        {
+          "home": 30,
+          "code": 0,
+          "elapsedMs": 145.8,
+          "callMs": 4.55
+        },
+        {
+          "home": 31,
+          "code": 310,
+          "elapsedMs": 153.58,
+          "callMs": 7.79
+        },
+        {
+          "home": 32,
+          "code": 310,
+          "elapsedMs": 160.5,
+          "callMs": 6.91
+        },
+        {
+          "home": 33,
+          "code": 310,
+          "elapsedMs": 168.09,
+          "callMs": 7.59
+        },
+        {
+          "home": 34,
+          "code": 310,
+          "elapsedMs": 175.23,
+          "callMs": 7.13
+        },
+        {
+          "home": 35,
+          "code": 310,
+          "elapsedMs": 182.7,
+          "callMs": 7.47
+        },
+        {
+          "home": 36,
+          "code": 310,
+          "elapsedMs": 189.95,
+          "callMs": 7.24
+        },
+        {
+          "home": 37,
+          "code": 310,
+          "elapsedMs": 196.94,
+          "callMs": 7
+        },
+        {
+          "home": 38,
+          "code": 310,
+          "elapsedMs": 204.65,
+          "callMs": 7.7
+        },
+        {
+          "home": 39,
+          "code": 310,
+          "elapsedMs": 211.67,
+          "callMs": 7.01
+        },
+        {
+          "home": 40,
+          "code": 310,
+          "elapsedMs": 219.27,
+          "callMs": 7.61
+        },
+        {
+          "home": 41,
+          "code": 310,
+          "elapsedMs": 226.47,
+          "callMs": 7.2
+        },
+        {
+          "home": 42,
+          "code": 310,
+          "elapsedMs": 234.38,
+          "callMs": 7.91
+        },
+        {
+          "home": 43,
+          "code": 310,
+          "elapsedMs": 241.68,
+          "callMs": 7.3
+        },
+        {
+          "home": 44,
+          "code": 310,
+          "elapsedMs": 249.34,
+          "callMs": 7.65
+        },
+        {
+          "home": 45,
+          "code": 310,
+          "elapsedMs": 256.78,
+          "callMs": 7.44
+        },
+        {
+          "home": 46,
+          "code": 310,
+          "elapsedMs": 264.34,
+          "callMs": 7.56
+        },
+        {
+          "home": 47,
+          "code": 310,
+          "elapsedMs": 271.63,
+          "callMs": 7.28
+        },
+        {
+          "home": 48,
+          "code": 310,
+          "elapsedMs": 278.5,
+          "callMs": 6.86
+        },
+        {
+          "home": 49,
+          "code": 310,
+          "elapsedMs": 286.07,
+          "callMs": 7.58
+        },
+        {
+          "home": 50,
+          "code": 310,
+          "elapsedMs": 293.11,
+          "callMs": 7.04
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "budget": 500,
+      "recordMs": 57.84,
+      "firstMs": 5.16,
+      "lastPaidMs": 246.69,
+      "totalMs": 246.7,
+      "paid": 50,
+      "unfunded": 0,
+      "attempts": [
+        {
+          "home": 1,
+          "code": 0,
+          "elapsedMs": 5.16,
+          "callMs": 5.15
+        },
+        {
+          "home": 2,
+          "code": 0,
+          "elapsedMs": 10.41,
+          "callMs": 5.25
+        },
+        {
+          "home": 3,
+          "code": 0,
+          "elapsedMs": 15.73,
+          "callMs": 5.31
+        },
+        {
+          "home": 4,
+          "code": 0,
+          "elapsedMs": 20.56,
+          "callMs": 4.83
+        },
+        {
+          "home": 5,
+          "code": 0,
+          "elapsedMs": 25.14,
+          "callMs": 4.58
+        },
+        {
+          "home": 6,
+          "code": 0,
+          "elapsedMs": 30.83,
+          "callMs": 5.69
+        },
+        {
+          "home": 7,
+          "code": 0,
+          "elapsedMs": 35.77,
+          "callMs": 4.93
+        },
+        {
+          "home": 8,
+          "code": 0,
+          "elapsedMs": 40.47,
+          "callMs": 4.7
+        },
+        {
+          "home": 9,
+          "code": 0,
+          "elapsedMs": 45.71,
+          "callMs": 5.25
+        },
+        {
+          "home": 10,
+          "code": 0,
+          "elapsedMs": 50.62,
+          "callMs": 4.9
+        },
+        {
+          "home": 11,
+          "code": 0,
+          "elapsedMs": 55.33,
+          "callMs": 4.71
+        },
+        {
+          "home": 12,
+          "code": 0,
+          "elapsedMs": 60.36,
+          "callMs": 5.03
+        },
+        {
+          "home": 13,
+          "code": 0,
+          "elapsedMs": 65.73,
+          "callMs": 5.37
+        },
+        {
+          "home": 14,
+          "code": 0,
+          "elapsedMs": 70.57,
+          "callMs": 4.83
+        },
+        {
+          "home": 15,
+          "code": 0,
+          "elapsedMs": 75.17,
+          "callMs": 4.61
+        },
+        {
+          "home": 16,
+          "code": 0,
+          "elapsedMs": 80.74,
+          "callMs": 5.57
+        },
+        {
+          "home": 17,
+          "code": 0,
+          "elapsedMs": 85.54,
+          "callMs": 4.79
+        },
+        {
+          "home": 18,
+          "code": 0,
+          "elapsedMs": 90.14,
+          "callMs": 4.6
+        },
+        {
+          "home": 19,
+          "code": 0,
+          "elapsedMs": 95.28,
+          "callMs": 5.14
+        },
+        {
+          "home": 20,
+          "code": 0,
+          "elapsedMs": 99.99,
+          "callMs": 4.71
+        },
+        {
+          "home": 21,
+          "code": 0,
+          "elapsedMs": 104.54,
+          "callMs": 4.55
+        },
+        {
+          "home": 22,
+          "code": 0,
+          "elapsedMs": 109.02,
+          "callMs": 4.48
+        },
+        {
+          "home": 23,
+          "code": 0,
+          "elapsedMs": 114.78,
+          "callMs": 5.75
+        },
+        {
+          "home": 24,
+          "code": 0,
+          "elapsedMs": 119.78,
+          "callMs": 5
+        },
+        {
+          "home": 25,
+          "code": 0,
+          "elapsedMs": 124.92,
+          "callMs": 5.14
+        },
+        {
+          "home": 26,
+          "code": 0,
+          "elapsedMs": 130.56,
+          "callMs": 5.64
+        },
+        {
+          "home": 27,
+          "code": 0,
+          "elapsedMs": 135.28,
+          "callMs": 4.72
+        },
+        {
+          "home": 28,
+          "code": 0,
+          "elapsedMs": 139.84,
+          "callMs": 4.55
+        },
+        {
+          "home": 29,
+          "code": 0,
+          "elapsedMs": 145.07,
+          "callMs": 5.23
+        },
+        {
+          "home": 30,
+          "code": 0,
+          "elapsedMs": 149.79,
+          "callMs": 4.72
+        },
+        {
+          "home": 31,
+          "code": 0,
+          "elapsedMs": 154.29,
+          "callMs": 4.49
+        },
+        {
+          "home": 32,
+          "code": 0,
+          "elapsedMs": 158.79,
+          "callMs": 4.5
+        },
+        {
+          "home": 33,
+          "code": 0,
+          "elapsedMs": 163.9,
+          "callMs": 5.11
+        },
+        {
+          "home": 34,
+          "code": 0,
+          "elapsedMs": 168.49,
+          "callMs": 4.59
+        },
+        {
+          "home": 35,
+          "code": 0,
+          "elapsedMs": 173,
+          "callMs": 4.51
+        },
+        {
+          "home": 36,
+          "code": 0,
+          "elapsedMs": 178.36,
+          "callMs": 5.36
+        },
+        {
+          "home": 37,
+          "code": 0,
+          "elapsedMs": 183.33,
+          "callMs": 4.97
+        },
+        {
+          "home": 38,
+          "code": 0,
+          "elapsedMs": 187.91,
+          "callMs": 4.58
+        },
+        {
+          "home": 39,
+          "code": 0,
+          "elapsedMs": 192.44,
+          "callMs": 4.53
+        },
+        {
+          "home": 40,
+          "code": 0,
+          "elapsedMs": 197.69,
+          "callMs": 5.25
+        },
+        {
+          "home": 41,
+          "code": 0,
+          "elapsedMs": 202.39,
+          "callMs": 4.7
+        },
+        {
+          "home": 42,
+          "code": 0,
+          "elapsedMs": 206.94,
+          "callMs": 4.55
+        },
+        {
+          "home": 43,
+          "code": 0,
+          "elapsedMs": 212.16,
+          "callMs": 5.22
+        },
+        {
+          "home": 44,
+          "code": 0,
+          "elapsedMs": 216.97,
+          "callMs": 4.8
+        },
+        {
+          "home": 45,
+          "code": 0,
+          "elapsedMs": 221.54,
+          "callMs": 4.58
+        },
+        {
+          "home": 46,
+          "code": 0,
+          "elapsedMs": 226.63,
+          "callMs": 5.08
+        },
+        {
+          "home": 47,
+          "code": 0,
+          "elapsedMs": 231.65,
+          "callMs": 5.02
+        },
+        {
+          "home": 48,
+          "code": 0,
+          "elapsedMs": 236.42,
+          "callMs": 4.76
+        },
+        {
+          "home": 49,
+          "code": 0,
+          "elapsedMs": 241.43,
+          "callMs": 5.01
+        },
+        {
+          "home": 50,
+          "code": 0,
+          "elapsedMs": 246.69,
+          "callMs": 5.27
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "budget": 300,
+      "recordMs": 56.92,
+      "firstMs": 5.05,
+      "lastPaidMs": 144.67,
+      "totalMs": 288.16,
+      "paid": 30,
+      "unfunded": 20,
+      "attempts": [
+        {
+          "home": 1,
+          "code": 0,
+          "elapsedMs": 5.05,
+          "callMs": 5.04
+        },
+        {
+          "home": 2,
+          "code": 0,
+          "elapsedMs": 9.68,
+          "callMs": 4.63
+        },
+        {
+          "home": 3,
+          "code": 0,
+          "elapsedMs": 14.56,
+          "callMs": 4.88
+        },
+        {
+          "home": 4,
+          "code": 0,
+          "elapsedMs": 19.64,
+          "callMs": 5.07
+        },
+        {
+          "home": 5,
+          "code": 0,
+          "elapsedMs": 24.35,
+          "callMs": 4.71
+        },
+        {
+          "home": 6,
+          "code": 0,
+          "elapsedMs": 28.89,
+          "callMs": 4.55
+        },
+        {
+          "home": 7,
+          "code": 0,
+          "elapsedMs": 34.17,
+          "callMs": 5.28
+        },
+        {
+          "home": 8,
+          "code": 0,
+          "elapsedMs": 38.9,
+          "callMs": 4.73
+        },
+        {
+          "home": 9,
+          "code": 0,
+          "elapsedMs": 43.52,
+          "callMs": 4.61
+        },
+        {
+          "home": 10,
+          "code": 0,
+          "elapsedMs": 48.62,
+          "callMs": 5.1
+        },
+        {
+          "home": 11,
+          "code": 0,
+          "elapsedMs": 53.42,
+          "callMs": 4.79
+        },
+        {
+          "home": 12,
+          "code": 0,
+          "elapsedMs": 58,
+          "callMs": 4.58
+        },
+        {
+          "home": 13,
+          "code": 0,
+          "elapsedMs": 62.5,
+          "callMs": 4.49
+        },
+        {
+          "home": 14,
+          "code": 0,
+          "elapsedMs": 67.7,
+          "callMs": 5.2
+        },
+        {
+          "home": 15,
+          "code": 0,
+          "elapsedMs": 72.39,
+          "callMs": 4.69
+        },
+        {
+          "home": 16,
+          "code": 0,
+          "elapsedMs": 76.97,
+          "callMs": 4.58
+        },
+        {
+          "home": 17,
+          "code": 0,
+          "elapsedMs": 82.16,
+          "callMs": 5.19
+        },
+        {
+          "home": 18,
+          "code": 0,
+          "elapsedMs": 86.91,
+          "callMs": 4.74
+        },
+        {
+          "home": 19,
+          "code": 0,
+          "elapsedMs": 91.45,
+          "callMs": 4.54
+        },
+        {
+          "home": 20,
+          "code": 0,
+          "elapsedMs": 95.92,
+          "callMs": 4.47
+        },
+        {
+          "home": 21,
+          "code": 0,
+          "elapsedMs": 101.22,
+          "callMs": 5.29
+        },
+        {
+          "home": 22,
+          "code": 0,
+          "elapsedMs": 105.96,
+          "callMs": 4.74
+        },
+        {
+          "home": 23,
+          "code": 0,
+          "elapsedMs": 110.56,
+          "callMs": 4.6
+        },
+        {
+          "home": 24,
+          "code": 0,
+          "elapsedMs": 115.71,
+          "callMs": 5.14
+        },
+        {
+          "home": 25,
+          "code": 0,
+          "elapsedMs": 120.68,
+          "callMs": 4.96
+        },
+        {
+          "home": 26,
+          "code": 0,
+          "elapsedMs": 125.39,
+          "callMs": 4.71
+        },
+        {
+          "home": 27,
+          "code": 0,
+          "elapsedMs": 130.02,
+          "callMs": 4.64
+        },
+        {
+          "home": 28,
+          "code": 0,
+          "elapsedMs": 135.33,
+          "callMs": 5.3
+        },
+        {
+          "home": 29,
+          "code": 0,
+          "elapsedMs": 140.13,
+          "callMs": 4.79
+        },
+        {
+          "home": 30,
+          "code": 0,
+          "elapsedMs": 144.67,
+          "callMs": 4.54
+        },
+        {
+          "home": 31,
+          "code": 310,
+          "elapsedMs": 151.97,
+          "callMs": 7.3
+        },
+        {
+          "home": 32,
+          "code": 310,
+          "elapsedMs": 158.94,
+          "callMs": 6.97
+        },
+        {
+          "home": 33,
+          "code": 310,
+          "elapsedMs": 166.32,
+          "callMs": 7.37
+        },
+        {
+          "home": 34,
+          "code": 310,
+          "elapsedMs": 173.59,
+          "callMs": 7.27
+        },
+        {
+          "home": 35,
+          "code": 310,
+          "elapsedMs": 180.35,
+          "callMs": 6.76
+        },
+        {
+          "home": 36,
+          "code": 310,
+          "elapsedMs": 187.66,
+          "callMs": 7.32
+        },
+        {
+          "home": 37,
+          "code": 310,
+          "elapsedMs": 194.52,
+          "callMs": 6.86
+        },
+        {
+          "home": 38,
+          "code": 310,
+          "elapsedMs": 202.04,
+          "callMs": 7.52
+        },
+        {
+          "home": 39,
+          "code": 310,
+          "elapsedMs": 208.93,
+          "callMs": 6.89
+        },
+        {
+          "home": 40,
+          "code": 310,
+          "elapsedMs": 216.36,
+          "callMs": 7.42
+        },
+        {
+          "home": 41,
+          "code": 310,
+          "elapsedMs": 223.8,
+          "callMs": 7.45
+        },
+        {
+          "home": 42,
+          "code": 310,
+          "elapsedMs": 230.98,
+          "callMs": 7.17
+        },
+        {
+          "home": 43,
+          "code": 310,
+          "elapsedMs": 238.45,
+          "callMs": 7.47
+        },
+        {
+          "home": 44,
+          "code": 310,
+          "elapsedMs": 245.34,
+          "callMs": 6.88
+        },
+        {
+          "home": 45,
+          "code": 310,
+          "elapsedMs": 252.68,
+          "callMs": 7.35
+        },
+        {
+          "home": 46,
+          "code": 310,
+          "elapsedMs": 259.41,
+          "callMs": 6.72
+        },
+        {
+          "home": 47,
+          "code": 310,
+          "elapsedMs": 266.77,
+          "callMs": 7.36
+        },
+        {
+          "home": 48,
+          "code": 310,
+          "elapsedMs": 273.87,
+          "callMs": 7.1
+        },
+        {
+          "home": 49,
+          "code": 310,
+          "elapsedMs": 281.01,
+          "callMs": 7.14
+        },
+        {
+          "home": 50,
+          "code": 310,
+          "elapsedMs": 288.16,
+          "callMs": 7.16
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "budget": 500,
+      "recordMs": 56.89,
+      "firstMs": 5.21,
+      "lastPaidMs": 237.59,
+      "totalMs": 237.59,
+      "paid": 50,
+      "unfunded": 0,
+      "attempts": [
+        {
+          "home": 1,
+          "code": 0,
+          "elapsedMs": 5.21,
+          "callMs": 5.2
+        },
+        {
+          "home": 2,
+          "code": 0,
+          "elapsedMs": 9.85,
+          "callMs": 4.64
+        },
+        {
+          "home": 3,
+          "code": 0,
+          "elapsedMs": 14.37,
+          "callMs": 4.52
+        },
+        {
+          "home": 4,
+          "code": 0,
+          "elapsedMs": 19.5,
+          "callMs": 5.13
+        },
+        {
+          "home": 5,
+          "code": 0,
+          "elapsedMs": 24.07,
+          "callMs": 4.57
+        },
+        {
+          "home": 6,
+          "code": 0,
+          "elapsedMs": 28.59,
+          "callMs": 4.52
+        },
+        {
+          "home": 7,
+          "code": 0,
+          "elapsedMs": 33.41,
+          "callMs": 4.82
+        },
+        {
+          "home": 8,
+          "code": 0,
+          "elapsedMs": 38.06,
+          "callMs": 4.65
+        },
+        {
+          "home": 9,
+          "code": 0,
+          "elapsedMs": 42.54,
+          "callMs": 4.49
+        },
+        {
+          "home": 10,
+          "code": 0,
+          "elapsedMs": 46.99,
+          "callMs": 4.45
+        },
+        {
+          "home": 11,
+          "code": 0,
+          "elapsedMs": 52.3,
+          "callMs": 5.31
+        },
+        {
+          "home": 12,
+          "code": 0,
+          "elapsedMs": 57.14,
+          "callMs": 4.84
+        },
+        {
+          "home": 13,
+          "code": 0,
+          "elapsedMs": 61.8,
+          "callMs": 4.65
+        },
+        {
+          "home": 14,
+          "code": 0,
+          "elapsedMs": 66.69,
+          "callMs": 4.9
+        },
+        {
+          "home": 15,
+          "code": 0,
+          "elapsedMs": 71.7,
+          "callMs": 5
+        },
+        {
+          "home": 16,
+          "code": 0,
+          "elapsedMs": 76.38,
+          "callMs": 4.68
+        },
+        {
+          "home": 17,
+          "code": 0,
+          "elapsedMs": 80.93,
+          "callMs": 4.54
+        },
+        {
+          "home": 18,
+          "code": 0,
+          "elapsedMs": 86.3,
+          "callMs": 5.38
+        },
+        {
+          "home": 19,
+          "code": 0,
+          "elapsedMs": 91.12,
+          "callMs": 4.81
+        },
+        {
+          "home": 20,
+          "code": 0,
+          "elapsedMs": 95.78,
+          "callMs": 4.67
+        },
+        {
+          "home": 21,
+          "code": 0,
+          "elapsedMs": 100.76,
+          "callMs": 4.98
+        },
+        {
+          "home": 22,
+          "code": 0,
+          "elapsedMs": 105.51,
+          "callMs": 4.75
+        },
+        {
+          "home": 23,
+          "code": 0,
+          "elapsedMs": 110.1,
+          "callMs": 4.59
+        },
+        {
+          "home": 24,
+          "code": 0,
+          "elapsedMs": 114.6,
+          "callMs": 4.5
+        },
+        {
+          "home": 25,
+          "code": 0,
+          "elapsedMs": 119.81,
+          "callMs": 5.21
+        },
+        {
+          "home": 26,
+          "code": 0,
+          "elapsedMs": 124.49,
+          "callMs": 4.68
+        },
+        {
+          "home": 27,
+          "code": 0,
+          "elapsedMs": 129.1,
+          "callMs": 4.6
+        },
+        {
+          "home": 28,
+          "code": 0,
+          "elapsedMs": 134.07,
+          "callMs": 4.98
+        },
+        {
+          "home": 29,
+          "code": 0,
+          "elapsedMs": 138.81,
+          "callMs": 4.73
+        },
+        {
+          "home": 30,
+          "code": 0,
+          "elapsedMs": 143.41,
+          "callMs": 4.6
+        },
+        {
+          "home": 31,
+          "code": 0,
+          "elapsedMs": 147.89,
+          "callMs": 4.48
+        },
+        {
+          "home": 32,
+          "code": 0,
+          "elapsedMs": 152.94,
+          "callMs": 5.05
+        },
+        {
+          "home": 33,
+          "code": 0,
+          "elapsedMs": 157.52,
+          "callMs": 4.57
+        },
+        {
+          "home": 34,
+          "code": 0,
+          "elapsedMs": 162.05,
+          "callMs": 4.53
+        },
+        {
+          "home": 35,
+          "code": 0,
+          "elapsedMs": 166.84,
+          "callMs": 4.8
+        },
+        {
+          "home": 36,
+          "code": 0,
+          "elapsedMs": 171.54,
+          "callMs": 4.7
+        },
+        {
+          "home": 37,
+          "code": 0,
+          "elapsedMs": 176.1,
+          "callMs": 4.56
+        },
+        {
+          "home": 38,
+          "code": 0,
+          "elapsedMs": 180.59,
+          "callMs": 4.49
+        },
+        {
+          "home": 39,
+          "code": 0,
+          "elapsedMs": 185.44,
+          "callMs": 4.85
+        },
+        {
+          "home": 40,
+          "code": 0,
+          "elapsedMs": 190.07,
+          "callMs": 4.62
+        },
+        {
+          "home": 41,
+          "code": 0,
+          "elapsedMs": 194.7,
+          "callMs": 4.63
+        },
+        {
+          "home": 42,
+          "code": 0,
+          "elapsedMs": 199.49,
+          "callMs": 4.79
+        },
+        {
+          "home": 43,
+          "code": 0,
+          "elapsedMs": 204.08,
+          "callMs": 4.59
+        },
+        {
+          "home": 44,
+          "code": 0,
+          "elapsedMs": 208.55,
+          "callMs": 4.48
+        },
+        {
+          "home": 45,
+          "code": 0,
+          "elapsedMs": 212.97,
+          "callMs": 4.42
+        },
+        {
+          "home": 46,
+          "code": 0,
+          "elapsedMs": 218.36,
+          "callMs": 5.39
+        },
+        {
+          "home": 47,
+          "code": 0,
+          "elapsedMs": 223.16,
+          "callMs": 4.8
+        },
+        {
+          "home": 48,
+          "code": 0,
+          "elapsedMs": 227.78,
+          "callMs": 4.62
+        },
+        {
+          "home": 49,
+          "code": 0,
+          "elapsedMs": 232.43,
+          "callMs": 4.65
+        },
+        {
+          "home": 50,
+          "code": 0,
+          "elapsedMs": 237.59,
+          "callMs": 5.16
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "budget": 300,
+      "recordMs": 56.22,
+      "firstMs": 5.06,
+      "lastPaidMs": 142.71,
+      "totalMs": 286.83,
+      "paid": 30,
+      "unfunded": 20,
+      "attempts": [
+        {
+          "home": 1,
+          "code": 0,
+          "elapsedMs": 5.06,
+          "callMs": 5.05
+        },
+        {
+          "home": 2,
+          "code": 0,
+          "elapsedMs": 10.53,
+          "callMs": 5.47
+        },
+        {
+          "home": 3,
+          "code": 0,
+          "elapsedMs": 15.26,
+          "callMs": 4.73
+        },
+        {
+          "home": 4,
+          "code": 0,
+          "elapsedMs": 19.86,
+          "callMs": 4.6
+        },
+        {
+          "home": 5,
+          "code": 0,
+          "elapsedMs": 25.1,
+          "callMs": 5.24
+        },
+        {
+          "home": 6,
+          "code": 0,
+          "elapsedMs": 29.78,
+          "callMs": 4.68
+        },
+        {
+          "home": 7,
+          "code": 0,
+          "elapsedMs": 34.32,
+          "callMs": 4.54
+        },
+        {
+          "home": 8,
+          "code": 0,
+          "elapsedMs": 38.75,
+          "callMs": 4.43
+        },
+        {
+          "home": 9,
+          "code": 0,
+          "elapsedMs": 43.85,
+          "callMs": 5.1
+        },
+        {
+          "home": 10,
+          "code": 0,
+          "elapsedMs": 48.52,
+          "callMs": 4.67
+        },
+        {
+          "home": 11,
+          "code": 0,
+          "elapsedMs": 53.02,
+          "callMs": 4.51
+        },
+        {
+          "home": 12,
+          "code": 0,
+          "elapsedMs": 58.14,
+          "callMs": 5.11
+        },
+        {
+          "home": 13,
+          "code": 0,
+          "elapsedMs": 62.89,
+          "callMs": 4.75
+        },
+        {
+          "home": 14,
+          "code": 0,
+          "elapsedMs": 67.48,
+          "callMs": 4.58
+        },
+        {
+          "home": 15,
+          "code": 0,
+          "elapsedMs": 71.97,
+          "callMs": 4.49
+        },
+        {
+          "home": 16,
+          "code": 0,
+          "elapsedMs": 76.84,
+          "callMs": 4.86
+        },
+        {
+          "home": 17,
+          "code": 0,
+          "elapsedMs": 81.36,
+          "callMs": 4.52
+        },
+        {
+          "home": 18,
+          "code": 0,
+          "elapsedMs": 85.83,
+          "callMs": 4.47
+        },
+        {
+          "home": 19,
+          "code": 0,
+          "elapsedMs": 90.95,
+          "callMs": 5.13
+        },
+        {
+          "home": 20,
+          "code": 0,
+          "elapsedMs": 95.68,
+          "callMs": 4.72
+        },
+        {
+          "home": 21,
+          "code": 0,
+          "elapsedMs": 100.21,
+          "callMs": 4.53
+        },
+        {
+          "home": 22,
+          "code": 0,
+          "elapsedMs": 104.64,
+          "callMs": 4.43
+        },
+        {
+          "home": 23,
+          "code": 0,
+          "elapsedMs": 109.71,
+          "callMs": 5.07
+        },
+        {
+          "home": 24,
+          "code": 0,
+          "elapsedMs": 114.51,
+          "callMs": 4.8
+        },
+        {
+          "home": 25,
+          "code": 0,
+          "elapsedMs": 119.04,
+          "callMs": 4.52
+        },
+        {
+          "home": 26,
+          "code": 0,
+          "elapsedMs": 124.06,
+          "callMs": 5.02
+        },
+        {
+          "home": 27,
+          "code": 0,
+          "elapsedMs": 128.73,
+          "callMs": 4.67
+        },
+        {
+          "home": 28,
+          "code": 0,
+          "elapsedMs": 133.23,
+          "callMs": 4.49
+        },
+        {
+          "home": 29,
+          "code": 0,
+          "elapsedMs": 137.7,
+          "callMs": 4.47
+        },
+        {
+          "home": 30,
+          "code": 0,
+          "elapsedMs": 142.71,
+          "callMs": 5.01
+        },
+        {
+          "home": 31,
+          "code": 310,
+          "elapsedMs": 149.6,
+          "callMs": 6.89
+        },
+        {
+          "home": 32,
+          "code": 310,
+          "elapsedMs": 156.77,
+          "callMs": 7.17
+        },
+        {
+          "home": 33,
+          "code": 310,
+          "elapsedMs": 163.73,
+          "callMs": 6.95
+        },
+        {
+          "home": 34,
+          "code": 310,
+          "elapsedMs": 170.99,
+          "callMs": 7.26
+        },
+        {
+          "home": 35,
+          "code": 310,
+          "elapsedMs": 179.09,
+          "callMs": 8.1
+        },
+        {
+          "home": 36,
+          "code": 310,
+          "elapsedMs": 186.07,
+          "callMs": 6.98
+        },
+        {
+          "home": 37,
+          "code": 310,
+          "elapsedMs": 194.21,
+          "callMs": 8.14
+        },
+        {
+          "home": 38,
+          "code": 310,
+          "elapsedMs": 201.28,
+          "callMs": 7.06
+        },
+        {
+          "home": 39,
+          "code": 310,
+          "elapsedMs": 208.64,
+          "callMs": 7.36
+        },
+        {
+          "home": 40,
+          "code": 310,
+          "elapsedMs": 215.74,
+          "callMs": 7.1
+        },
+        {
+          "home": 41,
+          "code": 310,
+          "elapsedMs": 222.69,
+          "callMs": 6.95
+        },
+        {
+          "home": 42,
+          "code": 310,
+          "elapsedMs": 230.51,
+          "callMs": 7.82
+        },
+        {
+          "home": 43,
+          "code": 310,
+          "elapsedMs": 237.42,
+          "callMs": 6.9
+        },
+        {
+          "home": 44,
+          "code": 310,
+          "elapsedMs": 244.68,
+          "callMs": 7.27
+        },
+        {
+          "home": 45,
+          "code": 310,
+          "elapsedMs": 251.51,
+          "callMs": 6.82
+        },
+        {
+          "home": 46,
+          "code": 310,
+          "elapsedMs": 259.01,
+          "callMs": 7.5
+        },
+        {
+          "home": 47,
+          "code": 310,
+          "elapsedMs": 266.01,
+          "callMs": 7
+        },
+        {
+          "home": 48,
+          "code": 310,
+          "elapsedMs": 272.88,
+          "callMs": 6.87
+        },
+        {
+          "home": 49,
+          "code": 310,
+          "elapsedMs": 280.1,
+          "callMs": 7.23
+        },
+        {
+          "home": 50,
+          "code": 310,
+          "elapsedMs": 286.83,
+          "callMs": 6.73
+        }
+      ]
+    }
+  ],
+  "testnetRead": {
+    "checkedAt": "2026-12-26T21:36:02.576Z",
+    "alerts": "CDWSNHMVH5OKOMEAPNQQV27GZVQI2YNIJPKKYOTB6DWSS2SM5TNRQRUP",
+    "chests": [
+      {
+        "id": "CAIN2TVCHPA4Z6HQCVXRDUS2UTUBG25XPLDEKIG7CCCR7K3G62STJK5U",
+        "practice": false,
+        "payments": 0
+      },
+      {
+        "id": "CC4EKF4AOF2WERUPAP2ZGQKPFPAJIX2HXAFW34T3B3A3VZKJR63A54UY",
+        "practice": false,
+        "payments": 0
+      },
+      {
+        "id": "CANN3GTYX7OI3YC5D5YM5EOGIW6GECCW67VCFWJL7PMBDDDT7S6XO6FY",
+        "practice": false,
+        "payments": 0
+      }
+    ],
+    "relayerDecisions": [
+      {
+        "at": "2026-12-26T21:29:51.921Z",
+        "what": "not paid",
+        "chest": "homes-world",
+        "alert": "6e9cf58c67d7c8f5712a1e58bb5cfeb5996060639d3796419f3ca2025b907c3b",
+        "info": 0,
+        "event": "Viento y oleajes en el Caribe",
+        "hazards": "Danger at sea",
+        "sent": "2026-12-23T20:09:13.000Z",
+        "homes": 1,
+        "town": "Bocas del Toro",
+        "code": 116,
+        "why": "the alert is about a danger this chest does not pay for"
+      },
+      {
+        "at": "2026-12-26T21:30:17.319Z",
+        "what": "not paid",
+        "chest": "homes-world",
+        "alert": "6e04ba3d82986921dc232377a33c2f60da1b9beb9cbecd4462ddb9adeac4b361",
+        "info": 0,
+        "event": "Vientos fuertes",
+        "hazards": "Strong wind",
+        "sent": "2026-12-25T15:33:06.000Z",
+        "homes": 4,
+        "town": "San Jose",
+        "code": 111,
+        "why": "the home was enrolled after the disaster began"
+      },
+      {
+        "at": "2026-12-26T21:30:17.624Z",
+        "what": "not paid",
+        "chest": "homes-world",
+        "alert": "71a08e32d703b6da60da506340031b9a8033ce7398e8350a0c25768ed73b41eb",
+        "info": 0,
+        "event": "CONDICIONES VENTOSAS",
+        "hazards": "Strong wind",
+        "sent": "2026-12-25T18:04:19.000Z",
+        "homes": 4,
+        "town": "Panama City",
+        "code": 111,
+        "why": "the home was enrolled after the disaster began"
+      },
+      {
+        "at": "2026-12-26T21:30:17.625Z",
+        "what": "not paid",
+        "chest": "fishers",
+        "alert": "71a08e32d703b6da60da506340031b9a8033ce7398e8350a0c25768ed73b41eb",
+        "info": 0,
+        "event": "CONDICIONES VENTOSAS",
+        "hazards": "Strong wind",
+        "sent": "2026-12-25T18:04:19.000Z",
+        "homes": 1,
+        "town": "Colon",
+        "code": 111,
+        "why": "the home was enrolled after the disaster began"
+      },
+      {
+        "at": "2026-12-26T21:30:18.648Z",
+        "what": "not paid",
+        "chest": "homes-world",
+        "alert": "222b4b31917e335859f28f3cf7fbc9f850f12b54a5bf3b9bcd31921ec7c06607",
+        "info": 0,
+        "event": "Lluvia, granizo y tormentas electricas tormenta eléctrica",
+        "hazards": "Storm or tornado",
+        "sent": "2026-12-25T19:56:33.000Z",
+        "homes": 11,
+        "town": "Asuncion",
+        "code": 111,
+        "why": "the home was enrolled after the disaster began"
+      },
+      {
+        "at": "2026-12-26T21:30:58.675Z",
+        "what": "not paid",
+        "chest": "homes-world",
+        "alert": "1c8971943826601c0c23813ff5f5255b99ef8a9e9f5b080378cb561d1a2ee486",
+        "info": 0,
+        "event": "أمطار",
+        "hazards": "Heavy rain",
+        "sent": "2026-12-26T08:12:50.000Z",
+        "homes": 4,
+        "town": "Tripoli",
+        "code": 111,
+        "why": "the home was enrolled after the disaster began"
+      },
+      {
+        "at": "2026-12-26T21:30:58.676Z",
+        "what": "not paid",
+        "chest": "fishers",
+        "alert": "1c8971943826601c0c23813ff5f5255b99ef8a9e9f5b080378cb561d1a2ee486",
+        "info": 0,
+        "event": "أمطار",
+        "hazards": "Heavy rain",
+        "sent": "2026-12-26T08:12:50.000Z",
+        "homes": 4,
+        "town": "Tripoli",
+        "code": 116,
+        "why": "the alert is about a danger this chest does not pay for"
+      },
+      {
+        "at": "2026-12-26T21:34:48.992Z",
+        "what": "not paid",
+        "chest": "homes-world",
+        "alert": "e56e914caf5901ccac643277004d23d34d6d88efe84712f0ed9ebd36f8807cba",
+        "info": 0,
+        "event": "ضباب",
+        "hazards": "",
+        "sent": "2026-12-26T10:54:07.000Z",
+        "homes": 2,
+        "town": "Amman",
+        "code": 117,
+        "why": "the alert names no danger the contract knows"
+      },
+      {
+        "at": "2026-12-26T21:34:58.955Z",
+        "what": "not paid",
+        "chest": "homes-canada",
+        "alert": "9e9afc407649c3122b55daf54effb12703ced8bb063bcd00825fec451fefa4ed",
+        "info": 0,
+        "event": "coastal flooding",
+        "hazards": "Flood",
+        "sent": "2026-12-26T11:39:29.000Z",
+        "homes": 1,
+        "town": "Sandspit",
+        "code": 111,
+        "why": "the home was enrolled after the disaster began"
+      }
+    ]
+  }
+}

@@ -69,6 +69,15 @@ Its addresses are in [deployments/v2.json](../deployments/v2.json) and its log i
 
 ## The third version
 
-Version 3 has run since 26 December 2026. Its payments, if there are any, are in [live-run.md](live-run.md).
+Version 3 has run since 26 December 2026. All its payments are in [live-run.md](live-run.md). The first three are the first automatic payments that we would call right:
+
+| 26 December 2026, UTC | |
+|---|---|
+| 18:09 to 18:10 | The second key confirms the invented homes in Gizo, Auki and Noro |
+| 22:03:47 | The Solomon Islands Met Service sends "Heavy rain alert number one", severe, but marked "Past" and "Unlikely". The chest refuses it as too mild (109) |
+| 22:06:33 | It sends the alert again, now "Expected" and "Likely" |
+| 22:06:55, 22:07:00, 22:07:05 | The chest pays 5 test XLM to [Gizo](https://stellar.expert/explorer/testnet/tx/1ca983d93a8f4a126eb309903f2fbbf18ec14b916f82a5ce32b9fc616cef71ee), [Auki](https://stellar.expert/explorer/testnet/tx/150e71df7df0ca7af1eb0c2cec5cb55d8d9d33cbca95a6392d1454e9e5914a6d) and [Noro](https://stellar.expert/explorer/testnet/tx/9034c4290122268eaf0cd135cb77e4fcc1a475dae13b3f1bf04f7c0f9502e842) |
+
+We looked for the mistakes of the earlier versions. The danger is rain, and the homes are on land. They lie in the warned area and were confirmed four hours before. It is not an old warning renewed: the last heavy rain warning in the same feed was cancelled on 20 December. Whether it then flooded in those towns we do not know. The chest pays on a warning, not on damage.
 
 That evening, from 19:51 UTC, we enrolled 75 more invented homes in Canada, many of them in places where blizzard and winter storm warnings are common. We did it so that a genuine warning is likelier to meet an enrolled home while the hackathon lasts. It does not loosen a rule: each home counts only from its confirmation, and a warning that began earlier does not pay it. The number of payments therefore says that the chain works, and nothing about how often a real chest would pay.

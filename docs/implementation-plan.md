@@ -10,7 +10,7 @@ State on 26 December 2026. *Done* means that it was run and has a check. *Open* 
 | Live check with separate answers for "no alert today", "no connection" and "wrong" | Done | `npm run judge:live` |
 | One chest, two donors, a payment, a refusal, refunds of 54 and 36 | Done | First story of the Judge demo |
 | Danger read from the signed code; unknown dangers never pay | Done, deployed | Table in `test/rules.test.js`, contract tests |
-| Payment once per disaster, through updates and withdrawals | Done, deployed | Contract tests, replay |
+| Payment once per linked alert chain, through updates and withdrawals | Done, deployed | Contract tests, replay |
 | Two strangers asking at once | Done on testnet | `npm run judge:live` |
 | Books that add up after every step; refunds by whole units | Done, deployed | `contracts/chest/src/test_money.rs` |
 | Money that arrives after the alert | Decided: allowed, and said openly | [Limitations](limitations.md#what-it-does-not-do) |

@@ -16,7 +16,7 @@ test('a home under a real alert is paid, cheating fails, and the donor gets the 
   await expect(page.locator('#step-pay')).toHaveAttribute('data-state', 'done', { timeout: 120000 });
   await expect(page.locator('#step-pay')).toContainText('rose by 10 XLM');
   await expect(page.locator('#step-pay a')).toHaveAttribute('href', PROOF);
-  for (const [name, reason] of [['Pay the same home again', 'already paid for this disaster'], ['Pay a home outside the alert', 'outside the alert area'], ['Ask a chest for other dangers', 'a danger this chest does not pay for'],
+  for (const [name, reason] of [['Pay the same home again', 'already paid for this alert chain'], ['Pay a home outside the alert', 'outside the alert area'], ['Ask a chest for other dangers', 'a danger this chest does not pay for'],
     ['Pay a home that joined after the alert', 'enrolled after the disaster began'], ['Pay a home only the organiser vouched for', 'second person has not confirmed']]) {
     await page.getByRole('button', { name }).click();
     await expect(page.locator('.tries li', { hasText: name }).locator('output')).toContainText(reason, { timeout: 60000 });

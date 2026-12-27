@@ -43,7 +43,7 @@ export function payments({ state, save, send, look, log, now = Date.now, random 
       const r = await send(job, async ({ hash, until }) => { Object.assign(job, { hash, until }); await save(); });
       return receipt(key, job, r);
     } catch (e) {
-      if (e.code === 118) { close(key, job); return log({ what: 'already paid', ...about(job), code: 118, why: 'this home already has its payment for this disaster' }); }
+      if (e.code === 118) { close(key, job); return log({ what: 'already paid', ...about(job), code: 118, why: 'this home already has its payment for this alert chain' }); }
       if (NOT_YET.includes(e.code)) return later(job, e.code === 310 ? 'chest empty' : 'not yet', REASONS[e.code]);
       if (e.code) { delete state.jobs[key]; return log({ what: 'payment refused', ...about(job), code: e.code, why: REASONS[e.code] ?? `error ${e.code}` }); }
       // `busy` and `poor` were turned away before entering the ledger, `failed` left no trace but its fee.
