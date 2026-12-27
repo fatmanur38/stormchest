@@ -130,7 +130,7 @@ export async function live(r, d, usdc) {
   if (!won.length) throw why;
   r.check((await balance(near.publicKey(), token)) - before === 100000000n, `The home under the alert receives exactly 10 ${unit}`, `asked for by a stranger, practice chest ${chest}`, [tx(won[0].value.hash)]);
   r.check(won.length === 1 && (await view(chest, 'books')).payments === 1, 'Two strangers asked at the same moment, and one payment was made', why?.hash ? 'the other transaction reached the ledger and failed there' : 'the other one was refused', why?.hash ? [tx(why.hash)] : []);
-  await refused('The same home is not paid twice for one disaster', 118, chest, 'pay', ask(home));
+  await refused('The same home is not paid twice for the same alert chain', 118, chest, 'pay', ask(home));
   await refused('A home outside the area is not paid', 110, chest, 'pay', ask(away));
   await refused('The donor cannot take money back early', 103, chest, 'take_back', [v.address(donor.publicKey())]);
   const other = (await openChest(stranger, d.code.chest.sha256, { ...rules, hazards: ALL & ~stored.hazards })).value;

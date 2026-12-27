@@ -123,3 +123,28 @@ test('a chest for villages stores homes on its own coarser grid, and refuses a f
   assert.deepEqual(coarse([1.03, 1.03], 5000), [1.05, 1.05]);
   assert.deepEqual([precision(1000), precision(5000n)], ['to the nearest kilometre', 'to a grid of about 5 kilometres']);
 });
+
+test('linked updates share a claim, an independent renewal needs a season cap to prevent another payment', async () => {
+  const w = await open();
+  const sent = START + 100;
+  const cases = [];
+  for (const payments of [1, 2]) {
+    const chest = await w.chest({ payments, witnessed: true });
+    const home = await chest.home([1, 1]);
+    await chest.confirm(home);
+    cases.push({ chest, home, payments });
+  }
+  w.at(sent + 1);
+  const first = await w.record(await message('original', sent));
+  for (const { chest, home } of cases) await chest.pay(first, home);
+  w.at(sent + 60);
+  const linked = await w.record(await message('linked', sent + 60, { kind: 'Update', references: [['original', sent]] }));
+  for (const { chest, home } of cases) assert.equal(await answer(chest.pay(linked, home)), 118);
+  w.at(sent + 86400);
+  const renewal = await w.record(await message('independent', sent + 86400));
+  for (const { chest, home, payments } of cases) {
+    assert.equal(await answer(chest.pay(renewal, home)), payments === 1 ? 112 : 0);
+    assert.equal(await home.holds(), 10 * payments);
+    assert.equal(await chest.holds(), 100 - 10 * payments);
+  }
+});

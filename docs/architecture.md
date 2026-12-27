@@ -39,7 +39,7 @@ The relayer prepares the text, but cannot change it: one changed byte breaks the
 
 **Danger.** The alert's signed event code (OASIS `OET:v1.2` or Canada's `CAP-CP:Event:0.4`) maps to one of 18 dangers. The table is generated from [hazards.json](../hazards.json). A code the table does not know, or no code at all, means "unknown", and unknown never pays. The words "small craft" in the signed title add danger at sea. That rule can only refuse more, never pay more.
 
-**Disasters.** Publishers send updates for days. Each update names earlier messages in its signed text. The contract follows those references to one disaster id and remembers the earliest time. A home is paid once per disaster id, and must have been enrolled before that time. An update that has expired or names no area cannot pay, but it still ends the alerts it names and keeps the chain of messages together.
+**Disasters.** Publishers send updates for days. A linked update names earlier messages in its signed text. The contract follows those references to one disaster id and remembers the earliest time. A home is paid at most once per disaster id, and must have been enrolled before that time. A fresh warning that names no earlier one gets a new id, and can pay again. An update that has expired or names no area cannot pay, but it still ends the alerts it names and keeps the chain of messages together.
 
 ## Life of a chest
 
@@ -69,7 +69,7 @@ flowchart TD
   F -->|no| R6[111]
   F -->|yes| F2{Confirmed by the second person, if the chest has one?}
   F2 -->|no| R10[120]
-  F2 -->|yes| G{Not yet paid for this disaster, payments left, waited long enough?}
+  F2 -->|yes| G{Not yet paid for this alert chain, payments left, waited long enough?}
   G -->|no| R7[118, 112 or 113]
   G -->|yes| H{Inside the alert area?}
   H -->|no| R8[110]

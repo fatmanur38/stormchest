@@ -23,7 +23,7 @@ const kept = () => { try { return JSON.parse(sessionStorage.getItem(store)) ?? {
 const keep = (id, secret) => { try { sessionStorage.setItem(store, JSON.stringify({ ...kept(), [id]: secret })); } catch { /* private mode: the chest works until the tab reloads */ } };
 
 const days = (s) => (s < 3600 ? `${Math.round(s / 60)} minutes` : s < 172800 ? `${Math.round(s / 3600)} hours` : `${Math.round(s / 86400)} days`);
-const sentence = (r) => `Pays ${units(r.amount)} ${tokenName(r.token)} to each enrolled home for ${names(r.hazards).join(', ').toLowerCase()}, when an alert is at least ${SEVERITY[r.min_severity].toLowerCase()}, “${URGENCY[r.min_urgency].toLowerCase()}” and “${CERTAINTY[r.min_certainty].toLowerCase()}”. One payment per disaster, at most ${r.payments_per_home} per home${Number(r.cooldown) ? ` and ${days(Number(r.cooldown))} apart` : ''}, and no more than ${units(r.daily_limit)} ${tokenName(r.token)} a day.`;
+const sentence = (r) => `Pays ${units(r.amount)} ${tokenName(r.token)} to each enrolled home for ${names(r.hazards).join(', ').toLowerCase()}, when an alert is at least ${SEVERITY[r.min_severity].toLowerCase()}, “${URGENCY[r.min_urgency].toLowerCase()}” and “${CERTAINTY[r.min_certainty].toLowerCase()}”. ${Number(r.payments_per_home) === 1 ? 'One payment per home for the entire season, even if another warning arrives.' : `One payment per linked alert chain. An unlinked renewal can pay again. At most ${r.payments_per_home} payments per home${Number(r.cooldown) ? `, at least ${days(Number(r.cooldown))} apart` : ''}.`} Daily limit: ${units(r.daily_limit)} ${tokenName(r.token)}.`;
 
 const KEYS = [[1, 'the key of alert-hub.org, which signs for 27 countries'], [2, 'the signature of the Government of Canada'], [4, 'the signature of Pelmorex, Canada’s distributor']];
 /** An amount someone typed, in units of the token, or 0n when it is not one. */
@@ -138,7 +138,7 @@ async function chestPage(id) {
       ...got.map((e) => make('p', {}, `Paid ${units(e.data.amount)} ${unit} ${ago(e.at)}. `, proof(e.hash))),
       ...(over.length ? over.map(({ a, why }) => {
         const done = got.some((e) => a.incidents.length && hex(e.topics[1]) === a.id);
-        const says = done ? 'Already paid for this disaster' : why.code ? `Refused, because ${why.reason}` : 'The rules allow a payment. Anyone may ask for it';
+        const says = done ? 'Already paid for this alert chain' : why.code ? `Refused, because ${why.reason}` : 'The rules allow a payment. Anyone may ask for it';
         return make('details', { className: 'alert' }, make('summary', {}, make('b', {}, named(a.event)), make('small', { textContent: `${says}.` })), make('ul', { className: 'checks' }, ...why.checks.map((c) => make('li', { className: c.ok ? 'yes' : 'no' }, icon(c.ok ? 'done' : 'refused'), make('div', {}, make('b', { textContent: c.name }), make('small', { textContent: capital(c.text) }))))));
       }) : [make('p', { textContent: 'No alert in force covers this home right now, so there is nothing to pay for.' })]),
     );

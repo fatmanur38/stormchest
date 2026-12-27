@@ -66,7 +66,7 @@ Limits: at most 10 minutes in the future, at most 30 days old, 40 references. A 
 | 105 | Already enrolled | 115 | Nothing to take back |
 | 106 | Not enrolled | 116 | Another danger |
 | 107 | A required signature is missing | 117 | No danger the contract knows |
-| 108 | Another sender | 118 | Already paid for this disaster |
+| 108 | Another sender | 118 | Already paid for this alert chain |
 | 109 | Too mild | 119 | Position too exact |
 | 110 | Outside the area | 120 | Not confirmed by the witness |
 | | | 121 | The account belongs to another home, the organiser or the witness |
