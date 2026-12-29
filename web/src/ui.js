@@ -53,7 +53,7 @@ export const noAnswer = () => (navigator.onLine === false ? 'This device is offl
 export async function attempt(button, out, waiting, action) {
   if (button.ariaBusy === 'true') return;
   button.ariaBusy = 'true';
-  say(out, '', waiting);
+  say(out, 'doing', waiting);
   try { await action(); } catch (e) { say(out, e.plain ? 'refused' : 'unsure', e.plain ? e.message : noAnswer()); console.error(e); }
   button.ariaBusy = 'false';
 }
