@@ -13,6 +13,7 @@ Everything in this repository was made during Stellar Hacks: Full Orbit. The fir
 |---|---|
 | `soroban-sdk`, `soroban-env-host`, Stellar JavaScript SDK | Stellar Development Foundation |
 | MapLibre, OpenFreeMap, OpenMapTiles, OpenStreetMap | The map |
+| `uqr`, MIT. Signature cases of Project Wycheproof, Apache-2.0 | QR codes on the donor page, tests |
 | Mona Sans, GeoNames towns, Poly Haven textures | Font, place names, wood and plaster |
 | CAP and its event codes | OASIS, Public Safety Canada |
 | Alert files in `fixtures/` and `test/published/` | Their publishers, included as test data only |

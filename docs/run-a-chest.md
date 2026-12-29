@@ -40,7 +40,7 @@ Open [the form](https://stormchest.vercel.app/chest/#new). Nobody can change a r
 | Who confirms homes | Someone else, by address | Otherwise you hold both keys, as we do in our own chests |
 | How exactly homes are stored | 5 km for villages, 10 km for lone houses | Coarser hides a family better and is wrong more often at the edge of a warning |
 
-The page then shows the chest's address. Send that link to donors: it holds the rules, the books and every payment.
+The page then shows the chest's address. It holds the rules, the books and every payment. **The page for donors** on it opens a shorter one to send: what happens in each case in plain words, and a QR code to print. [Ours, as an example](https://stormchest.vercel.app/give/).
 
 **The organiser's key is a test key that lives in that browser tab.** Close the tab and nobody can enrol another home. Homes already enrolled are still paid, and donors still get their money back. To keep a key, [open the chest from a terminal](#with-a-key-you-keep).
 
@@ -54,7 +54,7 @@ The page then shows the chest's address. Send that link to donors: it holds the 
 
 ## 3. Collect
 
-Donors open the chest's link and give from Varial or Albedo. The page tells them what share they would get back today. For a USDC chest a donor's wallet must already hold test USDC.
+Send donors [their page](https://stormchest.vercel.app/give/), or print it for a wall or a meeting. From there they reach the chest and give from Varial or Albedo. The page tells them what share they would get back today. For a USDC chest a donor's wallet must already hold test USDC.
 
 They do not have to trust you with the money: you have no way to withdraw it. They do have to trust you and the second person with the list of homes.
 
