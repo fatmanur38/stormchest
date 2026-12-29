@@ -26,7 +26,7 @@ const keep = (id, secret) => { try { sessionStorage.setItem(store, JSON.stringif
 const days = (s) => (s < 3600 ? `${Math.round(s / 60)} minutes` : s < 172800 ? `${Math.round(s / 3600)} hours` : `${Math.round(s / 86400)} days`);
 const sentence = (r) => `Pays ${units(r.amount)} ${tokenName(r.token)} to each enrolled home for ${names(r.hazards).join(', ').toLowerCase()}, when an alert is at least ${SEVERITY[r.min_severity].toLowerCase()}, “${URGENCY[r.min_urgency].toLowerCase()}” and “${CERTAINTY[r.min_certainty].toLowerCase()}”. ${Number(r.payments_per_home) === 1 ? 'One payment per home for the entire season, even if another warning arrives.' : `One payment per linked alert chain, and none for the same danger while a paid warning still runs. At most ${r.payments_per_home} payments per home${Number(r.cooldown) ? `, at least ${days(Number(r.cooldown))} apart` : ''}.`} Daily limit: ${units(r.daily_limit)} ${tokenName(r.token)}.`;
 
-const KEYS = [[1, 'the key of alert-hub.org, which signs for 27 countries'], [2, 'the signature of the Government of Canada'], [4, 'the signature of Pelmorex, Canada’s distributor']];
+const KEYS = [[1, 'the key of alert-hub.org, which signs for 28 countries'], [2, 'the signature of the Government of Canada'], [4, 'the signature of Pelmorex, Canada’s distributor']];
 /** An amount someone typed, in units of the token, or 0n when it is not one. */
 const typed = (text) => { const m = /^(\d{1,9})(?:\.(\d{1,7}))?$/.exec(text.trim()); return m ? BigInt(m[1]) * ONE + BigInt((m[2] ?? '').padEnd(7, '0')) : 0n; };
 const signature = (mask) => KEYS.filter(([bit]) => mask & bit).map(([, name]) => name).join(' and ');

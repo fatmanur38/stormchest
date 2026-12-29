@@ -2,7 +2,7 @@
 
 Written by `npm run replay:all -- --save`. It takes about a minute, needs no network, and runs in CI on every push.
 
-Our programs put **445 real messages** on Stellar between 2026-12-25 and 2026-12-29. Here all of them are played again in the same order and at the same moments, on the compiled code of version 3 and of version 4, against the 370 invented homes of the standing chests. The homes are enrolled on 1 November, so that no message is too early. The signatures are checked again.
+Our programs put **445 real messages** on Stellar between 2026-12-25 and 2026-12-29. Here all of them are played again in the same order and at the same moments, on the compiled code of version 3 and of version 4, against the 380 invented homes of the standing chests. The homes are enrolled on 1 November, so that no message is too early. The signatures are checked again.
 
 | | Version 3 | Version 4 |
 |---|---|---|

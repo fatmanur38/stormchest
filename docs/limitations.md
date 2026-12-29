@@ -5,11 +5,13 @@
 | Alerts from | Signed with | What you trust |
 |---|---|---|
 | Canada | The government's key (`*.weather.gc.ca`), and a second by the distributor, Pelmorex | The government of Canada |
-| 27 countries, from Paraguay to Vanuatu | One key, held by alert-hub.org | That alert-hub signs only what the national service entered |
+| 28 countries, from Paraguay to Vanuatu | One key, held by alert-hub.org | That alert-hub signs only what the national service entered |
 
 We looked at 115 countries. In 86 of them the alerts we sampled carried no signature. That was a hand count: the samples are not in this repository, so take it as our word. The United States signs only some tsunami messages, with an older method. Those countries cannot be used yet.
 
-If alert-hub's key were stolen, a thief could write alerts for the 27 countries. Per-home limits, the daily limit and the closing date bound the loss of each chest.
+On 29 December 2026 we went through the feeds listed by [alert-hub.org](https://alert-hub-sources.s3.amazonaws.com/json) and the [World Meteorological Organization](https://severeweather.wmo.int/v2/json/sources.json), 263 together, and opened up to two of the newest messages of each one that answered. That added Mozambique. Zambia, Ghana, Guinea-Bissau and the Maldives carry a signature we can check too, but the messages we opened, sent between 2021 and 2025, name no hazard code, so a chest would never pay on them. We do not count those four.
+
+If alert-hub's key were stolen, a thief could write alerts for the 28 countries. Per-home limits, the daily limit and the closing date bound the loss of each chest.
 
 ## What it does not do
 

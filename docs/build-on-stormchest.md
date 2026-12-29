@@ -33,7 +33,7 @@ Remember each of `alert.incidents` once you have acted, or an update of the same
 
 | Bit | Key |
 |---|---|
-| 1 | alert-hub.org, for 27 countries |
+| 1 | alert-hub.org, for 28 countries |
 | 2 | Government of Canada |
 | 4 | Pelmorex, Canada's distributor |
 

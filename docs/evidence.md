@@ -118,4 +118,4 @@ Version 4 runs since 29 December 2026. Three rules are new, each made after a mi
 
 `npm run replay:all` plays all 445 recorded messages on both versions. Version 3 makes 76 payments, 8 of them wrong. Version 4 makes 68, none of them wrong in our reading, and no right one is lost: [the table](replay-all.md). `npm run judge:replay` shows the messages from Iran and Ecuador one by one.
 
-Its 370 homes are the same invented ones, enrolled again on new contracts. They were confirmed on 29 December, so a warning that had begun before does not pay them. The payments it has made since are in [live-run.md](live-run.md#payments).
+370 of its homes are the same invented ones, enrolled again on new contracts, and ten in Mozambique joined later that day. They were all confirmed on 29 December, so a warning that had begun before does not pay them. The payments it has made since are in [live-run.md](live-run.md#payments).

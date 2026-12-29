@@ -50,6 +50,7 @@ const places = JSON.parse(read('relayer/homes.json'));
 // "Future" is accepted because help before the danger arrives is the point.
 const STANDING = {
   'homes-canada': { name: 'Homes in Canada', signers: 0b010, hazards: FOR_HOMES },
+  // The name on Stellar is from before Mozambique, the 28th country, and cannot be changed.
   'homes-world': { name: 'Homes in 27 countries', signers: 0b001, hazards: FOR_HOMES },
   fishers: { name: 'Fishing families', signers: 0b001, hazards: FOR_FISHERS },
 };

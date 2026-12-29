@@ -6,10 +6,12 @@ Stellar testnet, version 4, 29 December 2026. [deployment.json](../deployment.js
 |---|---|
 | Alerts | [`CBQGWXWHABS76OTY2YDYY5YYFAASAEASQTY3C6CPATWVB4DOJR5DF5C4`](https://stellar.expert/explorer/testnet/contract/CBQGWXWHABS76OTY2YDYY5YYFAASAEASQTY3C6CPATWVB4DOJR5DF5C4) |
 | Chest, homes in Canada, 150 homes | [`CBTLPLG4I77YG2JYVI2UR2ZQMICIXDUVQ4LONVZWBTZASOYBD2GVDMHJ`](https://stellar.expert/explorer/testnet/contract/CBTLPLG4I77YG2JYVI2UR2ZQMICIXDUVQ4LONVZWBTZASOYBD2GVDMHJ) |
-| Chest, homes in 27 countries, 184 homes | [`CCPX5ILCBRPZF7TT4RMUWYZ6WDWEZWUMWWESF2ZJUETTZRXGUEJH4NZA`](https://stellar.expert/explorer/testnet/contract/CCPX5ILCBRPZF7TT4RMUWYZ6WDWEZWUMWWESF2ZJUETTZRXGUEJH4NZA) |
+| Chest, homes in 28 countries, 194 homes | [`CCPX5ILCBRPZF7TT4RMUWYZ6WDWEZWUMWWESF2ZJUETTZRXGUEJH4NZA`](https://stellar.expert/explorer/testnet/contract/CCPX5ILCBRPZF7TT4RMUWYZ6WDWEZWUMWWESF2ZJUETTZRXGUEJH4NZA) |
 | Chest, fishing families, 36 homes | [`CA3OWAROLZZSLIDIM4EXEWL3JXVUDOOLAJGTATRWQPO4SW4ZJ6743IFB`](https://stellar.expert/explorer/testnet/contract/CA3OWAROLZZSLIDIM4EXEWL3JXVUDOOLAJGTATRWQPO4SW4ZJ6743IFB) |
 | Alerts code, SHA-256 | `bc14400caac4ba24e72b0e3522541fe2a55acec0142e12662d67be52b273ce87` |
 | Chest code, SHA-256 | `4447415e631e36bdfedb8c799b4341df5def5f0dcf804316ead8ae1ddc4468b9` |
+
+The second chest is called “Homes in 27 countries” on Stellar. Its rules never named the countries, only the key, so homes in Mozambique could join it on 29 December. A name cannot be changed there.
 
 Versions 1, 2 and 3 are in [deployments/](../deployments). Contracts here are never upgraded. A change means new addresses, and the old ones keep their promise to whoever used them.
 

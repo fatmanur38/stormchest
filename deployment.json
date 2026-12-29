@@ -3715,6 +3715,116 @@
      "since": 1798547711,
      "enrolled": "d4cdf9bb37fdff054efa9ed9a0db3a01caa84295f63dcde0c789693d2688d458",
      "confirmed": "29dc43618977bbe86382fba3f3f009a2e963d433d60023758db25fc47afe4b26"
+    },
+    {
+     "id": "42f8714ebebbd2b75e7edac1aebb8cc041941b3d7d0cb80d1b5dced38f9a70e9",
+     "town": "Maputo",
+     "lat": -25.97,
+     "lon": 32.58,
+     "country": 508,
+     "payee": "GDCUFPV3QSJTTMIWCKXVA46ZRP5O5BAZE4THNQRO5Y7I53NHJBQ7OGER",
+     "since": 1798569566,
+     "enrolled": "6e282ddcbc35b08580b11574bb0770718740a8cc939196726fbe32935f511c4b",
+     "confirmed": "e8449dbae7ef72b0d0d840c6982d4d300c7e2e0ae3d1f53c253af64781a87053"
+    },
+    {
+     "id": "250fe8366fae24174ed7551b99c4d9409d54001f76f4ffa9fa7a343d71605762",
+     "town": "Xai-Xai",
+     "lat": -25.05,
+     "lon": 33.64,
+     "country": 508,
+     "payee": "GDCQCS6PN2APMUOC6QV3MGUOMJHNMDWXKMJNG5OJLWFKWE54WRAYATQL",
+     "since": 1798569566,
+     "enrolled": "ed5e4676163d818cce5dcf933ab07df2a15f5edaa09c5ad376a5a4562f776cc2",
+     "confirmed": "e8449dbae7ef72b0d0d840c6982d4d300c7e2e0ae3d1f53c253af64781a87053"
+    },
+    {
+     "id": "9dd1d3eaa40e0cc849d58f4271b76e7e8cde089503505f0b1cd66c9a14f5ebab",
+     "town": "Inhambane",
+     "lat": -23.87,
+     "lon": 35.38,
+     "country": 508,
+     "payee": "GARVFM2BDFWJMA3VKPQKX3HHQ7746TMVSDQUZUKJYJH3G5FRQ27NEGAA",
+     "since": 1798569566,
+     "enrolled": "40c0ecf9a9f4ce08fa86f831594ed3e1fd0e4354575a937b9f476a8a9213cb8b",
+     "confirmed": "e8449dbae7ef72b0d0d840c6982d4d300c7e2e0ae3d1f53c253af64781a87053"
+    },
+    {
+     "id": "46e94ae1c3017f6df407d0ca97eeddf1f77cf349ca6289cbfd8d0d97a6facc12",
+     "town": "Beira",
+     "lat": -19.84,
+     "lon": 34.84,
+     "country": 508,
+     "payee": "GCF5OCHFZYHGZFHCHXWZSIFVDZBLPDNR6WPGTR362WPUXZHXW62HMJ5E",
+     "since": 1798569566,
+     "enrolled": "0466e3899314ab35edbe957a6c502979803c251aa5d38f49ab15b7d08673eb29",
+     "confirmed": "e8449dbae7ef72b0d0d840c6982d4d300c7e2e0ae3d1f53c253af64781a87053"
+    },
+    {
+     "id": "6ca7d84f7aae127fd63cb8bf90975fe98dfb35bb274820d02cfb36c60b89b0e7",
+     "town": "Chimoio",
+     "lat": -19.12,
+     "lon": 33.48,
+     "country": 508,
+     "payee": "GC6NP6ZY72SDEAWW26RN26VOMF5N5DXDLXNVHYXK66YF7KXUWLDFXDGH",
+     "since": 1798569566,
+     "enrolled": "9978ed9029397a90083736a1292dbcfc30729aa656516c1327a0ca1995038fd7",
+     "confirmed": "e8449dbae7ef72b0d0d840c6982d4d300c7e2e0ae3d1f53c253af64781a87053"
+    },
+    {
+     "id": "6b2b51c314edd6a0a6ec5473834abbe042b6469e42d7d4be9246ed8f9aa06831",
+     "town": "Tete",
+     "lat": -16.16,
+     "lon": 33.59,
+     "country": 508,
+     "payee": "GDOUW6JYZSBSPPXSA4IO5DPSXJALS2S7HXXALML7DJXWRLO5RDNPC4BI",
+     "since": 1798569566,
+     "enrolled": "8b64278e4145265cc371bf7954d3be0784945259260c14d696913dfe4185ccc5",
+     "confirmed": "e8449dbae7ef72b0d0d840c6982d4d300c7e2e0ae3d1f53c253af64781a87053"
+    },
+    {
+     "id": "d69c771fc25b0037f612860cd5412eb5d494ec8ffcf56217c14c47d5a3386077",
+     "town": "Quelimane",
+     "lat": -17.88,
+     "lon": 36.89,
+     "country": 508,
+     "payee": "GCEGPHFUDFCM7HDZ4Z7P4TMNY5IBL7FYYMXSBDC72TKQN5AYRHIMF7G7",
+     "since": 1798569566,
+     "enrolled": "16123209cc6bca12de95e164a1f5bc28465a8da7981c3aaa2de54443dc5ca409",
+     "confirmed": "e8449dbae7ef72b0d0d840c6982d4d300c7e2e0ae3d1f53c253af64781a87053"
+    },
+    {
+     "id": "e27a41cbd34f05fc63e5317ce03dbd8729056bd4595a992a5f1137dc5e93a2c7",
+     "town": "Nampula",
+     "lat": -15.12,
+     "lon": 39.27,
+     "country": 508,
+     "payee": "GANFLFXBJB4PA65RMEEYGGS3MYEQ33JLSP3KZLDCYXZPBJEFNHGTXLZ7",
+     "since": 1798569566,
+     "enrolled": "48fd2f71671ee23dd26c54ae9f48d4f32ffc801b11fdd43b65e419d76ba4f590",
+     "confirmed": "e8449dbae7ef72b0d0d840c6982d4d300c7e2e0ae3d1f53c253af64781a87053"
+    },
+    {
+     "id": "b092f8a72248d5b826fc4ac8d392e5786832841348094b06ee72f5ea19fcafb1",
+     "town": "Nacala",
+     "lat": -14.56,
+     "lon": 40.69,
+     "country": 508,
+     "payee": "GBYDQQ6OPF27GZ7MTZMH2Q53ZM56SM5YKWZM3BACHFXPZGKAK4IVH2YB",
+     "since": 1798569566,
+     "enrolled": "f584a970bdc756a73b7eb8c8d2aaddc48170f421e146109e50d3495f98655318",
+     "confirmed": "e8449dbae7ef72b0d0d840c6982d4d300c7e2e0ae3d1f53c253af64781a87053"
+    },
+    {
+     "id": "1ee50806ec72f6221d10c279ffeabbaf14ec2f00f658e4f3e3425ced1f2f660d",
+     "town": "Pemba",
+     "lat": -12.97,
+     "lon": 40.52,
+     "country": 508,
+     "payee": "GDVQ3THY73F6GROKDOFC5KMOIZTP6HSNWDYETNRTIG5LNYKAPT36RJLK",
+     "since": 1798569566,
+     "enrolled": "9effae74f794f54e5a1d191737f29ffd02fd08a6be779e33d3da6c25ba7ae6ec",
+     "confirmed": "e8449dbae7ef72b0d0d840c6982d4d300c7e2e0ae3d1f53c253af64781a87053"
     }
    ],
    "id": "CCPX5ILCBRPZF7TT4RMUWYZ6WDWEZWUMWWESF2ZJUETTZRXGUEJH4NZA",
@@ -4146,5 +4256,5 @@
   "hash": "9ca0cb4dece7e20299d4301e5444354b95eafdfe30a43bbb247bdc8294228923",
   "at": "2026-12-29T12:18:26.000Z"
  },
- "finished": "2026-12-29T12:35:12.255Z"
+ "finished": "2026-12-29T18:39:28.120Z"
 }
