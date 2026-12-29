@@ -44,7 +44,7 @@ export default defineConfig({
   root: 'web', worker: { format: 'es' }, base: './', define: { global: 'globalThis' }, plugins: [parts, offlinePage],
   build: {
     outDir: '../dist', emptyOutDir: true, target: 'es2022', chunkSizeWarningLimit: 1500, assetsInlineLimit: 0,
-    rollupOptions: { input: { index: page('index.html'), judge: page('judge/index.html'), chest: page('chest/index.html'), evidence: page('evidence/index.html') } },
+    rollupOptions: { input: { index: page('index.html'), judge: page('judge/index.html'), chest: page('chest/index.html'), evidence: page('evidence/index.html'), give: page('give/index.html') } },
   },
   server: { fs: { allow: ['..'] } },
 });

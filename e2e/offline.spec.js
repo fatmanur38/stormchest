@@ -4,7 +4,7 @@ import { Keypair } from '@stellar/stellar-sdk';
 import { STORIES } from '../lib/replay.js';
 import { SCENARIOS } from '../lib/simulate.js';
 
-const PAGES = ['', 'judge/', 'chest/', 'evidence/'];
+const PAGES = ['', 'judge/', 'chest/', 'evidence/', 'give/'];
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 test.beforeEach(async ({ page }) => {
@@ -74,6 +74,9 @@ test.describe('no service worker', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('The chest did not answer.', { timeout: 20000 });
     await page.goto('chest/?id=nonsense');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('That is not a chest.');
+    await page.goto('give/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('The chest did not answer.', { timeout: 20000 });
+    await expect(page.getByRole('link', { name: 'Give test money' })).toBeHidden();
     await page.goto('evidence/');
     await expect(page.locator('#nowline')).toContainText('Stellar did not answer', { timeout: 20000 });
   });
