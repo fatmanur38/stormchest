@@ -9,7 +9,7 @@ test('the hosted relayer says how it is doing, and nothing secret', async () => 
   try {
     const r = await fetch(`http://localhost:${page.address().port}/`);
     assert.equal(r.status, 200);
-    assert.deepEqual(Object.keys(await r.json()), ['state', 'lastRound', 'started', 'feeds', 'feedsAnswering', 'lastRecorded', 'lastPaid', 'paymentsWaiting']);
+    assert.deepEqual(Object.keys(await r.json()), ['version', 'state', 'lastRound', 'started', 'feeds', 'feedsAnswering', 'lastRecorded', 'lastPaid', 'paymentsWaiting']);
     const log = await fetch(`http://localhost:${page.address().port}/log`);
     assert.equal(log.status, 200);
     for (const line of (await log.text()).split('\n').filter(Boolean)) assert.ok(JSON.parse(line).at);

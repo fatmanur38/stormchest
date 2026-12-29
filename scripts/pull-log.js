@@ -3,6 +3,12 @@
 import fs from 'node:fs';
 
 const from = process.argv[2] ?? 'https://stormchest-relayer.onrender.com/log';
+// Around a new version the hosted relayer may still serve the one before, whose log is a file of its own.
+if (!process.argv[3]) {
+  const ours = JSON.parse(fs.readFileSync(new URL('../deployment.json', import.meta.url))).version;
+  const theirs = (await (await fetch(new URL('/', from), { signal: AbortSignal.timeout(60000) })).json()).version;
+  if (theirs !== ours) throw new Error(`the hosted relayer serves version ${theirs ?? 'before 4'}, and runs/log.jsonl is about version ${ours}. Nothing was added.`);
+}
 const file = new URL(process.argv[3] ?? '../runs/log.jsonl', import.meta.url);
 const r = await fetch(from, { signal: AbortSignal.timeout(60000) });
 if (!r.ok) throw new Error(`HTTP ${r.status}`);
