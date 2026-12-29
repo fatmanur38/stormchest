@@ -67,6 +67,18 @@ On 26 December 2026 a new Albedo account, made for the test, connected to the fi
 
 The same evening the author gave [10 test XLM](https://stellar.expert/explorer/testnet/tx/6ec216b8ed7ab75286dbbd61f528685304842811b3f5d9f79918a0ce6e4988bc) with the real Varial extension, on the public site, to the chest for homes in 27 countries.
 
+### The first person who did not build it
+
+On 29 December 2026 a friend of the author tried it on a phone, with a new Albedo account, and [gave 10 test XLM](https://stellar.expert/explorer/testnet/tx/1e0eac13e168bf62b0f0de293ac37b58c604c35b8774a5d46c6146f601653e92) to the chest for homes in 27 countries. They agreed to be mentioned without a name. One friend is not a user study, but they found what our own tests had missed:
+
+| What happened | What we changed |
+|---|---|
+| In Safari the page said "Waiting for the wallet" and no window came | A blocked window is noticed and said, and a button opens it with a fresh tap. We think Safari had blocked it, but have not repeated this on an iPhone |
+| In Chrome the window was blocked until they allowed pop-ups | The same, with a hint about what to allow if it is blocked again |
+| Waiting for test money and for the donation looked as if nothing happened | A ring turns, and the sentence follows each step |
+
+A live browser test now blocks the window twice, to keep it that way.
+
 ## Not tested
 
 Albedo on a phone, tablets, the Safari application itself, screen readers, a person with a disability, heavy load, and a full season. Automatic accessibility rules find only part of the problems.
