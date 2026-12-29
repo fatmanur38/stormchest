@@ -82,9 +82,13 @@ Two live browser tests keep it that way: one blocks the window, one leaves it si
 
 The same evening, with both fixes live, a second friend opened the page in Safari on an iPhone, made a new Albedo account and [gave 10 test XLM](https://stellar.expert/explorer/testnet/tx/d8fdcb38a2d85e61f98a06d727545e5248a3ea7873405503813291f718cda490) without getting stuck. They agreed to be mentioned too.
 
+Eight more friends followed that evening, four on Android phones and four on iPhones, and none reported a problem. Their gifts came from eight different accounts: [GB5E5HWP](https://stellar.expert/explorer/testnet/tx/458ff05b07a1b05ad2ae336c874ca8920f5ea82ea8a4e5200cdc252896953483), [GANVZPF5](https://stellar.expert/explorer/testnet/tx/680162f23cfe546b7da81050b60a01fb5a3edc0a55d5e206ebceb59073c6dd36), [GC5ALLD2](https://stellar.expert/explorer/testnet/tx/ad41c45d188cbcad29987910a31874db2227d99ffb4b96216c16644e54eb2820), [GABS5GLO](https://stellar.expert/explorer/testnet/tx/322e0abc01bbdba129d59bcc93a84e6a1b33da50fdeef2a34f129732f970ea2c), [GA4LLE3P](https://stellar.expert/explorer/testnet/tx/cd2580b17ac0e82109cc36adf63571a4e5f5ef1cf83afa74a5540f21c0f53216), [GCD52LG2](https://stellar.expert/explorer/testnet/tx/acbf389ebf1e708f275d8bd1d3b9ce12806cc522cc6575954e57a655dc8fc051), [GDQ3JNBD](https://stellar.expert/explorer/testnet/tx/e4c7b95b2cf7359eb11554dae87420ac9c673ed1e7310a5fabf30a40a0da75dd), [GATIOWZT](https://stellar.expert/explorer/testnet/tx/ebbc4d55b0133a411d33cda8c36f83a2ba0499afea5568b964f18ecdda101050).
+
+All ten are friends of the author, gave test money only, and agreed to be mentioned without a name. Stellar shows the accounts and the gifts; that they were ten people, and which phones they used, is what they told us.
+
 ## Not tested
 
-Albedo on a phone, tablets, the Safari application itself, screen readers, a person with a disability, heavy load, and a full season. Automatic accessibility rules find only part of the problems.
+Phones by our own tests (only by the friends above), tablets, screen readers, a person with a disability, heavy load, and a full season. Automatic accessibility rules find only part of the problems.
 
 ## Loading
 
