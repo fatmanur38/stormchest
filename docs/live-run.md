@@ -4,21 +4,21 @@ Written by `npm run evidence` from the logs in [runs/](../runs). The alerts are 
 
 | | |
 |---|---|
-| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-29T14:52:33.219Z |
+| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-29T14:58:26.487Z |
 | Countries we can read, with a signature the contract checks | 28 |
 | Countries whose alerts arrived during the run | 15 |
 | Countries with an automatic payment | 9 |
-| Alert messages accepted | 455, holding 487 blocks |
-| Separate disasters among them, counted since version 2 | 111 |
+| Alert messages accepted | 456, holding 488 blocks |
+| Separate disasters among them, counted since version 2 | 112 |
 | Withdrawals and early endings recorded | 82 |
 | Invented homes enrolled now | 370 |
 | Automatic payments | 37 to 29 invented homes, for 13 alerts, together 185 test XLM |
-| From the agency's own timestamp to Stellar, median of 388 alerts sent during the run | 1.9 min |
+| From the agency's own timestamp to Stellar, median of 389 alerts sent during the run | 1.9 min |
 | Of that, from our program reading the file to the ledger | 5 s |
 | From the record on Stellar to a payment, median | 15 s |
 | From the agency's timestamp to a payment, median | 76 s |
 | Fee to record an alert, median | 0.048 XLM at most, before the unused part is refunded. The largest: 0.338 XLM |
-| Alert blocks since version 2, by danger and severity | 346, of which 50 severe or worse, and 43 of those about a danger to homes on land |
+| Alert blocks since version 2, by danger and severity | 347, of which 50 severe or worse, and 43 of those about a danger to homes on land |
 
 A message can hold several blocks, for several areas or languages. They are not separate disasters.
 
@@ -115,7 +115,7 @@ Version 1 did not look at the hazard or at when the disaster began. The versions
 
 | What | Why | Times |
 |---|---|---|
-| left out | mild, over, or without an area | 1155 |
+| left out | mild, over, or without an area | 1158 |
 | left out | Test, Public | 115 |
 | left out | withdraws nothing recorded | 111 |
 | feed unreachable | fetch failed | 59 |
@@ -132,6 +132,7 @@ Version 1 did not look at the hazard or at when the disaster began. The versions
 
 | Alert | Hazard | Country | Agency sent | On Stellar | Transaction |
 |---|---|---|---|---|---|
+| wind, Moderate | Strong wind | Canada | 2026-12-29 14:54 | 2026-12-29 14:56 | [0709da79](https://stellar.expert/explorer/testnet/tx/0709da793cef6778c7417c5208bd37563a0282c42b9f7adfd68fea70d4bd19e9) |
 | freezing rain, Moderate | Snow or ice | Canada | 2026-12-29 14:50 | 2026-12-29 14:52 | [4d717931](https://stellar.expert/explorer/testnet/tx/4d717931ca0f40ab7574a9a7f62ec4ebf0d7932ae5db6654ec750c6546d7d562) |
 | snowfall, Moderate | Snow or ice | Canada | 2026-12-29 14:49 | 2026-12-29 14:51 | [0da3b362](https://stellar.expert/explorer/testnet/tx/0da3b36268fe888681a985ce6dc4a3df1796c546b20c92dbc14d233d1faf3070) |
 | rainfall, Moderate | Heavy rain | Canada | 2026-12-29 14:48 | 2026-12-29 14:50 | [856e2487](https://stellar.expert/explorer/testnet/tx/856e24872d8b1dbc5267365f95127abf2398be89be1a050bbe97104c6ebef2a9) |
@@ -156,4 +157,3 @@ Version 1 did not look at the hazard or at when the disaster began. The versions
 | wind, Minor | Strong wind | Canada | 2026-12-29 12:47 | 2026-12-29 12:48 | [88bfcfb4](https://stellar.expert/explorer/testnet/tx/88bfcfb4eb1a0132567e4dd2cbefbad257aeab176061f80e5b7fb6ffe2876bf0) |
 | wind, Moderate | Strong wind | Canada | 2026-12-29 12:47 | 2026-12-29 12:48 | [ddf216bf](https://stellar.expert/explorer/testnet/tx/ddf216bf8223642c1be111885a2356bcdb0bc54a0535c04b7d19cbfea2e9e863) |
 | wind, Moderate | Strong wind | Canada | 2026-12-29 12:46 | 2026-12-29 12:48 | [bd349d53](https://stellar.expert/explorer/testnet/tx/bd349d53546d6b1a902c556aebecf0bc300a623f5705d5187c70fc9f2b14c7d4) |
-| wind, Moderate | Strong wind | Canada | 2026-12-29 12:31 | 2026-12-29 12:42 | [deff1c65](https://stellar.expert/explorer/testnet/tx/deff1c65f25e28646f54a46cd781b52d665639b503a4918d384af970a378e9e4) |
