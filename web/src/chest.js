@@ -241,12 +241,13 @@ async function chestPage(id) {
 
   const refused = (e) => { throw e.kind === 'changed' ? failure('The wallet returned another transaction than the one it was given, so nothing was sent.') : e.code ? failure(`Refused, because ${REASONS[e.code]}.`) : e.kind === 'poor' ? failure('Your account does not hold enough XLM for this.') : e; };
   const tell = (text) => say($('gave'), 'doing', text);
-  /** Waits for a click before a wallet opens its window, unless one has just been made and there is no `why`. */
-  const ready = (text, why) => new Promise((ok) => {
+  /** Waits for a click before a wallet opens its window, unless one has just been made and there is no `why`. `signal` takes the button away. */
+  const ready = (text, why, signal) => new Promise((ok) => {
     if (!why && navigator.userActivation?.isActive) { ok(); return; }
     say($('gave'), 'wait', why ?? `Ready. Tap “${text}” to go on.`);
     const b = make('button', { type: 'button', className: 'main', textContent: text });
     b.onclick = () => { b.remove(); tell('Waiting for the wallet'); ok(); };
+    signal?.addEventListener('abort', () => b.remove());
     $('gave').after(b);
     b.focus();
   });

@@ -13,6 +13,7 @@ async function inWindow(ask) {
   let opened;
   let blocked = false;
   window.open = (...a) => {
+    window.open = open;
     opened = open.apply(window, a);
     // The library would wait for a window that does not exist. An error here makes it give up at once.
     if (!opened) { blocked = true; throw new Error('blocked'); }
@@ -27,16 +28,46 @@ async function inWindow(ask) {
     }, 500);
     answer.catch(() => {}).finally(() => { clearInterval(every); window.open = open; });
   });
-  try { return await Promise.race([answer, watch]); } finally { window.open = open; }
+  return Promise.race([answer, watch]);
 }
 
-/** A blocked window gets one more try, straight from a fresh tap, which most browsers allow. */
+/** Resolves when the visitor has been away from this page, is back, and an answer had time to arrive. */
+const returned = (signal) => new Promise((ok) => {
+  let away = document.hidden;
+  const look = () => {
+    if (document.hidden || !document.hasFocus()) away = true;
+    else if (away) { away = false; setTimeout(() => { if (!signal.aborted && !document.hidden) ok(); }, 2500); }
+  };
+  document.addEventListener('visibilitychange', look, { signal });
+  addEventListener('blur', look, { signal });
+  addEventListener('focus', look, { signal });
+});
+
+/**
+ * Asks in Albedo's window. A blocked window gets one more try, straight from a fresh tap, which most browsers allow.
+ * Whoever comes back without an answer can ask again: after making an account, Albedo may stay on its own page.
+ */
 async function asked(ready, label, ask) {
   await ready(label);
-  try { return await inWindow(ask); } catch (e) { if (!e.blocked) throw e; }
-  await ready(label, `${BLOCKED} Tap “${label}” to try again. If the browser asks, allow pop-ups for this page.`);
-  try { return await inWindow(ask); } catch (e) {
-    throw e.blocked ? plain(`${BLOCKED} Allow pop-ups for this page in the browser’s settings and try again, or open the page in another browser. Nothing was sent.`) : e;
+  const answers = [];
+  let blocked = false;
+  for (;;) {
+    const round = new AbortController();
+    const one = inWindow(ask).then((value) => ({ value }));
+    one.catch(() => { /* heard in the race, now or later */ });
+    answers.push(one);
+    const again = returned(round.signal).then(() => ready(label, `Albedo has not answered yet. Tap “${label}” to ask it again. An account you have just made is kept. Never send real money to it: this page uses only free test money.`, round.signal)).then(() => ({}));
+    try {
+      const r = await Promise.race([...answers, again]);
+      if ('value' in r) return r.value;
+    } catch (e) {
+      if (!e.blocked) throw e;
+      if (blocked) throw plain(`${BLOCKED} Allow pop-ups for this page in the browser’s settings and try again, or open the page in another browser. Nothing was sent.`);
+      blocked = true;
+      answers.length = 0;
+      round.abort();
+      await ready(label, `${BLOCKED} Tap “${label}” to try again. If the browser asks, allow pop-ups for this page.`);
+    } finally { round.abort(); }
   }
 }
 
@@ -66,7 +97,7 @@ const WALLETS = {
   },
   async albedo(ready) {
     const { default: albedo } = await library();
-    const { pubkey } = await asked(ready, 'Open Albedo', () => albedo.publicKey({}).catch(() => { throw plain('Albedo did not share an address.'); }));
+    const { pubkey } = await asked(ready, 'Open Albedo', () => albedo.publicKey({}).catch(() => { throw plain('Albedo did not share an address. If you have just made an account there, it is kept: tap “Connect Albedo” again and confirm.'); }));
     return {
       name: 'Albedo', address: pubkey,
       sign: async (xdr) => {

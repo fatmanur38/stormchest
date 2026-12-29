@@ -172,3 +172,28 @@ test('a blocked Albedo window is said, and a fresh tap opens it', async ({ page 
   await again.click();
   await expect(page.locator('#mine')).toContainText(`Albedo, ${key.slice(0, 5)}`, { timeout: 40000 });
 });
+
+test('whoever comes back from Albedo without an answer can ask again', async ({ page }) => {
+  const key = Keypair.random().publicKey();
+  // The first window stays silent, as when Albedo shows its own wallet after a new account was made.
+  await page.addInitScript((pubkey) => {
+    window.opened = 0;
+    window.open = () => {
+      const silent = window.opened++ === 0;
+      setTimeout(() => postMessage({ albedo: { protocol: 3 } }, '*'), 50);
+      return { closed: false, close() { this.closed = true; }, postMessage: (p) => silent || window.postMessage({ albedoIntentResult: { __reqid: p.__reqid, intent: 'public_key', pubkey } }, '*') };
+    };
+    window.go = (hidden) => { Object.defineProperty(document, 'hidden', { configurable: true, value: hidden }); document.hasFocus = () => !hidden; document.dispatchEvent(new Event('visibilitychange')); };
+  }, key);
+  await page.goto(`chest/?id=${JSON.parse(fs.readFileSync(new URL('../deployment.json', import.meta.url))).chests['homes-world'].id}`);
+  await expect(page.locator('#share')).toContainText('Donors share', { timeout: 60000 });
+  await page.getByRole('button', { name: 'Connect Albedo' }).click();
+  const again = page.getByRole('button', { name: 'Open Albedo' });
+  await expect(again).toHaveCount(0);
+  await page.evaluate(() => { window.go(true); window.go(false); });
+  await expect(page.locator('#gave')).toContainText('has not answered yet');
+  await again.click();
+  await expect(page.locator('#mine')).toContainText(`Albedo, ${key.slice(0, 5)}`, { timeout: 40000 });
+  await expect(again).toHaveCount(0);
+  await expect(page.locator('#gave')).toHaveText('');
+});
