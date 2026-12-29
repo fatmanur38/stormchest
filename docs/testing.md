@@ -43,7 +43,22 @@ gh attestation verify chest.wasm --repo fatmanur38/stormchest
 
 ## Do the tests notice a broken contract?
 
-@MUTANTS@
+On 29 December 2026 we let [cargo-mutants](https://mutants.rs) break the contracts on purpose, one small change at a time: a `<` turned into `<=`, a check removed, a sum turned into a product. Then the contract tests ran against each broken copy.
+
+| | |
+|---|---|
+| Changes that still compile | 583 |
+| Noticed by the tests | 571, one of them because the program never ended |
+| Not noticed | 12 |
+
+The first run missed 60. That is how we found that nothing tested the last second of a deadline, the day a daily limit resets, or a home exactly on the border of an area. We wrote tests for them, and 48 of the 60 are now noticed. No contract code changed.
+
+Of the 12 left, ten change nothing a caller could see, such as `|` to `^` on bits that never overlap. The other two weaken a check for an even RSA modulus, which no real key has. The generated table of hazard codes was left out, because its own script checks it.
+
+```sh
+cargo install cargo-mutants
+cargo mutants --test-workspace=true --exclude contracts/shared/src/hazard_codes.rs   # about two hours on a laptop
+```
 
 ## A real wallet
 

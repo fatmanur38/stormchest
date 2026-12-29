@@ -29,8 +29,8 @@ Each round starts with a fresh ledger. Fifty distinct payees at the same covered
 
 | Funding | Paid | Unfunded | Record alert | First payment | Last payment | All 50 attempts |
 |---|---:|---:|---:|---:|---:|---:|
-| 500 XLM | 50 | 0 | 57.00 ms | 5.21 ms | 246.69 ms | 246.70 ms |
-| 300 XLM | 30 | 20 | 56.92 ms | 5.06 ms | 144.67 ms | 288.16 ms |
+| 500 XLM | 50 | 0 | 56.07 ms | 4.84 ms | 228.07 ms | 228.07 ms |
+| 300 XLM | 30 | 20 | 55.82 ms | 4.79 ms | 136.32 ms | 270.87 ms |
 
 Medians of three runs per budget on macOS arm64, Node 22.23.5. Payment times start after recording the alert and exclude setup, enrolment and final balance checks. This measures local execution of 50 sequential requests. It cannot predict testnet throughput or time to cash in hand.
 

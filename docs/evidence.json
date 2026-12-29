@@ -1,17 +1,17 @@
 {
  "note": "Alerts are real. Homes, donors and money are invented, on Stellar testnet. Written by scripts/evidence.js.",
  "from": "2026-12-25T22:25:39.464Z",
- "to": "2026-12-29T12:42:33.631Z",
+ "to": "2026-12-29T13:06:42.610Z",
  "metrics": {
   "countriesLookedAt": 115,
   "countriesSupported": 28,
   "countriesSeen": 15,
   "countriesPaidIn": 9,
-  "messagesAccepted": 434,
-  "blocksAccepted": 463,
-  "disasters": 108,
-  "withdrawals": 77,
-  "leftOut": 1353,
+  "messagesAccepted": 438,
+  "blocksAccepted": 468,
+  "disasters": 110,
+  "withdrawals": 78,
+  "leftOut": 1357,
   "refusedByContract": 0,
   "homesEnrolled": 370,
   "homesEnrolledFirstVersion": 146,
@@ -22,20 +22,20 @@
   "homesPaid": 29,
   "alertsThatPaid": 13,
   "paidOut": 185,
-  "alertsMeasured": 359,
+  "alertsMeasured": 369,
   "medianSecondsPublisherToLedger": 113,
   "medianSecondsRelayerToLedger": 5,
   "medianSecondsPublisherToPayment": 76,
   "medianSecondsRecordToPayment": 15,
   "medianRecordingFeeAtMostXlm": 0.047,
   "largestRecordingFeeAtMostXlm": 0.338,
-  "blocksGraded": 322,
+  "blocksGraded": 327,
   "blocksSevere": 49,
   "blocksForHomes": 42,
   "feedFailures": 60,
   "repeated": 3,
   "givenUp": 0,
-  "lastAccepted": "2026-12-29T12:42:26.000Z"
+  "lastAccepted": "2026-12-29T13:06:41.000Z"
  },
  "payments": [
   {
@@ -1356,6 +1356,66 @@
  "alerts": [
   {
    "version": 4,
+   "alert": "snowfall",
+   "headline": "yellow warning - snowfall - ended",
+   "hazards": "Snow or ice",
+   "severity": "Minor",
+   "country": "Canada",
+   "sent": "2026-12-29T13:05:12.000Z",
+   "recorded": "2026-12-29T13:06:41.000Z",
+   "hash": "cd48080b24b51f99bf2e5698c628cf553b9a4a058c3c6ed854a729b4cd861aed",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-29/2026_12_29T13_05_12_00_00Iurn_oid_2.49.0.1.124.1172320183.2026.xml"
+  },
+  {
+   "version": 4,
+   "alert": "wind",
+   "headline": "yellow warning - wind - in effect",
+   "hazards": "Strong wind",
+   "severity": "Moderate",
+   "country": "Canada",
+   "sent": "2026-12-29T12:49:23.000Z",
+   "recorded": "2026-12-29T12:51:41.000Z",
+   "hash": "a35f8026256c15806b9cf05de5119f10b4746d9ad64907bbcb85b08227cf08eb",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-29/2026_12_29T12_49_23_00_00Iurn_oid_2.49.0.1.124.3788213657.2026.xml"
+  },
+  {
+   "version": 4,
+   "alert": "wind",
+   "headline": "yellow warning - wind - ended",
+   "hazards": "Strong wind",
+   "severity": "Minor",
+   "country": "Canada",
+   "sent": "2026-12-29T12:47:01.000Z",
+   "recorded": "2026-12-29T12:48:51.000Z",
+   "hash": "88bfcfb4eb1a0132567e4dd2cbefbad257aeab176061f80e5b7fb6ffe2876bf0",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-29/2026_12_29T12_47_01_00_00Iurn_oid_2.49.0.1.124.2734544219.2026.xml"
+  },
+  {
+   "version": 4,
+   "alert": "wind",
+   "headline": "yellow warning - wind - in effect",
+   "hazards": "Strong wind",
+   "severity": "Moderate",
+   "country": "Canada",
+   "sent": "2026-12-29T12:47:01.000Z",
+   "recorded": "2026-12-29T12:48:46.000Z",
+   "hash": "ddf216bf8223642c1be111885a2356bcdb0bc54a0535c04b7d19cbfea2e9e863",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-29/2026_12_29T12_47_01_00_00Iurn_oid_2.49.0.1.124.2734544219.2026.xml"
+  },
+  {
+   "version": 4,
+   "alert": "wind",
+   "headline": "yellow warning - wind - in effect",
+   "hazards": "Strong wind",
+   "severity": "Moderate",
+   "country": "Canada",
+   "sent": "2026-12-29T12:46:19.000Z",
+   "recorded": "2026-12-29T12:48:41.000Z",
+   "hash": "bd349d53546d6b1a902c556aebecf0bc300a623f5705d5187c70fc9f2b14c7d4",
+   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-29/2026_12_29T12_46_19_00_00Iurn_oid_2.49.0.1.124.2152699981.2026.xml"
+  },
+  {
+   "version": 4,
    "alert": "wind",
    "headline": "yellow warning - wind - in effect",
    "hazards": "Strong wind",
@@ -2013,66 +2073,6 @@
    "recorded": "2026-12-29T12:37:56.000Z",
    "hash": "4a69f05ea2ab02de41c797421e2d09aa6c6ac448b31fdc6bf09a2459e1eabab6",
    "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-29/2026_12_29T02_07_19_00_00Iurn_oid_2.49.0.1.124.2964031319.2026.xml"
-  },
-  {
-   "version": 4,
-   "alert": "rainfall",
-   "headline": "yellow warning - rainfall - in effect",
-   "hazards": "Heavy rain",
-   "severity": "Moderate",
-   "country": "Canada",
-   "sent": "2026-12-29T02:06:59.000Z",
-   "recorded": "2026-12-29T12:37:51.000Z",
-   "hash": "92f0aae7d0106018e725b72ff78b4de469bba4f6cb061b377a78b1640f52e6c2",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-29/2026_12_29T02_06_59_00_00Iurn_oid_2.49.0.1.124.0991712344.2026.xml"
-  },
-  {
-   "version": 4,
-   "alert": "rainfall",
-   "headline": "yellow warning - rainfall - in effect",
-   "hazards": "Heavy rain",
-   "severity": "Moderate",
-   "country": "Canada",
-   "sent": "2026-12-29T02:04:51.000Z",
-   "recorded": "2026-12-29T12:37:46.000Z",
-   "hash": "e0cd70b22f4b07e09a3de5dec22d8dc03a437d6820738764d0485544bf955c14",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-29/2026_12_29T02_04_51_00_00Iurn_oid_2.49.0.1.124.1943549176.2026.xml"
-  },
-  {
-   "version": 4,
-   "alert": "wind",
-   "headline": "yellow warning - wind - in effect",
-   "hazards": "Strong wind",
-   "severity": "Moderate",
-   "country": "Canada",
-   "sent": "2026-12-29T00:38:39.000Z",
-   "recorded": "2026-12-29T12:37:41.000Z",
-   "hash": "24dd8056859bb4a58f13483b7e17224457874c48523abbb5f9fdfb0c339b564b",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-29/2026_12_29T00_38_39_00_00Iurn_oid_2.49.0.1.124.1653692517.2026.xml"
-  },
-  {
-   "version": 4,
-   "alert": "wind",
-   "headline": "yellow warning - Les Suêtes wind - in effect",
-   "hazards": "Strong wind",
-   "severity": "Moderate",
-   "country": "Canada",
-   "sent": "2026-12-29T00:37:53.000Z",
-   "recorded": "2026-12-29T12:37:36.000Z",
-   "hash": "3be0e39614b327cc66b971cae84fe08bcb58ad0234d4cc5a3adf3f505128a704",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-29/2026_12_29T00_37_53_00_00Iurn_oid_2.49.0.1.124.1962640525.2026.xml"
-  },
-  {
-   "version": 4,
-   "alert": "wind",
-   "headline": "yellow warning - wind - in effect",
-   "hazards": "Strong wind",
-   "severity": "Moderate",
-   "country": "Canada",
-   "sent": "2026-12-29T00:37:19.000Z",
-   "recorded": "2026-12-29T12:37:31.000Z",
-   "hash": "bf9155a07075ee519c3bed926752b133678feaac1594d78423b2d9fc34d65ccf",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-29/2026_12_29T00_37_19_00_00Iurn_oid_2.49.0.1.124.1237491140.2026.xml"
   }
  ]
 }

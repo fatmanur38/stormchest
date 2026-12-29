@@ -350,6 +350,28 @@ fn a_withdrawal_that_arrives_first_still_counts() {
     assert_eq!(code(alerts.try_active(&id, &0)), 10);
 }
 
+/// Adding the key's own number to a signature gives another number that proves the same thing. Only the first is a signature.
+#[test]
+fn a_signature_has_one_valid_form_and_a_short_key_has_none() {
+    let (doc, sig) = made_up!("storm", "a");
+    let key = include_bytes!("../../../fixtures/made-up/a.key");
+    let mut sum = [0u8; 256];
+    let mut carry = 0;
+    for i in (0..256).rev() {
+        let x = sig[i] as u32 + key[i] as u32 + carry;
+        sum[i] = x as u8;
+        carry = x >> 8;
+    }
+    assert_eq!(carry, 0);
+    let (e, alerts) = two_agencies();
+    assert_eq!(submit(&e, &alerts, 0, (doc, &sum)), 1);
+    assert_eq!(submit(&e, &alerts, 0, (doc, sig)), 0);
+
+    let short = Issuer { modulus: BytesN::from_array(&e, include_bytes!("../../../fixtures/made-up/short.key")), ..issuer!(&e, "1", b"") };
+    let alerts = Registry::new(&e, &e.register(Alerts, (Vec::from_array(&e, [short]),)));
+    assert_eq!(submit(&e, &alerts, 0, made_up!("storm", "short")), 1);
+}
+
 const INVENTED: u64 = 1796083200; // 2026-12-01T00:00:00Z
 
 #[test]

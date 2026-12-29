@@ -1,4 +1,4 @@
-"""Writes fixtures/made-up/: invented alerts signed with two throwaway keys.
+"""Writes fixtures/made-up/: invented alerts signed with two throwaway keys, and one with a key a bit too short.
 
 Real alerts cannot show one agency trying to withdraw another's, so these do.
 The private keys are never saved. usage: python3 -I scripts/made_up.py
@@ -30,12 +30,14 @@ documents = {
     "open-area": alert("a@example.org", "open", "Alert", polygon="0,0 0,10 10,10 10,0"),
 }
 with tempfile.TemporaryDirectory() as tmp:
-    for key in "ab":
+    for key in ("a", "b", "short"):
         pem = f"{tmp}/{key}.pem"
-        subprocess.run(["openssl", "genrsa", "-out", pem, "2048"], check=True, capture_output=True)
+        subprocess.run(["openssl", "genrsa", "-out", pem, "2047" if key == "short" else "2048"], check=True, capture_output=True)
         n = subprocess.run(["openssl", "rsa", "-in", pem, "-noout", "-modulus"], check=True, capture_output=True).stdout
-        open(f"{out}/{key}.key", "wb").write(bytes.fromhex(n.decode().strip().split("=")[1]))
+        open(f"{out}/{key}.key", "wb").write(bytes.fromhex(n.decode().strip().split("=")[1].zfill(512)))
         for name, doc in documents.items():
+            if key == "short" and name != "storm":
+                continue
             open(f"{out}/{name}.xml", "wb").write(doc)
             info = before + base64.b64encode(hashlib.sha256(doc).digest()) + after
             sig = subprocess.run(["openssl", "dgst", "-sha256", "-sign", pem], input=info, check=True, capture_output=True).stdout

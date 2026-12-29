@@ -224,6 +224,8 @@ fn impossible_rules_are_refused() {
     for change in bad {
         assert!(catch_unwind(AssertUnwindSafe(|| town(change))).is_err());
     }
+    // The last values that are still allowed.
+    town(|r| (r.daily_limit, r.grid, r.name) = (r.amount, 100_000, String::from_str(r.name.env(), &"x".repeat(64))));
 }
 
 #[test]
@@ -527,6 +529,18 @@ fn the_wait_between_payments_ends_on_the_second_and_never_delays_the_first() {
     assert_eq!(t.pay(&brief(&t, 1), &[1]), None);
     t.wait(20 * 86400);
     assert_eq!(t.pay(&brief(&t, 2), &[1]), Some(Error::TooSoon));
+}
+
+/// Long before a record runs out, the next use of it buys four months more.
+#[test]
+fn a_second_gift_renews_the_record_of_the_first() {
+    let t = town(|_| ());
+    let donor = t.give(ONE);
+    StellarAssetClient::new(&t.e, &t.token.address).mint(&donor, &ONE);
+    t.e.ledger().with_mut(|l| l.sequence_number += 91 * DAY);
+    t.chest.donate(&donor, &ONE);
+    let kept = t.e.as_contract(&t.chest.address, || t.e.storage().persistent().get_ttl(&Key::Donor(donor)));
+    assert!(kept >= 120 * DAY - 1);
 }
 
 #[test]

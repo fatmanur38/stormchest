@@ -183,6 +183,11 @@ mod test {
             b"2026-12-25T11:60:00+00:00",
             b"2026-12-25T11:34:61+00:00",
             b"2026-12-25 11:34:00+00:00",
+            b"2026/12-25T11:34:00+00:00",
+            b"2026-12/25T11:34:00+00:00",
+            b"2026-12-25T11.34:00+00:00",
+            b"2026-12-25T11:34.00+00:00",
+            b"2026-12-25T11:34:00+00.00",
             b"2026-12-25T11:34:00*00:00",
             b"20x6-12-25T11:34:00+00:00",
             b"1969-12-31T23:59:59+00:00",
@@ -239,6 +244,17 @@ mod test {
             let at = |lat, lon| inside(&ring, lat * 100000, lon * 100000);
             assert!(at(2, 8) && at(8, 2) && at(2, 2));
             assert!(!at(8, 8) && !at(-1, 5) && !at(2, 11) && !at(11, 2));
+        }
+    }
+
+    /// Neighbouring areas share a border. A home on it is in exactly one of them, however the publisher drew them.
+    #[test]
+    fn a_home_on_a_border_is_in_one_area_only() {
+        for shape in [&b"0,0 0,10 10,10 10,0 0,0"[..], b"0,0 10,0 10,10 0,10 0,0"] {
+            let ring = polygon(shape).unwrap();
+            let at = |lat, lon| inside(&ring, lat * 100000, lon * 100000);
+            assert!(at(5, 0) && at(0, 5) && at(0, 0));
+            assert!(!at(5, 10) && !at(10, 5) && !at(10, 10));
         }
     }
 
