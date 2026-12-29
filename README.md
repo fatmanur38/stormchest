@@ -4,13 +4,26 @@
 
 ![The storm breaks, the chest opens and one home is paid](docs/demo.jpg)
 
-**A donation chest on Stellar that opens only when an official disaster alert covers an enrolled home. If no alert comes, donors take their money back.**
+**Collect for a storm before it comes. When an official warning covers an enrolled home, the chest pays that home by itself. If no warning comes, the donors take their money back.**
 
-**On 28 December 2026 the Government of Canada signed a wind warning. [97 seconds later](https://stellar.expert/explorer/testnet/tx/882e349b25c250217f29b4c7d75051588b64014d4df98cf95535437217e12412) an enrolled home under it was paid on Stellar testnet, and nobody pressed a button.** Our Soroban contract had checked the government's own RSA-2048 signature on-chain and read the danger, area, time and severity from the signed text. We have [not found another contract](docs/competitive-analysis.md) that does this with public disaster alerts. Our search was limited.
+Stormchest is for a group that collects for one place: an association abroad, a cooperative, a town. Today its donors must trust the organiser with everything. Here an official disaster alert, signed by its publisher and checked by a contract on Stellar, decides when the money moves.
 
-**[Try it on the site](https://stormchest.vercel.app)** · **[Judge demo, no wallet](https://stormchest.vercel.app/judge/)** · **[Video, 2 minutes](https://youtu.be/r2SeEiuNURs)** · [Guide for judges](docs/JUDGES.md) · [Run your own chest](docs/run-a-chest.md)
+**[Try it on the site](https://stormchest.vercel.app)** · **[Judge demo, no wallet](https://stormchest.vercel.app/judge/)** · **[Video, 2 minutes](https://youtu.be/r2SeEiuNURs)** · [What a donor sees](https://stormchest.vercel.app/give/) · [Guide for judges](docs/JUDGES.md) · [Run your own chest](docs/run-a-chest.md)
 
 [![test](https://github.com/fatmanur38/stormchest/actions/workflows/test.yml/badge.svg)](https://github.com/fatmanur38/stormchest/actions/workflows/test.yml)
+
+| | Today | With a chest |
+|---|---|---|
+| The money is raised | After the disaster | Before it |
+| Who starts a payment | The organiser | The official warning |
+| What nobody needed | Usually stays in the fund | Goes back to the donors |
+| First money | 2 to 4 days after the disaster, by the estimate of [an association in Belize](docs/interviews.md) | [97 seconds after a warning](https://stellar.expert/explorer/testnet/tx/882e349b25c250217f29b4c7d75051588b64014d4df98cf95535437217e12412), once, on testnet |
+
+The last row is not a fair race: their days end with money a family can spend, our seconds end with test money in an invented home's account. **Turning it into cash is not solved yet.**
+
+- **It has worked on a government's own alert.** On 28 December 2026 Canada signed a wind warning. 97 seconds later an enrolled home under it was paid on testnet, and nobody pressed a button. The contract checked the government's RSA-2048 signature itself and read the danger, area, time and severity from the signed text. We have [not found another contract](docs/competitive-analysis.md) that does this with public disaster alerts. Our search was limited.
+- **Ten friends who did not build it** [gave test money from their own phones](docs/testing.md#the-first-people-who-did-not-build-it). The first got stuck twice, and we fixed both.
+- **Who would pay, and how often.** The organiser, once a season, from its running costs and never from the gifts. The association in Belize would consider 100 to 250 dollars a season if the savings can be measured. Nobody has paid yet.
 
 The alerts, signatures, contracts and transactions are real. The homes, donors and money are invented, and we hold both keys of our standing chests. It runs on testnet, made for Stellar Hacks: Full Orbit, and has no audit, user or customer yet.
 
@@ -25,7 +38,7 @@ The alerts, signatures, contracts and transactions are real. The homes, donors a
 
 | On testnet | Proof |
 |---|---|
-| A signed alert is checked and recorded by the contract. <!--messagesAccepted-->488<!----> messages from <!--countriesSeen-->15<!----> countries so far, of <!--countriesSupported-->29<!----> it can read | [One of them](https://stellar.expert/explorer/testnet/tx/361d6d15e276dd8a622c01cc5ef42f38909708083f5faf9801f7427c78fe7cec), [live run](docs/live-run.md) |
+| A signed alert is checked and recorded by the contract. <!--messagesAccepted-->493<!----> messages from <!--countriesSeen-->15<!----> countries so far, of <!--countriesSupported-->29<!----> it can read | [One of them](https://stellar.expert/explorer/testnet/tx/361d6d15e276dd8a622c01cc5ef42f38909708083f5faf9801f7427c78fe7cec), [live run](docs/live-run.md) |
 | A standing chest pays on its own. <!--payments-->37<!----> automatic payments so far, <!--paymentsOfThisVersion-->0<!----> of them by version 4, which replaced version 3 on 29 December and pays only for disasters that began after that. The Canada payment was version 3. Of the earlier ones 14 were wrong, [and we say why](#what-we-got-wrong) | [Canada](https://stellar.expert/explorer/testnet/tx/882e349b25c250217f29b4c7d75051588b64014d4df98cf95535437217e12412), [Solomon Islands](https://stellar.expert/explorer/testnet/tx/1ca983d93a8f4a126eb309903f2fbbf18ec14b916f82a5ce32b9fc616cef71ee), [all of them](docs/live-run.md#payments) |
 | A home under a real alert is paid, in XLM and in Circle's test USDC, from a practice chest | [XLM](https://stellar.expert/explorer/testnet/tx/172df9c1b22ec2b377d543aabf4846592ba577d3cc2f49883248830e5fec2382), [USDC](https://stellar.expert/explorer/testnet/tx/65136f5af4453b7242582cc88aecc8edc4c95e168b2681a7806528a8a702ec74) |
 | 14 attacks, signed and sent anyway. All 14 failed on the ledger | [The failed transactions](docs/attacks.md) |
@@ -35,7 +48,7 @@ The alerts, signatures, contracts and transactions are real. The homes, donors a
 | Ten friends of ours, who did not build it, gave test money from their own phones on 29 December. The first got stuck twice at the wallet window, and [we fixed both](docs/testing.md#the-first-people-who-did-not-build-it). The nine after that, on iPhones and Android phones, gave without trouble | [First](https://stellar.expert/explorer/testnet/tx/1e0eac13e168bf62b0f0de293ac37b58c604c35b8774a5d46c6146f601653e92), [second](https://stellar.expert/explorer/testnet/tx/d8fdcb38a2d85e61f98a06d727545e5248a3ea7873405503813291f718cda490), [all ten](docs/testing.md#the-first-people-who-did-not-build-it) |
 | A relayer carries new alerts by itself. Median <!--medianSecondsPublisherToLedger-->114<!----> seconds from the publisher's timestamp to the ledger | [live run](docs/live-run.md) |
 | The code on testnet is this source. CI builds it again on every push and compares every byte, and GitHub signs a statement that it built them | [Check it yourself](docs/testing.md#rebuilding-the-contracts) |
-| The contract and an ordinary XML parser read our 445 recorded messages alike, in all 461 alert blocks that were in force. 30,000 damaged copies of an alert are part of the contract tests | [Comparison](docs/replay-all.md#does-the-contract-read-what-the-message-says), [tests](docs/testing.md) |
+| The contract and an ordinary XML parser read our 445 recorded messages alike, in all 461 alert blocks that were in force. 30,000 damaged copies of an alert are part of the contract tests, and so are 257 signature cases of [Project Wycheproof](https://github.com/C2SP/wycheproof), most of them forged | [Comparison](docs/replay-all.md#does-the-contract-read-what-the-message-says), [tests](docs/testing.md) |
 
 Without a network, `npm run proof` replays a signed rain alert on a standard chest: one payment, five refusals, the refunds, and [50 homes at once](docs/standard.md).
 
@@ -93,24 +106,22 @@ After a disaster, money has to be raised, approved and sent. A warning usually c
 
 We [asked two organisations](docs/interviews.md) that could run a chest, in Belize and in Turkey. By their own estimates the first money takes them one to four days, mostly for raising it, checking homes and approval. The one in Belize wants it ready "before families need to borrow". Neither is a partner or a customer.
 
-## Who it is for
+## One season, in numbers
 
-People abroad already pay for disasters at home. One [recent model](https://arxiv.org/abs/2512.16373) puts the money migrants sent because of disasters at about 332 billion dollars between 2010 and 2019. It moves after the disaster, from many people, with nobody in between whom they all trust.
-
-The first user we have in mind is an association that collects for the region its members come from. A worked example with the numbers the one in Belize gave us:
+The first user we have in mind is an association that collects for the region its members come from. This example uses the numbers the one in Belize gave us:
 
 | One hurricane season | |
 |---|---|
 | Money waiting | 5,000 dollars, for 50 homes at 100 each |
-| When the first money arrives today | 2 to 4 days after, by their estimate |
 | Work on payments, books and donor reports today | 22 to 34 hours for a campaign of 10,000 |
 | What the contract takes over | The trigger, the payments, the public books and the refunds |
-| A price they would consider | A fixed 100 to 250 dollars a season, no commission |
 | Fees on Stellar | About 7 to 38 XLM for the whole season, from fees measured on testnet. [The sum](docs/market-fit.md#what-a-season-costs-on-stellar) |
+
+The money exists, though not yet in funds like this one. A [recent model](https://arxiv.org/abs/2512.16373) puts what migrants sent home because of disasters at about 332 billion dollars between 2010 and 2019.
 
 **[Run your own chest](docs/run-a-chest.md)** goes through such a season step by step, on testnet, and says what is still missing.
 
-It is an example and not a sale. [Market fit](docs/market-fit.md) keeps what we know and what we only believe apart.
+[Market fit](docs/market-fit.md) keeps what we know and what we only believe apart.
 
 ## The nearest projects
 
@@ -159,7 +170,7 @@ A payment of a few dollars must cost almost nothing. Half of our recordings allo
 
 ## What it does not do
 
-- It pays on a **warning, not on damage**. That is the point: a family can still buy water or move its boat. It is also the risk: a warned home may stay dry. A chest narrows it. Of <!--blocksGraded-->384<!----> alert blocks recorded since version 2, <!--blocksForHomes-->46<!----> were both severe and about a danger to homes on land. The Belize association thought a valid warning can justify a payment even when the storm turns.
+- It pays on a **warning, not on damage**. That is the point: a family can still buy water or move its boat. It is also the risk: a warned home may stay dry. A chest narrows it. Of <!--blocksGraded-->389<!----> alert blocks recorded since version 2, <!--blocksForHomes-->47<!----> were both severe and about a danger to homes on land. The Belize association thought a valid warning can justify a payment even when the storm turns.
 - 28 of the 29 countries share **one key, held by alert-hub.org**. Only Canada signs with a government key. That path has paid on its own too, [on 28 December](https://stellar.expert/explorer/testnet/tx/882e349b25c250217f29b4c7d75051588b64014d4df98cf95535437217e12412).
 - It **trusts two people**, the organiser and the one who confirms, not to invent homes together. In our three standing chests, whose homes are invented, **we hold both keys**. Positions are public, to about a kilometre.
 - It checks that a **home** was enrolled before the disaster began. It does not check that the money was there before; that is public, and anyone can compare. Later donors share the cost of earlier payments.

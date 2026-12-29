@@ -41,7 +41,7 @@ for (const p of JSON.parse(fs.readFileSync(at('docs/evidence.json'))).payments) 
 
 const secret = /\bS[A-D][A-Z2-7]{54}\b/;
 if (fs.existsSync(at('dist'))) {
-  for (const page of ['index.html', 'judge/index.html', 'chest/index.html', 'evidence/index.html']) {
+  for (const page of ['index.html', 'judge/index.html', 'chest/index.html', 'evidence/index.html', 'give/index.html']) {
     if (!fs.existsSync(at(`dist/${page}`))) { wrong.push(`the built site has no ${page}`); continue; }
     if (/<!--part:|"~\//.test(fs.readFileSync(at(`dist/${page}`), 'utf8'))) wrong.push(`dist/${page} has an unfilled part`);
   }

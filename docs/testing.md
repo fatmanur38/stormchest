@@ -2,7 +2,7 @@
 
 | Command | What it covers | Needs |
 |---|---|---|
-| `npm run test:contracts` | Signatures, parsing, forged and hostile messages, rules, limits, refunds, random sequences of donations and refunds, 30,000 damaged copies of a real alert for the reader | Rust |
+| `npm run test:contracts` | Signatures, [257 cases of Project Wycheproof](#signatures-that-others-have-forged), parsing, forged and hostile messages, rules, limits, refunds, random sequences of donations and refunds, 30,000 damaged copies of a real alert for the reader | Rust |
 | `npm run test:js` | Reader, hazard table, every replay three times over, the rules of a chest as a table, the relayer with a connection that breaks before and after a payment, limits and stale answers of publishers, how the evidence is counted, notes sent after a lost connection, and that the site's explanation of a refusal equals the contract's answer | Node 22 |
 | `npm run coverage` | The same JavaScript tests, with the share of lines each file has reached: 92% of `lib/` and `relayer/` on 26 December 2026. What is missing is mostly code that talks to testnet, which the live checks run. For the contracts, CI measures it in the `contracts` job: 93 to 98% of the lines of the alerts and chest contracts on 26 December 2026 | Node 22 |
 | `npm run judge:all` | The JavaScript tests, the replay, the live check and the check of every claimed payment, one after the other | Testnet, a publisher |
@@ -41,6 +41,12 @@ Each file names this repository inside itself, as [SEP-55](https://github.com/st
 stellar contract fetch --id <contract> --network testnet --out-file chest.wasm
 gh attestation verify chest.wasm --repo fatmanur38/stormchest
 ```
+
+## Signatures that others have forged
+
+[Project Wycheproof](https://github.com/C2SP/wycheproof) collects signatures made to fool careless code: wrong padding, missing or extra bytes, another hash. On 29 December 2026 we ran its 257 cases for RSA-2048 with SHA-256 through our check. It accepted the 7 valid ones and refused the other 250: 248 because the signature is wrong, 2 because it has another length and is refused before the arithmetic. One of the 250 is a sloppy old form that Wycheproof leaves to each program; we refuse it too. No contract code changed for it.
+
+`scripts/wycheproof.py` made the file in `fixtures/wycheproof/`, which names its source and commit. This covers known mistakes in checking a signature. It is not an audit.
 
 ## Do the tests notice a broken contract?
 

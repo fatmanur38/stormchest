@@ -8,6 +8,7 @@ import { ONE, reachOf, units } from '../../lib/money.js';
 import { CERTAINTY, REASONS, SEVERITY, URGENCY, books, confirm, donate, donation, enrol, inside, openChest, pay, precision, readHomes, rules, takeBack } from '../../lib/stormchest.js';
 import { deployment, inForce, readChain, standing } from './chain-data.js';
 import { drafts, findTown, keepPage } from './drafts.js';
+import { claim } from '../../lib/plain.js';
 import { arrivals } from './motion.js';
 import { stage } from './stage.js';
 import { connect, warm } from './wallet.js';
@@ -121,6 +122,8 @@ async function chestPage(id) {
   document.title = `${r.name}: Stormchest`;
   $('name').textContent = r.name;
   $('sentence').textContent = sentence(r);
+  $('flyer').href = `../give/?id=${id}`;
+  $('flyer').hidden = false;
   // Read from the chest itself, never from our own list of chests.
   $('trust').textContent = `${r.practice ? 'Practice chest: it also pays homes enrolled after the disaster began.' : 'Standard chest: a home must be enrolled before the disaster began.'} ${r.witness ? `A second person, ${short(r.witness)}, must confirm each home.` : 'Nobody but the organiser vouches for its homes.'} It needs ${signature(Number(r.signers))}${r.senders.length ? `, and only listens to ${r.senders.map((s) => new TextDecoder().decode(s)).join(', ')}` : ''}.${r.alerts === deployment.alerts ? '' : ' Careful: this chest asks another alerts contract than this page does, so the answers below may not be its answers.'}`;
   let homes = [];
@@ -255,7 +258,7 @@ async function chestPage(id) {
     const open = !closed();
     // What every donor has a claim to now. A chest that already paid gives late donors less than they gave.
     const [b, holds] = [await books(id), await balance(id, r.token)];
-    const rate = b.waiting ? Number((holds * 1000n) / b.waiting) / 10 : 100;
+    const rate = claim(holds, b.waiting);
     $('share').textContent = !open ? 'This chest is closed. It takes no more donations.' : `Donors share what is left when it closes on ${when(closes)}. ${rate < 100 ? `It has already paid homes, so a donor would get back ${rate}% of a gift today, also of a new one.` : 'It has paid nobody yet, so today that would be all of it.'}`;
     $('give').hidden = !wallet || !open;
     $('give').querySelector('label').textContent = `Donate, in ${unit === 'tokens' ? 'this chest’s token' : `test ${unit}`}`;

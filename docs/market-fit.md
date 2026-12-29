@@ -48,6 +48,15 @@ What we do not know: every severe alert from Belize we have seen was a warning t
 
 [Run your own chest](run-a-chest.md) goes through such a season step by step.
 
+## Who pays, and how often
+
+| | |
+|---|---|
+| Who | The organiser, from its running costs. Never the donors' gifts, and never the families |
+| How often | Once a season, because a chest closes and the next season needs a new one |
+| How much | 100 to 250 dollars is what one association would consider, if the savings can be measured |
+| What that adds up to | 100 groups would be 10,000 to 25,000 dollars a season. This is arithmetic, not a forecast: we have no reliable count of such groups, and none has paid |
+
 ## How it could earn
 
 Our hypothesis is a fixed fee per season for running a chest: enrolment, reminders, keeping the relayer alive and a report for donors. The contracts take no cut, so a donation is never reduced on its way. The alerts contract is free to call.

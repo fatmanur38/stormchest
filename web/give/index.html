@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--part:head-->
+<title>Give before the storm: Stormchest</title>
+<meta name="description" content="Paid out only if an official warning covers an enrolled home. If none comes, donors take the rest back.">
+<link rel="stylesheet" href="../src/style.css">
+</head>
+<body>
+<!--part:menu-->
+<main id="top" class="flyer">
+  <div class="wrap">
+    <div class="sheet pitch">
+      <p class="mode" data-mode="live">Live Testnet</p>
+      <h1 id="name">Reading the chest</h1>
+      <p class="lead" id="promise" role="status"></p>
+      <ol class="turns" id="turns"></ol>
+      <p id="now"></p>
+      <div class="row" id="go" hidden><a class="button main" id="donate">Give test money</a><a class="button" id="books">Read the books</a></div>
+    </div>
+    <div class="sheet pass" id="pass" hidden>
+      <h2>Pass it on.</h2>
+      <div class="qr" id="qr"></div>
+      <p id="link"></p>
+      <div class="acts"><button type="button" class="main" id="share">Share this page</button><button type="button" id="print">Print it</button></div>
+      <output id="said" role="status"></output>
+    </div>
+    <div class="sheet trust" id="trust" hidden>
+      <h2>Before you give.</h2>
+      <ul id="care"></ul>
+    </div>
+  </div>
+</main>
+<!--part:footer-->
+<script type="module" src="../src/give.js"></script>
+</body>
+</html>

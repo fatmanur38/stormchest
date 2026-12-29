@@ -12,6 +12,7 @@
 2. Open [Evidence](https://stormchest.vercel.app/evidence/), then **Follow it** beside a payment. You see the first gift, the enrolment, the original alert, the signature check, the payment and the closing date, each with its own link.
 3. Choose [Try it live](https://stormchest.vercel.app/#try). A home under an alert in force right now is paid on testnet. Then try to cheat with the seven buttons. Two of them ask a standard chest, which refuses your late home and a home only the organiser vouched for.
 4. To give from a wallet of your own, open [a standing chest](https://stormchest.vercel.app/chest/) and choose Varial or Albedo. It is test money, and the page gets you some.
+5. See [what an organiser sends to donors](https://stormchest.vercel.app/give/): one page in plain words, with a QR code.
 
 From a terminal, with Node 22:
 
@@ -57,7 +58,7 @@ A **standard chest** refuses homes enrolled after the disaster began. The replay
 | **Live Testnet** | Real | Deployed | Invented, test money | Real testnet |
 | **Historical Replay** | Real | The deployed bytes, run offline | Invented | Set to the hour of the alert |
 | **Synthetic Scenario** | Invented, signed with a key made on the spot | The deployed bytes, run offline | Invented | Invented |
-| **Tests** | Real, plus a few forged for attacks | Built from source | Invented | Invented |
+| **Tests** | Real, plus a few forged for attacks and the public cases of Project Wycheproof | Built from source | Invented | Invented |
 
 Every screen and report says which kind it is.
 
