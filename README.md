@@ -25,14 +25,14 @@ The alerts, signatures, contracts and transactions are real. The homes, donors a
 
 | On testnet | Proof |
 |---|---|
-| A signed alert is checked and recorded by the contract. <!--messagesAccepted-->466<!----> messages from <!--countriesSeen-->15<!----> countries so far, of <!--countriesSupported-->28<!----> it can read | [One of them](https://stellar.expert/explorer/testnet/tx/361d6d15e276dd8a622c01cc5ef42f38909708083f5faf9801f7427c78fe7cec), [live run](docs/live-run.md) |
+| A signed alert is checked and recorded by the contract. <!--messagesAccepted-->488<!----> messages from <!--countriesSeen-->15<!----> countries so far, of <!--countriesSupported-->29<!----> it can read | [One of them](https://stellar.expert/explorer/testnet/tx/361d6d15e276dd8a622c01cc5ef42f38909708083f5faf9801f7427c78fe7cec), [live run](docs/live-run.md) |
 | A standing chest pays on its own. <!--payments-->37<!----> automatic payments so far, <!--paymentsOfThisVersion-->0<!----> of them by version 4, which replaced version 3 on 29 December and pays only for disasters that began after that. The Canada payment was version 3. Of the earlier ones 14 were wrong, [and we say why](#what-we-got-wrong) | [Canada](https://stellar.expert/explorer/testnet/tx/882e349b25c250217f29b4c7d75051588b64014d4df98cf95535437217e12412), [Solomon Islands](https://stellar.expert/explorer/testnet/tx/1ca983d93a8f4a126eb309903f2fbbf18ec14b916f82a5ce32b9fc616cef71ee), [all of them](docs/live-run.md#payments) |
 | A home under a real alert is paid, in XLM and in Circle's test USDC, from a practice chest | [XLM](https://stellar.expert/explorer/testnet/tx/172df9c1b22ec2b377d543aabf4846592ba577d3cc2f49883248830e5fec2382), [USDC](https://stellar.expert/explorer/testnet/tx/65136f5af4453b7242582cc88aecc8edc4c95e168b2681a7806528a8a702ec74) |
 | 14 attacks, signed and sent anyway. All 14 failed on the ledger | [The failed transactions](docs/attacks.md) |
 | 30 donors gave to one chest, 5 homes were paid in one call, and all 30 took back their share. Nothing was left over | [Every gift and refund](docs/attacks.md#thirty-donors-at-once) |
 | The donor takes back what is left | [90 XLM](https://stellar.expert/explorer/testnet/tx/b33df4d514aabc75b4503b6316b9faa2c5ce1220a3eedf4b5017a955324e656a), [90 USDC](https://stellar.expert/explorer/testnet/tx/066104e68eea2a81270dddcad8e2f2d0d127fdf240de68bcec559eb3b64d1216) |
 | A gift from a real wallet to a standing chest | [Albedo](https://stellar.expert/explorer/testnet/tx/2e465956d97f1c242dc0fd44d06ca27093dff7a9fb3a856f865033cbf5b1c9a2), [Varial](https://stellar.expert/explorer/testnet/tx/6ec216b8ed7ab75286dbbd61f528685304842811b3f5d9f79918a0ce6e4988bc) |
-| A friend of ours, who did not build it, gave from their own phone on 29 December. The page got stuck when the browser blocked the wallet window; [we fixed that](docs/testing.md#a-real-wallet) | [Their 10 test XLM](https://stellar.expert/explorer/testnet/tx/1e0eac13e168bf62b0f0de293ac37b58c604c35b8774a5d46c6146f601653e92) |
+| Ten friends of ours, who did not build it, gave test money from their own phones on 29 December. The first got stuck twice at the wallet window, and [we fixed both](docs/testing.md#the-first-people-who-did-not-build-it). The nine after that, on iPhones and Android phones, gave without trouble | [First](https://stellar.expert/explorer/testnet/tx/1e0eac13e168bf62b0f0de293ac37b58c604c35b8774a5d46c6146f601653e92), [second](https://stellar.expert/explorer/testnet/tx/d8fdcb38a2d85e61f98a06d727545e5248a3ea7873405503813291f718cda490), [all ten](docs/testing.md#the-first-people-who-did-not-build-it) |
 | A relayer carries new alerts by itself. Median <!--medianSecondsPublisherToLedger-->114<!----> seconds from the publisher's timestamp to the ledger | [live run](docs/live-run.md) |
 | The code on testnet is this source. CI builds it again on every push and compares every byte, and GitHub signs a statement that it built them | [Check it yourself](docs/testing.md#rebuilding-the-contracts) |
 | The contract and an ordinary XML parser read our 445 recorded messages alike, in all 461 alert blocks that were in force. 30,000 damaged copies of an alert are part of the contract tests | [Comparison](docs/replay-all.md#does-the-contract-read-what-the-message-says), [tests](docs/testing.md) |
@@ -135,7 +135,7 @@ flowchart LR
   C -->|after closing| D
 ```
 
-1. **An alert is checked, not reported.** The contract takes the exact text a publisher signed, verifies its RSA-2048 signature and reads the danger, area, time and severity from that text. We report nothing ourselves. You do trust whoever holds the key: a government for Canada, alert-hub.org for the other 27 countries.
+1. **An alert is checked, not reported.** The contract takes the exact text a publisher signed, verifies its RSA-2048 signature and reads the danger, area, time and severity from that text. We report nothing ourselves. You do trust whoever holds the key: a government for Canada, alert-hub.org for the other 28 countries.
 2. **A chest has fixed rules.** Which dangers count, how much a home gets, the limits, the closing date. Nobody can change them, including us. In our standing chests the organiser enrols homes and a second key confirms them. Our team holds both keys.
 3. **Anyone can ask for a payment.** Our standing chests require confirmation before the first linked message. The alert must come from the home's own country. A chest pays a home once per linked alert chain, and nothing more for the same danger while a warning it was paid for still runs. [What that leaves open](docs/limitations.md#what-it-does-not-do).
 4. **The rest goes back.** After closing, every donor takes their share.
@@ -148,19 +148,19 @@ A second contract, [a loan that waits](docs/build-on-stormchest.md), uses the sa
 |---|---|
 | Alerts | [`CBQGWXWHABS76OTY2YDYY5YYFAASAEASQTY3C6CPATWVB4DOJR5DF5C4`](https://stellar.expert/explorer/testnet/contract/CBQGWXWHABS76OTY2YDYY5YYFAASAEASQTY3C6CPATWVB4DOJR5DF5C4) |
 | Chest, homes in Canada | [`CBTLPLG4I77YG2JYVI2UR2ZQMICIXDUVQ4LONVZWBTZASOYBD2GVDMHJ`](https://stellar.expert/explorer/testnet/contract/CBTLPLG4I77YG2JYVI2UR2ZQMICIXDUVQ4LONVZWBTZASOYBD2GVDMHJ) |
-| Chest, homes in 27 countries | [`CCPX5ILCBRPZF7TT4RMUWYZ6WDWEZWUMWWESF2ZJUETTZRXGUEJH4NZA`](https://stellar.expert/explorer/testnet/contract/CCPX5ILCBRPZF7TT4RMUWYZ6WDWEZWUMWWESF2ZJUETTZRXGUEJH4NZA) |
+| Chest, homes in 28 countries | [`CCPX5ILCBRPZF7TT4RMUWYZ6WDWEZWUMWWESF2ZJUETTZRXGUEJH4NZA`](https://stellar.expert/explorer/testnet/contract/CCPX5ILCBRPZF7TT4RMUWYZ6WDWEZWUMWWESF2ZJUETTZRXGUEJH4NZA) |
 | Chest, fishing families | [`CA3OWAROLZZSLIDIM4EXEWL3JXVUDOOLAJGTATRWQPO4SW4ZJ6743IFB`](https://stellar.expert/explorer/testnet/contract/CA3OWAROLZZSLIDIM4EXEWL3JXVUDOOLAJGTATRWQPO4SW4ZJ6743IFB) |
 
 [Functions, rules and refusal numbers](docs/contract-reference.md). [Hashes, earlier versions and how to deploy](docs/deployment.md).
 
 ## Why Stellar
 
-A payment of a few dollars must cost almost nothing. Half of our recordings allowed a fee of at most <!--medianRecordingFeeAtMostXlm-->0.049<!----> XLM, and the largest alert allowed <!--largestRecordingFeeAtMostXlm-->0.338<!---->. A Stellar contract can run a whole RSA-2048 check and read a file of up to about 120 KB within one transaction, and any Stellar asset works, so a chest holds USDC as easily as XLM.
+A payment of a few dollars must cost almost nothing. Half of our recordings allowed a fee of at most <!--medianRecordingFeeAtMostXlm-->0.05<!----> XLM, and the largest alert allowed <!--largestRecordingFeeAtMostXlm-->0.338<!---->. A Stellar contract can run a whole RSA-2048 check and read a file of up to about 120 KB within one transaction, and any Stellar asset works, so a chest holds USDC as easily as XLM.
 
 ## What it does not do
 
-- It pays on a **warning, not on damage**. That is the point: a family can still buy water or move its boat. It is also the risk: a warned home may stay dry. A chest narrows it. Of <!--blocksGraded-->357<!----> alert blocks recorded since version 2, <!--blocksForHomes-->44<!----> were both severe and about a danger to homes on land. The Belize association thought a valid warning can justify a payment even when the storm turns.
-- 27 of the 28 countries share **one key, held by alert-hub.org**. Only Canada signs with a government key. That path has paid on its own too, [on 28 December](https://stellar.expert/explorer/testnet/tx/882e349b25c250217f29b4c7d75051588b64014d4df98cf95535437217e12412).
+- It pays on a **warning, not on damage**. That is the point: a family can still buy water or move its boat. It is also the risk: a warned home may stay dry. A chest narrows it. Of <!--blocksGraded-->384<!----> alert blocks recorded since version 2, <!--blocksForHomes-->46<!----> were both severe and about a danger to homes on land. The Belize association thought a valid warning can justify a payment even when the storm turns.
+- 28 of the 29 countries share **one key, held by alert-hub.org**. Only Canada signs with a government key. That path has paid on its own too, [on 28 December](https://stellar.expert/explorer/testnet/tx/882e349b25c250217f29b4c7d75051588b64014d4df98cf95535437217e12412).
 - It **trusts two people**, the organiser and the one who confirms, not to invent homes together. In our three standing chests, whose homes are invented, **we hold both keys**. Positions are public, to about a kilometre.
 - It checks that a **home** was enrolled before the disaster began. It does not check that the money was there before; that is public, and anyone can compare. Later donors share the cost of earlier payments.
 - A warning **renewed after the paid one has run out**, without naming it, counts as a new disaster. And a second, really new disaster of the same kind gets nothing while the first warning still runs.

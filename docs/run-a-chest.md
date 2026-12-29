@@ -19,7 +19,7 @@ For a first try use 5 homes and 10 test XLM each. Let the site make the second p
 
 ## Before you start
 
-- **Does your country sign its alerts?** The contract can read Canada and 27 countries. [The list](../lib/countries.js). Nowhere else will a chest ever pay.
+- **Does your country sign its alerts?** The contract can read Canada and 28 countries. [The list](../lib/countries.js). Nowhere else will a chest ever pay.
 - **Does your weather service use the right words?** A chest for homes pays for dangers such as floods, storms and cyclones, not for warnings to small boats. Look at past alerts of your country first. Every severe one we have seen from Belize was for boats.
 - **Who is the second person?** Someone from the place, not from the association. That person confirms every home. If the two work together they can invent homes, and the contract cannot tell.
 - **Do the families agree?** Rough positions and payments are public for good. [What the ledger shows](privacy-and-enrollment.md).
@@ -30,7 +30,7 @@ Open [the form](https://stormchest.vercel.app/chest/#new). Nobody can change a r
 
 | Field | Choose | Why |
 |---|---|---|
-| Where are the homes? | One of the 27 countries, or Canada | Decides whose signature counts |
+| Where are the homes? | One of the 28 countries, or Canada | Decides whose signature counts |
 | Dangers | Homes on land | Danger at sea stays out |
 | Pays per home | 100, in USDC | The test version of a stable currency |
 | At most per day | 5,000 | One storm can cover all 50 homes on one day |
@@ -60,7 +60,7 @@ They do not have to trust you with the money: you have no way to withdraw it. Th
 
 ## 4. When a warning comes
 
-Our relayer carries the alerts of all 28 countries to Stellar, so your chest finds them there. It asks for payment **only for our three standing chests**. For yours, one of these:
+Our relayer carries the alerts of all 29 countries to Stellar, so your chest finds them there. It asks for payment **only for our three standing chests**. For yours, one of these:
 
 - Anyone opens the page and presses **Pay every home the rules allow**, once for each home that is due. It works from any device and needs no key of yours.
 - You [run a copy of the relayer](deployment.md#the-relayer) with your chest and its homes listed in `deployment.json`, in the same form as ours. Then nobody has to press anything.

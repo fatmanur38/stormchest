@@ -1,0 +1,44 @@
+<?xml-stylesheet type="text/xsl" href="https://cap-sources.s3.amazonaws.com/mz-inam-pt/alert-style.xsl" ?>
+<cap:alert xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
+  <cap:identifier>urn:oid:2.49.0.1.508.0.2026.3.20.12.11.34</cap:identifier>
+  <cap:sender>previsaoinam1@gmail.com</cap:sender>
+  <cap:sent>2026-03-20T14:11:34+02:00</cap:sent>
+  <cap:status>Actual</cap:status>
+  <cap:msgType>Alert</cap:msgType>
+  <cap:scope>Public</cap:scope>
+  <cap:info>
+    <cap:language>pt</cap:language>
+    <cap:category>Met</cap:category>
+    <cap:event>chuva, vento e raio</cap:event>
+    <cap:responseType>Prepare</cap:responseType>
+    <cap:urgency>Expected</cap:urgency>
+    <cap:severity>Severe</cap:severity>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:eventCode>
+      <cap:valueName>OET:v1.2</cap:valueName>
+      <cap:value>OET-122</cap:value>
+    </cap:eventCode>
+    <cap:onset>2026-03-20T14:11:50+02:00</cap:onset>
+    <cap:expires>2026-03-21T23:59:37+02:00</cap:expires>
+    <cap:senderName>INAM-IP</cap:senderName>
+    <cap:headline>Gaza</cap:headline>
+    <cap:description>O INAM prevê a ocorrência de chuvas moderadas (30 a 50 milímetros em 24 horas),
+localmente fortes (acima de 50 milímetros em 24 horas), acompanhadas por vezes de
+trovoadas e ventos com rajadas, a partir das primeiras horas de amanhã, dia 21 de
+Março de 2026.</cap:description>
+    <cap:instruction>Tomada de medidas de precaução e segurança face aos
+riscos associados ao vento forte, Chuvas a trovoadas.
+
+•Evite circular em zonas alagadas, rios, valas e pontes pequenas — podem transbordar rapidamente.
+•Afaste-se de postes, árvores grandes, antenas e linhas elétricas durante trovoadas.
+
+•Se estiver dentro de casa, desligue aparelhos elétricos para evitar danos por descargas elétricas.
+
+•Não atravesse estradas cheias de água — mesmo água baixa pode arrastar pessoas e carros.</cap:instruction>
+    <cap:web>https://www.inam.gov.mz/</cap:web>
+    <cap:area>
+      <cap:areaDesc>Gaza</cap:areaDesc>
+      <cap:polygon>-21.5110,32.7631 -21.3593,32.4664 -22.0415,31.7542 -22.4330,31.3788 -23.4565,31.7285 -24.1651,32.0343 -24.9147,32.0984 -25.4052,32.1021 -25.8131,32.0929 -26.0288,32.1643 -26.3869,32.1478 -26.7947,32.2064 -26.8045,32.8473 -26.1111,32.9810 -26.2967,32.8400 -26.1291,32.6440 -26.0025,32.5342 -25.8230,32.7228 -25.5243,32.8400 -25.4052,33.0927 -25.2000,33.4222 -25.1072,33.7958 -24.8731,34.3359 -24.2870,34.2480 -23.4565,33.9258 -22.8369,33.4882 -22.5633,33.2867 -22.0042,33.3234 -21.6438,33.1055 -21.5110,32.7631</cap:polygon>
+    </cap:area>
+  </cap:info>
+</cap:alert>

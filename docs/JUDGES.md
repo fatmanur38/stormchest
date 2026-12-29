@@ -40,7 +40,7 @@ The judge commands write `reports/judge-results.md` and `.json`. The core and th
 | | Answer | Proof |
 |---|---|---|
 | Was the money there before the alert? | Yes for every payment we claim. The contract does not demand it: it demands that the **home** was enrolled before. The time of each gift is public | `npm run verify:evidence` compares both times |
-| Who signed the alert? | alert-hub.org for 27 countries, the government for Canada. They are [not equally strong](limitations.md#whose-signature-it-is) | The recording transaction |
+| Who signed the alert? | alert-hub.org for 28 countries, the government for Canada. They are [not equally strong](limitations.md#whose-signature-it-is) | The recording transaction |
 | Why this home and not its neighbour? | The neighbour was enrolled after the rain had begun | First story, refusal 111 |
 | Where did the rest go? | To the donors, in proportion to their gifts | First story, 54 and 36 |
 | Can the organiser invent homes? | Not alone. A second person must confirm each home, and one account can stand for one home only. Two who work together still could, up to the daily limit. In our standing chests we hold both keys, because the homes are invented | Story “The organiser cannot do it alone”, refusals 120 and 121 |
@@ -79,7 +79,7 @@ Our first version paid six homes automatically within a day. All six were mistak
 ## What to know before scoring
 
 - Homes, donors and money are invented. Nobody has received real help through this.
-- 27 of the 28 countries share one signing key, held by alert-hub.org. Only Canada signs with a government key. [More](limitations.md#whose-signature-it-is).
+- 28 of the 29 countries share one signing key, held by alert-hub.org. Only Canada signs with a government key. [More](limitations.md#whose-signature-it-is).
 - There is no audit, no endorsement by any agency or aid group, and no paying customer.
 - The standing chests pay only for disasters that begin after their homes were confirmed, on 29 December 2026. In version 3 the first to meet the rules was heavy rain in the Solomon Islands, which paid [Gizo](https://stellar.expert/explorer/testnet/tx/1ca983d93a8f4a126eb309903f2fbbf18ec14b916f82a5ce32b9fc616cef71ee), [Auki](https://stellar.expert/explorer/testnet/tx/150e71df7df0ca7af1eb0c2cec5cb55d8d9d33cbca95a6392d1454e9e5914a6d) and [Noro](https://stellar.expert/explorer/testnet/tx/9034c4290122268eaf0cd135cb77e4fcc1a475dae13b3f1bf04f7c0f9502e842) [on its own](evidence.md#the-third-version). The first under a government's own key was Canada's wind warning of 28 December, which paid [Channel-Port aux Basques](https://stellar.expert/explorer/testnet/tx/882e349b25c250217f29b4c7d75051588b64014d4df98cf95535437217e12412). The live demo pays a home of your own at any time an alert is in force.
 - Stellar resets testnet now and then. [verified.json](verified.json) keeps what its history server said about each payment, with the date, and [deployment.md](deployment.md#after-a-testnet-reset) says how to set everything up again.

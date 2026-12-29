@@ -27,12 +27,12 @@ So a contract that checks a public signature is not new, and neither is a paymen
 - **Privacy.** SovereignRail proves that a household is on a list without showing which one. Our homes are rough public positions.
 - **Reach.** The Disbursement Platform has real users, sign-up by text message and cash-out partners. We have none of that.
 - **Losses without an alert.** An index such as rainfall can catch a slow drought that nobody issues an alert for. We pay only when a publisher speaks.
-- **Coverage.** An oracle can read weather for any place on earth. We can read 28 countries.
+- **Coverage.** An oracle can read weather for any place on earth. We can read 29 countries.
 - **Hiding what was signed.** The email proofs show that a message is genuine without publishing it. Our alerts are public anyway, but our homes are too.
 - **Fit to damage.** Insurers tune an index for years. Severity in an alert is a forecaster's judgement.
 
 ## Where Stormchest differs
 
-The fact that releases the money carries the signature of the body that made it, and the contract checks that signature. Nobody we operate or pay reports what happened: a relayer only carries the message, and anyone can run one. The cost is dependence on who holds the key: the government for Canada, alert-hub.org for the other 27. [Limitations](limitations.md) says what that means.
+The fact that releases the money carries the signature of the body that made it, and the contract checks that signature. Nobody we operate or pay reports what happened: a relayer only carries the message, and anyone can run one. The cost is dependence on who holds the key: the government for Canada, alert-hub.org for the other 28. [Limitations](limitations.md) says what that means.
 
 These approaches fit together. A chest could pay into an agency's voucher programme, and the Disbursement Platform could pay when the alerts contract confirms an alert.

@@ -6,7 +6,7 @@
 | `npm run test:js` | Reader, hazard table, every replay three times over, the rules of a chest as a table, the relayer with a connection that breaks before and after a payment, limits and stale answers of publishers, how the evidence is counted, notes sent after a lost connection, and that the site's explanation of a refusal equals the contract's answer | Node 22 |
 | `npm run coverage` | The same JavaScript tests, with the share of lines each file has reached: 92% of `lib/` and `relayer/` on 26 December 2026. What is missing is mostly code that talks to testnet, which the live checks run. For the contracts, CI measures it in the `contracts` job: 93 to 98% of the lines of the alerts and chest contracts on 26 December 2026 | Node 22 |
 | `npm run judge:all` | The JavaScript tests, the replay, the live check and the check of every claimed payment, one after the other | Testnet, a publisher |
-| `npm run replay:all` | All 445 recorded messages in order, on the code of versions 3 and 4, against the 370 invented homes. It also compares the contract's reader with an ordinary XML parser on every block. [Result](replay-all.md) | Node 22, about a minute |
+| `npm run replay:all` | All 445 recorded messages in order, on the code of versions 3 and 4, against the 380 invented homes. It also compares the contract's reader with an ordinary XML parser on every block. [Result](replay-all.md) | Node 22, about a minute |
 | `npm run judge:replay` | 13 stories on real alerts and 14 invented cases on the deployed bytes | Node 22 |
 | `npm run test:e2e` | The built site in Chromium with every outside address blocked: replay, simulation, forms, search, keyboard only, no Stellar, no map, homes written down with the browser offline, 7 screen widths from 360 to 1920, automatic WCAG 2.2 AA rules | Node 22, `npx playwright install chromium` |
 | `npm run check` | Links in the documents, deployed hashes, unfilled pages, secret keys in the built site or the repository | A build |
@@ -67,9 +67,9 @@ On 26 December 2026 a new Albedo account, made for the test, connected to the fi
 
 The same evening the author gave [10 test XLM](https://stellar.expert/explorer/testnet/tx/6ec216b8ed7ab75286dbbd61f528685304842811b3f5d9f79918a0ce6e4988bc) with the real Varial extension, on the public site, to the chest for homes in 27 countries.
 
-### The first person who did not build it
+### The first people who did not build it
 
-On 29 December 2026 a friend of the author tried it on a phone, with a new Albedo account, and [gave 10 test XLM](https://stellar.expert/explorer/testnet/tx/1e0eac13e168bf62b0f0de293ac37b58c604c35b8774a5d46c6146f601653e92) to the chest for homes in 27 countries. They agreed to be mentioned without a name. One friend is not a user study, but they found what our own tests had missed:
+On 29 December 2026 a friend of the author tried it on a phone, with a new Albedo account, and [gave 10 test XLM](https://stellar.expert/explorer/testnet/tx/1e0eac13e168bf62b0f0de293ac37b58c604c35b8774a5d46c6146f601653e92) to the chest for homes in 27 countries. They agreed to be mentioned without a name. This is not a user study, but they found what our own tests had missed:
 
 | What happened | What we changed |
 |---|---|
@@ -78,11 +78,17 @@ On 29 December 2026 a friend of the author tried it on a phone, with a new Albed
 | On a second try the window opened in Safari and they made an account, but Albedo stayed on its own wallet page and we got no answer. They then gave [another 10](https://stellar.expert/explorer/testnet/tx/358d9859c17b50a5c9c89d820c15652a9756f4ea1dc4dfd6248d192f2f719224) from Chrome | Whoever comes back to our page without an answer can ask again, and the new account is kept. We do not know why Albedo stayed there |
 | Waiting for test money and for the donation looked as if nothing happened | A ring turns, and the sentence follows each step |
 
-Two live browser tests keep it that way: one blocks the window, one leaves it silent. We also went through the second case once with the real Albedo in WebKit, by a script. The fix has not been tried on an iPhone yet.
+Two live browser tests keep it that way: one blocks the window, one leaves it silent. We also went through the second case once with the real Albedo in WebKit, by a script.
+
+The same evening, with both fixes live, a second friend opened the page in Safari on an iPhone, made a new Albedo account and [gave 10 test XLM](https://stellar.expert/explorer/testnet/tx/d8fdcb38a2d85e61f98a06d727545e5248a3ea7873405503813291f718cda490) without getting stuck. They agreed to be mentioned too.
+
+Eight more friends followed that evening, four on Android phones and four on iPhones, and none reported a problem. Their gifts came from eight different accounts: [GB5E5HWP](https://stellar.expert/explorer/testnet/tx/458ff05b07a1b05ad2ae336c874ca8920f5ea82ea8a4e5200cdc252896953483), [GANVZPF5](https://stellar.expert/explorer/testnet/tx/680162f23cfe546b7da81050b60a01fb5a3edc0a55d5e206ebceb59073c6dd36), [GC5ALLD2](https://stellar.expert/explorer/testnet/tx/ad41c45d188cbcad29987910a31874db2227d99ffb4b96216c16644e54eb2820), [GABS5GLO](https://stellar.expert/explorer/testnet/tx/322e0abc01bbdba129d59bcc93a84e6a1b33da50fdeef2a34f129732f970ea2c), [GA4LLE3P](https://stellar.expert/explorer/testnet/tx/cd2580b17ac0e82109cc36adf63571a4e5f5ef1cf83afa74a5540f21c0f53216), [GCD52LG2](https://stellar.expert/explorer/testnet/tx/acbf389ebf1e708f275d8bd1d3b9ce12806cc522cc6575954e57a655dc8fc051), [GDQ3JNBD](https://stellar.expert/explorer/testnet/tx/e4c7b95b2cf7359eb11554dae87420ac9c673ed1e7310a5fabf30a40a0da75dd), [GATIOWZT](https://stellar.expert/explorer/testnet/tx/ebbc4d55b0133a411d33cda8c36f83a2ba0499afea5568b964f18ecdda101050).
+
+All ten are friends of the author, gave test money only, and agreed to be mentioned without a name. Stellar shows the accounts and the gifts; that they were ten people, and which phones they used, is what they told us.
 
 ## Not tested
 
-Albedo on a phone, tablets, the Safari application itself, screen readers, a person with a disability, heavy load, and a full season. Automatic accessibility rules find only part of the problems.
+Phones by our own tests (only by the friends above), tablets, screen readers, a person with a disability, heavy load, and a full season. Automatic accessibility rules find only part of the problems.
 
 ## Loading
 

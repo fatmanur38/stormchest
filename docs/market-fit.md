@@ -32,11 +32,11 @@ An association abroad that collects for the region its members come from, or a c
 | Who enrols the homes? | The association, and a second person from the place who confirms each home | The contract can demand it. Kayseri would have a committee approve the list, and Belize would work with village councils |
 | How does a family get cash? | In a chest that holds USDC, through [MoneyGram Ramps](https://developers.stellar.org/docs/tools/ramps/moneygram): the family's wallet sends the USDC, and a shop pays out cash against an ID. See the first region below | Exists, not tested by us |
 | Who bears a false or unlucky alert? | The donors, up to the limits they agreed to. A paid family keeps the money | Fixed in the contract |
-| Where does it work? | Canada and 27 countries whose signed alerts we have tested. Nowhere else, including Turkey | Known |
+| Where does it work? | Canada and 28 countries whose signed alerts we have tested. Nowhere else, including Turkey | Known |
 
 ## The first region we would try: Belize
 
-One of the two organisations we [interviewed](interviews.md) works there, and Belize is one of our 27 countries: the contract checks its weather service's alerts today.
+One of the two organisations we [interviewed](interviews.md) works there, and Belize is one of the 28 countries that share a key: the contract checks its weather service's alerts today.
 
 | | |
 |---|---|
