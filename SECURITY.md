@@ -24,7 +24,7 @@ Report a problem through GitHub's private vulnerability reporting on this reposi
 | Withdraw another agency's alert | Only the same sender with the same key can | Contract tests |
 | Use an update to collect twice | Linked updates share an incident id | Replay |
 | Enrol a home once the alert is out | The earliest message of the disaster decides. Not stopped if the agency renews the warning without naming the old one | Replay |
-| Use a warning about something else | Every danger named must be covered, unknown is refused | Replay, simulation |
+| Use a warning about something else | Every danger named must be covered, unknown is refused. Not stopped if the publisher files the warning under another danger | Replay, simulation |
 | Invent homes and collect as the organiser | A second person must confirm each home, and an account counts once. Not stopped if the two work together | Replay, live demo |
 | Let an alert outlive its own ending | An update retires what it names, even when it has expired or has no area | Replay, contract tests |
 | Drain a chest through many homes | Daily limit, payment limit and waiting time | Contract tests |

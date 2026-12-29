@@ -28,7 +28,7 @@ Two conversations are not a study. The times and costs below are their own estim
 | A boat warning that pays homes | "That could cost us their trust" | "Should never trigger a residential hurricane fund" |
 | A storm that turns after the payment | Not asked | A valid warning can justify it: the family may already have bought water or moved its gear |
 
-The boat warning matters to us. Our first version made exactly that mistake, [in Belize City](evidence.md#the-first-version), and the contract now refuses it.
+The boat warning matters to us. Our first version made exactly that mistake, [in Belize City](evidence.md#the-first-version), and the contract now refuses that warning. It still misses one that its publisher files under another danger, [as on 28 December](evidence.md#the-third-version).
 
 Belize put the main reason in one sentence: have the money ready "before families need to borrow".
 
