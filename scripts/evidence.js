@@ -5,6 +5,9 @@ import fs from 'node:fs';
 import { FOR_HOMES, names } from '../lib/hazards.js';
 import { blockKey, distinct, first, median, paymentKey, seconds, spans } from './metrics.js';
 
+// An alert can reach a home across a border.
+const ABROAD = { Manama: 'Bahrain', 'Madīnat ash Shamāl': 'Qatar' };
+
 const root = new URL('..', import.meta.url);
 const text = (path) => fs.readFileSync(new URL(path, root), 'utf8');
 const json = (path) => JSON.parse(text(path));
@@ -32,7 +35,7 @@ const during = recorded.filter((l) => l.sent > start[l.v]);
 const paid = first(of('paid'), paymentKey).map((p) => {
   const alert = urlOf.get(`${p.v}.${p.alert}`);
   return {
-    version: p.v, homeId: p.home, alertId: p.alert, town: p.town, country: country(alert?.url), alert: p.event, headline: alert?.headline ?? '', hazards: p.hazards ?? HAZARD_OF_V1, publisher: /naad/.test(alert?.url ?? '') ? 'Government of Canada' : 'national weather service, by its feed',
+    version: p.v, homeId: p.home, alertId: p.alert, town: p.town, country: ABROAD[p.town] ?? country(alert?.url), alert: p.event, headline: alert?.headline ?? '', hazards: p.hazards ?? HAZARD_OF_V1, publisher: /naad/.test(alert?.url ?? '') ? 'Government of Canada' : 'national weather service, by its feed',
     signature: /naad/.test(alert?.url ?? '') ? 'Government of Canada and Pelmorex' : 'alert-hub.org', source: alert?.url, sent: p.sent, recorded: alert?.onChain, paid: p.onChain, amount: Number(p.amount ?? 5), token: p.token ?? 'XLM', chest: p.contract, hash: p.hash, recordedIn: alert?.hash,
   };
 });

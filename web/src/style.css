@@ -173,6 +173,10 @@ i.moderate { background: var(--alert-moderate) !important; } i.severe { backgrou
   .key strong { flex-basis: auto; }
 }
 @media (max-height: 34rem) and (orientation: landscape) { .key { display: none; } }
+/* "Try it live" lands on the buttons: past the gap above, and before the map on a phone. */
+.live { scroll-margin-top: -6rem; }
+.desk > .panel { order: 1; } .desk > .map { order: 2; } .desk > .key { order: 3; }
+@media (min-width: 60rem) and (max-height: 46rem) { .live h2 { font-size: 3rem; } .desk > .panel { padding-block: 1.25rem; } }
 
 .steps li { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); gap: var(--s3); padding-bottom: var(--s4); color: #667087; scroll-margin-block: 6rem 3rem; }
 .steps li:last-child { padding-bottom: 0; }
@@ -227,7 +231,7 @@ output:is([data-kind="done"], [data-kind="held"]) { color: var(--good); } output
 @media (max-width: 59.99rem) { .about { margin-top: 1rem; } }
 @media (max-height: 34rem) and (orientation: landscape) and (max-width: 59.99rem) { .words:not(.hero .words) { width: 50vw; } .scene .screen, .scene .screen:not(:last-child) { padding-block: 5.5rem 2rem; } .gap { display: none; } .scene h1, .scene h2, .scene h2.huge { font-size: 2.1rem; } .stage:not([data-now="hero"], [data-now="close"]) canvas { --fade: 44%; } }
 
-/* The first payment */
+/* The payment under Canada's own key */
 .scene.proof h2 { max-width: 16ch; }
 .clock { --run: 1; position: relative; margin-top: 46svh; line-height: 1.3; }
 .run { display: block; font-size: clamp(3.2rem, 9vw, 7rem); font-weight: 700; letter-spacing: -.055em; line-height: 1; font-variant-numeric: tabular-nums; margin-bottom: var(--s4); }
@@ -238,7 +242,7 @@ output:is([data-kind="done"], [data-kind="held"]) { color: var(--good); } output
 .clock li[data-wait] { opacity: 0; transform: translateY(.8rem) scale(.92); }
 .clock time { display: block; font-size: clamp(1.25rem, 2.4vw, 2rem); font-weight: 680; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .clock li:nth-child(1) { left: 0; top: 6.7rem; max-width: 45%; }
-.clock li:nth-child(2) { right: 10.6%; bottom: calc(100% - 4.1rem); text-align: right; }
+.clock li:nth-child(2) { right: 5.2%; bottom: calc(100% - 4.1rem); text-align: right; }
 .clock li:nth-child(3) { right: 0; top: 6.7rem; max-width: 52%; text-align: right; }
 
 @media (min-width: 60rem) { .proof .wrap { display: grid; align-content: space-between; min-height: calc(100svh - 9rem); } .proof { padding-block: 5.75rem 1.25rem; } .proof .wrap { min-height: calc(100svh - 7rem); } .proof h2 { max-width: 15ch; font-size: clamp(2.3rem, 1.2rem + 2.2vw, 3.7rem); } .proof .words > * + * { margin-top: var(--s4); } .proof .clock { margin-top: var(--s4); } .run { font-size: clamp(3rem, 6vw, 5.5rem); margin-bottom: 0; } .clock ol { height: 10.4rem; } }

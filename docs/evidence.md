@@ -81,3 +81,18 @@ Version 3 has run since 26 December 2026. All its payments are in [live-run.md](
 We looked for the mistakes of the earlier versions. The danger is rain, and the homes are on land. They lie in the warned area and were confirmed four hours before. It is not an old warning renewed: the last heavy rain warning in the same feed was cancelled on 20 December. Whether it then flooded in those towns we do not know. The chest pays on a warning, not on damage.
 
 That evening, from 19:51 UTC, we enrolled 75 more invented homes in Canada, many of them in places where blizzard and winter storm warnings are common. We did it so that a genuine warning is likelier to meet an enrolled home while the hackathon lasts. It does not loosen a rule: each home counts only from its confirmation, and a warning that began earlier does not pay it. The number of payments therefore says that the chain works, and nothing about how often a real chest would pay.
+
+What came after, until 28 December, 23:04 UTC:
+
+| UTC | Alert | Paid |
+|---|---|---|
+| 27 December, 11:25 | Iran, heavy snow, and heavy rain in the warmer regions | Tabriz, Hoveyzeh |
+| 27 December, 22:39 to 22:40 | Ecuador, heavy rain, two messages | 11 homes on the mainland, one in Galápagos |
+| 28 December, 07:39 | Iran, a marine warning | Three homes on land. **Wrong**, see below |
+| 28 December, 08:08 | Solomon Islands, heavy rain number two, sent 27 hours after number one ran out | Gizo, Auki, Noro again |
+| 28 December, 19:22 | Canada, wind, orange | [Channel-Port aux Basques](https://stellar.expert/explorer/testnet/tx/882e349b25c250217f29b4c7d75051588b64014d4df98cf95535437217e12412) |
+| 28 December, 22:47 to 23:03 | Ecuador, the same forecast in two further messages that did not name the first | Esmeraldas, Quevedo, Guayaquil, Huaquillas and Manta again. A [known limit](limitations.md#what-it-does-not-do): an unlinked message pays again once the 24 hours between payments are over |
+
+The Canadian warning was yellow at 09:10 and again at 14:34, and the chest waited. At 19:20:49 it turned orange. At 19:22:21 the contract checked the government's signature, and at 19:22:26 the home was paid.
+
+The payments of 28 December, 07:39, were wrong. Iran's weather service sent a marine warning, yellow level, number 99: wind of 20 to 28 knots and waves of 1 to 2 metres. It was marked severe and carried the code `OET-182`, which our table reads as snow or ice. The title says "marine" in Persian, and the contract looks only for "small craft" in English. So the chest for homes paid [Bandar Abbas](https://stellar.expert/explorer/testnet/tx/e6b34878bc655037ff0f0704735041097e36032ce6e809f39d6df8a91f3a3617), [Manama](https://stellar.expert/explorer/testnet/tx/51904a9849ed92cc88dfe31e2c391431ed62366b6477fc57404942eee407ad71) and [Madīnat ash Shamāl](https://stellar.expert/explorer/testnet/tx/9c0d7b18520933f436799d93100128db394fc4ae13c70118f8a92e3d4a843dbf). The last two are in Bahrain and Qatar, not in Iran. The chest for fishing families refused the same message (116), because snow is not on its list. The next version should compare the country number in the alert's id with the home's country, and know the words for a marine warning in more languages.

@@ -259,7 +259,7 @@ $('ids').append('Alerts contract: ', contractLink(deployment.alerts));
 
 const table = stage($('top'), $('storm'));
 arrivals();
-// The model plays the 47 seconds along with the clock: the warning, its signature, the money.
+// The model plays the 97 seconds along with the clock: the warning, its signature, the money.
 const WARNED = { fill: 1, dark: 1, rain: 1, letter: 1 };
 clock($('clock'), (n) => table.show('first', [WARNED, { ...WARNED, seal: 1 }][n]));
 

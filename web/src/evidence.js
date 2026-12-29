@@ -21,7 +21,7 @@ $('figures').append(...[
 
 const DEPLOYED = { 1: first, 2: second, 3: deployment };
 const by = (n) => evidence.payments.filter((p) => p.version === n).length;
-$('paynote').textContent = `${by(1)} came from our first version, which did not read the danger. They were mistakes, and the current contracts would refuse all of them. ${by(2)} came from the second, to fishing families for a warning to small boats. ${by(3) ? `${by(3)} came from the current one.` : 'The current version has not paid yet: its homes were confirmed on 26 December, and it only pays for a disaster that begins after that.'}`;
+$('paynote').textContent = `${by(1)} came from our first version, which did not read the danger. They were mistakes, and the current contracts would refuse all of them. ${by(2)} came from the second, to fishing families for a warning to small boats. ${by(3) ? `${by(3)} came from the current one. Three of those were mistakes too: on 28 December a marine warning, filed under a code we read as snow, paid homes on land. Five more were second payments for one forecast in Ecuador, whose messages did not name each other.` : 'The current version has not paid yet: its homes were confirmed on 26 December, and it only pays for a disaster that begins after that.'}`;
 /** One payment from the first gift to the closing of its chest. Every step says whether it is real, invented or test money. */
 const facts = new Map(verified.payments.map((v) => [v.hash, v]));
 function follow(p) {
