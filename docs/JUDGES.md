@@ -4,7 +4,7 @@
 
 **In 30 seconds.** Weather services already sign their disaster alerts. Stormchest is a donation chest on Stellar that checks that signature itself. The money leaves only when a genuine alert, about a danger the donors chose, covers a home that two people vouched for before the disaster began. If nothing happens, the donors take it back. No admin or committee can release, stop or redirect a payment. What you do trust is the holder of the publisher's key and, for the list of homes, those two people.
 
-[Every recorded message, replayed on the old and the new contracts](replay-all.md): 8 wrong payments became 0, and no right one was lost · [A standard chest and 50 homes at once](standard.md)
+[Every recorded message, replayed on the old and the new contracts](replay-all.md): 8 wrong payments became 0, and no right one was lost · [A standard chest and 50 homes at once](standard.md) · [14 attacks that failed on the ledger, and 30 donors who got their share back](attacks.md)
 
 ## How to run
 
@@ -21,6 +21,7 @@ npm run judge:replay     # the core: the same replay and 14 invented cases, offl
 npm run judge            # the core, then the live check on testnet, at most 5 minutes more
 npm run judge:all        # everything in this list, after the JavaScript tests
 npm run judge:live       # the live check alone
+npm run attacks          # 14 attacks and 30 donors on testnet, about 3 minutes
 npm run replay:all       # all 445 recorded messages on versions 3 and 4, offline, about a minute
 npm run verify:evidence  # asks Stellar whether each payment we claim really happened
 ```
@@ -64,11 +65,11 @@ Every screen and report says which kind it is.
 
 | Criterion | What to look at | How to check it |
 |---|---|---|
-| **Working product** | Verification, payment, refusals and refunds work on testnet in XLM and in Circle's test USDC | `npm run judge`, `npm run judge:usdc`, `npm run verify:evidence`, [live run](live-run.md), [evidence](evidence.md) |
+| **Working product** | Verification, payment, refusals and refunds work on testnet in XLM and in Circle's test USDC | `npm run judge`, `npm run judge:usdc`, `npm run verify:evidence`, [live run](live-run.md), [evidence](evidence.md), [attacks on testnet](attacks.md) |
 | **Innovation** | The contract verifies RSA-2048 XML signatures of official alerts and reads time, area, severity and danger from the signed text itself. The trust lies with the holder of the key, not with a reporter of ours | [architecture](architecture.md), `contracts/alerts/src` |
 | | The replay runs the deployed bytes inside Stellar's own contract host, compiled to WebAssembly, so a past disaster can be repeated in a browser | `lib/ledger.js`, `ledger/`, the Judge demo |
 | | A second contract, a loan, reads the same alerts and needs nothing from us | `npm run demo:grace`, [build on it](build-on-stormchest.md) |
-| **Market fit** | Two organisations told us how they work, what they would pay and what would stop them. We changed two things after it. What is unproven stands beside it | [interviews](interviews.md), [market fit](market-fit.md), [comparison](competitive-analysis.md) |
+| **Market fit** | Two organisations told us how they work, what they would pay and what would stop them. We changed two things after it. What is unproven stands beside it | [interviews](interviews.md), [market fit](market-fit.md), [run your own chest](run-a-chest.md), [comparison](competitive-analysis.md) |
 | **Code quality** | Contract, JavaScript and browser tests, pinned compiler, rebuildable contract hashes, no admin functions | [testing](testing.md), `.github/workflows/test.yml` |
 
 ## What we got wrong

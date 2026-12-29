@@ -14,6 +14,8 @@ Report a problem through GitHub's private vulnerability reporting on this reposi
 
 ## Attacks we considered
 
+Fourteen of them were signed and sent to testnet, where [each one failed](docs/attacks.md).
+
 | Attack | What stops it | Shown by |
 |---|---|---|
 | Change a word or a coordinate | The hash no longer matches the signature | Replay, live check |
