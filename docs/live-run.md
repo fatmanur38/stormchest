@@ -4,21 +4,21 @@ Written by `npm run evidence` from the logs in [runs/](../runs). The alerts are 
 
 | | |
 |---|---|
-| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-29T15:35:22.938Z |
+| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-29T16:26:32.551Z |
 | Countries we can read, with a signature the contract checks | 28 |
 | Countries whose alerts arrived during the run | 15 |
 | Countries with an automatic payment | 9 |
-| Alert messages accepted | 460, holding 492 blocks |
+| Alert messages accepted | 466, holding 498 blocks |
 | Separate disasters among them, counted since version 2 | 115 |
-| Withdrawals and early endings recorded | 83 |
+| Withdrawals and early endings recorded | 86 |
 | Invented homes enrolled now | 370 |
 | Automatic payments | 37 to 29 invented homes, for 13 alerts, together 185 test XLM |
-| From the agency's own timestamp to Stellar, median of 393 alerts sent during the run | 1.9 min |
+| From the agency's own timestamp to Stellar, median of 399 alerts sent during the run | 1.9 min |
 | Of that, from our program reading the file to the ledger | 5 s |
 | From the record on Stellar to a payment, median | 15 s |
 | From the agency's timestamp to a payment, median | 76 s |
-| Fee to record an alert, median | 0.048 XLM at most, before the unused part is refunded. The largest: 0.338 XLM |
-| Alert blocks since version 2, by danger and severity | 351, of which 50 severe or worse, and 43 of those about a danger to homes on land |
+| Fee to record an alert, median | 0.049 XLM at most, before the unused part is refunded. The largest: 0.338 XLM |
+| Alert blocks since version 2, by danger and severity | 357, of which 51 severe or worse, and 44 of those about a danger to homes on land |
 
 A message can hold several blocks, for several areas or languages. They are not separate disasters.
 
@@ -132,6 +132,12 @@ Version 1 did not look at the hazard or at when the disaster began. The versions
 
 | Alert | Hazard | Country | Agency sent | On Stellar | Transaction |
 |---|---|---|---|---|---|
+| rainfall, Moderate | Heavy rain | Canada | 2026-12-29 16:24 | 2026-12-29 16:26 | [c60f6471](https://stellar.expert/explorer/testnet/tx/c60f64713d2947965550b52d9e26b66975d44c3bd4ce696fb263e668b87114bc) |
+| rainfall, Moderate | Heavy rain | Canada | 2026-12-29 16:22 | 2026-12-29 16:24 | [054869c7](https://stellar.expert/explorer/testnet/tx/054869c786379b50a885b4577cb581901e0c9a691ec42f6a958a3c7ec8d5cbf8) |
+| freezing rain, Moderate | Snow or ice | Canada | 2026-12-29 16:19 | 2026-12-29 16:21 | [168b8570](https://stellar.expert/explorer/testnet/tx/168b8570bb3f6af7273655eaefcd7736235191a197b310071b6413cc0d428bc3) |
+| winter storm, Severe | Snow or ice | Canada | 2026-12-29 16:18 | 2026-12-29 16:20 | [070d90c3](https://stellar.expert/explorer/testnet/tx/070d90c33f7738f0e0314161509f8c6f1dcce5a7ea72651219b80b07a1bb3cdf) |
+| blizzard, Moderate | Snow or ice | Canada | 2026-12-29 16:18 | 2026-12-29 16:20 | [19b02aa5](https://stellar.expert/explorer/testnet/tx/19b02aa5ec7765dbd42857d8fae3a55b6943e51d98a591f0a8b42b097413697e) |
+| freezing rain, Moderate | Snow or ice | Canada | 2026-12-29 16:18 | 2026-12-29 16:19 | [bc144c46](https://stellar.expert/explorer/testnet/tx/bc144c46dd17a5a2e6a9c18a79037dea04b30056b6f05fb6610b86591be6102d) |
 | fog, Moderate |  | Canada | 2026-12-29 15:33 | 2026-12-29 15:35 | [ec48016b](https://stellar.expert/explorer/testnet/tx/ec48016b1f5bcfe0a0b7bb1f8b0472dc28c6a9afc3dd4054c00ecc0f50966aae) |
 | wind, Moderate | Strong wind | Canada | 2026-12-29 15:29 | 2026-12-29 15:31 | [96290f8d](https://stellar.expert/explorer/testnet/tx/96290f8debcfc63f2b6457b0dc5ba58adc0e1ce2465846f47a8bedd55b6a9da9) |
 | blizzard, Moderate | Snow or ice | Canada | 2026-12-29 15:29 | 2026-12-29 15:31 | [807c511d](https://stellar.expert/explorer/testnet/tx/807c511d9479566b76a81f5658f9928429bc2fd545e1f69ac89aabc344e9c076) |
@@ -151,9 +157,3 @@ Version 1 did not look at the hazard or at when the disaster began. The versions
 | wind, Moderate | Strong wind | Canada | 2026-12-29 14:36 | 2026-12-29 14:38 | [8be3c992](https://stellar.expert/explorer/testnet/tx/8be3c992f1efd34aab1ceb1f08741d48fc94e81bb5b9cd4b6727a2795a41bd13) |
 | wind, Minor | Strong wind | Canada | 2026-12-29 14:35 | 2026-12-29 14:37 | [a22daecc](https://stellar.expert/explorer/testnet/tx/a22daeccc49e5aaaa031ec925807725c97465e538969e44794f99f364e7fe98b) |
 | rainfall, Moderate | Heavy rain | Canada | 2026-12-29 14:30 | 2026-12-29 14:32 | [94bfa003](https://stellar.expert/explorer/testnet/tx/94bfa0039c5e99e69b64769787728f054fb8428ed2f52ad81910814a7b88ba40) |
-| wind, Moderate | Strong wind | Canada | 2026-12-29 14:26 | 2026-12-29 14:28 | [d9ba4f59](https://stellar.expert/explorer/testnet/tx/d9ba4f5963067bff675ebdf59e9e953d30694427edd0a4dd4a086756bdc3677a) |
-| wind, Severe | Strong wind | Canada | 2026-12-29 14:25 | 2026-12-29 14:27 | [d288e1d5](https://stellar.expert/explorer/testnet/tx/d288e1d5f80e4c37359b658788a413df93b6fcf751bbae58dafefb861b44f132) |
-| blizzard, Moderate | Snow or ice | Canada | 2026-12-29 14:21 | 2026-12-29 14:23 | [9a4e0e0e](https://stellar.expert/explorer/testnet/tx/9a4e0e0e073584ca79e4461f73193830a8014d5d67d5e2edd3640c6d9d9319a8) |
-| rainfall, Minor | Heavy rain | Canada | 2026-12-29 13:48 | 2026-12-29 13:50 | [3f57c319](https://stellar.expert/explorer/testnet/tx/3f57c3194794724059cb2359a584bd978c72a0b125f463dc431e41b0112c2108) |
-| rainfall, Moderate | Heavy rain | Canada | 2026-12-29 13:48 | 2026-12-29 13:50 | [57cf14dd](https://stellar.expert/explorer/testnet/tx/57cf14ddb6a33e0baa0ae1275b355e8520758d92abaae72cd9afaab86ab69d20) |
-| snowfall, Minor | Snow or ice | Canada | 2026-12-29 13:05 | 2026-12-29 13:06 | [cd48080b](https://stellar.expert/explorer/testnet/tx/cd48080b24b51f99bf2e5698c628cf553b9a4a058c3c6ed854a729b4cd861aed) |

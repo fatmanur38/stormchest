@@ -75,9 +75,10 @@ On 29 December 2026 a friend of the author tried it on a phone, with a new Albed
 |---|---|
 | In Safari the page said "Waiting for the wallet" and no window came | A blocked window is noticed and said, and a button opens it with a fresh tap. We think Safari had blocked it, but have not repeated this on an iPhone |
 | In Chrome the window was blocked until they allowed pop-ups | The same, with a hint about what to allow if it is blocked again |
+| On a second try the window opened in Safari and they made an account, but Albedo stayed on its own wallet page and we got no answer. They then gave [another 10](https://stellar.expert/explorer/testnet/tx/358d9859c17b50a5c9c89d820c15652a9756f4ea1dc4dfd6248d192f2f719224) from Chrome | Whoever comes back to our page without an answer can ask again, and the new account is kept. We do not know why Albedo stayed there |
 | Waiting for test money and for the donation looked as if nothing happened | A ring turns, and the sentence follows each step |
 
-A live browser test now blocks the window twice, to keep it that way.
+Two live browser tests keep it that way: one blocks the window, one leaves it silent. We also went through the second case once with the real Albedo in WebKit, by a script. The fix has not been tried on an iPhone yet.
 
 ## Not tested
 
