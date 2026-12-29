@@ -46,6 +46,8 @@ One of the two organisations we [interviewed](interviews.md) works there, and Be
 
 What we do not know: every severe alert from Belize we have seen was a warning to small boats. We have not yet seen how its service codes a hurricane or a flood, and a chest for homes pays only on that code. We also do not know how a family there would turn USDC into cash. The path we know is [MoneyGram on Stellar](https://developers.stellar.org/docs/tools/ramps/moneygram): the family's wallet sends the USDC and a shop pays out against an ID. We found no confirmation that it works in Belize. Stellar's foundation names Ecuador, another of our countries, among [the places that use it most](https://stellar.org/blog/foundation-news/three-years-with-moneygram). We have paid test USDC on testnet, and never cashed anything out.
 
+[Run your own chest](run-a-chest.md) goes through such a season step by step.
+
 ## How it could earn
 
 Our hypothesis is a fixed fee per season for running a chest: enrolment, reminders, keeping the relayer alive and a report for donors. The contracts take no cut, so a donation is never reduced on its way. The alerts contract is free to call.
