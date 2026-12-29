@@ -5,12 +5,20 @@ import { NETWORK } from '../../lib/chain.js';
 const plain = (text) => Object.assign(new Error(text), { plain: true });
 const REFUSED = 'The wallet did not sign, so nothing was sent.';
 
-/** Albedo never answers when its window is closed, so the window is watched while it is asked. */
+const BLOCKED = 'This browser blocked the Albedo window.';
+
+/** Albedo never answers when its window is blocked or closed, so the window is watched while it is asked. */
 async function inWindow(ask) {
   const { open } = window;
   let opened;
-  window.open = (...a) => (opened = open.apply(window, a));
-  const answer = ask();
+  let blocked = false;
+  window.open = (...a) => {
+    opened = open.apply(window, a);
+    // The library would wait for a window that does not exist. An error here makes it give up at once.
+    if (!opened) { blocked = true; throw new Error('blocked'); }
+    return opened;
+  };
+  const answer = ask().catch((e) => { throw blocked ? Object.assign(new Error(BLOCKED), { blocked }) : e; });
   // The library opens its window after a promise or two, not at once.
   const watch = new Promise((_, no) => {
     const every = setInterval(() => {
@@ -21,6 +29,20 @@ async function inWindow(ask) {
   });
   try { return await Promise.race([answer, watch]); } finally { window.open = open; }
 }
+
+/** A blocked window gets one more try, straight from a fresh tap, which most browsers allow. */
+async function asked(ready, label, ask) {
+  await ready(label);
+  try { return await inWindow(ask); } catch (e) { if (!e.blocked) throw e; }
+  await ready(label, `${BLOCKED} Tap “${label}” to try again. If the browser asks, allow pop-ups for this page.`);
+  try { return await inWindow(ask); } catch (e) {
+    throw e.blocked ? plain(`${BLOCKED} Allow pop-ups for this page in the browser’s settings and try again, or open the page in another browser. Nothing was sent.`) : e;
+  }
+}
+
+const library = () => import('@albedo-link/intent');
+/** Fetches Albedo's small library before it is needed: a browser may block a window that opens long after the tap. */
+export const warm = () => { library().catch(() => { /* the tap will try again */ }); };
 
 const WALLETS = {
   async varial() {
@@ -43,14 +65,12 @@ const WALLETS = {
     };
   },
   async albedo(ready) {
-    const { default: albedo } = await import('@albedo-link/intent');
-    await ready('Open Albedo');
-    const { pubkey } = await inWindow(() => albedo.publicKey({}).catch(() => { throw plain('Albedo did not share an address.'); }));
+    const { default: albedo } = await library();
+    const { pubkey } = await asked(ready, 'Open Albedo', () => albedo.publicKey({}).catch(() => { throw plain('Albedo did not share an address.'); }));
     return {
       name: 'Albedo', address: pubkey,
       sign: async (xdr) => {
-        await ready('Sign in Albedo');
-        return (await inWindow(() => albedo.tx({ xdr, pubkey, network: 'testnet' }).catch(() => { throw plain(REFUSED); }))).signed_envelope_xdr;
+        return (await asked(ready, 'Sign in Albedo', () => albedo.tx({ xdr, pubkey, network: 'testnet' }).catch(() => { throw plain(REFUSED); }))).signed_envelope_xdr;
       },
     };
   },
@@ -58,9 +78,15 @@ const WALLETS = {
 
 /**
  * Asks for the visitor's address. What comes back stands in for a key pair in lib/chain.js.
- * A browser opens a window only right after a click, so `ready` waits for one when the last is too old.
+ * A browser opens a window only right after a click, so `ready` waits for one when the last is too old, or when
+ * it is given a reason. `tell` hears what is being waited for.
  */
-export async function connect(kind, ready) {
+export async function connect(kind, ready, tell) {
   const { name, address, sign } = await WALLETS[kind](ready);
-  return { name, publicKey: () => address, signTransaction: sign };
+  return { name, publicKey: () => address, signTransaction: async (xdr) => {
+    tell(`Waiting for you to sign in ${name}`);
+    const signed = await sign(xdr);
+    tell('Signed. Waiting for Stellar to record it');
+    return signed;
+  } };
 }

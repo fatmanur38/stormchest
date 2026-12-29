@@ -146,3 +146,29 @@ test('a donor gives from a wallet of their own, and nothing moves without its si
   await expect(out).toContainText('still open', { timeout: 40000 });
   expect(await page.evaluate(() => JSON.stringify({ ...sessionStorage, ...localStorage }))).not.toContain(key.secret());
 });
+
+test('a blocked Albedo window is said, and a fresh tap opens it', async ({ page }) => {
+  const key = Keypair.random().publicKey();
+  // The stand-in speaks as Albedo's window does. The first `blocked` windows are refused, as a browser does.
+  await page.addInitScript((pubkey) => {
+    window.blocked = 2;
+    window.open = () => {
+      if (window.blocked-- > 0) return null;
+      setTimeout(() => postMessage({ albedo: { protocol: 3 } }, '*'), 50);
+      return { closed: false, close() { this.closed = true; }, postMessage: (p) => window.postMessage({ albedoIntentResult: { __reqid: p.__reqid, intent: 'public_key', pubkey } }, '*') };
+    };
+  }, key);
+  await page.goto(`chest/?id=${JSON.parse(fs.readFileSync(new URL('../deployment.json', import.meta.url))).chests['homes-world'].id}`);
+  const [out, button, again] = [page.locator('#gave'), page.getByRole('button', { name: 'Connect Albedo' }), page.getByRole('button', { name: 'Open Albedo' })];
+  await expect(page.locator('#share')).toContainText('Donors share', { timeout: 60000 });
+  await button.click();
+  await expect(out).toContainText('blocked the Albedo window');
+  await again.click();
+  await expect(out).toHaveAttribute('data-kind', 'refused');
+  await expect(out).toContainText('Allow pop-ups');
+  await expect(button).toHaveAttribute('aria-busy', 'false');
+  await page.evaluate(() => { window.blocked = 1; });
+  await button.click();
+  await again.click();
+  await expect(page.locator('#mine')).toContainText(`Albedo, ${key.slice(0, 5)}`, { timeout: 40000 });
+});

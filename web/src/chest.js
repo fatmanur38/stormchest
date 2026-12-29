@@ -10,7 +10,7 @@ import { deployment, inForce, readChain, standing } from './chain-data.js';
 import { drafts, findTown, keepPage } from './drafts.js';
 import { arrivals } from './motion.js';
 import { stage } from './stage.js';
-import { connect } from './wallet.js';
+import { connect, warm } from './wallet.js';
 import { $, ago, attempt, capital, contractLink, hex, icon, make, named, noAnswer, proof, say, when } from './ui.js';
 
 let table;
@@ -240,11 +240,13 @@ async function chestPage(id) {
   }
 
   const refused = (e) => { throw e.kind === 'changed' ? failure('The wallet returned another transaction than the one it was given, so nothing was sent.') : e.code ? failure(`Refused, because ${REASONS[e.code]}.`) : e.kind === 'poor' ? failure('Your account does not hold enough XLM for this.') : e; };
-  /** Waits for a click before a wallet opens its window, unless one has just been made. */
-  const ready = (text) => new Promise((ok) => {
-    if (navigator.userActivation?.isActive) { ok(); return; }
+  const tell = (text) => say($('gave'), 'doing', text);
+  /** Waits for a click before a wallet opens its window, unless one has just been made and there is no `why`. */
+  const ready = (text, why) => new Promise((ok) => {
+    if (!why && navigator.userActivation?.isActive) { ok(); return; }
+    say($('gave'), 'wait', why ?? `Ready. Tap “${text}” to go on.`);
     const b = make('button', { type: 'button', className: 'main', textContent: text });
-    b.onclick = () => { b.remove(); ok(); };
+    b.onclick = () => { b.remove(); tell('Waiting for the wallet'); ok(); };
     $('gave').after(b);
     b.focus();
   });
@@ -264,7 +266,7 @@ async function chestPage(id) {
     const own = [open && confirming(wallet, $('gave'), gave)];
     if (has === null || (r.token === XLM && has < 20n * ONE)) {
       const fill = make('button', { type: 'button', textContent: 'Get free test XLM' });
-      fill.onclick = () => attempt(fill, $('gave'), 'Asking Stellar’s test faucet', async () => {
+      fill.onclick = () => attempt(fill, $('gave'), 'Asking Stellar’s test faucet. This can take a few seconds', async () => {
         const got = await fetch(`https://friendbot.stellar.org/?addr=${me}`);
         if (!got.ok) throw failure('The faucet gives each account test XLM once, and this one has had it.');
         await gave('Your account now holds 10,000 test XLM.');
@@ -280,8 +282,8 @@ async function chestPage(id) {
   }
   $('wallets').onclick = (e) => {
     const b = e.target.closest('[data-wallet]');
-    if (b) attempt(b, $('gave'), 'Waiting for the wallet', async () => {
-      wallet = await connect(b.dataset.wallet, ready);
+    if (b) attempt(b, $('gave'), b.dataset.wallet === 'albedo' ? 'Waiting for Albedo, which opens in a window or tab of its own' : 'Waiting for the wallet', async () => {
+      wallet = await connect(b.dataset.wallet, ready, tell);
       $('which-wallet').hidden = true;
       $('wallets').hidden = true;
       $('who').value = wallet.publicKey();
@@ -315,6 +317,7 @@ async function chestPage(id) {
   const donorKey = key ?? (kept()[`${id}.donor`] && S.Keypair.fromSecret(kept()[`${id}.donor`]));
   if (donorKey) $('who').value = donorKey.publicKey();
 
+  warm();
   // The page is empty until the chest has answered, so a link to a part of it is followed then.
   let linked = document.getElementById(location.hash.slice(1));
   const load = async () => {
