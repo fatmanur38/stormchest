@@ -19,6 +19,7 @@ pub const CAP_CP: &[(&[u8], u32)] = &[
 ${table('profile:CAP-CP:Event:0.4', '')}
 ];
 /// Words in a title that say the warning is for the sea.
+#[rustfmt::skip]
 pub const SEA_WORDS: &[&str] = &[
 ${seaWords.words.map((w) => `    "${w}",`).join('\n')}
 ];

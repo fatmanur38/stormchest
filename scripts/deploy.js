@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import * as S from '@stellar/stellar-sdk';
 import { XLM, account, send, server } from '../lib/chain.js';
 import { confirm, createAlerts, donate, enrol, openChest } from '../lib/stormchest.js';
+import { COUNTRIES } from '../lib/countries.js';
 import { FOR_FISHERS, FOR_HOMES } from '../lib/hazards.js';
 
 const root = new URL('..', import.meta.url);
@@ -13,7 +14,7 @@ const read = (path) => fs.readFileSync(new URL(path, root));
 const file = new URL('deployment.json', root);
 const git = (...args) => execFileSync('git', args, { cwd: root }).toString().trim();
 const d = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file)) : {
-  network: 'testnet', version: 3, earlier: ['deployments/v1.json', 'deployments/v2.json'], started: new Date().toISOString(), commit: git('rev-parse', 'HEAD'),
+  network: 'testnet', version: 4, earlier: ['deployments/v1.json', 'deployments/v2.json', 'deployments/v3.json'], started: new Date().toISOString(), commit: git('rev-parse', 'HEAD'),
   startLedger: (await server.getLatestLedger()).sequence, code: {}, chests: {},
 };
 const save = () => fs.writeFileSync(file, `${JSON.stringify(d, null, 1)}\n`);
@@ -68,11 +69,12 @@ await Promise.all(Object.entries(STANDING).map(async ([key, rules]) => {
   for (let i = 0; i < payees.length; i += 50) {
     await send(organiser, payees.slice(i, i + 50).map((destination) => S.Operation.createAccount({ destination, startingBalance: '1.5' })), true);
   }
-  for (const [i, [town, lat, lon]] of waiting.entries()) {
+  for (const [i, [town, lat, lon, letters]] of waiting.entries()) {
+    const country = COUNTRIES[letters];
     const home = crypto.createHash('sha256').update(`stormchest invented home: ${key}, ${town}`).digest();
-    const { at, hash } = await enrol(organiser, c.id, home, [lat, lon], payees[i]);
+    const { at, hash } = await enrol(organiser, c.id, home, [lat, lon, country], payees[i]);
     // Until the witness has confirmed it, `since` is only when it was written down.
-    c.homes.push({ id: home.toString('hex'), town, lat, lon, payee: payees[i], since: at, enrolled: hash });
+    c.homes.push({ id: home.toString('hex'), town, lat, lon, country, payee: payees[i], since: at, enrolled: hash });
     save();
   }
   // The second person vouches for the homes, thirty in one call. A home counts from then on.

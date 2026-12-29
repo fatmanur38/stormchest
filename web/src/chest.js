@@ -1,6 +1,7 @@
 import * as S from '@stellar/stellar-sdk';
 import { Buffer } from 'buffer';
 import { USDC, XLM, account, balance, buyUsdc, trustUsdc } from '../../lib/chain.js';
+import { COUNTRIES, countryName } from '../../lib/countries.js';
 import { explain } from '../../lib/explain.js';
 import { FOR_FISHERS, FOR_HOMES, HAZARDS, names } from '../../lib/hazards.js';
 import { ONE, reachOf, units } from '../../lib/money.js';
@@ -134,7 +135,7 @@ async function chestPage(id) {
     table.show('home', { fill: 1, pins: 1, ...(over.length && { dark: 1, rain: 1 }), ...(got.length && { lid: 1, pay: 1, lit: 1 }) });
     $('card').replaceChildren(
       make('h3', { textContent: label.get(h.id) ?? `Home ${h.id.slice(0, 8)}` }),
-      make('dl', { className: 'facts' }, ...[['Received', `${units(BigInt(h.paid) * r.amount)} ${unit} in ${h.paid} ${h.paid === 1 ? 'payment' : 'payments'}`], ['Paid to', short(h.payee)], [h.confirmed ? 'Counts from' : 'Written down', h.confirmed ? when(h.since) : `${when(h.since)}, not confirmed by the second person yet`], ['Stored position', `${h.place.join(', ')}, ${precision(r.grid)}`]].flatMap(([k, t]) => [make('dt', { textContent: k }), make('dd', { textContent: t })])),
+      make('dl', { className: 'facts' }, ...[['Received', `${units(BigInt(h.paid) * r.amount)} ${unit} in ${h.paid} ${h.paid === 1 ? 'payment' : 'payments'}`], ['Paid to', short(h.payee)], [h.confirmed ? 'Counts from' : 'Written down', h.confirmed ? when(h.since) : `${when(h.since)}, not confirmed by the second person yet`], ['Stored position', `${h.place.slice(0, 2).join(', ')}, ${precision(r.grid)}, ${countryName(h.place[2])}`]].flatMap(([k, t]) => [make('dt', { textContent: k }), make('dd', { textContent: t })])),
       ...got.map((e) => make('p', {}, `Paid ${units(e.data.amount)} ${unit} ${ago(e.at)}. `, proof(e.hash))),
       ...(over.length ? over.map(({ a, why }) => {
         const done = got.some((e) => a.incidents.length && hex(e.topics[1]) === a.id);
@@ -203,7 +204,7 @@ async function chestPage(id) {
         if (!t) throw failure('Type a town this page knows, for example Tripoli.');
         const payee = await account();
         if (unit === 'USDC') await trustUsdc(payee);
-        const { hash } = await enrol(key, id, Buffer.from(S.Keypair.random().rawPublicKey()), [t[2], t[3]], payee.publicKey(), undefined, Number(r.grid));
+        const { hash } = await enrol(key, id, Buffer.from(S.Keypair.random().rawPublicKey()), [t[2], t[3], COUNTRIES[t[1]]], payee.publicKey(), undefined, Number(r.grid));
         await after(`A home in ${t[0]} is enrolled, ${precision(r.grid)}.${r.witness ? ' It counts once the second person has confirmed it.' : ''}`, hash);
       });
       list.push(make('div', { className: 'inline' }, make('label', { htmlFor: 'town', textContent: 'Town' }), make('div', {}, town, add)));

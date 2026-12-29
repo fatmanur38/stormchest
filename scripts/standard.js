@@ -50,7 +50,7 @@ async function run(budget) {
   assert.ok(rules.witness && rules.witness !== rules.organiser);
   const homes = [];
   for (let i = 0; i < 50; i++) {
-    const home = await chest.home([32.89, 13.19]);
+    const home = await chest.home([32.89, 13.19, 434]);
     await chest.confirm(home);
     homes.push(home);
   }

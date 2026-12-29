@@ -121,13 +121,15 @@ $('case').append(make('option', { value: '', textContent: 'My own, set below' })
 $('chest').append(...Object.entries(CHESTS).map(([k, c]) => make('option', { value: k, textContent: c.label.toLowerCase() })));
 $('code').append(...DANGERS.map((d) => make('option', { value: d.code, textContent: d.label.toLowerCase() })));
 $('case').value = 'flood';
+/** Two homes at the same spot can belong to different countries. */
+const PLACES = { out: { place: [2, 2, 999] }, abroad: { place: [0.1, 0.1, 998] } };
 const knobs = ['chest', 'code', 'severity', 'place'];
-const setKnobs = (set) => { $('chest').value = set.chest ?? 'homes'; $('code').value = set.code ?? 'OET-081'; $('severity').value = set.severity ?? 'Severe'; $('place').value = set.place ? 'out' : 'in'; };
+const setKnobs = (set) => { $('chest').value = set.chest ?? 'homes'; $('code').value = set.code ?? 'OET-081'; $('severity').value = set.severity ?? 'Severe'; $('place').value = !set.place ? 'in' : set.place[2] === 999 ? 'out' : 'abroad'; };
 /** A ready-made case may do more than the four settings show, such as wait or cancel. */
 function chosen() {
   const ready = SCENARIOS.find((s) => s.id === $('case').value);
   if (ready) return { set: ready.set, refusal: ready.refusal };
-  const set = { chest: $('chest').value, code: $('code').value, severity: $('severity').value, ...($('place').value === 'out' && { place: [2, 2] }) };
+  const set = { chest: $('chest').value, code: $('code').value, severity: $('severity').value, ...PLACES[$('place').value] };
   return { set, refusal: foresee(set) };
 }
 function announce() {

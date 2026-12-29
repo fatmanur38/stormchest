@@ -5,6 +5,7 @@ import { account } from '../../lib/chain.js';
 import { read } from '../../lib/cap.js';
 import { explain } from '../../lib/explain.js';
 import { blocks, links } from '../../lib/feeds.js';
+import { COUNTRIES } from '../../lib/countries.js';
 import { FOR_HOMES, allows, names } from '../../lib/hazards.js';
 import { units } from '../../lib/money.js';
 import { REASONS, SEVERITY, coarse, inside, record } from '../../lib/stormchest.js';
@@ -25,13 +26,13 @@ const map = lazyMap($('map'), (p) => { if (!busy && !session) choose(p); }, () =
 
 /** The rules of the chest this page would open for `alert`, in the contract's words. */
 const rulesFor = (alert) => ({ signers: alert.signers & 2 ? 2 : alert.signers, hazards: chestFor(alert).hazards, min_severity: 3, min_urgency: 2, min_certainty: 3, payments_per_home: 5, cooldown: 0, practice: true });
-const judge = (alert, place) => explain(rulesFor(alert), { place: coarse(place), since: 0 }, alert);
+const judge = (alert, place) => explain(rulesFor(alert), { place: [...coarse(place), place[2]], since: 0 }, alert);
 const pays = (alert, place) => judge(alert, place).code === 0;
 const strong = (alert) => { const { checks } = judge(alert, [0, 0]); return checks.every((c) => c.ok || c.code === 110); };
 const covering = (p) => alerts.filter((a) => inForce(a) && inside(coarse(p), a.rings)).sort((a, b) => pays(b, p) - pays(a, p) || b.severity - a.severity);
 
 const COUNTRY = new Intl.DisplayNames(['en'], { type: 'region' });
-const TOWNS = towns.map(([name, country, lat, lon]) => ({ name: `${name}, ${COUNTRY.of(country)}`, country, place: [lat, lon] }));
+const TOWNS = towns.map(([name, country, lat, lon]) => ({ name: `${name}, ${COUNTRY.of(country)}`, country, place: [lat, lon, COUNTRIES[country]] }));
 const readable = (a) => !/[^\u0000-\u024f]/.test(a.event);
 const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 

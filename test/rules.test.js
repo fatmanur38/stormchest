@@ -9,11 +9,13 @@ import { openWorld } from '../lib/world.js';
 
 const START = Date.UTC(2030, 0, 1) / 1000;
 const SENDER = 'agency@example.org';
+/** 999 belongs to no country. */
+const NUMBER = 'urn:oid:2.49.0.1.999.';
 const time = (t) => `${new Date(t * 1000).toISOString().slice(0, 19)}+00:00`;
 const SQUARE = '0,0 0,2 2,2 2,0 0,0';
 const agency = await simulatedAgency();
 const block = ({ code = 'OET-081', area = SQUARE, hours = 12, event = 'Test', severity = 'Severe' } = {}, sent) => `<info><event>${event}</event><urgency>Immediate</urgency><severity>${severity}</severity><certainty>Observed</certainty>${code ? `<eventCode><valueName>OET:v1.2</valueName><value>${code}</value></eventCode>` : ''}<expires>${time(sent + hours * 3600)}</expires><area><areaDesc>x</areaDesc><polygon>${area}</polygon></area></info>`;
-const message = (name, sent, { kind = 'Alert', status = 'Actual', references = [], blocks = [{}] } = {}) => agency.sign(Buffer.from(`<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2"><identifier>${name}</identifier><sender>${SENDER}</sender><sent>${time(sent)}</sent><status>${status}</status><msgType>${kind}</msgType><scope>Public</scope><references>${references.map(([n, t]) => `${SENDER},${n},${time(t)}`).join(' ')}</references>${blocks.map((b) => block(b, sent)).join('')}</alert>`));
+const message = (name, sent, { kind = 'Alert', status = 'Actual', references = [], blocks = [{}] } = {}) => agency.sign(Buffer.from(`<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2"><identifier>${NUMBER}${name}</identifier><sender>${SENDER}</sender><sent>${time(sent)}</sent><status>${status}</status><msgType>${kind}</msgType><scope>Public</scope><references>${references.map(([n, t]) => `${SENDER},${NUMBER}${n},${time(t)}`).join(' ')}</references>${blocks.map((b) => block(b, sent)).join('')}</alert>`));
 const open = () => openWorld(wasm, [agency.issuer], START);
 /** 0 when paid, or the number of the refusal. */
 const answer = (action) => action.then(() => 0, (e) => { if (!e.code) throw e; return e.code; });
@@ -29,7 +31,7 @@ for (const [name, hazards, set, code, alert, event] of TABLE) {
   test(`a chest for ${name} ${code ? 'refuses' : 'pays on'} ${alert}`, async () => {
     const w = await open();
     const chest = await w.chest({ hazards });
-    const home = await chest.home([1, 1]);
+    const home = await chest.home([1, 1, 999]);
     w.at(START + 3600);
     if (event) set.blocks[0].event = event;
     const id = await w.record(await message('a', START + 3500, set));
@@ -41,7 +43,7 @@ for (const [name, hazards, set, code, alert, event] of TABLE) {
 test('any chest refuses a drill, a withdrawn alert, an alert that has run out and an unknown publisher', async () => {
   const w = await open();
   const chest = await w.chest();
-  const home = await chest.home([1, 1]);
+  const home = await chest.home([1, 1, 999]);
   const sent = START + 3500;
   w.at(START + 3600);
   assert.equal(await answer(w.record(await message('drill', sent, { status: 'Exercise' }))), 4);
@@ -61,7 +63,7 @@ test('a home enrolled in the second the alert was sent, or later, is refused', a
   const w = await open();
   const chest = await w.chest();
   const homes = [];
-  for (const t of [99, 100, 101]) { w.at(START + t); homes.push(await chest.home([1, 1])); }
+  for (const t of [99, 100, 101]) { w.at(START + t); homes.push(await chest.home([1, 1, 999])); }
   w.at(START + 200);
   const id = await w.record(await message('a', START + 100));
   assert.deepEqual([await answer(chest.pay(id, homes[0])), await answer(chest.pay(id, homes[1])), await answer(chest.pay(id, homes[2]))], [0, 111, 111]);
@@ -70,7 +72,7 @@ test('a home enrolled in the second the alert was sent, or later, is refused', a
 test('two blocks of one message are one disaster, and conditions of different blocks are never joined', async () => {
   const w = await open();
   const chest = await w.chest();
-  const [home, next] = [await chest.home([1, 1]), await chest.home([5, 5])];
+  const [home, next] = [await chest.home([1, 1, 999]), await chest.home([5, 5, 999])];
   w.at(START + 3600);
   // The first block is severe elsewhere, the second is mild here.
   const signed = await message('a', START + 3500, { blocks: [{}, { event: 'Prueba' }, { area: '4,4 4,6 6,6 6,4 4,4', severity: 'Minor' }] });
@@ -101,7 +103,7 @@ test('the site and the contract agree about points on corners, on edges and just
   const points = [];
   for (const lat of [-0.01, 0, 0.01, 0.5, 0.99, 1, 1.01, 1.5, 2, 2.01]) for (const lon of [-0.01, 0, 0.01, 0.49, 0.5, 0.51, 1, 1.5, 2]) points.push([lat, lon]);
   const homes = [];
-  for (const p of points) homes.push(await chest.home(p));
+  for (const p of points) homes.push(await chest.home([...p, 999]));
   w.at(START + 3600);
   const id = await w.record(await message('a', START + 3500, { blocks: [{ area: ring.map((p) => p.join(',')).join(' ') }] }));
   const { v } = await import('../lib/chain.js');
@@ -116,21 +118,21 @@ test('the site and the contract agree about points on corners, on edges and just
 test('a chest for villages stores homes on its own coarser grid, and refuses a finer position', async () => {
   const w = await open();
   const chest = await w.chest({ grid: 5000 });
-  assert.equal(await answer(w.does.enrol(w.owner, chest.id, Buffer.alloc(32, 7), [1.03, 1.03], w.ledger.account().publicKey())), 119);
-  const home = await chest.home([1.03, 1.03]);
+  assert.equal(await answer(w.does.enrol(w.owner, chest.id, Buffer.alloc(32, 7), [1.03, 1.03, 999], w.ledger.account().publicKey())), 119);
+  const home = await chest.home([1.03, 1.03, 999]);
   w.at(START + 86400);
   assert.equal(await answer(chest.pay(await w.record(await message('village', START + 86000)), home)), 0);
   assert.deepEqual(coarse([1.03, 1.03], 5000), [1.05, 1.05]);
   assert.deepEqual([precision(1000), precision(5000n)], ['to the nearest kilometre', 'to a grid of about 5 kilometres']);
 });
 
-test('linked updates share a claim, an independent renewal needs a season cap to prevent another payment', async () => {
+test('a renewal without a link pays nothing while the paid warning runs, and is a new disaster after it', async () => {
   const w = await open();
   const sent = START + 100;
   const cases = [];
   for (const payments of [1, 2]) {
     const chest = await w.chest({ payments, witnessed: true });
-    const home = await chest.home([1, 1]);
+    const home = await chest.home([1, 1, 999]);
     await chest.confirm(home);
     cases.push({ chest, home, payments });
   }
@@ -140,11 +142,38 @@ test('linked updates share a claim, an independent renewal needs a season cap to
   w.at(sent + 60);
   const linked = await w.record(await message('linked', sent + 60, { kind: 'Update', references: [['original', sent]] }));
   for (const { chest, home } of cases) assert.equal(await answer(chest.pay(linked, home)), 118);
-  w.at(sent + 86400);
-  const renewal = await w.record(await message('independent', sent + 86400));
+  // The first warning runs for twelve hours. This one starts an hour before its end.
+  w.at(sent + 11 * 3600);
+  const renewal = await w.record(await message('independent', sent + 11 * 3600));
+  for (const { chest, home } of cases) assert.equal(await answer(chest.pay(renewal, home)), 123);
+  // Another danger in the meantime is another payment.
+  const wind = await w.record(await message('wind', sent + 11 * 3600, { blocks: [{ code: 'OET-218' }] }));
+  assert.equal(await answer(cases[1].chest.pay(wind, cases[1].home)), 0);
+  w.at(sent + 2 * 86400);
+  const later = await w.record(await message('later', sent + 2 * 86400));
   for (const { chest, home, payments } of cases) {
-    assert.equal(await answer(chest.pay(renewal, home)), payments === 1 ? 112 : 0);
+    assert.equal(await answer(chest.pay(later, home)), 112);
     assert.equal(await home.holds(), 10 * payments);
     assert.equal(await chest.holds(), 100 - 10 * payments);
   }
+});
+
+test('after the paid warning has run out, a renewal without a link is paid as a new disaster', async () => {
+  const w = await open();
+  const chest = await w.chest();
+  const home = await chest.home([1, 1, 999]);
+  w.at(START + 200);
+  await chest.pay(await w.record(await message('one', START + 100)), home);
+  w.at(START + 100 + 12 * 3600);
+  assert.equal(await answer(chest.pay(await w.record(await message('two', START + 90 + 12 * 3600)), home)), 0, 'documented in docs/limitations.md');
+});
+
+test('an alert pays only homes of the country that sent it, and a standard chest wants to know the country', async () => {
+  const w = await open();
+  const [chest, practice] = [await w.chest(), await w.chest({ practice: true })];
+  const [own, abroad, unsaid] = [await chest.home([1, 1, 999]), await chest.home([1, 1, 998]), await practice.home([1, 1])];
+  assert.equal(await answer(chest.home([1, 1])), 124);
+  w.at(START + 3600);
+  const id = await w.record(await message('a', START + 3500));
+  assert.deepEqual([await answer(chest.pay(id, own)), await answer(chest.pay(id, abroad)), await answer(practice.pay(id, unsaid))], [0, 122, 0]);
 });
