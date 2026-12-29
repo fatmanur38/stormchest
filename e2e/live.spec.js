@@ -50,6 +50,8 @@ for (const token of ['XLM', 'USDC']) {
     await expect(page.locator('#card')).toContainText('Counts from');
     await page.reload();
     await expect(page.locator('#figures')).toContainText(`100 ${token}`, { timeout: 40000 });
+    // The chest answered, so the page must not go on saying that it tries again.
+    await expect(page.locator('#said')).toBeEmpty();
     await expect(page.locator('#card')).toContainText(token === 'XLM' ? '32.9, 13.2, to a grid of about 5 kilometres' : '32.89, 13.19, to the nearest kilometre');
     const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save as a spreadsheet' }).click()]);
     const rows = fs.readFileSync(await file.path(), 'utf8').trim().split('\r\n');

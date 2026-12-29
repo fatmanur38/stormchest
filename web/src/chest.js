@@ -316,7 +316,7 @@ async function chestPage(id) {
   if (donorKey) $('who').value = donorKey.publicKey();
 
   // The page is empty until the chest has answered, so a link to a part of it is followed then.
-  let linked = location.hash && document.getElementById(location.hash.slice(1));
+  let linked = document.getElementById(location.hash.slice(1));
   const load = async () => {
     try { await refresh(); linked?.scrollIntoView(); linked = null; if ($('said').dataset.kind === 'wait') $('said').replaceChildren(); setTimeout(load, 60000); } catch (e) {
       console.error(e);
