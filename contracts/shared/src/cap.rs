@@ -248,6 +248,7 @@ mod test {
         assert_eq!(text(xml, b"", b"event"), Some(&b"storm"[..]));
         assert_eq!(text(header(xml, b""), b"", b"event"), None);
         let (_, end) = element(xml, b"", b"info", 0).unwrap();
+        assert!(xml[..end].ends_with(b"</info>"));
         assert_eq!(text(element(xml, b"", b"info", end).unwrap().0, b"", b"event"), Some(&b"flood"[..]));
         assert_eq!(text(xml, b"cap:", b"event"), None);
         assert_eq!(text(b"<event>unclosed", b"", b"event"), None);
