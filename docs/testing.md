@@ -67,9 +67,9 @@ On 26 December 2026 a new Albedo account, made for the test, connected to the fi
 
 The same evening the author gave [10 test XLM](https://stellar.expert/explorer/testnet/tx/6ec216b8ed7ab75286dbbd61f528685304842811b3f5d9f79918a0ce6e4988bc) with the real Varial extension, on the public site, to the chest for homes in 27 countries.
 
-### The first person who did not build it
+### The first people who did not build it
 
-On 29 December 2026 a friend of the author tried it on a phone, with a new Albedo account, and [gave 10 test XLM](https://stellar.expert/explorer/testnet/tx/1e0eac13e168bf62b0f0de293ac37b58c604c35b8774a5d46c6146f601653e92) to the chest for homes in 27 countries. They agreed to be mentioned without a name. One friend is not a user study, but they found what our own tests had missed:
+On 29 December 2026 a friend of the author tried it on a phone, with a new Albedo account, and [gave 10 test XLM](https://stellar.expert/explorer/testnet/tx/1e0eac13e168bf62b0f0de293ac37b58c604c35b8774a5d46c6146f601653e92) to the chest for homes in 27 countries. They agreed to be mentioned without a name. This is not a user study, but they found what our own tests had missed:
 
 | What happened | What we changed |
 |---|---|
@@ -78,7 +78,9 @@ On 29 December 2026 a friend of the author tried it on a phone, with a new Albed
 | On a second try the window opened in Safari and they made an account, but Albedo stayed on its own wallet page and we got no answer. They then gave [another 10](https://stellar.expert/explorer/testnet/tx/358d9859c17b50a5c9c89d820c15652a9756f4ea1dc4dfd6248d192f2f719224) from Chrome | Whoever comes back to our page without an answer can ask again, and the new account is kept. We do not know why Albedo stayed there |
 | Waiting for test money and for the donation looked as if nothing happened | A ring turns, and the sentence follows each step |
 
-Two live browser tests keep it that way: one blocks the window, one leaves it silent. We also went through the second case once with the real Albedo in WebKit, by a script. The fix has not been tried on an iPhone yet.
+Two live browser tests keep it that way: one blocks the window, one leaves it silent. We also went through the second case once with the real Albedo in WebKit, by a script.
+
+The same evening, with both fixes live, a second friend opened the page in Safari on an iPhone, made a new Albedo account and [gave 10 test XLM](https://stellar.expert/explorer/testnet/tx/d8fdcb38a2d85e61f98a06d727545e5248a3ea7873405503813291f718cda490) without getting stuck. They agreed to be mentioned too.
 
 ## Not tested
 
