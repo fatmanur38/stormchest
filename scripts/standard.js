@@ -6,7 +6,7 @@ import { replay, STORIES } from '../lib/replay.js';
 import { openWorld } from '../lib/world.js';
 
 const deployment = json('deployment.json');
-assert.equal(deployment.version, 3);
+assert.equal(deployment.version, 4);
 const hashes = {};
 for (const name of ['alerts', 'chest', 'grace']) {
   hashes[name] = createHash('sha256').update(wasm[name]).digest('hex');
@@ -90,5 +90,5 @@ for (let round = 1; round <= 3; round++) {
   for (const budget of [500, 300]) runs.push({ round, ...await run(budget) });
 }
 const testnetRead = process.argv.includes('--check-testnet') ? await standing() : undefined;
-console.log(JSON.stringify({ testnetRead, mode: 'Offline V3 replay, simulated ledger time, no live payments', node: process.version,
+console.log(JSON.stringify({ testnetRead, mode: 'Offline replay of version 4, simulated ledger time, no live payments', node: process.version,
   platform: process.platform, arch: process.arch, hashes, steps, runs }, null, 2));

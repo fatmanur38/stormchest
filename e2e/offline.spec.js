@@ -105,7 +105,7 @@ test('a browser without a map can still name a town', async ({ page }) => {
 test('the chest form explains the rules and stops impossible ones', async ({ page }) => {
   await page.goto('chest/');
   await expect(page.locator('#summary')).toContainText('Pays 10 XLM to each enrolled home');
-  await expect(page.locator('#summary')).toContainText('An unlinked renewal can pay again');
+  await expect(page.locator('#summary')).toContainText('none for the same danger while a paid warning still runs');
   await page.getByText('More rules', { exact: true }).click();
   await page.getByLabel('Payments per home').fill('1');
   await expect(page.locator('#summary')).toContainText('One payment per home for the entire season');

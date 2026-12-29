@@ -9,7 +9,7 @@
 | Messages accepted | Different alert ids that the contract recorded, all versions |
 | Blocks accepted | A message may hold several blocks for languages or areas. Not separate alerts |
 | Disasters | Different disaster ids the contract assigned, since version 2 |
-| Homes enrolled | Invented homes in the standing chests of version 3 |
+| Homes enrolled | Invented homes in the standing chests of version 4 |
 | Payments | Made by the relayer's request, without a person pressing a button. One per transaction and home |
 | Alerts that paid | Different alert ids among those payments. One alert can pay several homes |
 | Medians | The middle value, or the mean of the two middle ones. Publisher to ledger, ledger to payment and publisher to payment are separate lists |
@@ -30,7 +30,16 @@ Times rest on the publisher's clock. Alerts already out when the relayer started
 
 ## Full checks on testnet
 
-26 December 2026, by `npm run judge:live` (19 checks) and `npm run judge:usdc` (21 checks), with version 3:
+29 December 2026, by `npm run judge:live` (19 checks) and `npm run judge:usdc` (21 checks), with version 4:
+
+| Step | XLM | Circle's test USDC |
+|---|---|---|
+| Donor buys USDC on Stellar's exchange | | [4ce31ef9](https://stellar.expert/explorer/testnet/tx/4ce31ef91f371fdc8f436317503854e4d7039c7c4c6ca5a40b5dbfc3f986c3c2) |
+| A home under a real alert is paid 10, from a practice chest | [172df9c1](https://stellar.expert/explorer/testnet/tx/172df9c1b22ec2b377d543aabf4846592ba577d3cc2f49883248830e5fec2382) | [65136f5a](https://stellar.expert/explorer/testnet/tx/65136f5af4453b7242582cc88aecc8edc4c95e168b2681a7806528a8a702ec74) |
+| Two strangers ask for one payment at the same moment, and the second fails | [e28752db](https://stellar.expert/explorer/testnet/tx/e28752db583aa5aef39a7e196b1213f7229ebef0389f30d9bdddb3b06f4c6183) | [297be8c5](https://stellar.expert/explorer/testnet/tx/297be8c5ddab8ccbb06466b7d75630f862744a6b404d8cc9c201a7f431f2158a) |
+| The donor takes back the other 90 | [b33df4d5](https://stellar.expert/explorer/testnet/tx/b33df4d514aabc75b4503b6316b9faa2c5ce1220a3eedf4b5017a955324e656a) | [066104e6](https://stellar.expert/explorer/testnet/tx/066104e68eea2a81270dddcad8e2f2d0d127fdf240de68bcec559eb3b64d1216) |
+
+The same checks on 26 December with version 3:
 
 | Step | XLM | Circle's test USDC |
 |---|---|---|
@@ -56,7 +65,7 @@ The old contracts still stand at the addresses in [deployments/v1.json](../deplo
 
 Version 2 ran on 26 December 2026. It made two automatic payments: a real warning to small boats off Belize paid two invented fishing families. Its chests for homes on land paid nobody.
 
-The contract followed its rules, but we would not call those two payments right. At 11:14 UTC the same chest had refused both homes, because they were enrolled after the warning of 25 December, 23:31, had begun. At 12:39 the weather service renewed that warning as a fresh message that did not name the old one. The contract took it for a new disaster and paid. A person would have called it the same rough sea. Version 3 would do the same, see [limitations](limitations.md#what-it-does-not-do).
+The contract followed its rules, but we would not call those two payments right. At 11:14 UTC the same chest had refused both homes, because they were enrolled after the warning of 25 December, 23:31, had begun. At 12:39 the weather service renewed that warning as a fresh message that did not name the old one. The contract took it for a new disaster and paid. A person would have called it the same rough sea. Version 3 would have done the same. Version 4 refuses it as long as the paid warning runs, see [limitations](limitations.md#what-it-does-not-do).
 
 We then attacked it ourselves, with AI reviewers told to be hostile, and two things were found:
 
@@ -69,7 +78,7 @@ Its addresses are in [deployments/v2.json](../deployments/v2.json) and its log i
 
 ## The third version
 
-Version 3 has run since 26 December 2026. All its payments are in [live-run.md](live-run.md). The first three are the first automatic payments that we would call right:
+Version 3 ran from 26 to 29 December 2026. Its addresses are in [deployments/v3.json](../deployments/v3.json) and its log is [runs/v3.jsonl](../runs/v3.jsonl). All its payments are in [live-run.md](live-run.md). The first three are the first automatic payments that we would call right:
 
 | 26 December 2026, UTC | |
 |---|---|
@@ -91,8 +100,22 @@ What came after, until 28 December, 23:04 UTC:
 | 28 December, 07:39 | Iran, a marine warning | Three homes on land. **Wrong**, see below |
 | 28 December, 08:08 | Solomon Islands, heavy rain number two, sent 27 hours after number one ran out | Gizo, Auki, Noro again |
 | 28 December, 19:22 | Canada, wind, orange | [Channel-Port aux Basques](https://stellar.expert/explorer/testnet/tx/882e349b25c250217f29b4c7d75051588b64014d4df98cf95535437217e12412) |
-| 28 December, 22:47 to 23:03 | Ecuador, the same forecast in two further messages that did not name the first | Esmeraldas, Quevedo, Guayaquil, Huaquillas and Manta again. A [known limit](limitations.md#what-it-does-not-do): an unlinked message pays again once the 24 hours between payments are over |
+| 28 December, 22:47 to 23:03 | Ecuador, the same forecast in two further messages that did not name the first | Esmeraldas, Quevedo, Guayaquil, Huaquillas and Manta again. **Wrong**: an unlinked message paid again once the 24 hours between payments were over |
 
 The Canadian warning was yellow at 09:10 and again at 14:34, and the chest waited. At 19:20:49 it turned orange. At 19:22:21 the contract checked the government's signature, and at 19:22:26 the home was paid.
 
-The payments of 28 December, 07:39, were wrong. Iran's weather service sent a marine warning, yellow level, number 99: wind of 20 to 28 knots and waves of 1 to 2 metres. It was marked severe and carried the code `OET-182`, which our table reads as snow or ice. The title says "marine" in Persian, and the contract looks only for "small craft" in English. So the chest for homes paid [Bandar Abbas](https://stellar.expert/explorer/testnet/tx/e6b34878bc655037ff0f0704735041097e36032ce6e809f39d6df8a91f3a3617), [Manama](https://stellar.expert/explorer/testnet/tx/51904a9849ed92cc88dfe31e2c391431ed62366b6477fc57404942eee407ad71) and [Madīnat ash Shamāl](https://stellar.expert/explorer/testnet/tx/9c0d7b18520933f436799d93100128db394fc4ae13c70118f8a92e3d4a843dbf). The last two are in Bahrain and Qatar, not in Iran. The chest for fishing families refused the same message (116), because snow is not on its list. The next version should compare the country number in the alert's id with the home's country, and know the words for a marine warning in more languages.
+The payments of 28 December, 07:39, were wrong. Iran's weather service sent a marine warning, yellow level, number 99: wind of 20 to 28 knots and waves of 1 to 2 metres. It was marked severe and carried the code `OET-182`, which our table reads as snow or ice. The title says "marine" in Persian, and the contract looks only for "small craft" in English. So the chest for homes paid [Bandar Abbas](https://stellar.expert/explorer/testnet/tx/e6b34878bc655037ff0f0704735041097e36032ce6e809f39d6df8a91f3a3617), [Manama](https://stellar.expert/explorer/testnet/tx/51904a9849ed92cc88dfe31e2c391431ed62366b6477fc57404942eee407ad71) and [Madīnat ash Shamāl](https://stellar.expert/explorer/testnet/tx/9c0d7b18520933f436799d93100128db394fc4ae13c70118f8a92e3d4a843dbf). The last two are in Bahrain and Qatar, not in Iran. The chest for fishing families refused the same message (116), because snow is not on its list. Version 4 compares the country and knows the words.
+
+## The fourth version
+
+Version 4 runs since 29 December 2026. Three rules are new, each made after a mistake of version 3:
+
+| Mistake of version 3 | New rule | Refusal |
+|---|---|---|
+| A marine warning under a code for snow paid homes on land | Words for the sea in the signed title or event count as danger at sea, in the languages of the publishers we read | 116 |
+| It paid two homes in other countries, which the drawn area touched | The country number in the signed identifier must be the home's. A standard chest does not take a home without a country | 122, 124 |
+| One forecast in unlinked messages paid five homes twice | While a warning a home was paid for still runs, the same danger pays nothing more | 123 |
+
+`npm run replay:all` plays all 445 recorded messages on both versions. Version 3 makes 76 payments, 8 of them wrong. Version 4 makes 68, none of them wrong in our reading, and no right one is lost: [the table](replay-all.md). `npm run judge:replay` shows the messages from Iran and Ecuador one by one.
+
+Its 370 homes are the same invented ones, enrolled again on new contracts. They were confirmed on 29 December, so a warning that had begun before does not pay them. The payments it has made since are in [live-run.md](live-run.md#payments).

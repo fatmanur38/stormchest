@@ -1,17 +1,17 @@
 # Deployment
 
-Stellar testnet, version 3, 26 December 2026. [deployment.json](../deployment.json) is the source the site, the relayer and the checks read. It holds the code hashes, the creating transactions and every enrolled home.
+Stellar testnet, version 4, 29 December 2026. [deployment.json](../deployment.json) is the source the site, the relayer and the checks read. It holds the code hashes, the creating transactions and every enrolled home.
 
 | | |
 |---|---|
-| Alerts | [`CDWSNHMVH5OKOMEAPNQQV27GZVQI2YNIJPKKYOTB6DWSS2SM5TNRQRUP`](https://stellar.expert/explorer/testnet/contract/CDWSNHMVH5OKOMEAPNQQV27GZVQI2YNIJPKKYOTB6DWSS2SM5TNRQRUP) |
-| Chest, homes in Canada, 150 homes | [`CAIN2TVCHPA4Z6HQCVXRDUS2UTUBG25XPLDEKIG7CCCR7K3G62STJK5U`](https://stellar.expert/explorer/testnet/contract/CAIN2TVCHPA4Z6HQCVXRDUS2UTUBG25XPLDEKIG7CCCR7K3G62STJK5U) |
-| Chest, homes in 27 countries, 184 homes | [`CC4EKF4AOF2WERUPAP2ZGQKPFPAJIX2HXAFW34T3B3A3VZKJR63A54UY`](https://stellar.expert/explorer/testnet/contract/CC4EKF4AOF2WERUPAP2ZGQKPFPAJIX2HXAFW34T3B3A3VZKJR63A54UY) |
-| Chest, fishing families, 36 homes | [`CANN3GTYX7OI3YC5D5YM5EOGIW6GECCW67VCFWJL7PMBDDDT7S6XO6FY`](https://stellar.expert/explorer/testnet/contract/CANN3GTYX7OI3YC5D5YM5EOGIW6GECCW67VCFWJL7PMBDDDT7S6XO6FY) |
-| Alerts code, SHA-256 | `deae5d40703959883488169395df3135c9f9d534eda339087b5874f871d1f798` |
-| Chest code, SHA-256 | `67212605f2b0859c4a3ecc1780deffee5efc3431ec5837a769024ea74f94dcbe` |
+| Alerts | [`CBQGWXWHABS76OTY2YDYY5YYFAASAEASQTY3C6CPATWVB4DOJR5DF5C4`](https://stellar.expert/explorer/testnet/contract/CBQGWXWHABS76OTY2YDYY5YYFAASAEASQTY3C6CPATWVB4DOJR5DF5C4) |
+| Chest, homes in Canada, 150 homes | [`CBTLPLG4I77YG2JYVI2UR2ZQMICIXDUVQ4LONVZWBTZASOYBD2GVDMHJ`](https://stellar.expert/explorer/testnet/contract/CBTLPLG4I77YG2JYVI2UR2ZQMICIXDUVQ4LONVZWBTZASOYBD2GVDMHJ) |
+| Chest, homes in 27 countries, 184 homes | [`CCPX5ILCBRPZF7TT4RMUWYZ6WDWEZWUMWWESF2ZJUETTZRXGUEJH4NZA`](https://stellar.expert/explorer/testnet/contract/CCPX5ILCBRPZF7TT4RMUWYZ6WDWEZWUMWWESF2ZJUETTZRXGUEJH4NZA) |
+| Chest, fishing families, 36 homes | [`CA3OWAROLZZSLIDIM4EXEWL3JXVUDOOLAJGTATRWQPO4SW4ZJ6743IFB`](https://stellar.expert/explorer/testnet/contract/CA3OWAROLZZSLIDIM4EXEWL3JXVUDOOLAJGTATRWQPO4SW4ZJ6743IFB) |
+| Alerts code, SHA-256 | `bc14400caac4ba24e72b0e3522541fe2a55acec0142e12662d67be52b273ce87` |
+| Chest code, SHA-256 | `4447415e631e36bdfedb8c799b4341df5def5f0dcf804316ead8ae1ddc4468b9` |
 
-Versions 1 and 2 are in [deployments/](../deployments). Contracts here are never upgraded. A change means new addresses, and the old ones keep their promise to whoever used them.
+Versions 1, 2 and 3 are in [deployments/](../deployments). Contracts here are never upgraded. A change means new addresses, and the old ones keep their promise to whoever used them.
 
 ## Deploying your own
 
@@ -20,7 +20,7 @@ rm deployment.json            # keep a copy: this forgets the present addresses
 node scripts/deploy.js        # makes testnet accounts, deploys, opens the chests, enrols the homes
 ```
 
-It takes about half an hour, can be started again after a break, and keeps its testnet keys in `.keys/`, which Git ignores. After it, set `runs/` aside, because the evidence belongs to a deployment.
+It takes about half an hour, can be started again after a break, and keeps its testnet keys in `.keys/`, which Git ignores. After it, set `runs/` aside, because the evidence belongs to a deployment. The third version's log is `runs/v3.jsonl`, the present one `runs/log.jsonl`.
 
 ## After a testnet reset
 

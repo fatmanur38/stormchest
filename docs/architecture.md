@@ -71,8 +71,10 @@ flowchart TD
   F2 -->|no| R10[120]
   F2 -->|yes| G{Not yet paid for this alert chain, payments left, waited long enough?}
   G -->|no| R7[118, 112 or 113]
-  G -->|yes| H{Inside the alert area?}
-  H -->|no| R8[110]
+  G -->|yes| G2{A warning it was paid for still running, for the same danger?}
+  G2 -->|yes| R11[123]
+  G2 -->|no| H{Inside the alert area, and in the country that sent it?}
+  H -->|no| R8[110 or 122]
   H -->|yes| I{Within the daily limit?}
   I -->|no| R9[114]
   I -->|yes| P[Fixed amount goes to the home]

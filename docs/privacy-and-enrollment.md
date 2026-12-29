@@ -8,6 +8,7 @@ Everything on Stellar is public and stays public. A list of homes that receive a
 |---|---|
 | A random 32-byte number | Name, phone, family size |
 | A position rounded to a grid of about one kilometre, or coarser if the chest says so | Street address or exact position |
+| The country, as a number | |
 | The account that receives the money | Any document or photo |
 | When it was enrolled and what it was paid | Why it was chosen |
 
