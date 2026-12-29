@@ -10,7 +10,7 @@ Three contracts, all without an admin, an upgrade function or a pause. Times are
 | `active(id, info) -> Alert` | Anyone | Returns an alert that is in force and not withdrawn. Fails otherwise |
 | `issuers() -> Vec<Issuer>` | Anyone | The keys fixed at deployment |
 
-`Alert`: `signers` (bit mask), `sender`, `reference`, `event`, `hazards` (bit mask), `incidents` (disaster ids), `began`, `sent`, `expires`, `severity`, `urgency`, `certainty` (0 unknown to 4 strongest), `areas`.
+`Alert`: `signers` (bit mask), `sender`, `reference`, `event`, `country` (ISO 3166 number from the identifier, 0 when it has none), `hazards` (bit mask), `incidents` (disaster ids), `began`, `sent`, `expires`, `severity`, `urgency`, `certainty` (0 unknown to 4 strongest), `areas`.
 
 Limits: at most 10 minutes in the future, at most 30 days old, 40 references. A withdrawal and a disaster id are remembered for 60 days. An alert is stored for 7 days and can be submitted again.
 
@@ -49,7 +49,7 @@ Limits: at most 10 minutes in the future, at most 30 days old, 40 references. A 
 | Function | Who | |
 |---|---|---|
 | `donate(donor, amount)` | The donor signs | Until closing |
-| `enrol(home, place, payee)` | The organiser signs | `home` is a random number, never a name. An account can belong to one home of a chest |
+| `enrol(home, place, payee)` | The organiser signs | `home` is a random number, never a name. `place` is `lat`, `lon` and `country`. An account can belong to one home of a chest |
 | `confirm(homes)` | The witness signs | The homes count from this moment |
 | `pay(alert_id, info, homes)` | Anyone | Pays all listed homes or none |
 | `take_back(donor) -> amount` | Anyone | After closing. Can only pay the donor |
@@ -70,6 +70,9 @@ Limits: at most 10 minutes in the future, at most 30 days old, 40 references. A 
 | 109 | Too mild | 119 | Position too exact |
 | 110 | Outside the area | 120 | Not confirmed by the witness |
 | | | 121 | The account belongs to another home, the organiser or the witness |
+| | | 122 | The alert was sent by another country |
+| | | 123 | A warning this home was paid for still runs, for the same danger |
+| | | 124 | A home needs its country, except in a practice chest |
 
 A refusal of the alerts contract passes through `pay` with its own number.
 
@@ -89,7 +92,7 @@ The remainder of a refund is rounded down and stays for the donors after, so the
 
 The chest passes a refusal by the token through with the token's own number, and two of those (6 and 10) are also used by the alerts contract. `lib/stormchest.js` tells them apart by asking whether the alert is in force, and calls them 306, 310, 311 and 313.
 
-The same storm published by one agency in two unlinked messages counts as two disasters. `cooldown`, `payments_per_home` and `daily_limit` bound what that can cost.
+The same storm published by one agency in two unlinked messages counts as two disasters, but the second pays nothing while the first warning runs (123). After that `cooldown`, `payments_per_home` and `daily_limit` bound what that can cost.
 
 ## Grace, an example loan
 

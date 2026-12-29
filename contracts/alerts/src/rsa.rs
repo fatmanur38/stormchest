@@ -107,3 +107,44 @@ pub fn verify(modulus: &[u8; 256], signature: &[u8; 256], hash: &[u8; 32]) -> bo
     expected[224..].copy_from_slice(hash);
     x == load(&expected)
 }
+
+#[cfg(test)]
+mod test {
+    use super::*;
+
+    /// With the largest odd modulus every carry is as long as it can be. Real keys hardly ever get there.
+    /// Modulo 2^2048 - 1 the Montgomery factor is 1, so (n - 1)^2 must give 1 and (n - 1) * (n - 2) must give 2.
+    #[test]
+    fn the_longest_carries_are_not_lost() {
+        let n = [u32::MAX; L];
+        let small = |x: u32| {
+            let mut out = [0; L];
+            out[0] = x;
+            out
+        };
+        let less = |x: u32| {
+            let mut out = n;
+            out[0] -= x;
+            out
+        };
+        assert!(mont(&less(1), &less(1), &n, 1) == small(1));
+        assert!(mont(&less(1), &less(2), &n, 1) == small(2));
+        assert!(mont(&less(1), &small(1), &n, 1) == less(1));
+        let mut top = small(0);
+        top[L - 1] = 1 << 31;
+        double_mod(&mut top, &n);
+        assert!(top == small(1));
+        let mut most = less(1);
+        double_mod(&mut most, &n);
+        assert!(most == less(2));
+    }
+
+    #[test]
+    fn numbers_compare_from_the_top() {
+        let mut high = [0; L];
+        high[L - 1] = 1;
+        let mut low = [u32::MAX; L];
+        low[L - 1] = 0;
+        assert!(geq(&high, &low) && !geq(&low, &high) && geq(&low, &low));
+    }
+}

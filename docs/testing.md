@@ -2,11 +2,12 @@
 
 | Command | What it covers | Needs |
 |---|---|---|
-| `npm run test:contracts` | Signatures, parsing, forged and hostile messages, rules, limits, refunds, random sequences of donations and refunds | Rust |
+| `npm run test:contracts` | Signatures, parsing, forged and hostile messages, rules, limits, refunds, random sequences of donations and refunds, 30,000 damaged copies of a real alert for the reader | Rust |
 | `npm run test:js` | Reader, hazard table, every replay three times over, the rules of a chest as a table, the relayer with a connection that breaks before and after a payment, limits and stale answers of publishers, how the evidence is counted, notes sent after a lost connection, and that the site's explanation of a refusal equals the contract's answer | Node 22 |
 | `npm run coverage` | The same JavaScript tests, with the share of lines each file has reached: 92% of `lib/` and `relayer/` on 26 December 2026. What is missing is mostly code that talks to testnet, which the live checks run. For the contracts, CI measures it in the `contracts` job: 93 to 98% of the lines of the alerts and chest contracts on 26 December 2026 | Node 22 |
 | `npm run judge:all` | The JavaScript tests, the replay, the live check and the check of every claimed payment, one after the other | Testnet, a publisher |
-| `npm run judge:replay` | 11 stories on real alerts and 13 invented cases on the deployed bytes | Node 22 |
+| `npm run replay:all` | All 445 recorded messages in order, on the code of versions 3 and 4, against the 370 invented homes. It also compares the contract's reader with an ordinary XML parser on every block. [Result](replay-all.md) | Node 22, about a minute |
+| `npm run judge:replay` | 13 stories on real alerts and 14 invented cases on the deployed bytes | Node 22 |
 | `npm run test:e2e` | The built site in Chromium with every outside address blocked: replay, simulation, forms, search, keyboard only, no Stellar, no map, homes written down with the browser offline, 7 screen widths from 360 to 1920, automatic WCAG 2.2 AA rules | Node 22, `npx playwright install chromium` |
 | `npm run check` | Links in the documents, deployed hashes, unfilled pages, secret keys in the built site or the repository | A build |
 | `npm run evidence:check` | Documents and README agree with the logs | Node 22 |
@@ -27,13 +28,37 @@ To use the Chrome you already have: `CHANNEL=chrome npm run test:e2e`.
 `rust-toolchain.toml` pins the compiler. These hashes should match `deployment.json`:
 
 ```sh
-stellar contract build --package stormchest-alerts
-stellar contract build --package stormchest-chest
-stellar contract build --package stormchest-grace
-shasum -a 256 target/wasm32v1-none/release/*.wasm
+stellar contract build --out-dir built --meta source_repo=github:fatmanur38/stormchest
+shasum -a 256 built/*.wasm
 ```
 
-They matched on macOS on 26 December 2026 with Stellar CLI 28.0.0 and Rust 1.98.1. CI builds them again on Linux with the same versions on every push and fails if a byte differs.
+They matched on macOS on 29 December 2026 with Stellar CLI 28.0.0 and Rust 1.98.1. CI builds them again on Linux with the same versions on every push and fails if a byte differs.
+
+Each file names this repository inside itself, as [SEP-55](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0055.md) asks. On `main`, GitHub signs a statement that its own computers built these bytes from this source. To check a contract without trusting us, take its code from the network and ask GitHub about it:
+
+```sh
+stellar contract fetch --id <contract> --network testnet --out-file chest.wasm
+gh attestation verify chest.wasm --repo fatmanur38/stormchest
+```
+
+## Do the tests notice a broken contract?
+
+On 29 December 2026 we let [cargo-mutants](https://mutants.rs) break the contracts on purpose, one small change at a time: a `<` turned into `<=`, a check removed, a sum turned into a product. Then the contract tests ran against each broken copy.
+
+| | |
+|---|---|
+| Changes that still compile | 583 |
+| Noticed by the tests | 571, one of them because the program never ended |
+| Not noticed | 12 |
+
+The first run missed 60. That is how we found that nothing tested the last second of a deadline, the day a daily limit resets, or a home exactly on the border of an area. We wrote tests for them, and 48 of the 60 are now noticed. No contract code changed.
+
+Of the 12 left, ten change nothing a caller could see, such as `|` to `^` on bits that never overlap. The other two weaken a check for an even RSA modulus, which no real key has. The generated table of hazard codes was left out, because its own script checks it.
+
+```sh
+cargo install cargo-mutants
+cargo mutants --test-workspace=true --exclude contracts/shared/src/hazard_codes.rs   # about two hours on a laptop
+```
 
 ## A real wallet
 

@@ -4,6 +4,10 @@
   "OET:v1.2": "https://docs.oasis-open.org/emergency/cap-etl/v1.2/cap-etl-v1.2.html",
   "profile:CAP-CP:Event:0.4": "https://www.publicsafety.gc.ca/cnt/rsrcs/pblctns/capcp-vnt-rfrncs/index2-en.aspx"
  },
+ "seaWords": {
+  "note": "Words in the signed headline or event that say a warning is for the sea, whatever its code. Upper and lower case count as the same for plain letters only. The Arabic word is the feminine form, because the shorter one is also in the name of Bahrain.",
+  "words": ["small craft", "marine", "maritim", "marítim", "marÍtim", "nautic", "náutic", "nÁutic", "high seas", "bahari", "دریایی", "بحرية"]
+ },
  "hazards": [
   { "key": "flood", "label": "Flood", "OET:v1.2": ["042", "052", "067", "079", "081", "121", "140", "189"], "profile:CAP-CP:Event:0.4": ["flood", "stormSurge", "highWater", "flashFlood", "damOverflow"] },
   { "key": "rain", "label": "Heavy rain", "OET:v1.2": ["132", "159"], "profile:CAP-CP:Event:0.4": ["rainfall"] },

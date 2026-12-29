@@ -18,16 +18,16 @@
   <section class="scene" data-scene="check">
     <div class="wrap"><div class="words screen">
       <h1>Check it yourself.</h1>
-      <p class="lead">Real alerts, replayed at the moment they were sent, against the same contract code that runs on Stellar. The first story takes 25 seconds, all eleven about two minutes.</p>
+      <p class="lead">Real alerts, replayed at the moment they were sent, against the same contract code that runs on Stellar. The first story takes 25 seconds, all thirteen about two minutes.</p>
       <div class="row"><button class="main" id="start">Start the replay</button><button class="plain" id="again" hidden>Reset</button><a class="button plain" id="proofs" href="../evidence/" hidden>See the evidence</a><p class="aside" id="progress" role="status">Needs no wallet, no network and no luck with the weather.</p></div>
-      <progress id="bar" max="11" value="0" aria-label="Stories replayed" hidden></progress>
+      <progress id="bar" max="13" value="0" aria-label="Stories replayed" hidden></progress>
     </div></div>
   </section>
 
   <section class="scene" data-scene="replay" aria-labelledby="replay-title">
     <div class="wrap"><div class="words">
       <p class="mode" data-mode="replay">Historical Replay</p>
-      <h2 id="replay-title" data-rise>Eleven stories, real alerts.</h2>
+      <h2 id="replay-title" data-rise>Thirteen stories, real alerts.</h2>
       <p data-rise>Real: the alert files, their signatures, the contract code. Invented: the homes, the donors, the money and the clock, which is set to the hour of the alert. Nothing is sent to a network.</p>
       <div class="gap"></div>
       <ol class="stories" id="stories"></ol>
@@ -46,7 +46,7 @@
           <label>The chest covers <select id="chest"></select></label>
           <label>The alert is about <select id="code"></select></label>
           <label>Severity <select id="severity"><option>Extreme</option><option selected>Severe</option><option>Moderate</option><option>Minor</option></select></label>
-          <label>The home is <select id="place"><option value="in">inside the area</option><option value="out">outside the area</option></select></label>
+          <label>The home is <select id="place"><option value="in">inside the area</option><option value="out">outside the area</option><option value="abroad">inside, but over the border</option></select></label>
           <button class="main">Ask the contract</button>
         </form>
         <div class="result" aria-live="polite"><p id="expected"></p><ol class="ledger" id="simulated"></ol></div>

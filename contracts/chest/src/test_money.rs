@@ -3,14 +3,17 @@ extern crate std;
 use super::*;
 use soroban_sdk::{
     contract, contractimpl, symbol_short,
-    testutils::{storage::Persistent, Address as _, Events, Ledger, MockAuth, MockAuthInvoke},
+    testutils::{
+        storage::{Instance as _, Persistent as _, Temporary as _},
+        Address as _, Events, Ledger, MockAuth, MockAuthInvoke,
+    },
     token::StellarAssetClient,
     vec, IntoVal,
 };
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 const NOW: u64 = 1_800_000_000;
-const HERE: Place = Place { lat: 100_000, lon: 100_000 };
+const HERE: Place = Place { lat: 100_000, lon: 100_000, country: 1 };
 const ONE: i128 = 10_000_000;
 
 #[contract]
@@ -58,7 +61,7 @@ fn id(e: &Env, n: u32) -> BytesN<32> {
 }
 
 fn town(change: impl Fn(&mut Rules)) -> Town {
-    let e = Env::default();
+    let e = Env::new_with_config(soroban_sdk::testutils::EnvTestConfig { capture_snapshot_at_drop: false });
     e.mock_all_auths();
     e.cost_estimate().budget().reset_unlimited();
     e.ledger().set_timestamp(NOW);
@@ -110,6 +113,7 @@ impl Town {
             reference: id(e, n),
             sender: Bytes::new(e),
             event: Bytes::new(e),
+            country: 1,
             hazards: hazard::FLOOD,
             incidents: vec![e, id(e, n)],
             began: sent,
@@ -141,7 +145,7 @@ impl Town {
 fn refusal<T: core::fmt::Debug, C: core::fmt::Debug>(
     r: Result<Result<T, C>, Result<soroban_sdk::Error, soroban_sdk::InvokeError>>,
 ) -> Option<Error> {
-    const ALL: [Error; 21] = [
+    const ALL: [Error; 24] = [
         Error::BadRules,
         Error::Closed,
         Error::StillOpen,
@@ -163,6 +167,9 @@ fn refusal<T: core::fmt::Debug, C: core::fmt::Debug>(
         Error::TooPrecise,
         Error::NotConfirmed,
         Error::AccountTaken,
+        Error::OtherCountry,
+        Error::StillCovered,
+        Error::NoCountry,
     ];
     match r {
         Ok(_) => None,
@@ -217,11 +224,13 @@ fn impossible_rules_are_refused() {
     for change in bad {
         assert!(catch_unwind(AssertUnwindSafe(|| town(change))).is_err());
     }
+    // The last values that are still allowed.
+    town(|r| (r.daily_limit, r.grid, r.name) = (r.amount, 100_000, String::from_str(r.name.env(), &"x".repeat(64))));
 }
 
 #[test]
 fn a_disaster_pays_a_home_once_and_the_next_one_again() {
-    let t = town(|r| r.cooldown = 0);
+    let t = town(|r| (r.cooldown, r.hazards) = (0, hazard::FLOOD | hazard::WIND));
     t.give(100 * ONE);
     let payee = t.home(1);
     t.wait(60);
@@ -233,7 +242,7 @@ fn a_disaster_pays_a_home_once_and_the_next_one_again() {
     assert_eq!(t.pay(&t.alert(2, |a| (a.incidents, a.began) = (vec![&t.e, id(&t.e, 1)], began)), &[1]), Some(Error::PaidForThis));
     assert_eq!(t.pay(&t.alert(3, |a| a.incidents = vec![&t.e, id(&t.e, 3), id(&t.e, 1)]), &[1]), Some(Error::PaidForThis));
     // A refused call leaves no mark, so disaster 3 alone can still pay.
-    assert_eq!(t.pay(&t.alert(3, |_| ()), &[1]), None);
+    assert_eq!(t.pay(&t.alert(3, |a| a.hazards = hazard::WIND), &[1]), None);
     assert_eq!(t.token.balance(&payee), 20 * ONE);
     t.balanced();
 }
@@ -246,8 +255,11 @@ fn limits_per_home_per_day_and_between_payments() {
     t.wait(60);
     assert_eq!(t.pay(&t.alert(1, |_| ()), &[1, 2, 3, 4, 5, 6]), Some(Error::DailyLimit));
     assert_eq!(t.chest.books().payments, 0);
-    assert_eq!(t.pay(&t.alert(1, |_| ()), &[1, 2, 3, 4, 5]), None);
+    let brief = t.e.ledger().timestamp() + 60;
+    assert_eq!(t.pay(&t.alert(1, |a| a.expires = brief), &[1, 2, 3, 4, 5]), None);
     assert_eq!(t.pay(&t.alert(1, |_| ()), &[6]), Some(Error::DailyLimit));
+    assert_eq!(t.pay(&t.alert(2, |_| ()), &[1]), Some(Error::StillCovered));
+    t.wait(60);
     assert_eq!(t.pay(&t.alert(2, |_| ()), &[1]), Some(Error::TooSoon));
     t.wait(86400);
     assert_eq!(t.pay(&t.alert(3, |_| ()), &[1]), None);
@@ -271,12 +283,71 @@ fn a_home_enrolled_after_the_disaster_began_is_not_paid() {
 }
 
 #[test]
+fn a_neighbouring_countrys_warning_does_not_pay() {
+    let t = town(|_| ());
+    t.give(100 * ONE);
+    t.home(1);
+    t.wait(60);
+    // The area covers the home in both cases.
+    assert_eq!(t.pay(&t.alert(1, |a| a.country = 2), &[1]), Some(Error::OtherCountry));
+    // A message that names no country cannot vouch for one either.
+    assert_eq!(t.pay(&t.alert(2, |a| a.country = 0), &[1]), Some(Error::OtherCountry));
+    assert_eq!(t.pay(&t.alert(3, |_| ()), &[1]), None);
+}
+
+#[test]
+fn a_home_without_a_country_is_only_for_practice() {
+    let nowhere = Place { country: 0, ..HERE };
+    let t = town(|_| ());
+    let payee = Address::generate(&t.e);
+    assert_eq!(refusal(t.chest.try_enrol(&id(&t.e, 1), &nowhere, &payee)), Some(Error::NoCountry));
+    let t = town(|r| r.practice = true);
+    t.give(100 * ONE);
+    assert_eq!(refusal(t.chest.try_enrol(&id(&t.e, 1), &nowhere, &Address::generate(&t.e))), None);
+    assert_eq!(t.pay(&t.alert(1, |a| a.country = 2), &[1]), None);
+}
+
+/// Agencies renew a warning as a fresh message that does not name the first.
+#[test]
+fn an_unlinked_renewal_pays_nothing_while_the_paid_warning_runs() {
+    let t = town(|r| r.hazards = hazard::FLOOD | hazard::WIND);
+    t.give(100 * ONE);
+    t.home(1);
+    t.wait(60);
+    let first = t.e.ledger().timestamp();
+    let paid = t.alert(1, |a| a.expires = first + 5 * 86400);
+    assert_eq!(t.pay(&paid, &[1]), None);
+    let until = t.chest.home(&id(&t.e, 1)).unwrap().covered;
+    assert_eq!(until, first + 5 * 86400);
+
+    // The waiting time of an hour is long over.
+    t.wait(2 * 86400);
+    assert_eq!(t.pay(&t.alert(2, |a| a.expires = first + 9 * 86400), &[1]), Some(Error::StillCovered));
+    // One shared hazard is enough.
+    assert_eq!(t.pay(&t.alert(3, |a| a.hazards = hazard::FLOOD | hazard::WIND), &[1]), Some(Error::StillCovered));
+    // Another hazard is another disaster, and it does not shorten what is covered.
+    assert_eq!(t.pay(&t.alert(4, |a| a.hazards = hazard::WIND), &[1]), None);
+    assert_eq!(t.chest.home(&id(&t.e, 1)).unwrap().covered, until);
+    t.wait(3600);
+    assert_eq!(t.pay(&t.alert(5, |_| ()), &[1]), Some(Error::StillCovered));
+    assert_eq!(t.pay(&t.alert(6, |a| a.hazards = hazard::WIND), &[1]), Some(Error::StillCovered));
+
+    // The second it runs out, a new warning counts again.
+    t.e.ledger().set_timestamp(until - 1);
+    assert_eq!(t.pay(&t.alert(7, |_| ()), &[1]), Some(Error::StillCovered));
+    t.e.ledger().set_timestamp(until);
+    assert_eq!(t.pay(&t.alert(7, |_| ()), &[1]), None);
+    assert_eq!(t.chest.home(&id(&t.e, 1)).unwrap().covered_for, hazard::FLOOD);
+    t.balanced();
+}
+
+#[test]
 fn enrolment_is_once_by_the_organiser_and_never_exact() {
     let t = town(|_| ());
     let e = &t.e;
     let payee = t.home(1);
     let other = Address::generate(e);
-    let enrol = |n, lat, lon| refusal(t.chest.try_enrol(&id(e, n), &Place { lat, lon }, &other));
+    let enrol = |n, lat, lon| refusal(t.chest.try_enrol(&id(e, n), &Place { lat, lon, country: 1 }, &other));
     assert_eq!(enrol(1, 0, 0), Some(Error::AlreadyEnrolled));
     assert_eq!(enrol(2, 100_001, 100_000), Some(Error::TooPrecise));
     assert_eq!(enrol(2, 100_000, -99_999), Some(Error::TooPrecise));
@@ -419,6 +490,79 @@ fn records_outlive_a_season() {
             assert!(t.e.storage().persistent().get_ttl(&key) >= 120 * DAY - 1);
         }
     });
+}
+
+#[test]
+fn the_daily_limit_lasts_a_calendar_day() {
+    let t = town(|_| ());
+    t.give(1000 * ONE);
+    (1..=6).for_each(|n| drop(t.home(n)));
+    t.wait(60);
+    let alert = t.alert(1, |a| a.expires += 86400);
+    assert_eq!(t.pay(&alert, &[1, 2, 3, 4, 5]), None);
+    let day = Key::Day(t.e.ledger().timestamp() / 86400);
+    let kept = t.e.as_contract(&t.chest.address, || t.e.storage().temporary().get_ttl(&day));
+    assert!(kept >= 2 * DAY - 1);
+    t.e.ledger().set_timestamp((NOW / 86400 + 1) * 86400 - 1);
+    assert_eq!(t.pay(&alert, &[6]), Some(Error::DailyLimit));
+    t.wait(1);
+    assert_eq!(t.pay(&alert, &[6]), None);
+}
+
+#[test]
+fn the_wait_between_payments_ends_on_the_second_and_never_delays_the_first() {
+    let brief = |t: &Town, n| t.alert(n, |a| a.expires = a.sent + 1);
+    let t = town(|_| ());
+    t.give(100 * ONE);
+    t.home(1);
+    t.wait(60);
+    assert_eq!(t.pay(&brief(&t, 1), &[1]), None);
+    t.wait(3599);
+    assert_eq!(t.pay(&brief(&t, 2), &[1]), Some(Error::TooSoon));
+    t.wait(1);
+    assert_eq!(t.pay(&brief(&t, 3), &[1]), None);
+
+    let t = town(|r| r.cooldown = u64::MAX);
+    t.give(100 * ONE);
+    t.home(1);
+    t.wait(60);
+    assert_eq!(t.pay(&brief(&t, 1), &[1]), None);
+    t.wait(20 * 86400);
+    assert_eq!(t.pay(&brief(&t, 2), &[1]), Some(Error::TooSoon));
+}
+
+/// Long before a record runs out, the next use of it buys four months more.
+#[test]
+fn a_second_gift_renews_the_record_of_the_first() {
+    let t = town(|_| ());
+    let donor = t.give(ONE);
+    StellarAssetClient::new(&t.e, &t.token.address).mint(&donor, &ONE);
+    t.e.ledger().with_mut(|l| l.sequence_number += 91 * DAY);
+    t.chest.donate(&donor, &ONE);
+    let kept = t.e.as_contract(&t.chest.address, || t.e.storage().persistent().get_ttl(&Key::Donor(donor)));
+    assert!(kept >= 120 * DAY - 1);
+}
+
+#[test]
+fn reading_the_rules_keeps_a_chest_alive() {
+    let t = town(|_| ());
+    t.chest.rules();
+    t.e.ledger().with_mut(|l| l.sequence_number += 91 * DAY);
+    t.chest.rules();
+    let kept = t.e.as_contract(&t.chest.address, || t.e.storage().instance().get_ttl());
+    assert!(kept >= 120 * DAY - 1);
+}
+
+/// A donor whose share rounds down to nothing still leaves the books, even if the token is stuck.
+#[test]
+fn a_share_of_nothing_moves_no_money() {
+    let t = town(|r| r.token = r.token.env().register_at(&Address::generate(r.token.env()), StuckToken, ()));
+    let donor = Address::generate(&t.e);
+    t.chest.donate(&donor, &ONE);
+    StuckTokenClient::new(&t.e, &t.token.address).stick(&t.chest.address);
+    t.wait(31 * 86400);
+    assert_eq!(t.chest.take_back(&donor), 0);
+    assert_eq!(t.chest.books().waiting, 0);
 }
 
 /// Many random seasons. The books must balance after every step.

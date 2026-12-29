@@ -39,5 +39,5 @@ test('the offline ledger repeats itself and refuses to act for somebody else', a
   const chest = await world.chest();
   const { v } = await import('../lib/chain.js');
   // A stranger tries to enrol a home in somebody else's chest.
-  await assert.rejects(world.ledger.call(world.ledger.account(), chest.id, 'enrol', [v.bytes(Buffer.alloc(32, 9)), v.struct({ lat: v.i32(0), lon: v.i32(0) }), v.address(chest.donor.publicKey())]), /authorisation/);
+  await assert.rejects(world.ledger.call(world.ledger.account(), chest.id, 'enrol', [v.bytes(Buffer.alloc(32, 9)), v.struct({ lat: v.i32(0), lon: v.i32(0), country: v.u32(999) }), v.address(chest.donor.publicKey())]), /authorisation/);
 });

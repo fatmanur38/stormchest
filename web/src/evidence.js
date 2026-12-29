@@ -1,6 +1,7 @@
 import evidence from '../../docs/evidence.json';
 import first from '../../deployments/v1.json';
 import second from '../../deployments/v2.json';
+import third from '../../deployments/v3.json';
 import verified from '../../docs/verified.json';
 import { deployment, inForce, readChain, standing } from './chain-data.js';
 import { arrivals } from './motion.js';
@@ -19,9 +20,9 @@ $('figures').append(...[
   [m.homesEnrolled, 'invented homes enrolled'], [m.payments, `automatic payments, for ${m.alertsThatPaid} alerts`], [m.withdrawals, 'withdrawn by the issuer'],
 ].map(([n, text]) => make('div', {}, make('dt', { textContent: text }), make('dd', { textContent: n.toLocaleString('en') }))));
 
-const DEPLOYED = { 1: first, 2: second, 3: deployment };
+const DEPLOYED = { 1: first, 2: second, 3: third, 4: deployment };
 const by = (n) => evidence.payments.filter((p) => p.version === n).length;
-$('paynote').textContent = `${by(1)} came from our first version, which did not read the danger. They were mistakes, and the current contracts would refuse all of them. ${by(2)} came from the second, to fishing families for a warning to small boats. ${by(3) ? `${by(3)} came from the current one. Three of those were mistakes too: on 28 December a marine warning, filed under a code we read as snow, paid homes on land. Five more were second payments for one forecast in Ecuador, whose messages did not name each other.` : 'The current version has not paid yet: its homes were confirmed on 26 December, and it only pays for a disaster that begins after that.'}`;
+$('paynote').textContent = `${by(1)} came from our first version, which did not read the danger. They were mistakes, and the current contracts would refuse all of them. ${by(2)} came from the second, to fishing families for a warning to small boats. ${by(3)} came from the third. Three of those were mistakes: a marine warning, filed under a code we read as snow, paid homes on land. Five more were second payments for one forecast in Ecuador. The fourth version, running since 29 December, refuses all eight. ${by(4) ? `It has made ${by(4)} so far.` : 'It has not paid yet, because it only pays for a disaster that begins after its homes were confirmed.'}`;
 /** One payment from the first gift to the closing of its chest. Every step says whether it is real, invented or test money. */
 const facts = new Map(verified.payments.map((v) => [v.hash, v]));
 function follow(p) {
@@ -64,7 +65,7 @@ $('q').oninput = list;
 $('danger').onchange = list;
 list();
 
-$('contracts').append(...[['Alerts', deployment.alerts], ...standing.map((c) => [c.name, c.id]), ['Second version, alerts', second.alerts], ...Object.values(second.chests).map((c) => [`Second version, ${c.name}`, c.id]), ['First version, alerts', first.alerts], ...Object.values(first.chests).map((c) => ['First version, chest', c.id])]
+$('contracts').append(...[['Alerts', deployment.alerts], ...standing.map((c) => [c.name, c.id]), ['Third version, alerts', third.alerts], ...Object.values(third.chests).map((c) => [`Third version, ${c.name}`, c.id]), ['Second version, alerts', second.alerts], ...Object.values(second.chests).map((c) => [`Second version, ${c.name}`, c.id]), ['First version, alerts', first.alerts], ...Object.values(first.chests).map((c) => ['First version, chest', c.id])]
   .flatMap(([name, id]) => [make('dt', { textContent: name }), make('dd', {}, contractLink(id))]));
 
 arrivals();

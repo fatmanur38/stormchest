@@ -4,7 +4,7 @@
 use soroban_sdk::{
     contract, contractclient, contracterror, contractevent, contractimpl, contracttype, panic_with_error, Address, BytesN, Env,
 };
-use stormchest_shared::{covers, hazard, Alert, Place};
+use stormchest_shared::{at_home, covers, hazard, Alert, Place};
 
 #[contractclient(name = "AlertsClient")]
 pub trait AlertsInterface {
@@ -74,7 +74,8 @@ impl Grace {
         if !hazard::allows(loan.hazards, alert.hazards) {
             fail(Error::OtherHazard)
         }
-        if alert.signers & loan.signers != loan.signers || alert.severity < 3 || !covers(&alert, &loan.home) {
+        if alert.signers & loan.signers != loan.signers || alert.severity < 3 || !at_home(&alert, &loan.home) || !covers(&alert, &loan.home)
+        {
             fail(Error::NotCovered)
         }
         for i in alert.incidents.iter() {
@@ -107,7 +108,7 @@ mod test {
     #[test]
     fn a_real_alert_moves_the_due_date_once() {
         const SENT: u64 = 1797538094;
-        let e = Env::default();
+        let e = Env::new_with_config(soroban_sdk::testutils::EnvTestConfig { capture_snapshot_at_drop: false });
         e.cost_estimate().budget().reset_unlimited();
         e.ledger().set_timestamp(SENT + 60);
         let bytes = |b: &[u8]| Bytes::from_slice(&e, b);
@@ -131,7 +132,7 @@ mod test {
             alerts: alerts.clone(),
             signers: 1,
             hazards: hazard::STORM,
-            home: Place { lat, lon },
+            home: Place { lat, lon, country: 600 },
             due,
             grace: 604800,
             extensions_left: 2,
@@ -146,5 +147,70 @@ mod test {
         let floods_only = Loan { hazards: hazard::FLOOD, ..loan(-2561520, -5467872) };
         let other = GraceClient::new(&e, &e.register(Grace, (floods_only,)));
         assert_eq!(other.try_extend(&id, &0), Err(Ok(Error::OtherHazard.into())));
+    }
+
+    /// Stands in for the alerts contract, so that any alert can be made.
+    #[contract]
+    struct AnyAlert;
+    #[contractimpl]
+    impl AnyAlert {
+        pub fn set(e: Env, id: BytesN<32>, alert: stormchest_shared::Alert) {
+            e.storage().persistent().set(&id, &alert)
+        }
+        pub fn active(e: Env, id: BytesN<32>, _info: u32) -> stormchest_shared::Alert {
+            e.storage().persistent().get(&id).unwrap()
+        }
+    }
+
+    #[test]
+    fn every_condition_counts_and_the_extensions_run_out() {
+        const DUE: u64 = 1_800_000_000;
+        let e = Env::new_with_config(soroban_sdk::testutils::EnvTestConfig { capture_snapshot_at_drop: false });
+        e.ledger().set_timestamp(DUE);
+        let alerts = e.register(AnyAlert, ());
+        let square = stormchest_shared::cap::polygon(b"0,0 0,2 2,2 2,0 0,0").unwrap();
+        let alert = |n: u8, signers, severity, country| {
+            let id = BytesN::from_array(&e, &[n; 32]);
+            let alert = stormchest_shared::Alert {
+                signers,
+                reference: id.clone(),
+                sender: Bytes::new(&e),
+                event: Bytes::new(&e),
+                country,
+                hazards: hazard::STORM,
+                incidents: Vec::from_array(&e, [id.clone()]),
+                began: DUE,
+                sent: DUE,
+                expires: DUE + 86400,
+                severity,
+                urgency: 3,
+                certainty: 3,
+                areas: Vec::from_array(&e, [Bytes::from_slice(&e, &square)]),
+            };
+            AnyAlertClient::new(&e, &alerts).set(&id, &alert);
+            id
+        };
+        let loan = Loan {
+            alerts: alerts.clone(),
+            signers: 0b11,
+            hazards: hazard::STORM,
+            home: Place { lat: 100_000, lon: 100_000, country: 1 },
+            due: DUE,
+            grace: 10,
+            extensions_left: 2,
+        };
+        let grace = GraceClient::new(&e, &e.register(Grace, (loan.clone(),)));
+        let refused = |id, err: Error| assert_eq!(grace.try_extend(&id, &0), Err(Ok(err.into())));
+        refused(alert(1, 0b01, 3, 1), Error::NotCovered);
+        refused(alert(2, 0b11, 2, 1), Error::NotCovered);
+        refused(alert(3, 0b11, 3, 2), Error::NotCovered);
+        // The due second itself is still in time, and a third signature does no harm.
+        assert_eq!(grace.extend(&alert(4, 0b111, 4, 1), &0), DUE + 10);
+        e.ledger().set_timestamp(DUE + 11);
+        refused(alert(5, 0b11, 3, 1), Error::TooLate);
+        e.ledger().set_timestamp(DUE + 10);
+        assert_eq!(grace.extend(&alert(5, 0b11, 3, 1), &0), DUE + 20);
+        assert_eq!(grace.loan().extensions_left, 0);
+        refused(alert(6, 0b11, 3, 1), Error::NoneLeft);
     }
 }

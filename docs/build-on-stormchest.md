@@ -5,7 +5,7 @@ The alerts contract stands alone. Your contract can ask it whether an official a
 ## Ask for an alert
 
 ```rust
-use stormchest_shared::{covers, hazard, Alert, Place};
+use stormchest_shared::{at_home, covers, hazard, Alert, Place};
 
 #[contractclient(name = "AlertsClient")]
 pub trait AlertsInterface {
@@ -22,10 +22,12 @@ Then check what matters to you:
 let right_danger = hazard::allows(hazard::FLOOD | hazard::STORM, alert.hazards);
 let signed = alert.signers & 0b010 == 0b010; // the Government of Canada
 let strong = alert.severity >= 3 && alert.certainty >= 3;
-if right_danger && signed && strong && covers(&alert, &place) { /* yours */ }
+if right_danger && signed && strong && covers(&alert, &place) && at_home(&alert, &place) { /* yours */ }
 ```
 
-Remember each of `alert.incidents` once you have acted, or an update of the same disaster will count again.
+`at_home` asks whether the place's own country sent the alert. Areas can reach over a border.
+
+Remember each of `alert.incidents` once you have acted, or an update of the same disaster will count again. Some agencies renew a warning without naming the old one, so remember `alert.expires` and `alert.hazards` too.
 
 ## Signers
 

@@ -1,0 +1,606 @@
+{
+ "note": "Real signed messages on simulated ledgers. Homes and money are invented. Written by npm run replay:all -- --save.",
+ "messages": 445,
+ "blocks": 505,
+ "readAlike": 461,
+ "from": "2026-12-25T22:25:44.000Z",
+ "to": "2026-12-29T10:57:21.000Z",
+ "versions": [
+  {
+   "version": 3,
+   "payments": 76,
+   "right": 64,
+   "debatable": 4,
+   "wrong": 8,
+   "anotherCountry": 2,
+   "whilePaidWarningRan": 5,
+   "refused": {
+    "6": 8,
+    "109": 25,
+    "116": 37,
+    "117": 2,
+    "118": 20
+   }
+  },
+  {
+   "version": 4,
+   "payments": 68,
+   "right": 64,
+   "debatable": 4,
+   "wrong": 0,
+   "anotherCountry": 0,
+   "whilePaidWarningRan": 0,
+   "refused": {
+    "6": 4,
+    "109": 25,
+    "116": 40,
+    "117": 2,
+    "118": 20,
+    "123": 9
+   }
+  }
+ ],
+ "alerts": [
+  {
+   "3": [
+    "Asuncion",
+    "Concepcion",
+    "Pilar",
+    "San Pedro",
+    "Villarrica",
+    "Caazapa",
+    "Puerto Vallemí"
+   ],
+   "4": [
+    "Asuncion",
+    "Concepcion",
+    "Pilar",
+    "San Pedro",
+    "Villarrica",
+    "Caazapa",
+    "Puerto Vallemí"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/py-dmh-es/2026-12-22-03-01-28.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Paraguay",
+   "title": "Temperaturas elevadas",
+   "hazards": "Extreme heat",
+   "grade": "right",
+   "why": "",
+   "at": 1798237549
+  },
+  {
+   "3": [
+    "Filadelfia"
+   ],
+   "4": [
+    "Filadelfia"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/py-dmh-es/2026-12-22-03-03-49.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Paraguay",
+   "title": "Temperaturas elevadas",
+   "hazards": "Extreme heat",
+   "grade": "right",
+   "why": "",
+   "at": 1798237554
+  },
+  {
+   "3": [
+    "Taolagnaro"
+   ],
+   "4": [
+    "Taolagnaro"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/mg-meteo-en/2026-12-23-11-52-22.xml",
+   "block": 0,
+   "chest": "fishers",
+   "from": "Madagascar",
+   "title": "Heavy swell",
+   "hazards": "Danger at sea",
+   "grade": "right",
+   "why": "",
+   "at": 1798237569
+  },
+  {
+   "3": [
+    "Benghazi",
+    "Misrata",
+    "Derna"
+   ],
+   "4": [
+    "Benghazi",
+    "Misrata",
+    "Derna"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/ly-nmc-ar/2026-12-25-05-55-17.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Libya",
+   "title": "امطار غزيرة  متوقعة على مناطق الشمال الشرقى",
+   "hazards": "Heavy rain",
+   "grade": "right",
+   "why": "",
+   "at": 1798237594
+  },
+  {
+   "3": [
+    "San Jose",
+    "Liberia",
+    "Buenos Aires",
+    "Puntarenas"
+   ],
+   "4": [
+    "San Jose",
+    "Liberia",
+    "Buenos Aires",
+    "Puntarenas"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/cr-imn-es/2026-12-25-15-33-06.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Costa Rica",
+   "title": "Patrón ventoso este fin de semana por la influencia del empuje frío #9",
+   "hazards": "Strong wind",
+   "grade": "right",
+   "why": "",
+   "at": 1798237619
+  },
+  {
+   "3": [
+    "Quaqtaq"
+   ],
+   "4": [
+    "Quaqtaq"
+   ],
+   "url": "http://capcp2.naad-adna.pelmorex.com/2026-12-25/2026_12_25T16_41_38_00_00Iurn_oid_2.49.0.1.124.3266472541.2026.xml",
+   "block": 1,
+   "chest": "homes-canada",
+   "from": "Canada",
+   "title": "orange warning - blizzard - in effect",
+   "hazards": "Snow or ice",
+   "grade": "right",
+   "why": "",
+   "at": 1798237654
+  },
+  {
+   "3": [
+    "Belize City",
+    "San Pedro, Belize"
+   ],
+   "4": [
+    "Belize City",
+    "San Pedro, Belize"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/bz-nms-en/2026-12-25-17-34-24.xml",
+   "block": 0,
+   "chest": "fishers",
+   "from": "Belize",
+   "title": "SMALL CRAFT WARNING",
+   "hazards": "Strong wind, Danger at sea",
+   "grade": "right",
+   "why": "",
+   "at": 1798237749
+  },
+  {
+   "3": [
+    "Panama City",
+    "Colon",
+    "Canto del Llano",
+    "Río Hato"
+   ],
+   "4": [
+    "Panama City",
+    "Colon",
+    "Canto del Llano",
+    "Río Hato"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/pa-imhpa-es/2026-12-25-18-04-19.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Panama",
+   "title": "CONDICIONES VENTOSAS",
+   "hazards": "Strong wind",
+   "grade": "right",
+   "why": "",
+   "at": 1798237774
+  },
+  {
+   "3": [
+    "Colon"
+   ],
+   "4": [
+    "Colon"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/pa-imhpa-es/2026-12-25-18-04-19.xml",
+   "block": 0,
+   "chest": "fishers",
+   "from": "Panama",
+   "title": "CONDICIONES VENTOSAS",
+   "hazards": "Strong wind",
+   "grade": "right",
+   "why": "",
+   "at": 1798237774
+  },
+  {
+   "3": [
+    "Parry Sound"
+   ],
+   "4": [
+    "Parry Sound"
+   ],
+   "url": "http://capcp2.naad-adna.pelmorex.com/2026-12-25/2026_12_25T18_14_34_00_00Iurn_oid_2.49.0.1.124.3274866264.2026.xml",
+   "block": 0,
+   "chest": "homes-canada",
+   "from": "Canada",
+   "title": "orange warning - snow squall - in effect",
+   "hazards": "Snow or ice",
+   "grade": "right",
+   "why": "",
+   "at": 1798237809
+  },
+  {
+   "3": [
+    "Channel-Port aux Basques"
+   ],
+   "4": [
+    "Channel-Port aux Basques"
+   ],
+   "url": "http://capcp2.naad-adna.pelmorex.com/2026-12-25/2026_12_25T19_24_03_00_00Iurn_oid_2.49.0.1.124.1651930146.2026.xml",
+   "block": 0,
+   "chest": "homes-canada",
+   "from": "Canada",
+   "title": "orange warning - rainfall - in effect",
+   "hazards": "Heavy rain",
+   "grade": "right",
+   "why": "",
+   "at": 1798237909
+  },
+  {
+   "3": [
+    "Nain"
+   ],
+   "4": [
+    "Nain"
+   ],
+   "url": "http://capcp2.naad-adna.pelmorex.com/2026-12-25/2026_12_25T19_56_16_00_00Iurn_oid_2.49.0.1.124.3164365754.2026.xml",
+   "block": 0,
+   "chest": "homes-canada",
+   "from": "Canada",
+   "title": "orange warning - freezing rain - in effect",
+   "hazards": "Snow or ice",
+   "grade": "right",
+   "why": "",
+   "at": 1798238059
+  },
+  {
+   "3": [
+    "Ciudad del Este",
+    "Encarnacion",
+    "Salto del Guairá",
+    "San Isidro de Curuguaty",
+    "Tomás Romero Pereira",
+    "Asuncion",
+    "Pilar",
+    "San Pedro",
+    "Villarrica",
+    "Caazapa",
+    "Filadelfia"
+   ],
+   "4": [
+    "Ciudad del Este",
+    "Encarnacion",
+    "Salto del Guairá",
+    "San Isidro de Curuguaty",
+    "Tomás Romero Pereira",
+    "Asuncion",
+    "Pilar",
+    "San Pedro",
+    "Villarrica",
+    "Caazapa",
+    "Filadelfia"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/py-dmh-es/2026-12-25-19-56-33.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Paraguay",
+   "title": "Sistemas de tormentas",
+   "hazards": "Storm or tornado",
+   "grade": "right",
+   "why": "",
+   "at": 1798238069
+  },
+  {
+   "3": [
+    "Rankin Inlet",
+    "Coral Harbour",
+    "Arviat",
+    "Chesterfield Inlet",
+    "Whale Cove"
+   ],
+   "4": [
+    "Rankin Inlet",
+    "Coral Harbour",
+    "Arviat",
+    "Chesterfield Inlet",
+    "Whale Cove"
+   ],
+   "url": "http://capcp2.naad-adna.pelmorex.com/2026-12-25/2026_12_25T20_22_12_00_00Iurn_oid_2.49.0.1.124.3271076683.2026.xml",
+   "block": 0,
+   "chest": "homes-canada",
+   "from": "Canada",
+   "title": "orange warning - blizzard - in effect",
+   "hazards": "Snow or ice",
+   "grade": "right",
+   "why": "",
+   "at": 1798238124
+  },
+  {
+   "3": [
+    "Churchill"
+   ],
+   "4": [
+    "Churchill"
+   ],
+   "url": "http://capcp2.naad-adna.pelmorex.com/2026-12-25/2026_12_25T20_23_50_00_00Iurn_oid_2.49.0.1.124.1650806164.2026.xml",
+   "block": 0,
+   "chest": "homes-canada",
+   "from": "Canada",
+   "title": "orange warning - blizzard - in effect",
+   "hazards": "Snow or ice",
+   "grade": "right",
+   "why": "",
+   "at": 1798238134
+  },
+  {
+   "3": [
+    "Fort Severn"
+   ],
+   "4": [
+    "Fort Severn"
+   ],
+   "url": "http://capcp2.naad-adna.pelmorex.com/2026-12-25/2026_12_25T22_08_58_00_00Iurn_oid_2.49.0.1.124.2358751630.2026.xml",
+   "block": 0,
+   "chest": "homes-canada",
+   "from": "Canada",
+   "title": "orange warning - winter storm - in effect",
+   "hazards": "Snow or ice",
+   "grade": "right",
+   "why": "",
+   "at": 1798238494
+  },
+  {
+   "3": [
+    "Sandspit"
+   ],
+   "4": [
+    "Sandspit"
+   ],
+   "url": "http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T00_31_53_00_00Iurn_oid_2.49.0.1.124.0802373114.2026.xml",
+   "block": 0,
+   "chest": "homes-canada",
+   "from": "Canada",
+   "title": "orange warning - coastal flooding - in effect",
+   "hazards": "Flood",
+   "grade": "right",
+   "why": "",
+   "at": 1798245219
+  },
+  {
+   "3": [
+    "Tripoli"
+   ],
+   "4": [
+    "Tripoli"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/ly-nmc-ar/2026-12-26-08-12-50.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Libya",
+   "title": "امطار غزيرة  على مناطق الشمال الشرقى مع اجواء باردة",
+   "hazards": "Heavy rain",
+   "grade": "right",
+   "why": "",
+   "at": 1798272825
+  },
+  {
+   "3": [
+    "Gizo",
+    "Auki",
+    "Noro"
+   ],
+   "4": [
+    "Gizo",
+    "Auki",
+    "Noro"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/sb-met-en/2026-12-26-22-06-33.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Solomon Islands",
+   "title": "HEAVY RAIN ALERT NUMBER ONE:ORANGE ALERT",
+   "hazards": "Heavy rain",
+   "grade": "right",
+   "why": "",
+   "at": 1798322810
+  },
+  {
+   "3": [
+    "Tabriz"
+   ],
+   "4": [
+    "Tabriz"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/ir-irimo-fa/2026-12-27-11-24-21.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Iran",
+   "title": "هشدار هواشناسی-سطح نارنجی شماره 81 یکشنبه 1405/10/06",
+   "hazards": "Snow or ice",
+   "grade": "right",
+   "why": "",
+   "at": 1798370710
+  },
+  {
+   "3": [
+    "Hoveyzeh"
+   ],
+   "4": [
+    "Hoveyzeh"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/ir-irimo-fa/2026-12-27-11-24-21.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Iran",
+   "title": "هشدار هواشناسی-سطح نارنجی شماره 81 یکشنبه 1405/10/06",
+   "hazards": "Snow or ice",
+   "grade": "debatable",
+   "why": "The message says heavy snow, and heavy rain in the warm regions. Hoveyzeh is warm, so the danger was real but the code names the other one",
+   "at": 1798370710
+  },
+  {
+   "3": [
+    "Quito",
+    "Guayaquil",
+    "Cuenca",
+    "Esmeraldas",
+    "Tena",
+    "Macas",
+    "Loja",
+    "Manta",
+    "Puyo",
+    "Quevedo",
+    "Huaquillas"
+   ],
+   "4": [
+    "Quito",
+    "Guayaquil",
+    "Cuenca",
+    "Esmeraldas",
+    "Tena",
+    "Macas",
+    "Loja",
+    "Manta",
+    "Puyo",
+    "Quevedo",
+    "Huaquillas"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/ec-inamhi-es/2026-12-27-22-37-36.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Ecuador",
+   "title": "LLUVIAS Y TORMENTAS ELÉCTRICAS",
+   "hazards": "Heavy rain",
+   "grade": "right",
+   "why": "",
+   "at": 1798411150
+  },
+  {
+   "3": [
+    "Puerto Ayora"
+   ],
+   "4": [
+    "Puerto Ayora"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/ec-inamhi-es/2026-12-27-22-39-04.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Ecuador",
+   "title": "LLUVIAS Y TORMENTAS ELÉCTRICAS",
+   "hazards": "Heavy rain",
+   "grade": "right",
+   "why": "",
+   "at": 1798411215
+  },
+  {
+   "3": [
+    "Manama",
+    "Bandar Abbas",
+    "Madīnat ash Shamāl"
+   ],
+   "4": [],
+   "url": "https://cap-sources.s3.amazonaws.com/ir-irimo-fa/2026-12-28-07-38-24.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Iran",
+   "title": "هشدار هواشناسی دریایی-سطح زرد شماره 99 دوشنبه مورخ 1405/10/07(پیرو هشدار هواشناسی دریایی-سطح زرد شماره 98)",
+   "hazards": "Snow or ice, Danger at sea",
+   "grade": "wrong",
+   "why": "A marine warning, filed under a code we read as snow. Two of the homes are in Bahrain and Qatar",
+   "at": 1798443556
+  },
+  {
+   "3": [
+    "Gizo",
+    "Auki",
+    "Noro"
+   ],
+   "4": [
+    "Gizo",
+    "Auki",
+    "Noro"
+   ],
+   "url": "https://cap-sources.s3.amazonaws.com/sb-met-en/2026-12-28-08-07-48.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Solomon Islands",
+   "title": "HEAVY RAIN WARNING NUMBER TWO:ORANGE ALERT",
+   "hazards": "Heavy rain",
+   "grade": "debatable",
+   "why": "A second warning two days after the first, which had run out. It may be the same rain",
+   "at": 1798445296
+  },
+  {
+   "3": [
+    "Channel-Port aux Basques"
+   ],
+   "4": [
+    "Channel-Port aux Basques"
+   ],
+   "url": "http://capcp2.naad-adna.pelmorex.com/2026-12-28/2026_12_28T19_20_49_00_00Iurn_oid_2.49.0.1.124.1572987571.2026.xml",
+   "block": 0,
+   "chest": "homes-canada",
+   "from": "Canada",
+   "title": "orange warning - Wreckhouse wind - in effect",
+   "hazards": "Strong wind",
+   "grade": "right",
+   "why": "",
+   "at": 1798485741
+  },
+  {
+   "3": [
+    "Esmeraldas"
+   ],
+   "4": [],
+   "url": "https://cap-sources.s3.amazonaws.com/ec-inamhi-es/2026-12-27-22-40-03.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Ecuador",
+   "title": "LLUVIAS Y TORMENTAS ELÉCTRICAS",
+   "hazards": "Heavy rain",
+   "grade": "wrong",
+   "why": "The same forecast in another message without a link, paid while the first still ran",
+   "at": 1798497550
+  },
+  {
+   "3": [
+    "Guayaquil",
+    "Manta",
+    "Quevedo",
+    "Huaquillas"
+   ],
+   "4": [],
+   "url": "https://cap-sources.s3.amazonaws.com/ec-inamhi-es/2026-12-27-22-43-40.xml",
+   "block": 0,
+   "chest": "homes-world",
+   "from": "Ecuador",
+   "title": "LLUVIAS Y TORMENTAS ELÉCTRICAS",
+   "hazards": "Heavy rain",
+   "grade": "wrong",
+   "why": "The same forecast in another message without a link, paid while the first still ran",
+   "at": 1798497550
+  }
+ ]
+}

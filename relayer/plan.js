@@ -36,7 +36,10 @@ export function covered(chest, stored, paid) {
   if (stored.urgency < 2 || stored.certainty < 3) return { ask: [], refusal: 109, under };
   const inTime = under.filter((h) => h.since < stored.began);
   if (!inTime.length) return { ask: [], refusal: 111, under };
-  return { ask: inTime.filter((h) => !stored.incidents.some((i) => paid[`${chest.id} ${h.id} ${i}`])), refusal: null, under };
+  // An area can reach over a border, where another agency warns.
+  const own = inTime.filter((h) => h.country === stored.country);
+  if (!own.length) return { ask: [], refusal: 122, under: inTime };
+  return { ask: own.filter((h) => !stored.incidents.some((i) => paid[`${chest.id} ${h.id} ${i}`])), refusal: null, under };
 }
 
 /** Seconds to leave a source alone after `failures` in a row: 1, 2, 4 ... up to 30 minutes. */

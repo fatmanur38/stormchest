@@ -160,3 +160,19 @@ pub const CAP_CP: &[(&[u8], u32)] = &[
     (b"dustStorm", DUST),
     (b"airQuality", AIR),
 ];
+/// Words in a title that say the warning is for the sea.
+#[rustfmt::skip]
+pub const SEA_WORDS: &[&str] = &[
+    "small craft",
+    "marine",
+    "maritim",
+    "marítim",
+    "marÍtim",
+    "nautic",
+    "náutic",
+    "nÁutic",
+    "high seas",
+    "bahari",
+    "دریایی",
+    "بحرية",
+];

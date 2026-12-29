@@ -3,6 +3,7 @@ import * as S from '@stellar/stellar-sdk';
 import { Buffer } from 'buffer';
 import { XLM, account, trustUsdc } from '../../lib/chain.js';
 import { STATES, sendDraft } from '../../lib/drafts.js';
+import { COUNTRIES } from '../../lib/countries.js';
 import { coarse, enrol, readHomes, rules } from '../../lib/stormchest.js';
 import towns from './towns.json';
 import { $, attempt, hex, icon, make, proof, say, when } from './ui.js';
@@ -67,7 +68,7 @@ export async function drafts(chest, key, enrolled) {
     if (!t) { say(out, 'refused', 'Type a town this page knows, for example Tripoli.'); return; }
     try {
       // The town's centre, already rounded: an exact position never reaches the browser's storage.
-      await save({ id: hex(S.Keypair.random().rawPublicKey()), chest, town: t[0], place: coarse([t[2], t[3]]), made: Date.now() / 1000, state: 'draft' });
+      await save({ id: hex(S.Keypair.random().rawPublicKey()), chest, town: t[0], place: [...coarse([t[2], t[3]]), COUNTRIES[t[1]]], made: Date.now() / 1000, state: 'draft' });
       $('note').value = '';
       say(out, '', `${t[0]} is written down in this browser. It is not enrolled yet.`);
       await show();

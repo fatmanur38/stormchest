@@ -19,4 +19,4 @@ Our own review of the state on 26 December 2026, before version 2. It is not an 
 
 ## Still open
 
-Shared key for 27 countries, no key renewal, no proof that a home is real, positions public to about a kilometre, a lookup table that depends on publishers' codes, and a renewed warning that counts as a new disaster when it does not name the old one. Closed since: donors can use a wallet, and the site is tested in three browser engines. [Limitations](limitations.md) explains each.
+Shared key for 27 countries, no key renewal, no proof that a home is real, positions public to about a kilometre, a lookup table that depends on publishers' codes, and a renewed warning that names no earlier one, which counts as a new disaster once the paid warning has run out. Closed since: a renewal cannot pay while the paid warning still runs, an alert pays only homes in its own country, donors can use a wallet, and the site is tested in three browser engines. [Limitations](limitations.md) explains each.

@@ -12,8 +12,9 @@ fn mentions(text: &[u8], words: &[u8]) -> bool {
 /// The hazards of one `info` block as a bit mask. 0 means unknown.
 ///
 /// One code we do not know makes the whole block unknown. Belize sends warnings for
-/// small boats under the plain wind code, so those words in the signed title add
-/// `MARINE`. A chest must accept every named hazard, so an added one can only refuse.
+/// small boats under the plain wind code, and Iran has sent a marine warning under a code
+/// for snow. So words for the sea in the signed title add `MARINE`. A chest must accept
+/// every named hazard, so an added one can only refuse.
 pub fn of(block: &[u8], prefix: &[u8]) -> u32 {
     let mut found = 0;
     let mut at = 0;
@@ -30,7 +31,7 @@ pub fn of(block: &[u8], prefix: &[u8]) -> u32 {
             None => return 0,
         }
     }
-    let title = |name| text(block, prefix, name).is_some_and(|t| mentions(t, b"small craft"));
+    let title = |name| text(block, prefix, name).is_some_and(|t| SEA_WORDS.iter().any(|w| mentions(t, w.as_bytes())));
     if found != 0 && (title(b"headline") || title(b"event")) {
         found |= MARINE;
     }
@@ -100,6 +101,25 @@ mod test {
         assert_eq!(hazards(&format!("<event>Small craft advisory</event>{wind}")), WIND | MARINE);
         assert_eq!(hazards(&format!("{wind}<description>small craft stay in port</description>")), WIND);
         assert_eq!(hazards("<headline>SMALL CRAFT WARNING</headline>"), 0);
+    }
+
+    #[test]
+    fn words_for_the_sea_count_in_other_languages_and_bahrain_is_not_one() {
+        let snow = code("OET:v1.2", "OET-182");
+        for title in [
+            "هشدار هواشناسی دریایی-سطح زرد",
+            "Marine warning",
+            "AVISO MARÍTIMO",
+            "Alerte maritime",
+            "تحذير للملاحة البحرية",
+            "Upepo mkali baharini",
+        ] {
+            assert_eq!(hazards(&format!("{snow}<headline>{title}</headline>")), WINTER | MARINE, "{title}");
+        }
+        for title in ["هشدار هواشناسی-سطح نارنجی", "تحذير من الأمطار في البحرين", "submersion côtière"]
+        {
+            assert_eq!(hazards(&format!("{snow}<headline>{title}</headline>")), WINTER, "{title}");
+        }
     }
 
     #[test]

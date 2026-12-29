@@ -15,3 +15,8 @@ debug-assertions = false
 panic = "abort"
 codegen-units = 1
 lto = true
+
+# Tests only. The signature arithmetic is slow without it. The deployed code is built with the release profile.
+[profile.dev]
+opt-level = 1
+debug = 0

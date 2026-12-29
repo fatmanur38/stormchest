@@ -26,6 +26,8 @@ test('every code belongs to one hazard, and unknown or general ones to none', ()
   assert.equal(hazardsOf([['OET:v1.2', 'OET-081'], ['OET:v1.2', 'OET-216']]), 0);
   assert.equal(hazardsOf([['SAME', 'FFW']]), 0);
   assert.equal(hazardsOf([], 'small craft warning'), 0);
+  for (const title of ['SMALL CRAFT warning', 'هشدار هواشناسی دریایی', 'AVISO MARÍTIMO', 'Avis maritime', 'تحذيرات بحرية']) assert.equal(hazardsOf([['OET:v1.2', 'OET-081']], title), mask('flood', 'marine'), title);
+  assert.equal(hazardsOf([['OET:v1.2', 'OET-081']], 'أمطار على البحرين'), mask('flood'));
 });
 
 test('a chest accepts an alert only when every named hazard is on its list', () => {

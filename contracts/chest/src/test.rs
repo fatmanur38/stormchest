@@ -32,8 +32,8 @@ const PARAGUAY: u64 = 1797538094; // 2026-12-17T20:08:14Z
 const PARAGUAY_ENDS: u64 = 1797746400; // 2026-12-20T06:00:00Z
 const CANADA: u64 = 1798236538; // 2026-12-25T22:08:58Z
 const DAY_S: u64 = 86400;
-const IN_PARAGUAY: Place = Place { lat: -2561520, lon: -5467872 };
-const ELSEWHERE: Place = Place { lat: 5110000, lon: 1700000 };
+const IN_PARAGUAY: Place = Place { lat: -2561520, lon: -5467872, country: 600 };
+const ELSEWHERE: Place = Place { lat: 5110000, lon: 1700000, country: 0 };
 
 struct World {
     e: Env,
@@ -41,7 +41,7 @@ struct World {
 }
 
 fn world(now: u64) -> World {
-    let e = Env::default();
+    let e = Env::new_with_config(soroban_sdk::testutils::EnvTestConfig { capture_snapshot_at_drop: false });
     e.mock_all_auths();
     e.cost_estimate().budget().reset_unlimited();
     e.ledger().set_timestamp(now);
@@ -134,7 +134,7 @@ fn canada_needs_and_has_two_signatures() {
     let one = Vec::from_array(&w.e, [sigs.get(0).unwrap()]);
     let id = w.alerts.record(&doc, &one, &1);
     let s = chest(&w, |r| r.signers = 0b110);
-    s.chest.enrol(&home(&w.e, 1), &Place { lat: 5510221, lon: -8734651 }, &Address::generate(&w.e));
+    s.chest.enrol(&home(&w.e, 1), &Place { lat: 5510221, lon: -8734651, country: 124 }, &Address::generate(&w.e));
     assert_eq!(code(s.chest.try_pay(&id, &1, &Vec::from_array(&w.e, [home(&w.e, 1)]))), Error::NotSignedByAll as u32);
     s.chest.pay(&both, &0, &Vec::from_array(&w.e, [home(&w.e, 1)]));
 }
@@ -307,7 +307,7 @@ macro_rules! made_up {
 }
 
 fn two_agencies() -> (Env, Registry<'static>) {
-    let e = Env::default();
+    let e = Env::new_with_config(soroban_sdk::testutils::EnvTestConfig { capture_snapshot_at_drop: false });
     e.cost_estimate().budget().reset_unlimited();
     e.ledger().set_timestamp(1796083300); // 2026-12-01, minutes after the invented alerts
     let issuer = |key: &[u8; 256]| Issuer { modulus: BytesN::from_array(&e, key), ..issuer!(&e, "1", b"") };
@@ -346,6 +346,54 @@ fn a_withdrawal_that_arrives_first_still_counts() {
     let storm = made_up!("storm", "a");
     assert_eq!(submit(&e, &alerts, 0, made_up!("cancel-own", "a")), 0);
     assert_eq!(submit(&e, &alerts, 0, storm), 0);
+    let id = e.crypto().sha256(&Bytes::from_slice(&e, storm.0)).to_bytes();
+    assert_eq!(code(alerts.try_active(&id, &0)), 10);
+}
+
+/// Adding the key's own number to a signature gives another number that proves the same thing. Only the first is a signature.
+#[test]
+fn a_signature_has_one_valid_form_and_a_short_key_has_none() {
+    let (doc, sig) = made_up!("storm", "a");
+    let key = include_bytes!("../../../fixtures/made-up/a.key");
+    let mut sum = [0u8; 256];
+    let mut carry = 0;
+    for i in (0..256).rev() {
+        let x = sig[i] as u32 + key[i] as u32 + carry;
+        sum[i] = x as u8;
+        carry = x >> 8;
+    }
+    assert_eq!(carry, 0);
+    let (e, alerts) = two_agencies();
+    assert_eq!(submit(&e, &alerts, 0, (doc, &sum)), 1);
+    assert_eq!(submit(&e, &alerts, 0, (doc, sig)), 0);
+
+    let short = Issuer { modulus: BytesN::from_array(&e, include_bytes!("../../../fixtures/made-up/short.key")), ..issuer!(&e, "1", b"") };
+    let alerts = Registry::new(&e, &e.register(Alerts, (Vec::from_array(&e, [short]),)));
+    assert_eq!(submit(&e, &alerts, 0, made_up!("storm", "short")), 1);
+}
+
+const INVENTED: u64 = 1796083200; // 2026-12-01T00:00:00Z
+
+#[test]
+fn a_message_counts_from_ten_minutes_early_to_thirty_days_old() {
+    for (now, err) in [(INVENTED - 601, 7), (INVENTED - 600, 0), (INVENTED + 30 * DAY_S, 0), (INVENTED + 30 * DAY_S + 1, 6)] {
+        let (e, alerts) = two_agencies();
+        e.ledger().set_timestamp(now);
+        assert_eq!(submit(&e, &alerts, 0, made_up!("cancel-own", "a")), err);
+    }
+}
+
+/// Storage on Stellar runs out. A withdrawal must be kept longer than an alert can be sent again.
+#[test]
+fn a_withdrawal_is_kept_for_weeks_and_twice_is_as_good_as_once() {
+    let (e, alerts) = two_agencies();
+    assert_eq!(submit(&e, &alerts, 0, made_up!("cancel-own", "a")), 0);
+    assert_eq!(submit(&e, &alerts, 0, made_up!("cancel-own", "a")), 0);
+    let storm = made_up!("storm", "a");
+    let later = |days: u32| e.ledger().with_mut(|l| l.sequence_number += days * 17280);
+    later(31);
+    assert_eq!(submit(&e, &alerts, 0, storm), 0);
+    later(6);
     let id = e.crypto().sha256(&Bytes::from_slice(&e, storm.0)).to_bytes();
     assert_eq!(code(alerts.try_active(&id, &0)), 10);
 }
@@ -419,10 +467,13 @@ fn asked((doc, sigs): (&[u8], &[u8]), prefix: &[u8], place: Place, change: impl 
     (w.alerts.active(&id, &0).hazards, code(s.chest.try_pay(&id, &0, &Vec::from_array(e, [home(e, 1)]))))
 }
 
-const BELIZE_CITY: Place = Place { lat: 1750000, lon: -8819000 };
-const TRIPOLI: Place = Place { lat: 3289000, lon: 1319000 };
-const SKIDEGATE: Place = Place { lat: 5327000, lon: -13200000 };
-const TAOLAGNARO: Place = Place { lat: -2503000, lon: 4700000 };
+const BELIZE_CITY: Place = Place { lat: 1750000, lon: -8819000, country: 84 };
+const BANDAR_ABBAS: Place = Place { lat: 2718000, lon: 5628000, country: 364 };
+const MANAMA: Place = Place { lat: 2623000, lon: 5059000, country: 48 };
+const GUAYAQUIL: Place = Place { lat: -219000, lon: -7989000, country: 218 };
+const TRIPOLI: Place = Place { lat: 3289000, lon: 1319000, country: 434 };
+const SKIDEGATE: Place = Place { lat: 5327000, lon: -13200000, country: 124 };
+const TAOLAGNARO: Place = Place { lat: -2503000, lon: 4700000, country: 450 };
 const FLOODS: u32 = hazard::FLOOD | hazard::RAIN;
 const FISHING: u32 = hazard::MARINE | hazard::WIND;
 
@@ -462,6 +513,42 @@ fn a_severe_flood_pays_a_flood_chest() {
     );
 }
 
+/// The payments version 3 made wrongly on 28 December 2026, with the original messages.
+#[test]
+fn irans_marine_warning_pays_nobody_on_land_and_nobody_abroad() {
+    let warning = file!("iran-marine");
+    let named = hazard::WINTER | hazard::MARINE;
+    let land = |r: &mut Rules| r.hazards = hazard::ALL & !hazard::MARINE;
+    let any = |r: &mut Rules| r.hazards = hazard::ALL;
+    assert_eq!(asked(warning, b"cap:", BANDAR_ABBAS, land), (named, Error::OtherHazard as u32));
+    assert_eq!(asked(warning, b"cap:", MANAMA, land), (named, Error::OtherHazard as u32));
+    // Even a chest that takes every hazard refuses the home in Bahrain.
+    assert_eq!(asked(warning, b"cap:", BANDAR_ABBAS, any), (named, 0));
+    assert_eq!(asked(warning, b"cap:", MANAMA, any), (named, Error::OtherCountry as u32));
+}
+
+#[test]
+fn ecuadors_unlinked_messages_about_one_forecast_pay_once() {
+    let (first, second) = (file!("ecuador-rain-1"), file!("ecuador-rain-2"));
+    let w = world(sent(second.0, b"cap:") + 60);
+    let e = &w.e;
+    let record = |file| {
+        let (doc, sigs) = load(e, file);
+        w.alerts.record(&doc, &sigs, &0)
+    };
+    let (one, two) = (record(first), record(second));
+    let (a, b) = (w.alerts.active(&one, &0), w.alerts.active(&two, &0));
+    assert!(a.incidents != b.incidents && a.country == 218);
+    let s = chest(&w, |r| r.payments_per_home = 5);
+    s.chest.enrol(&home(e, 1), &GUAYAQUIL, &Address::generate(e));
+    let list = Vec::from_array(e, [home(e, 1)]);
+    s.chest.pay(&one, &0, &list);
+    // A day later the waiting time is over. Version 3 paid again here.
+    e.ledger().set_timestamp(e.ledger().timestamp() + DAY_S);
+    assert_eq!(code(s.chest.try_pay(&two, &0, &list)), Error::StillCovered as u32);
+    assert_eq!(s.chest.books().payments, 1);
+}
+
 #[test]
 fn an_arabic_alert_is_read_by_its_code() {
     assert_eq!(asked(file!("libya-rain"), b"cap:", TRIPOLI, |r| r.hazards = FLOODS), (hazard::RAIN, 0));
@@ -469,7 +556,7 @@ fn an_arabic_alert_is_read_by_its_code() {
 
 #[test]
 fn a_severe_flood_that_is_only_possible_is_too_mild() {
-    let place = Place { lat: 387000, lon: 1152000 };
+    let place = Place { lat: 387000, lon: 1152000, country: 120 };
     assert_eq!(asked(file!("cameroon-flash-flood"), b"cap:", place, |r| r.hazards = FLOODS), (hazard::FLOOD, Error::TooMild as u32));
 }
 
@@ -517,7 +604,10 @@ fn updates_are_tied_together_in_any_order() {
         // Only the newest is still in force.
         assert_eq!(code(w.alerts.try_active(&id, &0)), if n == 2 { 0 } else { 10 });
         if n == 2 {
-            seen.push_back(w.alerts.active(&id, &0).incidents);
+            let alert = w.alerts.active(&id, &0);
+            // It names the messages before it with their times, so the start is known without them.
+            assert_eq!(alert.began, sent(messages[0].0, b"cap:"));
+            seen.push_back(alert.incidents);
         }
     }
     let (doc, sigs) = load(&w.e, messages[2]);

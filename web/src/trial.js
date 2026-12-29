@@ -1,6 +1,7 @@
 // One visitor's own chest on testnet. The keys live only in this tab.
 import { Keypair } from '@stellar/stellar-sdk';
 import { Buffer } from 'buffer';
+import { COUNTRIES } from '../../lib/countries.js';
 import { FOR_FISHERS, FOR_HOMES, allows, mask } from '../../lib/hazards.js';
 import { ONE, units } from '../../lib/money.js';
 import { XLM, account, balance, v, view } from '../../lib/chain.js';
@@ -54,7 +55,7 @@ export async function run(deployment, alert, place, tell) {
     session.strict = (async () => {
       const [organiser, witness] = await Promise.all([account(), account()]);
       const { value } = await openChest(organiser, deployment.code.chest.sha256, { ...chestFor(alert), witness: witness.publicKey(), token: XLM, alerts: deployment.alerts, signers, urgency: 2, amount: 10n * ONE, dailyLimit: 100n * ONE, closes: closes + 3600 });
-      for (const id of [NEAR_ID, FAR_ID]) await enrol(organiser, value, id, place, Keypair.random().publicKey());
+      for (const id of [NEAR_ID, FAR_ID]) await enrol(organiser, value, id, [place[0], place[1], alert?.country || place[2] || COUNTRIES.CA], Keypair.random().publicKey());
       await confirm(witness, value, [NEAR_ID]);
       return value;
     })().catch((e) => { console.error(e); return null; });

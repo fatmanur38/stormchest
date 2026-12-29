@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { FOR_HOMES, names } from '../lib/hazards.js';
 import { blockKey, distinct, first, median, paymentKey, seconds, spans } from './metrics.js';
 
-// An alert can reach a home across a border.
+// Version 3 paid two homes on the other side of a border. Version 4 compares the countries.
 const ABROAD = { Manama: 'Bahrain', 'Madīnat ash Shamāl': 'Qatar' };
 
 const root = new URL('..', import.meta.url);
@@ -17,7 +17,8 @@ const HAZARD_OF_V1 = 'not read by this version';
 const runs = [
   { version: 1, log: 'runs/v1.jsonl', deployment: 'deployments/v1.json' },
   { version: 2, log: 'runs/v2.jsonl', deployment: 'deployments/v2.json' },
-  { version: 3, log: 'runs/log.jsonl', deployment: 'deployment.json' },
+  { version: 3, log: 'runs/v3.jsonl', deployment: 'deployments/v3.json' },
+  { version: 4, log: 'runs/log.jsonl', deployment: 'deployment.json' },
 ].filter((r) => fs.existsSync(new URL(r.log, root)));
 const lines = runs.flatMap((r) => {
   const chests = json(r.deployment).chests;
@@ -45,7 +46,7 @@ const severe = graded.filter((l) => ['Severe', 'Extreme'].includes(l.severity));
 const forHomes = severe.filter((l) => l.hazards && l.hazards.split(', ').every((h) => names(FOR_HOMES).includes(h)));
 const refusals = of('not paid').map((l) => ({ chest: l.chest, town: l.town, homes: l.homes, alert: l.event, hazards: l.hazards, sent: l.sent, why: l.why, source: urlOf.get(`${l.v}.${l.alert}`)?.url }));
 const feeds = json('relayer/feeds.json');
-const [v1, v2, v3] = [json('deployments/v1.json'), json('deployments/v2.json'), json('deployment.json')];
+const [v1, v2, v3, v4] = [json('deployments/v1.json'), json('deployments/v2.json'), json('deployments/v3.json'), json('deployment.json')];
 
 const data = {
   note: 'Alerts are real. Homes, donors and money are invented, on Stellar testnet. Written by scripts/evidence.js.',
@@ -61,10 +62,12 @@ const data = {
     withdrawals: of('withdrawn').length,
     leftOut: distinct(of('left out', 'too large', 'not usable'), (l) => `${l.v} ${l.url}`),
     refusedByContract: of('refused').length,
-    homesEnrolled: Object.values(v3.chests).reduce((n, c) => n + c.homes.length, 0),
+    homesEnrolled: Object.values(v4.chests).reduce((n, c) => n + c.homes.length, 0),
     homesEnrolledFirstVersion: Object.values(v1.chests).reduce((n, c) => n + c.homes.length, 0),
     homesEnrolledSecondVersion: Object.values(v2.chests).reduce((n, c) => n + c.homes.length, 0),
+    homesEnrolledThirdVersion: Object.values(v3.chests).reduce((n, c) => n + c.homes.length, 0),
     payments: paid.length,
+    paymentsOfThisVersion: paid.filter((p) => p.version === 4).length,
     homesPaid: distinct(paid, (p) => `${p.version}.${p.homeId}`),
     alertsThatPaid: distinct(paid, (p) => p.alertId),
     paidOut: paid.reduce((n, p) => n + p.amount, 0),
@@ -124,7 +127,7 @@ A message can hold several blocks, for several areas or languages. They are not 
 |---|---|---|---|---|---|---|
 ${paid.slice(-60).reverse().map((p) => `| ${p.version} | ${p.town}, ${p.country} | ${cell(p.headline || p.alert)} | ${minute(p.sent)} | ${minute(p.recorded ?? '')} | ${minute(p.paid)} | ${tx(p.hash)} |`).join('\n')}
 
-Version 1 did not look at the hazard or at when the disaster began. Versions 2 and 3 refuse the alerts it paid on: Belize warned small boats, Jordan warned of fog without a hazard code, and in Libya the rain had begun before the homes were enrolled. \`npm run judge:replay\` shows all three with the original messages. Version 2 paid two fishing families for a warning to small boats, which is what that chest is for.
+Version 1 did not look at the hazard or at when the disaster began. The versions after it refuse the alerts it paid on: Belize warned small boats, Jordan warned of fog without a hazard code, and in Libya the rain had begun before the homes were enrolled. \`npm run judge:replay\` shows all three with the original messages. Version 2 paid two fishing families for a warning to small boats, which is what that chest is for. Version 3 made eight wrong payments on 28 December: three for a marine warning filed under a code for snow, and five for a forecast the homes had already been paid for. Version 4 refuses all eight, see [every recorded message, replayed](replay-all.md).
 
 ## Homes under a severe alert that were not paid
 

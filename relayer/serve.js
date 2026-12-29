@@ -8,13 +8,14 @@ const { PORT = 10000, RENDER_EXTERNAL_URL: address, STAY_AWAKE_UNTIL } = process
 const file = new URL('../runs/status.json', import.meta.url);
 const log = new URL('../runs/log.jsonl', import.meta.url);
 const started = new Date().toISOString();
+const { version } = JSON.parse(fs.readFileSync(new URL('../deployment.json', import.meta.url)));
 
 /** Always 200 while the process lives. A quiet feed is no reason for the host to restart it. */
 export const answer = () => {
   const s = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file)) : { state: 'Starting', at: null, feeds: {} };
   const late = s.at && Date.now() - Date.parse(s.at) > 600000;
   const feeds = Object.values(s.feeds);
-  return { state: late ? 'Stopped' : s.state, lastRound: s.at, started, feeds: feeds.length, feedsAnswering: feeds.filter((f) => !f.failures).length, lastRecorded: s.lastRecorded ?? null, lastPaid: s.lastPaid ?? null, paymentsWaiting: s.waiting?.length ?? 0 };
+  return { version, state: late ? 'Stopped' : s.state, lastRound: s.at, started, feeds: feeds.length, feedsAnswering: feeds.filter((f) => !f.failures).length, lastRecorded: s.lastRecorded ?? null, lastPaid: s.lastPaid ?? null, paymentsWaiting: s.waiting?.length ?? 0 };
 };
 /** `/log` is what the evidence is counted from. It holds public alerts and transactions only. */
 export const page = http.createServer((req, res) => {

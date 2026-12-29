@@ -106,6 +106,17 @@ fn degrees(b: &[u8]) -> Option<i32> {
     Some(if neg { -n as i32 } else { n as i32 })
 }
 
+/// The country in an identifier such as `urn:oid:2.49.0.1.364.0.2026...`, where the World
+/// Meteorological Organization puts the ISO 3166 number after `2.49.0.1.`. 0 when there is none.
+pub fn country(identifier: &[u8]) -> u32 {
+    let Some(rest) = identifier.strip_prefix(b"urn:oid:2.49.0.1.") else { return 0 };
+    let end = rest.iter().position(|c| *c == b'.').unwrap_or(rest.len());
+    if end == 0 || end > 3 {
+        return 0;
+    }
+    digits(&rest[..end]).unwrap_or(0) as u32
+}
+
 /// `lat,lon lat,lon ...` packed as big-endian i32 pairs.
 pub fn polygon(b: &[u8]) -> Option<Vec<u8>> {
     let mut out = Vec::new();
@@ -155,6 +166,8 @@ mod test {
         assert_eq!(time(b"2027-01-01T00:00:00+05:30"), time(b"2026-12-31T18:30:00+00:00"));
         assert_eq!(time(b"2028-02-29T00:00:00+00:00").unwrap() + 86400, time(b"2028-03-01T00:00:00+00:00").unwrap());
         assert_eq!(time(b"2026-12-17T20:08:14+00:00"), Some(1797538094));
+        // The last minute, and a leap second, which counts as the second after it.
+        assert_eq!(time(b"2026-12-31T23:59:60+00:00"), time(b"2027-01-01T00:00:00+00:00"));
     }
 
     #[test]
@@ -167,7 +180,14 @@ mod test {
             b"2026-00-25T11:34:00+00:00",
             b"2026-12-32T11:34:00+00:00",
             b"2026-12-25T24:34:00+00:00",
+            b"2026-12-25T11:60:00+00:00",
+            b"2026-12-25T11:34:61+00:00",
             b"2026-12-25 11:34:00+00:00",
+            b"2026/12-25T11:34:00+00:00",
+            b"2026-12/25T11:34:00+00:00",
+            b"2026-12-25T11.34:00+00:00",
+            b"2026-12-25T11:34.00+00:00",
+            b"2026-12-25T11:34:00+00.00",
             b"2026-12-25T11:34:00*00:00",
             b"20x6-12-25T11:34:00+00:00",
             b"1969-12-31T23:59:59+00:00",
@@ -183,8 +203,27 @@ mod test {
         assert_eq!(degrees(b"+7"), Some(700000));
         assert_eq!(degrees(b"51.123456789"), Some(5112345));
         assert_eq!(degrees(b"180"), Some(18000000));
-        for bad in [&b""[..], b"-", b".5", b"181", b"1e5", b"12.3x", b"--1", b"1234.5", b"1.2.3"] {
+        for bad in [&b""[..], b"-", b".5", b"181", b"1e5", b"12.3x", b"51.12345x", b"--1", b"1234.5", b"1.2.3"] {
             assert_eq!(degrees(bad), None);
+        }
+    }
+
+    #[test]
+    fn the_country_is_read_only_from_a_whole_identifier() {
+        assert_eq!(country(b"urn:oid:2.49.0.1.364.0.2026.12.28.7.38.24"), 364);
+        assert_eq!(country(b"urn:oid:2.49.0.1.84.0.2026"), 84);
+        assert_eq!(country(b"urn:oid:2.49.0.1.124"), 124);
+        for none in [
+            &b""[..],
+            b"storm",
+            b"urn:oid:2.49.0.1.",
+            b"urn:oid:2.49.0.1..5",
+            b"urn:oid:2.49.0.1.3640.1",
+            b"urn:oid:2.49.0.1.3x4.1",
+            b"urn:oid:2.49.0.2.364.1",
+            b"x urn:oid:2.49.0.1.364.1",
+        ] {
+            assert_eq!(country(none), 0);
         }
     }
 
@@ -208,14 +247,91 @@ mod test {
         }
     }
 
+    /// Neighbouring areas share a border. A home on it is in exactly one of them, however the publisher drew them.
+    #[test]
+    fn a_home_on_a_border_is_in_one_area_only() {
+        for shape in [&b"0,0 0,10 10,10 10,0 0,0"[..], b"0,0 10,0 10,10 0,10 0,0"] {
+            let ring = polygon(shape).unwrap();
+            let at = |lat, lon| inside(&ring, lat * 100000, lon * 100000);
+            assert!(at(5, 0) && at(0, 5) && at(0, 0));
+            assert!(!at(5, 10) && !at(10, 5) && !at(10, 10));
+        }
+    }
+
     #[test]
     fn elements_are_found_by_their_exact_name() {
         let xml = b"<a><sent>1</sent><info><sentx>9</sentx><event> storm </event></info><info><event>flood</event></info></a>";
         assert_eq!(text(xml, b"", b"event"), Some(&b"storm"[..]));
         assert_eq!(text(header(xml, b""), b"", b"event"), None);
         let (_, end) = element(xml, b"", b"info", 0).unwrap();
+        assert!(xml[..end].ends_with(b"</info>"));
         assert_eq!(text(element(xml, b"", b"info", end).unwrap().0, b"", b"event"), Some(&b"flood"[..]));
         assert_eq!(text(xml, b"cap:", b"event"), None);
         assert_eq!(text(b"<event>unclosed", b"", b"event"), None);
+    }
+
+    /// A small generator, so that every run tries the same files.
+    fn dice() -> impl FnMut(usize) -> usize {
+        let mut x = 88172645463325252u64;
+        move |n| {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            (x % n as u64) as usize
+        }
+    }
+
+    /// Everything the alerts contract reads, on 30,000 damaged copies of a real alert. Nobody can sign
+    /// such a file, but a publisher could send one, and then it must be refused and not stop the reader.
+    #[test]
+    fn a_damaged_file_never_stops_the_reader() {
+        let real = include_bytes!("../../../fixtures/iran-marine/document.xml");
+        let mut roll = dice();
+        let mut read = 0;
+        for _ in 0..30_000 {
+            let mut xml = real.to_vec();
+            for _ in 0..=roll(4) {
+                let at = roll(xml.len());
+                match roll(4) {
+                    0 => xml[at] = roll(256) as u8,
+                    1 => xml.truncate(at + 1),
+                    2 => drop(xml.drain(at..(at + roll(40)).min(xml.len()))),
+                    _ => (0..roll(6)).for_each(|_| xml.insert(at, b"<>/:,.- 09"[roll(10)])),
+                }
+                if xml.is_empty() {
+                    break;
+                }
+            }
+            let head = header(&xml, b"cap:");
+            text(head, b"cap:", b"identifier").map(country);
+            text(head, b"cap:", b"sent").map(time);
+            let Some((info, end)) = element(&xml, b"cap:", b"info", 0) else { continue };
+            assert!(end <= xml.len());
+            crate::hazard::of(info, b"cap:");
+            text(info, b"cap:", b"expires").map(time);
+            if let Some(ring) = text(info, b"cap:", b"polygon").and_then(polygon) {
+                inside(&ring, roll(18_000_000) as i32, roll(18_000_000) as i32);
+                read += 1;
+            }
+        }
+        assert!(read > 5_000, "most damaged copies should still reach the area: {read}");
+    }
+
+    /// Numbers written out and read back, whatever they are.
+    #[test]
+    fn positions_and_times_survive_being_written_down() {
+        extern crate std;
+        let mut roll = dice();
+        for _ in 0..20_000 {
+            let n = roll(36_000_001) as i32 - 18_000_000;
+            let sign = if n < 0 { "-" } else { "" };
+            let said = std::format!("{sign}{}.{:05}", n.unsigned_abs() / 100_000, n.unsigned_abs() % 100_000);
+            assert_eq!(degrees(said.as_bytes()), Some(n), "{said}");
+            // A day later is a day later, also over the end of a month or a year.
+            let (y, m, d) = (1971 + roll(200), 1 + roll(12), 1 + roll(27));
+            let at = |d: usize, h: usize| time(std::format!("{y:04}-{m:02}-{d:02}T{h:02}:00:00+00:00").as_bytes()).unwrap();
+            assert_eq!(at(d + 1, 5) - at(d, 5), 86400);
+            assert_eq!(at(d, 23) - at(d, 0), 23 * 3600);
+        }
     }
 }

@@ -10,6 +10,7 @@ jobs:
   contracts:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions: { contents: read, id-token: write, attestations: write }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -28,8 +29,28 @@ jobs:
       - run: cargo llvm-cov --workspace --locked
       # The deployed code must come out of this source, byte for byte.
       - uses: stellar/stellar-cli@v28.0.0
-      - run: stellar contract build --out-dir built
+      - run: stellar contract build --out-dir built --meta source_repo=github:fatmanur38/stormchest
       - run: for n in alerts chest grace; do cmp built/stormchest_$n.wasm wasm/$n.wasm; done
+      # GitHub signs that these bytes were built here, from this commit (SEP-55). One statement per file, as readers expect.
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/attest-build-provenance@v2
+        with: { subject-path: built/stormchest_alerts.wasm }
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/attest-build-provenance@v2
+        with: { subject-path: built/stormchest_chest.wasm }
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/attest-build-provenance@v2
+        with: { subject-path: built/stormchest_grace.wasm }
+  # Every message ever recorded, on the code of versions 3 and 4. Fails when the published table says something else.
+  recorded:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run replay:all -- --check
   logic:
     runs-on: ubuntu-latest
     timeout-minutes: 10
