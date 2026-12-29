@@ -21,6 +21,7 @@ export const SCENES = {
   alert: { state: { ...HELD, pins: 1, dark: 1, rain: 1 }, wide: cam(5, 6, 5.2, 3.1, [0.05, 1.18, 0.2], 0.2, 0.03), tall: cam(4, 7, 2.9, 4.6, [0.1, 1.15, 0.2], 0, 0.2), paper: 'night' },
   paid: { state: PAID, wide: cam(15, 11, 4.5, 2.5, [0.12, 0.52, 0.5], 0.19, 0.06), tall: cam(16, 13, 3.1, 4, [0.2, 0.5, 0.5], 0, 0.21), paper: 'blue' },
   back: { state: BACK, wide: cam(-9, 25, 5, 2.7, [0.5, 0.36, 0.6], 0.2, 0.05), tall: cam(-8, 28, 3.1, 4.2, [0.65, 0.3, 0.7], 0, 0.21), paper: 'tan' },
+  who: { state: { fill: 1, lid: 1, pins: 1 }, wide: cam(12, 15, 6, 3.4, [0.15, 0.7, 0.2], 0.25, 0.05), paper: 'sage' },
   globe: { off: true, paper: 'sea' },
   first: { state: PAID, wide: cam(22, 10, 4.9, 2.8, [-0.1, 0.72, 0.5], 0.24, -0.03), paper: 'night' },
   record: { state: { ...HELD, tuck: 1, lid: 1 }, wide: cam(-20, 17, 4.6, 2.6, [0.9, 0.5, 0.5]), paper: 'sand' },
