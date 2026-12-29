@@ -110,6 +110,7 @@ pub fn verify(modulus: &[u8; 256], signature: &[u8; 256], hash: &[u8; 32]) -> bo
 
 #[cfg(test)]
 mod test {
+    extern crate std;
     use super::*;
 
     /// With the largest odd modulus every carry is as long as it can be. Real keys hardly ever get there.
@@ -146,5 +147,43 @@ mod test {
         let mut low = [u32::MAX; L];
         low[L - 1] = 0;
         assert!(geq(&high, &low) && !geq(&low, &high) && geq(&low, &low));
+    }
+
+    fn bytes(hex: &str) -> std::vec::Vec<u8> {
+        (0..hex.len() / 2).map(|i| u8::from_str_radix(&hex[2 * i..2 * i + 2], 16).unwrap()).collect()
+    }
+
+    /// Project Wycheproof collects forged and damaged signatures that real libraries once accepted.
+    /// A signature of another length cannot reach this code, because the contract takes exactly 256 bytes.
+    #[test]
+    fn wycheproofs_forged_signatures_are_refused() {
+        let env = soroban_sdk::Env::default();
+        let mut key = [0u8; 256];
+        let (mut accepted, mut refused, mut too_short_or_long) = (0, 0, 0);
+        for line in include_str!("../../../fixtures/wycheproof/rsa-2048-sha256.txt").lines() {
+            let part: std::vec::Vec<&str> = line.split(' ').collect();
+            match part[0] {
+                "#" => continue,
+                "key" => key = bytes(part[1]).try_into().unwrap(),
+                number => {
+                    let Ok(signature) = <[u8; 256]>::try_from(bytes(part[2].trim_matches('-'))) else {
+                        assert_eq!(part[1], "invalid", "case {number}");
+                        too_short_or_long += 1;
+                        continue;
+                    };
+                    let message = soroban_sdk::Bytes::from_slice(&env, &bytes(part[3].trim_matches('-')));
+                    let hash = env.crypto().sha256(&message).to_array();
+                    // "acceptable" is an old, looser encoding. We are strict.
+                    assert_eq!(verify(&key, &signature, &hash), part[1] == "valid", "case {number}");
+                    if part[1] == "valid" {
+                        accepted += 1
+                    } else {
+                        refused += 1
+                    }
+                }
+            }
+        }
+        std::println!("{accepted} accepted, {refused} refused, {too_short_or_long} of another length");
+        assert_eq!(accepted + refused + too_short_or_long, 257);
     }
 }
