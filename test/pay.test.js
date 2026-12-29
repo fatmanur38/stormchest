@@ -7,7 +7,7 @@ import { openWorld } from '../lib/world.js';
 import { moved, payments } from '../relayer/pay.js';
 
 const SENT = Date.parse('2026-12-25T23:31:57Z') / 1000;
-const BELIZE = [17.5, -88.19];
+const BELIZE = [17.5, -88.19, 84];
 
 /** `cut` names where the connection breaks: 'before' the request, or 'after' it, once Stellar has done the work. */
 async function town(rules = {}, count = 1) {

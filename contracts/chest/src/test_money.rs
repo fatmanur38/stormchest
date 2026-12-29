@@ -3,7 +3,10 @@ extern crate std;
 use super::*;
 use soroban_sdk::{
     contract, contractimpl, symbol_short,
-    testutils::{storage::Persistent, Address as _, Events, Ledger, MockAuth, MockAuthInvoke},
+    testutils::{
+        storage::{Instance as _, Persistent as _, Temporary as _},
+        Address as _, Events, Ledger, MockAuth, MockAuthInvoke,
+    },
     token::StellarAssetClient,
     vec, IntoVal,
 };
@@ -485,6 +488,67 @@ fn records_outlive_a_season() {
             assert!(t.e.storage().persistent().get_ttl(&key) >= 120 * DAY - 1);
         }
     });
+}
+
+#[test]
+fn the_daily_limit_lasts_a_calendar_day() {
+    let t = town(|_| ());
+    t.give(1000 * ONE);
+    (1..=6).for_each(|n| drop(t.home(n)));
+    t.wait(60);
+    let alert = t.alert(1, |a| a.expires += 86400);
+    assert_eq!(t.pay(&alert, &[1, 2, 3, 4, 5]), None);
+    let day = Key::Day(t.e.ledger().timestamp() / 86400);
+    let kept = t.e.as_contract(&t.chest.address, || t.e.storage().temporary().get_ttl(&day));
+    assert!(kept >= 2 * DAY - 1);
+    t.e.ledger().set_timestamp((NOW / 86400 + 1) * 86400 - 1);
+    assert_eq!(t.pay(&alert, &[6]), Some(Error::DailyLimit));
+    t.wait(1);
+    assert_eq!(t.pay(&alert, &[6]), None);
+}
+
+#[test]
+fn the_wait_between_payments_ends_on_the_second_and_never_delays_the_first() {
+    let brief = |t: &Town, n| t.alert(n, |a| a.expires = a.sent + 1);
+    let t = town(|_| ());
+    t.give(100 * ONE);
+    t.home(1);
+    t.wait(60);
+    assert_eq!(t.pay(&brief(&t, 1), &[1]), None);
+    t.wait(3599);
+    assert_eq!(t.pay(&brief(&t, 2), &[1]), Some(Error::TooSoon));
+    t.wait(1);
+    assert_eq!(t.pay(&brief(&t, 3), &[1]), None);
+
+    let t = town(|r| r.cooldown = u64::MAX);
+    t.give(100 * ONE);
+    t.home(1);
+    t.wait(60);
+    assert_eq!(t.pay(&brief(&t, 1), &[1]), None);
+    t.wait(20 * 86400);
+    assert_eq!(t.pay(&brief(&t, 2), &[1]), Some(Error::TooSoon));
+}
+
+#[test]
+fn reading_the_rules_keeps_a_chest_alive() {
+    let t = town(|_| ());
+    t.chest.rules();
+    t.e.ledger().with_mut(|l| l.sequence_number += 91 * DAY);
+    t.chest.rules();
+    let kept = t.e.as_contract(&t.chest.address, || t.e.storage().instance().get_ttl());
+    assert!(kept >= 120 * DAY - 1);
+}
+
+/// A donor whose share rounds down to nothing still leaves the books, even if the token is stuck.
+#[test]
+fn a_share_of_nothing_moves_no_money() {
+    let t = town(|r| r.token = r.token.env().register_at(&Address::generate(r.token.env()), StuckToken, ()));
+    let donor = Address::generate(&t.e);
+    t.chest.donate(&donor, &ONE);
+    StuckTokenClient::new(&t.e, &t.token.address).stick(&t.chest.address);
+    t.wait(31 * 86400);
+    assert_eq!(t.chest.take_back(&donor), 0);
+    assert_eq!(t.chest.books().waiting, 0);
 }
 
 /// Many random seasons. The books must balance after every step.

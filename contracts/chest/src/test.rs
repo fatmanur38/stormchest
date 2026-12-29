@@ -350,6 +350,32 @@ fn a_withdrawal_that_arrives_first_still_counts() {
     assert_eq!(code(alerts.try_active(&id, &0)), 10);
 }
 
+const INVENTED: u64 = 1796083200; // 2026-12-01T00:00:00Z
+
+#[test]
+fn a_message_counts_from_ten_minutes_early_to_thirty_days_old() {
+    for (now, err) in [(INVENTED - 601, 7), (INVENTED - 600, 0), (INVENTED + 30 * DAY_S, 0), (INVENTED + 30 * DAY_S + 1, 6)] {
+        let (e, alerts) = two_agencies();
+        e.ledger().set_timestamp(now);
+        assert_eq!(submit(&e, &alerts, 0, made_up!("cancel-own", "a")), err);
+    }
+}
+
+/// Storage on Stellar runs out. A withdrawal must be kept longer than an alert can be sent again.
+#[test]
+fn a_withdrawal_is_kept_for_weeks_and_twice_is_as_good_as_once() {
+    let (e, alerts) = two_agencies();
+    assert_eq!(submit(&e, &alerts, 0, made_up!("cancel-own", "a")), 0);
+    assert_eq!(submit(&e, &alerts, 0, made_up!("cancel-own", "a")), 0);
+    let storm = made_up!("storm", "a");
+    let later = |days: u32| e.ledger().with_mut(|l| l.sequence_number += days * 17280);
+    later(31);
+    assert_eq!(submit(&e, &alerts, 0, storm), 0);
+    later(6);
+    let id = e.crypto().sha256(&Bytes::from_slice(&e, storm.0)).to_bytes();
+    assert_eq!(code(alerts.try_active(&id, &0)), 10);
+}
+
 /// Agencies often end an alert with an update that expires at once or names no area.
 #[test]
 fn an_update_that_cannot_be_paid_on_still_retires_the_alert_before_it() {
@@ -556,7 +582,10 @@ fn updates_are_tied_together_in_any_order() {
         // Only the newest is still in force.
         assert_eq!(code(w.alerts.try_active(&id, &0)), if n == 2 { 0 } else { 10 });
         if n == 2 {
-            seen.push_back(w.alerts.active(&id, &0).incidents);
+            let alert = w.alerts.active(&id, &0);
+            // It names the messages before it with their times, so the start is known without them.
+            assert_eq!(alert.began, sent(messages[0].0, b"cap:"));
+            seen.push_back(alert.incidents);
         }
     }
     let (doc, sigs) = load(&w.e, messages[2]);
