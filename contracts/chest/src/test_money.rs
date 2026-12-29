@@ -10,7 +10,7 @@ use soroban_sdk::{
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 const NOW: u64 = 1_800_000_000;
-const HERE: Place = Place { lat: 100_000, lon: 100_000 };
+const HERE: Place = Place { lat: 100_000, lon: 100_000, country: 1 };
 const ONE: i128 = 10_000_000;
 
 #[contract]
@@ -110,6 +110,7 @@ impl Town {
             reference: id(e, n),
             sender: Bytes::new(e),
             event: Bytes::new(e),
+            country: 1,
             hazards: hazard::FLOOD,
             incidents: vec![e, id(e, n)],
             began: sent,
@@ -141,7 +142,7 @@ impl Town {
 fn refusal<T: core::fmt::Debug, C: core::fmt::Debug>(
     r: Result<Result<T, C>, Result<soroban_sdk::Error, soroban_sdk::InvokeError>>,
 ) -> Option<Error> {
-    const ALL: [Error; 21] = [
+    const ALL: [Error; 24] = [
         Error::BadRules,
         Error::Closed,
         Error::StillOpen,
@@ -163,6 +164,9 @@ fn refusal<T: core::fmt::Debug, C: core::fmt::Debug>(
         Error::TooPrecise,
         Error::NotConfirmed,
         Error::AccountTaken,
+        Error::OtherCountry,
+        Error::StillCovered,
+        Error::NoCountry,
     ];
     match r {
         Ok(_) => None,
@@ -221,7 +225,7 @@ fn impossible_rules_are_refused() {
 
 #[test]
 fn a_disaster_pays_a_home_once_and_the_next_one_again() {
-    let t = town(|r| r.cooldown = 0);
+    let t = town(|r| (r.cooldown, r.hazards) = (0, hazard::FLOOD | hazard::WIND));
     t.give(100 * ONE);
     let payee = t.home(1);
     t.wait(60);
@@ -233,7 +237,7 @@ fn a_disaster_pays_a_home_once_and_the_next_one_again() {
     assert_eq!(t.pay(&t.alert(2, |a| (a.incidents, a.began) = (vec![&t.e, id(&t.e, 1)], began)), &[1]), Some(Error::PaidForThis));
     assert_eq!(t.pay(&t.alert(3, |a| a.incidents = vec![&t.e, id(&t.e, 3), id(&t.e, 1)]), &[1]), Some(Error::PaidForThis));
     // A refused call leaves no mark, so disaster 3 alone can still pay.
-    assert_eq!(t.pay(&t.alert(3, |_| ()), &[1]), None);
+    assert_eq!(t.pay(&t.alert(3, |a| a.hazards = hazard::WIND), &[1]), None);
     assert_eq!(t.token.balance(&payee), 20 * ONE);
     t.balanced();
 }
@@ -246,8 +250,11 @@ fn limits_per_home_per_day_and_between_payments() {
     t.wait(60);
     assert_eq!(t.pay(&t.alert(1, |_| ()), &[1, 2, 3, 4, 5, 6]), Some(Error::DailyLimit));
     assert_eq!(t.chest.books().payments, 0);
-    assert_eq!(t.pay(&t.alert(1, |_| ()), &[1, 2, 3, 4, 5]), None);
+    let brief = t.e.ledger().timestamp() + 60;
+    assert_eq!(t.pay(&t.alert(1, |a| a.expires = brief), &[1, 2, 3, 4, 5]), None);
     assert_eq!(t.pay(&t.alert(1, |_| ()), &[6]), Some(Error::DailyLimit));
+    assert_eq!(t.pay(&t.alert(2, |_| ()), &[1]), Some(Error::StillCovered));
+    t.wait(60);
     assert_eq!(t.pay(&t.alert(2, |_| ()), &[1]), Some(Error::TooSoon));
     t.wait(86400);
     assert_eq!(t.pay(&t.alert(3, |_| ()), &[1]), None);
@@ -271,12 +278,71 @@ fn a_home_enrolled_after_the_disaster_began_is_not_paid() {
 }
 
 #[test]
+fn a_neighbouring_countrys_warning_does_not_pay() {
+    let t = town(|_| ());
+    t.give(100 * ONE);
+    t.home(1);
+    t.wait(60);
+    // The area covers the home in both cases.
+    assert_eq!(t.pay(&t.alert(1, |a| a.country = 2), &[1]), Some(Error::OtherCountry));
+    // A message that names no country cannot vouch for one either.
+    assert_eq!(t.pay(&t.alert(2, |a| a.country = 0), &[1]), Some(Error::OtherCountry));
+    assert_eq!(t.pay(&t.alert(3, |_| ()), &[1]), None);
+}
+
+#[test]
+fn a_home_without_a_country_is_only_for_practice() {
+    let nowhere = Place { country: 0, ..HERE };
+    let t = town(|_| ());
+    let payee = Address::generate(&t.e);
+    assert_eq!(refusal(t.chest.try_enrol(&id(&t.e, 1), &nowhere, &payee)), Some(Error::NoCountry));
+    let t = town(|r| r.practice = true);
+    t.give(100 * ONE);
+    assert_eq!(refusal(t.chest.try_enrol(&id(&t.e, 1), &nowhere, &Address::generate(&t.e))), None);
+    assert_eq!(t.pay(&t.alert(1, |a| a.country = 2), &[1]), None);
+}
+
+/// Agencies renew a warning as a fresh message that does not name the first.
+#[test]
+fn an_unlinked_renewal_pays_nothing_while_the_paid_warning_runs() {
+    let t = town(|r| r.hazards = hazard::FLOOD | hazard::WIND);
+    t.give(100 * ONE);
+    t.home(1);
+    t.wait(60);
+    let first = t.e.ledger().timestamp();
+    let paid = t.alert(1, |a| a.expires = first + 5 * 86400);
+    assert_eq!(t.pay(&paid, &[1]), None);
+    let until = t.chest.home(&id(&t.e, 1)).unwrap().covered;
+    assert_eq!(until, first + 5 * 86400);
+
+    // The waiting time of an hour is long over.
+    t.wait(2 * 86400);
+    assert_eq!(t.pay(&t.alert(2, |a| a.expires = first + 9 * 86400), &[1]), Some(Error::StillCovered));
+    // One shared hazard is enough.
+    assert_eq!(t.pay(&t.alert(3, |a| a.hazards = hazard::FLOOD | hazard::WIND), &[1]), Some(Error::StillCovered));
+    // Another hazard is another disaster, and it does not shorten what is covered.
+    assert_eq!(t.pay(&t.alert(4, |a| a.hazards = hazard::WIND), &[1]), None);
+    assert_eq!(t.chest.home(&id(&t.e, 1)).unwrap().covered, until);
+    t.wait(3600);
+    assert_eq!(t.pay(&t.alert(5, |_| ()), &[1]), Some(Error::StillCovered));
+    assert_eq!(t.pay(&t.alert(6, |a| a.hazards = hazard::WIND), &[1]), Some(Error::StillCovered));
+
+    // The second it runs out, a new warning counts again.
+    t.e.ledger().set_timestamp(until - 1);
+    assert_eq!(t.pay(&t.alert(7, |_| ()), &[1]), Some(Error::StillCovered));
+    t.e.ledger().set_timestamp(until);
+    assert_eq!(t.pay(&t.alert(7, |_| ()), &[1]), None);
+    assert_eq!(t.chest.home(&id(&t.e, 1)).unwrap().covered_for, hazard::FLOOD);
+    t.balanced();
+}
+
+#[test]
 fn enrolment_is_once_by_the_organiser_and_never_exact() {
     let t = town(|_| ());
     let e = &t.e;
     let payee = t.home(1);
     let other = Address::generate(e);
-    let enrol = |n, lat, lon| refusal(t.chest.try_enrol(&id(e, n), &Place { lat, lon }, &other));
+    let enrol = |n, lat, lon| refusal(t.chest.try_enrol(&id(e, n), &Place { lat, lon, country: 1 }, &other));
     assert_eq!(enrol(1, 0, 0), Some(Error::AlreadyEnrolled));
     assert_eq!(enrol(2, 100_001, 100_000), Some(Error::TooPrecise));
     assert_eq!(enrol(2, 100_000, -99_999), Some(Error::TooPrecise));

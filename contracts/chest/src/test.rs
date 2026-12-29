@@ -32,8 +32,8 @@ const PARAGUAY: u64 = 1797538094; // 2026-12-17T20:08:14Z
 const PARAGUAY_ENDS: u64 = 1797746400; // 2026-12-20T06:00:00Z
 const CANADA: u64 = 1798236538; // 2026-12-25T22:08:58Z
 const DAY_S: u64 = 86400;
-const IN_PARAGUAY: Place = Place { lat: -2561520, lon: -5467872 };
-const ELSEWHERE: Place = Place { lat: 5110000, lon: 1700000 };
+const IN_PARAGUAY: Place = Place { lat: -2561520, lon: -5467872, country: 600 };
+const ELSEWHERE: Place = Place { lat: 5110000, lon: 1700000, country: 0 };
 
 struct World {
     e: Env,
@@ -134,7 +134,7 @@ fn canada_needs_and_has_two_signatures() {
     let one = Vec::from_array(&w.e, [sigs.get(0).unwrap()]);
     let id = w.alerts.record(&doc, &one, &1);
     let s = chest(&w, |r| r.signers = 0b110);
-    s.chest.enrol(&home(&w.e, 1), &Place { lat: 5510221, lon: -8734651 }, &Address::generate(&w.e));
+    s.chest.enrol(&home(&w.e, 1), &Place { lat: 5510221, lon: -8734651, country: 124 }, &Address::generate(&w.e));
     assert_eq!(code(s.chest.try_pay(&id, &1, &Vec::from_array(&w.e, [home(&w.e, 1)]))), Error::NotSignedByAll as u32);
     s.chest.pay(&both, &0, &Vec::from_array(&w.e, [home(&w.e, 1)]));
 }
@@ -419,10 +419,13 @@ fn asked((doc, sigs): (&[u8], &[u8]), prefix: &[u8], place: Place, change: impl 
     (w.alerts.active(&id, &0).hazards, code(s.chest.try_pay(&id, &0, &Vec::from_array(e, [home(e, 1)]))))
 }
 
-const BELIZE_CITY: Place = Place { lat: 1750000, lon: -8819000 };
-const TRIPOLI: Place = Place { lat: 3289000, lon: 1319000 };
-const SKIDEGATE: Place = Place { lat: 5327000, lon: -13200000 };
-const TAOLAGNARO: Place = Place { lat: -2503000, lon: 4700000 };
+const BELIZE_CITY: Place = Place { lat: 1750000, lon: -8819000, country: 84 };
+const BANDAR_ABBAS: Place = Place { lat: 2718000, lon: 5628000, country: 364 };
+const MANAMA: Place = Place { lat: 2623000, lon: 5059000, country: 48 };
+const GUAYAQUIL: Place = Place { lat: -219000, lon: -7989000, country: 218 };
+const TRIPOLI: Place = Place { lat: 3289000, lon: 1319000, country: 434 };
+const SKIDEGATE: Place = Place { lat: 5327000, lon: -13200000, country: 124 };
+const TAOLAGNARO: Place = Place { lat: -2503000, lon: 4700000, country: 450 };
 const FLOODS: u32 = hazard::FLOOD | hazard::RAIN;
 const FISHING: u32 = hazard::MARINE | hazard::WIND;
 
@@ -462,6 +465,42 @@ fn a_severe_flood_pays_a_flood_chest() {
     );
 }
 
+/// The payments version 3 made wrongly on 28 December 2026, with the original messages.
+#[test]
+fn irans_marine_warning_pays_nobody_on_land_and_nobody_abroad() {
+    let warning = file!("iran-marine");
+    let named = hazard::WINTER | hazard::MARINE;
+    let land = |r: &mut Rules| r.hazards = hazard::ALL & !hazard::MARINE;
+    let any = |r: &mut Rules| r.hazards = hazard::ALL;
+    assert_eq!(asked(warning, b"cap:", BANDAR_ABBAS, land), (named, Error::OtherHazard as u32));
+    assert_eq!(asked(warning, b"cap:", MANAMA, land), (named, Error::OtherHazard as u32));
+    // Even a chest that takes every hazard refuses the home in Bahrain.
+    assert_eq!(asked(warning, b"cap:", BANDAR_ABBAS, any), (named, 0));
+    assert_eq!(asked(warning, b"cap:", MANAMA, any), (named, Error::OtherCountry as u32));
+}
+
+#[test]
+fn ecuadors_unlinked_messages_about_one_forecast_pay_once() {
+    let (first, second) = (file!("ecuador-rain-1"), file!("ecuador-rain-2"));
+    let w = world(sent(second.0, b"cap:") + 60);
+    let e = &w.e;
+    let record = |file| {
+        let (doc, sigs) = load(e, file);
+        w.alerts.record(&doc, &sigs, &0)
+    };
+    let (one, two) = (record(first), record(second));
+    let (a, b) = (w.alerts.active(&one, &0), w.alerts.active(&two, &0));
+    assert!(a.incidents != b.incidents && a.country == 218);
+    let s = chest(&w, |r| r.payments_per_home = 5);
+    s.chest.enrol(&home(e, 1), &GUAYAQUIL, &Address::generate(e));
+    let list = Vec::from_array(e, [home(e, 1)]);
+    s.chest.pay(&one, &0, &list);
+    // A day later the waiting time is over. Version 3 paid again here.
+    e.ledger().set_timestamp(e.ledger().timestamp() + DAY_S);
+    assert_eq!(code(s.chest.try_pay(&two, &0, &list)), Error::StillCovered as u32);
+    assert_eq!(s.chest.books().payments, 1);
+}
+
 #[test]
 fn an_arabic_alert_is_read_by_its_code() {
     assert_eq!(asked(file!("libya-rain"), b"cap:", TRIPOLI, |r| r.hazards = FLOODS), (hazard::RAIN, 0));
@@ -469,7 +508,7 @@ fn an_arabic_alert_is_read_by_its_code() {
 
 #[test]
 fn a_severe_flood_that_is_only_possible_is_too_mild() {
-    let place = Place { lat: 387000, lon: 1152000 };
+    let place = Place { lat: 387000, lon: 1152000, country: 120 };
     assert_eq!(asked(file!("cameroon-flash-flood"), b"cap:", place, |r| r.hazards = FLOODS), (hazard::FLOOD, Error::TooMild as u32));
 }
 

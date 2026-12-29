@@ -4,7 +4,7 @@
 use soroban_sdk::{
     contract, contractclient, contracterror, contractevent, contractimpl, contracttype, panic_with_error, Address, BytesN, Env,
 };
-use stormchest_shared::{covers, hazard, Alert, Place};
+use stormchest_shared::{at_home, covers, hazard, Alert, Place};
 
 #[contractclient(name = "AlertsClient")]
 pub trait AlertsInterface {
@@ -74,7 +74,8 @@ impl Grace {
         if !hazard::allows(loan.hazards, alert.hazards) {
             fail(Error::OtherHazard)
         }
-        if alert.signers & loan.signers != loan.signers || alert.severity < 3 || !covers(&alert, &loan.home) {
+        if alert.signers & loan.signers != loan.signers || alert.severity < 3 || !at_home(&alert, &loan.home) || !covers(&alert, &loan.home)
+        {
             fail(Error::NotCovered)
         }
         for i in alert.incidents.iter() {
@@ -131,7 +132,7 @@ mod test {
             alerts: alerts.clone(),
             signers: 1,
             hazards: hazard::STORM,
-            home: Place { lat, lon },
+            home: Place { lat, lon, country: 600 },
             due,
             grace: 604800,
             extensions_left: 2,

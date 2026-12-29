@@ -5,7 +5,7 @@ use soroban_sdk::{
     contract, contractclient, contracterror, contractevent, contractimpl, contracttype, panic_with_error, token::TokenClient, Address,
     Bytes, BytesN, Env, String, Vec, I256,
 };
-pub use stormchest_shared::{covers, hazard, Alert, Place};
+pub use stormchest_shared::{at_home, covers, hazard, Alert, Place};
 
 #[contractclient(name = "AlertsClient")]
 pub trait AlertsInterface {
@@ -46,7 +46,8 @@ pub struct Rules {
     /// Homes may only be stored on a grid this coarse, in 1e-5 degrees. 1000 is about a
     /// kilometre, so the public ledger never holds a front door.
     pub grid: u32,
-    /// A practice chest also pays homes enrolled after the disaster began.
+    /// A practice chest also pays homes enrolled after the disaster began, and takes homes
+    /// without a country.
     pub practice: bool,
 }
 
@@ -60,6 +61,10 @@ pub struct Home {
     pub confirmed: bool,
     pub paid: u32,
     pub last: u64,
+    /// When the last warning this home was paid for runs out, and its hazards. Until then no
+    /// other warning about the same hazard pays, even if it does not name the first.
+    pub covered: u64,
+    pub covered_for: u32,
 }
 
 #[contracttype]
@@ -116,6 +121,9 @@ pub enum Error {
     TooPrecise = 119,
     NotConfirmed = 120,
     AccountTaken = 121,
+    OtherCountry = 122,
+    StillCovered = 123,
+    NoCountry = 124,
 }
 
 #[contractevent]
@@ -208,6 +216,9 @@ impl Chest {
         if place.lat % rules.grid as i32 != 0 || place.lon % rules.grid as i32 != 0 {
             panic_with_error!(&e, Error::TooPrecise)
         }
+        if place.country == 0 && !rules.practice {
+            panic_with_error!(&e, Error::NoCountry)
+        }
         let key = Key::Home(home.clone());
         if e.storage().persistent().has(&key) {
             panic_with_error!(&e, Error::AlreadyEnrolled)
@@ -220,7 +231,7 @@ impl Chest {
         keep(&e, &taken);
         let since = e.ledger().timestamp();
         let confirmed = rules.witness.is_none();
-        e.storage().persistent().set(&key, &Home { place, payee, since, confirmed, paid: 0, last: 0 });
+        e.storage().persistent().set(&key, &Home { place, payee, since, confirmed, paid: 0, last: 0, covered: 0, covered_for: 0 });
         keep(&e, &key);
         if confirmed {
             Self::book(&e, |b| b.homes += 1);
@@ -251,7 +262,8 @@ impl Chest {
 
     /// Anyone can call this. All the listed homes are paid, or none.
     ///
-    /// A home is paid once per disaster, however many updates the publisher sends.
+    /// A home is paid once per disaster, however many updates the publisher sends, and once
+    /// per hazard while the warning it was paid for runs.
     pub fn pay(e: Env, alert_id: BytesN<32>, info: u32, homes: Vec<BytesN<32>>) {
         let fail = |err: Error| -> ! { panic_with_error!(&e, err) };
         let rules = Self::open(&e);
@@ -292,6 +304,9 @@ impl Chest {
                 e.storage().persistent().set(&claim, &now);
                 keep(&e, &claim);
             }
+            if now < home.covered && home.covered_for & alert.hazards != 0 {
+                fail(Error::StillCovered)
+            }
             if home.paid >= rules.payments_per_home {
                 fail(Error::PaidEnough)
             }
@@ -301,12 +316,18 @@ impl Chest {
             if !covers(&alert, &home.place) {
                 fail(Error::Outside)
             }
+            if !at_home(&alert, &home.place) {
+                fail(Error::OtherCountry)
+            }
             spent += rules.amount;
             if spent > rules.daily_limit {
                 fail(Error::DailyLimit)
             }
             home.paid += 1;
             home.last = now;
+            // A payment for another hazard in the meantime adds to what is covered.
+            home.covered_for = if now < home.covered { home.covered_for | alert.hazards } else { alert.hazards };
+            home.covered = home.covered.max(alert.expires);
             e.storage().persistent().set(&key, &home);
             keep(&e, &key);
             token.transfer(&e.current_contract_address(), &home.payee, &rules.amount);

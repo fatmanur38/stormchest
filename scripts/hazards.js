@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 
 const root = new URL('..', import.meta.url);
-const { hazards } = JSON.parse(fs.readFileSync(new URL('hazards.json', root)));
+const { hazards, seaWords } = JSON.parse(fs.readFileSync(new URL('hazards.json', root)));
 const file = new URL('contracts/shared/src/hazard_codes.rs', root);
 const table = (scheme, prefix) => hazards.flatMap((h) => h[scheme].map((c) => `    (b"${prefix}${c}", ${h.key.toUpperCase()}),`)).join('\n');
 const out = `// Written by scripts/hazards.js from hazards.json. Do not edit by hand.
@@ -17,6 +17,10 @@ ${table('OET:v1.2', 'OET-')}
 /// Canadian Profile of CAP, Event References 0.4.
 pub const CAP_CP: &[(&[u8], u32)] = &[
 ${table('profile:CAP-CP:Event:0.4', '')}
+];
+/// Words in a title that say the warning is for the sea.
+pub const SEA_WORDS: &[&str] = &[
+${seaWords.words.map((w) => `    "${w}",`).join('\n')}
 ];
 `;
 if (process.argv.includes('--check')) {

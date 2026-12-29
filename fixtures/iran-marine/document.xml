@@ -1,0 +1,35 @@
+<?xml-stylesheet type="text/xsl" href="https://cap-sources.s3.amazonaws.com/ir-irimo-fa/alert-style.xsl" ?>
+<cap:alert xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
+  <cap:identifier>urn:oid:2.49.0.1.364.0.2026.12.28.7.38.24</cap:identifier>
+  <cap:sender>donyasadeghnezhad@gmail.com</cap:sender>
+  <cap:sent>2026-12-28T11:08:24+03:30</cap:sent>
+  <cap:status>Actual</cap:status>
+  <cap:msgType>Alert</cap:msgType>
+  <cap:scope>Public</cap:scope>
+  <cap:info>
+    <cap:language>fa</cap:language>
+    <cap:category>Met</cap:category>
+    <cap:event>افزایش سرعت وزش باد، بارش باران و افزایش ارتفاع امواج دریا</cap:event>
+    <cap:responseType>Monitor</cap:responseType>
+    <cap:urgency>Expected</cap:urgency>
+    <cap:severity>Severe</cap:severity>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:eventCode>
+      <cap:valueName>OET:v1.2</cap:valueName>
+      <cap:value>OET-182</cap:value>
+    </cap:eventCode>
+    <cap:onset>2026-12-30T00:00:00+03:30</cap:onset>
+    <cap:expires>2026-12-31T12:00:00+03:30</cap:expires>
+    <cap:senderName>do</cap:senderName>
+    <cap:headline>هشدار هواشناسی دریایی-سطح زرد شماره 99 دوشنبه مورخ 1405/10/07(پیرو هشدار هواشناسی دریایی-سطح زرد شماره 98)</cap:headline>
+    <cap:description>افزایش سرعت وزش باد در محدوده 20 تا 28 نات و افزایش ارتفاع امواج دریا محدوده 1 تا 2 متر در مناطق ساحلی و دور از ساحل</cap:description>
+    <cap:instruction>اثر مخاطره: غرق شدن شناگران و غواصان، پاره شدن تورهای صیادی و آسیب به قفس های پرورش ماهی، اختلال در ترددهای دریایی و تردد قایق های صیادی، شناورهای سبک و نیمه سنگین. اختلال در تردد شناورهای مسافربری و تجاری و اختلال در فعالیت های فراساحلی و سکوهای نفتی
+توصیه: احتیاط در فعالیت های تفریحی و شیلاتی، احتیاط در تردد شناورهای سبک و نیمه سنگین. اتخاذ محدودیت و تمهیدات لازم جهت فعالیت های ساحلی و فراساحلی و فعالیت های سکوهای نفتی و آماده باش برای مواجهه با خسارت احتمالی</cap:instruction>
+    <cap:web>www.irimo.ir</cap:web>
+    <cap:contact>info@irimo.ir</cap:contact>
+    <cap:area>
+      <cap:areaDesc>نواحی ساحلی و دور از ساحل استانهای خوزستان و بوشهر، در خلیج فارس و هرمزگان، در غرب دریای عمان و شرق تنگه هرمز</cap:areaDesc>
+      <cap:polygon>30.3350,49.2627 29.8788,48.4717 29.3056,48.0762 28.3431,48.5156 27.4498,49.2627 26.5492,50.1416 25.9580,50.1855 25.1254,50.5811 25.5226,50.7129 26.2737,50.8008 25.9975,51.5479 25.3639,51.6357 24.7269,51.3721 24.1668,51.1523 24.0465,52.1191 23.9260,53.1738 24.3671,54.2725 24.9661,54.8877 25.8790,55.5908 26.0765,56.2500 25.2447,56.2939 24.4871,56.6016 23.8858,56.9971 23.8456,57.6123 24.0465,57.9199 24.5271,57.9639 25.4433,58.4473 25.8394,57.5684 26.3919,56.8213 27.3327,56.6016 26.9025,55.0195 26.9808,53.5254 27.2546,52.6025 27.8391,51.9873 29.1138,50.6250 30.6379,50.0977 30.1831,49.7021 30.3350,49.2627</cap:polygon>
+    </cap:area>
+  </cap:info>
+</cap:alert>

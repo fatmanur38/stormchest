@@ -11,5 +11,8 @@
  "cameroon-flash-flood": {"title":"Flash flood, Cameroon","from":"Meteo Cameroon","url":"https://cap-sources.s3.amazonaws.com/cm-meteo-en/2026-11-04-13-06-41.xml"},
  "jordan-fog": {"title":"Fog, Jordan","from":"Jordan Meteorological Department","url":"https://cap-sources.s3.amazonaws.com/jo-meteo-ar/2026-12-26-10-54-07.xml"},
  "canada-snow": {"title":"Blowing snow, Fort Severn","from":"Environment and Climate Change Canada","url":"http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T02_20_49_00_00Iurn_oid_2.49.0.1.124.1687205208.2026.xml"},
- "canada-snow-over": {"title":"The update that ended it","from":"Environment and Climate Change Canada","url":"http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T09_10_37_00_00Iurn_oid_2.49.0.1.124.0476565486.2026.xml"}
+ "canada-snow-over": {"title":"The update that ended it","from":"Environment and Climate Change Canada","url":"http://capcp2.naad-adna.pelmorex.com/2026-12-26/2026_12_26T09_10_37_00_00Iurn_oid_2.49.0.1.124.0476565486.2026.xml"},
+ "iran-marine": {"title":"Marine warning, Persian Gulf","from":"Iran Meteorological Organization","url":"https://cap-sources.s3.amazonaws.com/ir-irimo-fa/2026-12-28-07-38-24.xml"},
+ "ecuador-rain-1": {"title":"Heavy rain and thunderstorms, Ecuador","from":"INAMHI Ecuador","url":"https://cap-sources.s3.amazonaws.com/ec-inamhi-es/2026-12-27-22-37-36.xml"},
+ "ecuador-rain-2": {"title":"The same rain in a second message, Ecuador","from":"INAMHI Ecuador","url":"https://cap-sources.s3.amazonaws.com/ec-inamhi-es/2026-12-27-22-43-40.xml"}
 }

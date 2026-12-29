@@ -237,6 +237,7 @@ impl Alerts {
             signers: signers | known.map_or(0, |a| a.signers),
             reference,
             sender: Bytes::from_slice(&e, &sender),
+            country: cap::country(&identifier),
             event: Bytes::from_slice(&e, &need(cap::text(block, &prefix, b"event"))),
             hazards,
             incidents: story.incidents,

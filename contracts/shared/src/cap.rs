@@ -106,6 +106,17 @@ fn degrees(b: &[u8]) -> Option<i32> {
     Some(if neg { -n as i32 } else { n as i32 })
 }
 
+/// The country in an identifier such as `urn:oid:2.49.0.1.364.0.2026...`, where the World
+/// Meteorological Organization puts the ISO 3166 number after `2.49.0.1.`. 0 when there is none.
+pub fn country(identifier: &[u8]) -> u32 {
+    let Some(rest) = identifier.strip_prefix(b"urn:oid:2.49.0.1.") else { return 0 };
+    let end = rest.iter().position(|c| *c == b'.').unwrap_or(rest.len());
+    if end == 0 || end > 3 {
+        return 0;
+    }
+    digits(&rest[..end]).unwrap_or(0) as u32
+}
+
 /// `lat,lon lat,lon ...` packed as big-endian i32 pairs.
 pub fn polygon(b: &[u8]) -> Option<Vec<u8>> {
     let mut out = Vec::new();
@@ -185,6 +196,25 @@ mod test {
         assert_eq!(degrees(b"180"), Some(18000000));
         for bad in [&b""[..], b"-", b".5", b"181", b"1e5", b"12.3x", b"--1", b"1234.5", b"1.2.3"] {
             assert_eq!(degrees(bad), None);
+        }
+    }
+
+    #[test]
+    fn the_country_is_read_only_from_a_whole_identifier() {
+        assert_eq!(country(b"urn:oid:2.49.0.1.364.0.2026.12.28.7.38.24"), 364);
+        assert_eq!(country(b"urn:oid:2.49.0.1.84.0.2026"), 84);
+        assert_eq!(country(b"urn:oid:2.49.0.1.124"), 124);
+        for none in [
+            &b""[..],
+            b"storm",
+            b"urn:oid:2.49.0.1.",
+            b"urn:oid:2.49.0.1..5",
+            b"urn:oid:2.49.0.1.3640.1",
+            b"urn:oid:2.49.0.1.3x4.1",
+            b"urn:oid:2.49.0.2.364.1",
+            b"x urn:oid:2.49.0.1.364.1",
+        ] {
+            assert_eq!(country(none), 0);
         }
     }
 

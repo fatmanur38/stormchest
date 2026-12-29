@@ -18,6 +18,8 @@ pub struct Alert {
     pub reference: BytesN<32>,
     pub sender: Bytes,
     pub event: Bytes,
+    /// ISO 3166 number of the country that sent it, from the identifier. 0 when it names none.
+    pub country: u32,
     /// Bit mask of `hazard`. 0 when the publisher named no hazard we know.
     pub hazards: u32,
     /// The disaster this alert belongs to: the reference of its first message. An
@@ -41,6 +43,14 @@ pub struct Alert {
 pub struct Place {
     pub lat: i32,
     pub lon: i32,
+    /// ISO 3166 number. 0 means that no country was given, and only the area counts.
+    pub country: u32,
+}
+
+/// Whether the alert was sent by the place's own country. The area of an alert can reach across
+/// a border, where another agency warns.
+pub fn at_home(alert: &Alert, place: &Place) -> bool {
+    place.country == 0 || place.country == alert.country
 }
 
 /// Whether a place lies in any area of the alert.
