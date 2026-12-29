@@ -1,0 +1,437 @@
+{
+ "note": "Written by npm run attacks -- --save. Real transactions on Stellar testnet. Homes, donors and money are invented.",
+ "finished": "2026-12-29T14:47:23.615Z",
+ "version": 4,
+ "alerts": "CBQGWXWHABS76OTY2YDYY5YYFAASAEASQTY3C6CPATWVB4DOJR5DF5C4",
+ "alert": {
+  "url": "https://cap-sources.s3.amazonaws.com/ir-irimo-fa/2026-12-28-07-38-24.xml",
+  "event": "افزایش سرعت وزش باد، بارش باران و افزایش ارتفاع امواج دریا",
+  "country": "Iran",
+  "sent": "2026-12-28T07:38:24.000Z",
+  "hazards": [
+   "Snow or ice",
+   "Danger at sea"
+  ],
+  "recorded": "f1eabe9f3e550e47b3c230c2580afddc1f091ddd8a371463ea14eea275e313e8"
+ },
+ "chests": {
+  "attacked": "CDZKLIRKHA4OGD7HDHGXI7MRZXXC72E3ZJXRSW2XKQDYBZHK7TQOKMH2",
+  "other": "CCQORRWQDG5KR3ROJ4KMVUFIUXKNBCNI66FSCQN62LP24DXRWCV7TYGV",
+  "standard": "CCTYIOUERCTXH27VWNVB2NRE7EMWCDXLPJILW3UTD4DFMSIUXGW2EP62"
+ },
+ "attacks": [
+  {
+   "attack": "Change one bit of a genuine alert",
+   "expected": 1,
+   "code": 1,
+   "says": "the signature does not match the text",
+   "hash": "84bcff58e68f96d22f32dd126703c71d6c4a7d44833d23ecef887df43a093020",
+   "at": "2026-12-29T14:45:11.000Z"
+  },
+  {
+   "attack": "Sign a genuine text with a key of our own",
+   "expected": 1,
+   "code": 1,
+   "says": "the signature does not match the text",
+   "hash": "c214f52e7937415bbdc211a750b04dd9643c5cdb6fc95ec0e15163fed1679202",
+   "at": "2026-12-29T14:45:11.000Z"
+  },
+  {
+   "attack": "Name a publisher the contract does not know",
+   "expected": 2,
+   "code": 2,
+   "says": "the key is not on the list",
+   "hash": "1531acee1225b3c972a722317ae2683de0017333c9778da22230ea6d39fc42e2",
+   "at": "2026-12-29T14:45:11.000Z"
+  },
+  {
+   "attack": "Send a genuine test message",
+   "expected": 4,
+   "code": 4,
+   "says": "the message is a test or an exercise",
+   "hash": "8c45b120feae3425309701253481aa4e2ff96bf30c3d11f22eb5d7d1ea7c7a70",
+   "at": "2026-12-29T14:45:11.000Z"
+  },
+  {
+   "attack": "Send an alert that has run out",
+   "expected": 6,
+   "code": 6,
+   "says": "the alert has expired",
+   "hash": "0e88bfdaf9c8e58f7629d73e0c2ce1c752220f86551bfdcca1abb599fdfb89be",
+   "at": "2026-12-29T14:45:11.000Z"
+  },
+  {
+   "attack": "Ask on an alert its publisher has withdrawn",
+   "expected": 10,
+   "code": 10,
+   "says": "the issuer withdrew or updated the alert",
+   "hash": "32dccf334cc9fe5b39cbba8b96e83096cadf467caeecf14c85a55e536571c432",
+   "at": "2026-12-29T14:45:11.000Z"
+  },
+  {
+   "attack": "Ask twice for the same home",
+   "expected": 118,
+   "code": 118,
+   "says": "this home was already paid for this alert chain",
+   "hash": "78a6ef6bb3a74768aa8653bc5c28357bac58ecbd027c4b36e2ae3d33c592897f",
+   "at": "2026-12-29T14:45:11.000Z"
+  },
+  {
+   "attack": "Ask for a home outside the area",
+   "expected": 110,
+   "code": 110,
+   "says": "the home is outside the alert area",
+   "hash": "5fba7d2edf7d655ec9b143dd7ac2c695ef7169ccb72f84356214e79fe2ead1c2",
+   "at": "2026-12-29T14:45:11.000Z"
+  },
+  {
+   "attack": "Ask for a home across the border",
+   "expected": 122,
+   "code": 122,
+   "says": "the alert was sent by another country than the home’s",
+   "hash": "de31933c9e0e1a52ac925de1ee5757285b555e160b4fa62ab3bd54301c412089",
+   "at": "2026-12-29T14:45:11.000Z"
+  },
+  {
+   "attack": "Ask for a home the second person never confirmed",
+   "expected": 120,
+   "code": 120,
+   "says": "the second person has not confirmed this home",
+   "hash": "a76690ca26c5c712d3ca649f36442e3142ebd3346886c5d3975965be6c4ba848",
+   "at": "2026-12-29T14:45:11.000Z"
+  },
+  {
+   "attack": "Ask a standard chest for a home that joined after the alert",
+   "expected": 111,
+   "code": 111,
+   "says": "the home was enrolled after the disaster began",
+   "hash": "1d59929ec409b8ff8e05543a12d4b140dacba0890b0b3beddefc45dafbfd48ca",
+   "at": "2026-12-29T14:45:11.000Z"
+  },
+  {
+   "attack": "Use the alert on a chest for other dangers",
+   "expected": 116,
+   "code": 116,
+   "says": "the alert is about a danger this chest does not pay for",
+   "hash": "bede234eb42aa7b490b936e06f5a31034d98ae928c3bffc23415e71ea4576977",
+   "at": "2026-12-29T14:45:11.000Z"
+  },
+  {
+   "attack": "Enrol a second home for an account that has one",
+   "expected": 121,
+   "code": 121,
+   "says": "this account already belongs to a home, or to the people who run the chest",
+   "hash": "1bebbff6769f2639f8ea2e15de5375a633bda58fa56ba7ebf2563dfde52e9742",
+   "at": "2026-12-29T14:45:11.000Z"
+  },
+  {
+   "attack": "Take a donation back before the chest closes",
+   "expected": 103,
+   "code": 103,
+   "says": "the chest is still open",
+   "hash": "05ba4ca8b6415c22dd99e49a6ab3b59d6a6ca3056c3dd307bf545c848a47dd33",
+   "at": "2026-12-29T14:45:11.000Z"
+  }
+ ],
+ "payment": {
+  "homes": 5,
+  "each": "50000000",
+  "hash": "eb612b1b83ec93294d242369d6673a56a2067c5842d42df9e2d7613a4a633c55"
+ },
+ "donors": [
+  {
+   "account": "GCXIKMUSAJIWABUGRNDVIKGKYTNVF3SU6ET4463R5ESY33IUETRZ2C6K",
+   "gave": "10000000",
+   "gift": "b045cd6a936531919654676f4613489bc9dabf63b37c346b2d5a523cfd1a53b8",
+   "back": "8690757",
+   "returned": "22a6e5f343a60da84fb852ec66fbd0d2e75252c880db3f221ba79e31c445ba26"
+  },
+  {
+   "account": "GDTEQFEF7SXKSZNL3LCGLLUGH4M7DJFUE6MCPUUOW5E4FF5YPSYGA7YX",
+   "gave": "13700001",
+   "gift": "5151d09377dbf9268456c776dc367611e0a291a2f2b2f1f836f1a971c7239a77",
+   "back": "11906338",
+   "returned": "05591b6347a0953890ecd81b0c3709b649f6ac4f46f99da944098909bf1852c4"
+  },
+  {
+   "account": "GA6COAEMAMXBOIY7BZMBMUCUVI7A6THP6HDFH2JHTT5GQMROE7SNA66T",
+   "gave": "17400002",
+   "gift": "03a55aa974053eb95012879a86a0423dbb72c33821957c1116e802492a3659ec",
+   "back": "15121918",
+   "returned": "c68f55c44cd1dbd01cfdb8c6b8071aba580f03616be97c3f7b8b2963230a2a77"
+  },
+  {
+   "account": "GAL4FJTFQHHJ7LUXZWRAI3IIY3HIZGXWSO35E6Z7ZSP53RBQ7ZZW2MEG",
+   "gave": "21100003",
+   "gift": "cca2aeefec2e4891bb1a4aff8f1e0fa7b01013c13ea722e5087adde824eee35a",
+   "back": "18337499",
+   "returned": "2155aabfa3c8bc76b1ea43c3435c83552e74ef8d3f74c61045d8523fc2defba2"
+  },
+  {
+   "account": "GBNHVFBZHIGLRUI2FYYT6J5CSB63XY3AG3E3S67GZFVJPE2U6I32EBEI",
+   "gave": "24800004",
+   "gift": "3a37dc9bc67524f6ec0c783af372727c1df88b285fb6625b9baa8bd81a1206df",
+   "back": "21553081",
+   "returned": "e7dbb03623cc9e1b3361f5cd79c335f56d56761b58d23205e642b47838c8d4be"
+  },
+  {
+   "account": "GBALERTNB4P2ODSYPTU5OLKBPBEQJXLO4WZYF4SF6ZNJFQEJDDXEFUP7",
+   "gave": "28500005",
+   "gift": "d58bbd90b56ac1672412b5d9be9f7293b4a97c31f5e93f28e43369bb5b6e2890",
+   "back": "24768662",
+   "returned": "3fd77740a6fd9e9a4137ebce1e06ce8778c832f935d5ae9fdae42200e0018510"
+  },
+  {
+   "account": "GC3DCLKQC3CFAJSK2D6YUV6SGLKX572MOIBO7ZDYIOXZIJO7ZOJV5VQY",
+   "gave": "32200006",
+   "gift": "02a3cd4599193e9572190adb3ad21058c93b55ca958b107bd61b73e7798b0aea",
+   "back": "27984243",
+   "returned": "647e2a1eea9c17ca11866e83869935b49edd2adbd057eab9b5564be44d98cb05"
+  },
+  {
+   "account": "GAVR3UERRXRXUBSUVWDKBLSRNSCNNZZ57K77G4O7CO4OM2H7YHYGOFVE",
+   "gave": "35900007",
+   "gift": "20f1654aa1e5299a69f04ca322beff1d518472f942230b2d898b0f112a7df415",
+   "back": "31199823",
+   "returned": "93ecf75cba2b8f8745a55983c83302bd5f51fc71b98a63306e9a10844c2d5df9"
+  },
+  {
+   "account": "GAOE3SF2KLUWKV2ZMSLGZZT646PZBSZLM6M6H6H6WHT6SMSBO44DSHNU",
+   "gave": "39600008",
+   "gift": "6b831f2026d6ca68c14ada5aab3a44fbb06432b505672816773326d2bf04b99a",
+   "back": "34415405",
+   "returned": "b71f849748d97140d1d11c545d33852464686a2944c0feaf00cc1d509d27d142"
+  },
+  {
+   "account": "GAXBURBDFCQOLXTOZB5GTH2LMHMYAAZUIEUGCS3KWJ26EBKLNVZ3YGWR",
+   "gave": "43300009",
+   "gift": "4099ac22f93494da1f5140b2559192ecfbad0299b8008522d3370ee793925cf5",
+   "back": "37630986",
+   "returned": "5aa8139f777e0bf09c5204b18846525fd5addcb996fbb04b50ce89a76fa0d0ad"
+  },
+  {
+   "account": "GASKBAOVSYBZDBIPZL5B7FAET2YYBHWTLKINNWYJWMAMJOS6WH7CT4F4",
+   "gave": "47000010",
+   "gift": "a237e5b4d04d032b7bedfac46fbb7a23778dd80da2fe902fb252905f6bce2bf5",
+   "back": "40846567",
+   "returned": "7c812fc5fdef0a68fd8d40e7ec86cd4aab126698d87747abd0bff560e491ce58"
+  },
+  {
+   "account": "GBUBXQV2K3SJHSIJ3FRTZQ2AVPHDHUGHU4LISD2EVOPPC7X32YQLKFDT",
+   "gave": "50700011",
+   "gift": "0aae9acb19fbb1fc6c9e3dc77260010b465c90d8d93897ab2722e71e30436308",
+   "back": "44062147",
+   "returned": "b061b4974155c6c667c38fe691848e822ab532dcd1a25a662a2594f25206f6fb"
+  },
+  {
+   "account": "GCVLLS26EUG6FTEDL7P57TTPNM7NEYEM7VLA3TG3LBQCRQTP5DR2GFZ5",
+   "gave": "54400012",
+   "gift": "8ba146fe0830c0c4509b22edd1d8f4440c118164f8407adde74c8aec7ea6fa3e",
+   "back": "47277729",
+   "returned": "5e23ce91658212a380b84941ad515110b981d8428284352d85fadf79263d2788"
+  },
+  {
+   "account": "GACN4WBPRHFLH4ZPVN36SIPWKEGTFKM74WK5XMYWOUM2W3EP2DQU7USQ",
+   "gave": "58100013",
+   "gift": "c1f3f33a15559feff3067bbf68726c19ae1c0051d50d8dbe91920b9840ffa869",
+   "back": "50493309",
+   "returned": "38824e0553c9d622294fbd4422876374ed0d762392e8f4060d1a6efe3ccf6039"
+  },
+  {
+   "account": "GDEJM4AEWLFACOXYONA5HZKCF5FENFPF6LEPO3DMTY3DWMHNMIHDEJ2T",
+   "gave": "61800014",
+   "gift": "5b0bf5935bbf6d9c8b61071b8f5c93f842c9fa6a480b9ea0fc5f88b5954f183e",
+   "back": "53708891",
+   "returned": "b67a9777120c3fd8ffbbcc8ef072faadfbb0c8fa1d04ea8b14f52090234e98d5"
+  },
+  {
+   "account": "GAFMZFZV5X6GU6FNLVA5TIHSMIQGJHO6YPH5HXVU3E6EBB32QXWH4OUD",
+   "gave": "65500015",
+   "gift": "5fbcf0118559dfd8972d1c16f94a8bf63ecd4cc2a86e959ecd49d5b287b7de5f",
+   "back": "56924472",
+   "returned": "53a8ee7bdef889e64c560d420d63a1eaf6dd7fd964b289d93493b40a0a51c74f"
+  },
+  {
+   "account": "GDOEZZYA76MNZ2ZSKLC45FD43QDVYFR6F5CVHOB5TWT2L4C6EYU6DHQG",
+   "gave": "69200016",
+   "gift": "9cffc27d758455f9107701348d585e5729d87f21a5bedffb2193d80862c33ea9",
+   "back": "60140053",
+   "returned": "7a221df07db772076a1a47d437e7fad13ce0adb0429353274b07e562774ced4d"
+  },
+  {
+   "account": "GABRBZNT5VDHONHBUZKUP73RALJQIP47ISRXFCRKO3ANDDYHRJISRCTX",
+   "gave": "72900017",
+   "gift": "b4cb92143e63b82bdf4747bd74cede38a6bf74f843f9e0e959f58995456aedd5",
+   "back": "63355633",
+   "returned": "699243c474bcf554f2d66a364a2bd466764550ccd4acde42b827b7a16c496d86"
+  },
+  {
+   "account": "GB7XDS3ZKJEIZ3MIM4T3BZCL4ZF6WW4MQ6FNPOECSH55VINOZRYNILJS",
+   "gave": "76600018",
+   "gift": "228640a1fe86e0e2d045629b57fa7d5a9b4b45c88910a52295a88973d9ac720b",
+   "back": "66571215",
+   "returned": "f1608687537c7f359e938d34dabf449dcae1abffc5acc79f85c97766336e0b29"
+  },
+  {
+   "account": "GCSZ5Y37LYUW7WBFU7FCXUBKDUP6673ZX5FO4GOVBC4W6U5TVJB2CMYA",
+   "gave": "80300019",
+   "gift": "a6e95ffa7121f8a0278343caa099d27f1d84d4cb1990b1afd3d1b88000f4d440",
+   "back": "69786795",
+   "returned": "91395382655f6eb20f88fe0ef749c533f059bc1e88f426c568d965e39e6d68b2"
+  },
+  {
+   "account": "GAUIKXLFIDPDGIU4H4VGPLNM3VG5CNMU5JXANFPOA2DA5HDZQUSJRSFT",
+   "gave": "84000020",
+   "gift": "8616eb882137a75081d5557634be24aa5957c1d9d1490c158371c4a6acc06f2b",
+   "back": "73002377",
+   "returned": "9937eba8b6d0b27af0cd76245f63262ab0a27a2bf43c3d9319622c8c9646b302"
+  },
+  {
+   "account": "GCWS7FVTXHJ5ZG2PHNHMX66N7W3J6RWSBXGEWNAI2LG6MVBV3ECAPLVB",
+   "gave": "87700021",
+   "gift": "c0722e5716585a7f7dc95db63d7e618e7ea83c0bbce0e13385ff611aa57f34da",
+   "back": "76217958",
+   "returned": "131d1da9265d913104b276e4a31654a9e4d9c7f4bb4b6d9a430ef9a2e59e2535"
+  },
+  {
+   "account": "GA234MODCQ6I4D565IH6MNMQRZGZVWOE4XSFEP7M5LPN5D65RLOIIJNH",
+   "gave": "91400022",
+   "gift": "34632e51765dafd1d54c74f7d270e05f61f5bd5c86a9b8434e79a5434e65dafe",
+   "back": "79433540",
+   "returned": "28a57f9f4f596e7d980e3f152cd05b96aef5f7afb52c5c501bc24e221e80699d"
+  },
+  {
+   "account": "GDFVQYPKFKYPEEWGRQWE7OL772GY672XG3LKYCGLIQDAW3E23PHLLU3L",
+   "gave": "95100023",
+   "gift": "c26657127648fd3231abb9b10404370c60a02ee1c9e79ce5913c0e2cff8abf5f",
+   "back": "82649119",
+   "returned": "9000405cfb6a4d2ed403dc7f2dd066d46cef8c768cefff8b2b6baffd0fb6c885"
+  },
+  {
+   "account": "GDO3DFKM6OHQE6NBAM7ETT5KIKTFHYPJ2UJ3RBXNHVYRPNB33C3FTPMC",
+   "gave": "98800024",
+   "gift": "6e2337d246ea9fb28d3115229e79db13d2ee2df37d2fd18cfaca62c561a0acef",
+   "back": "85864700",
+   "returned": "407c0d62767c14339dcbc8ce9be57270442b99ae9c8b7ca1a38b39537fb2f793"
+  },
+  {
+   "account": "GA6ODE6QDKD6CGCIENG2DUEE6W44IVK35RYHK33ZZBBY7UNV5CTZKXQF",
+   "gave": "102500025",
+   "gift": "44ec2e762d83200bb8af103a9a430f8ad234fbdbde8269ca40e1e903029042e7",
+   "back": "89080282",
+   "returned": "d5d9b45b926ba5246f004127cb541766de21edce5e5e1f3218d9af4985d33272"
+  },
+  {
+   "account": "GBMVMH6GKWLHTFV7EWY3NYXPXEMWE4SILGH62APA4OPFP55SDX6FDDZH",
+   "gave": "106200026",
+   "gift": "679c172c73387af67129325fb2338d342edcc18efcb6e2ab6fe96af5792f8bd9",
+   "back": "92295863",
+   "returned": "cb5900e2599df1da51c268c9bca5a162af60b49eb385a17217d093225fdbdf93"
+  },
+  {
+   "account": "GBOX4UZGKJ5LSGAKYHZMC2OPYV4MIIAFESAFNVS5YDZRVB7ZNFEEKZYY",
+   "gave": "109900027",
+   "gift": "fd5a36b8471b372d0a6a748ab5d9516c9054a97ab2c87f4892b4c2c5b22ce3fa",
+   "back": "95511443",
+   "returned": "8e3a844f6f75320d32bfd3eb65451046a45f771c7d1493eef2b6760ead35c274"
+  },
+  {
+   "account": "GDACQ7KVVVWOQ244LDYIQLYKD3LHQWJ2N4FAHD4YQUPSB2VSMJ5LDBGO",
+   "gave": "113600028",
+   "gift": "d47ba42737f7bce7a8f816679c86dcf7524470d35254b814955cb1d59975c4bb",
+   "back": "98727025",
+   "returned": "4b4eef54ec13c088dec61a10dfeeb4324beec42741dd77e67653362289cee6d5"
+  },
+  {
+   "account": "GB5QVQ6ISTTSSX5MSIZP2T7QJ64REYEGAUSMPIZZRSJ7JDMPQRN46CCW",
+   "gave": "117300029",
+   "gift": "9f84fedb83b95d183aa2a103cb7f650c6fe1fda28f96f2d530bb0a5828e7b6fc",
+   "back": "101942605",
+   "returned": "d2ba8bb74ca8561c8f6c3111dc5a2333e9247a87c9ecc436ba0d42a7c28cd46f"
+  }
+ ],
+ "totals": {
+  "given": "1909500435",
+  "paid": "250000000",
+  "returned": "1659500435",
+  "left": "0"
+ },
+ "transactions": [
+  "f1eabe9f3e550e47b3c230c2580afddc1f091ddd8a371463ea14eea275e313e8",
+  "dc01fedeca331438253d99c0cd9484d5df3b8178ea0310d8441c4bebeffda6de",
+  "3c070bb3c96c1d8c6d3c5952c0655d75eb0a690cc4a9c4370fce859a86b26d44",
+  "d87f8b2356a1b68d6979d52bb44bd124371a474aafc8c79de11d131a2ce3fc40",
+  "49e212901de5779f8cb3bca1c42b4ee35ace7610ff5cd595d6999a5725cf4873",
+  "5151d09377dbf9268456c776dc367611e0a291a2f2b2f1f836f1a971c7239a77",
+  "b045cd6a936531919654676f4613489bc9dabf63b37c346b2d5a523cfd1a53b8",
+  "34632e51765dafd1d54c74f7d270e05f61f5bd5c86a9b8434e79a5434e65dafe",
+  "c0722e5716585a7f7dc95db63d7e618e7ea83c0bbce0e13385ff611aa57f34da",
+  "8ba146fe0830c0c4509b22edd1d8f4440c118164f8407adde74c8aec7ea6fa3e",
+  "1bb451698c86202759098fbcf00a6d24858a55ff90fbc489bcff8ecba84d5bb1",
+  "fd5a36b8471b372d0a6a748ab5d9516c9054a97ab2c87f4892b4c2c5b22ce3fa",
+  "cca2aeefec2e4891bb1a4aff8f1e0fa7b01013c13ea722e5087adde824eee35a",
+  "8616eb882137a75081d5557634be24aa5957c1d9d1490c158371c4a6acc06f2b",
+  "03a55aa974053eb95012879a86a0423dbb72c33821957c1116e802492a3659ec",
+  "3a37dc9bc67524f6ec0c783af372727c1df88b285fb6625b9baa8bd81a1206df",
+  "0aae9acb19fbb1fc6c9e3dc77260010b465c90d8d93897ab2722e71e30436308",
+  "02a3cd4599193e9572190adb3ad21058c93b55ca958b107bd61b73e7798b0aea",
+  "5b0bf5935bbf6d9c8b61071b8f5c93f842c9fa6a480b9ea0fc5f88b5954f183e",
+  "6e2337d246ea9fb28d3115229e79db13d2ee2df37d2fd18cfaca62c561a0acef",
+  "c26657127648fd3231abb9b10404370c60a02ee1c9e79ce5913c0e2cff8abf5f",
+  "a237e5b4d04d032b7bedfac46fbb7a23778dd80da2fe902fb252905f6bce2bf5",
+  "b4cb92143e63b82bdf4747bd74cede38a6bf74f843f9e0e959f58995456aedd5",
+  "44ec2e762d83200bb8af103a9a430f8ad234fbdbde8269ca40e1e903029042e7",
+  "d58bbd90b56ac1672412b5d9be9f7293b4a97c31f5e93f28e43369bb5b6e2890",
+  "49422ef35e517671a46afbb80c4da038cc36b8d986da351c10e9137f565755a4",
+  "c1f3f33a15559feff3067bbf68726c19ae1c0051d50d8dbe91920b9840ffa869",
+  "5fbcf0118559dfd8972d1c16f94a8bf63ecd4cc2a86e959ecd49d5b287b7de5f",
+  "4099ac22f93494da1f5140b2559192ecfbad0299b8008522d3370ee793925cf5",
+  "9f84fedb83b95d183aa2a103cb7f650c6fe1fda28f96f2d530bb0a5828e7b6fc",
+  "228640a1fe86e0e2d045629b57fa7d5a9b4b45c88910a52295a88973d9ac720b",
+  "6b831f2026d6ca68c14ada5aab3a44fbb06432b505672816773326d2bf04b99a",
+  "9cffc27d758455f9107701348d585e5729d87f21a5bedffb2193d80862c33ea9",
+  "20f1654aa1e5299a69f04ca322beff1d518472f942230b2d898b0f112a7df415",
+  "679c172c73387af67129325fb2338d342edcc18efcb6e2ab6fe96af5792f8bd9",
+  "a6e95ffa7121f8a0278343caa099d27f1d84d4cb1990b1afd3d1b88000f4d440",
+  "d47ba42737f7bce7a8f816679c86dcf7524470d35254b814955cb1d59975c4bb",
+  "1beab776263715baa9e70f72a92df9700fdbdc4af8018804281d289090c00b81",
+  "9c660ab11ea9cd9745743be043088d2bc5c88731fd7c37dabaed0cd98fe1aff8",
+  "3eb585d09aaa55b1a175d0a83d39ffd1b9a61578d8ccb548317f79e4bb8d4fba",
+  "e42067be4936a8754b2b092661084713cb06e5fcec0a0f5c3a02def14b6f366c",
+  "0621e0d7a8bad2b5b1f7fcac53b2b6d775a309fb1ea84638552938b8e89553d6",
+  "c325c7a4524e10f29d88f23eb08a7e7cf0b8ca7108982036016f17198bead09d",
+  "56a5a0f9f47c16899279952592fb1c24ac6fb0e4e79e391dca2a52a6d5edee49",
+  "4b11a45f74460eb0b0b305d3f45a0e4c1f67e119edd8048f04668cbf6cb4622c",
+  "eb612b1b83ec93294d242369d6673a56a2067c5842d42df9e2d7613a4a633c55",
+  "e7dbb03623cc9e1b3361f5cd79c335f56d56761b58d23205e642b47838c8d4be",
+  "3fd77740a6fd9e9a4137ebce1e06ce8778c832f935d5ae9fdae42200e0018510",
+  "05591b6347a0953890ecd81b0c3709b649f6ac4f46f99da944098909bf1852c4",
+  "2155aabfa3c8bc76b1ea43c3435c83552e74ef8d3f74c61045d8523fc2defba2",
+  "93ecf75cba2b8f8745a55983c83302bd5f51fc71b98a63306e9a10844c2d5df9",
+  "5aa8139f777e0bf09c5204b18846525fd5addcb996fbb04b50ce89a76fa0d0ad",
+  "28a57f9f4f596e7d980e3f152cd05b96aef5f7afb52c5c501bc24e221e80699d",
+  "b67a9777120c3fd8ffbbcc8ef072faadfbb0c8fa1d04ea8b14f52090234e98d5",
+  "b061b4974155c6c667c38fe691848e822ab532dcd1a25a662a2594f25206f6fb",
+  "d5d9b45b926ba5246f004127cb541766de21edce5e5e1f3218d9af4985d33272",
+  "c68f55c44cd1dbd01cfdb8c6b8071aba580f03616be97c3f7b8b2963230a2a77",
+  "53a8ee7bdef889e64c560d420d63a1eaf6dd7fd964b289d93493b40a0a51c74f",
+  "647e2a1eea9c17ca11866e83869935b49edd2adbd057eab9b5564be44d98cb05",
+  "7a221df07db772076a1a47d437e7fad13ce0adb0429353274b07e562774ced4d",
+  "22a6e5f343a60da84fb852ec66fbd0d2e75252c880db3f221ba79e31c445ba26",
+  "b71f849748d97140d1d11c545d33852464686a2944c0feaf00cc1d509d27d142",
+  "f1608687537c7f359e938d34dabf449dcae1abffc5acc79f85c97766336e0b29",
+  "9937eba8b6d0b27af0cd76245f63262ab0a27a2bf43c3d9319622c8c9646b302",
+  "7c812fc5fdef0a68fd8d40e7ec86cd4aab126698d87747abd0bff560e491ce58",
+  "131d1da9265d913104b276e4a31654a9e4d9c7f4bb4b6d9a430ef9a2e59e2535",
+  "5e23ce91658212a380b84941ad515110b981d8428284352d85fadf79263d2788",
+  "91395382655f6eb20f88fe0ef749c533f059bc1e88f426c568d965e39e6d68b2",
+  "d2ba8bb74ca8561c8f6c3111dc5a2333e9247a87c9ecc436ba0d42a7c28cd46f",
+  "699243c474bcf554f2d66a364a2bd466764550ccd4acde42b827b7a16c496d86",
+  "9000405cfb6a4d2ed403dc7f2dd066d46cef8c768cefff8b2b6baffd0fb6c885",
+  "38824e0553c9d622294fbd4422876374ed0d762392e8f4060d1a6efe3ccf6039",
+  "cb5900e2599df1da51c268c9bca5a162af60b49eb385a17217d093225fdbdf93",
+  "4b4eef54ec13c088dec61a10dfeeb4324beec42741dd77e67653362289cee6d5",
+  "407c0d62767c14339dcbc8ce9be57270442b99ae9c8b7ca1a38b39537fb2f793",
+  "8e3a844f6f75320d32bfd3eb65451046a45f771c7d1493eef2b6760ead35c274"
+ ]
+}

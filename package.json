@@ -36,6 +36,7 @@
     "judge:all": "npm run test:js && npm run judge && npm run verify:evidence",
     "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"lib/**\" --test-coverage-include=\"relayer/**\" --test-coverage-include=scripts/metrics.js \"test/*.test.js\"",
     "proof": "node scripts/standard.js",
+    "attacks": "node scripts/attacks.js",
     "replay:all": "node scripts/replay-all.js",
     "judge:replay": "node scripts/judge.js --replay",
     "judge:live": "node scripts/judge.js --live",

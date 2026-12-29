@@ -10,7 +10,7 @@ import { ALL, names } from '../lib/hazards.js';
 import { bytes, issuers, json } from '../lib/files.js';
 import { tx } from './report.js';
 
-const FAR = [51.1, 17];
+export const FAR = [51.1, 17];
 const get = async (u) => {
   const r = await fetch(u, { signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'stormchest-judge' } });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -24,7 +24,7 @@ export async function reachable() {
   return passphrase === NETWORK;
 }
 
-async function search(list, canada, most) {
+export async function search(list, canada, most) {
   let answered = 0;
   const found = await Promise.all(list.map(async (feed) => {
     const urls = await get(feed).then((x) => { answered++; return links(x.toString(), canada).slice(0, most); }, () => []);
@@ -37,6 +37,13 @@ async function search(list, canada, most) {
     }));
   }));
   return { answered, found: found.flat().filter(Boolean).sort((a, b) => b.alert.sent - a.alert.sent) };
+}
+
+/** A cell of the public grid of homes that lies in this ring, or undefined when the ring is smaller than a cell. */
+export function spot(ring) {
+  const span = (i, f) => { const l = ring.map((p) => p[i]); return Math.round((Math.min(...l) + (Math.max(...l) - Math.min(...l)) * f) * 100) / 100; };
+  for (let i = 1; i < 60; i++) for (let j = 1; j < 60; j++) if (inside([span(0, i / 60), span(1, j / 60)], [ring])) return [span(0, i / 60), span(1, j / 60)];
+  return undefined;
 }
 
 /** What is deployed, against what is in this repository. */
@@ -96,10 +103,7 @@ export async function live(r, d, usdc) {
 
   // A home on the public grid, inside the alert.
   const [token, unit] = usdc ? [USDC, 'test USDC'] : [XLM, 'test XLM'];
-  const ring = block.rings[0];
-  const span = (i, f) => { const l = ring.map((p) => p[i]); return Math.round((Math.min(...l) + (Math.max(...l) - Math.min(...l)) * f) * 100) / 100; };
-  let place;
-  for (let i = 1; i < 60 && !place; i++) for (let j = 1; j < 60 && !place; j++) if (inside([span(0, i / 60), span(1, j / 60)], [ring])) place = [span(0, i / 60), span(1, j / 60)];
+  const place = spot(block.rings[0]);
   if (!place) return not('No suitable alert was found: the one in force covers less than one cell of the public grid of homes.');
   if (usdc) {
     const bought = await buyUsdc(donor, 100);
