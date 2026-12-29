@@ -15,6 +15,10 @@ Our programs put **445 real messages** on Stellar between 2026-12-25 and 2026-12
 
 The last two rows are counted from the messages. Right, debatable and wrong are our own opinion after reading each title. No meteorologist has checked it. The 8 wrong payments are the ones version 3 really made on testnet on 28 December. We wrote the new rules after seeing them, so this table shows that the rules fix those cases without losing a right payment. It does not show how often the rules will err on messages nobody has seen yet.
 
+## Does the contract read what the message says?
+
+The contract reads the signed XML with a small parser of its own. In this run the program also reads every message with an ordinary XML parser and compares danger, severity, urgency, certainty, both times, the country and every corner of every area. All 461 blocks that were in force when they arrived were read alike.
+
 ## Payments by message
 
 | Message | From | Danger as read by version 4 | Chest | Version 3 | Version 4 | Our opinion |

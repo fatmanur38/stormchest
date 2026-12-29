@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 
 const from = process.argv[2] ?? 'https://stormchest-relayer.onrender.com/log';
-const file = new URL('../runs/log.jsonl', import.meta.url);
+const file = new URL(process.argv[3] ?? '../runs/log.jsonl', import.meta.url);
 const r = await fetch(from, { signal: AbortSignal.timeout(60000) });
 if (!r.ok) throw new Error(`HTTP ${r.status}`);
 const mine = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean) : [];

@@ -108,7 +108,7 @@ mod test {
     #[test]
     fn a_real_alert_moves_the_due_date_once() {
         const SENT: u64 = 1797538094;
-        let e = Env::default();
+        let e = Env::new_with_config(soroban_sdk::testutils::EnvTestConfig { capture_snapshot_at_drop: false });
         e.cost_estimate().budget().reset_unlimited();
         e.ledger().set_timestamp(SENT + 60);
         let bytes = |b: &[u8]| Bytes::from_slice(&e, b);

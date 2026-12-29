@@ -248,4 +248,69 @@ mod test {
         assert_eq!(text(xml, b"cap:", b"event"), None);
         assert_eq!(text(b"<event>unclosed", b"", b"event"), None);
     }
+
+    /// A small generator, so that every run tries the same files.
+    fn dice() -> impl FnMut(usize) -> usize {
+        let mut x = 88172645463325252u64;
+        move |n| {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            (x % n as u64) as usize
+        }
+    }
+
+    /// Everything the alerts contract reads, on 30,000 damaged copies of a real alert. Nobody can sign
+    /// such a file, but a publisher could send one, and then it must be refused and not stop the reader.
+    #[test]
+    fn a_damaged_file_never_stops_the_reader() {
+        let real = include_bytes!("../../../fixtures/iran-marine/document.xml");
+        let mut roll = dice();
+        let mut read = 0;
+        for _ in 0..30_000 {
+            let mut xml = real.to_vec();
+            for _ in 0..=roll(4) {
+                let at = roll(xml.len());
+                match roll(4) {
+                    0 => xml[at] = roll(256) as u8,
+                    1 => xml.truncate(at + 1),
+                    2 => drop(xml.drain(at..(at + roll(40)).min(xml.len()))),
+                    _ => (0..roll(6)).for_each(|_| xml.insert(at, b"<>/:,.- 09"[roll(10)])),
+                }
+                if xml.is_empty() {
+                    break;
+                }
+            }
+            let head = header(&xml, b"cap:");
+            text(head, b"cap:", b"identifier").map(country);
+            text(head, b"cap:", b"sent").map(time);
+            let Some((info, end)) = element(&xml, b"cap:", b"info", 0) else { continue };
+            assert!(end <= xml.len());
+            crate::hazard::of(info, b"cap:");
+            text(info, b"cap:", b"expires").map(time);
+            if let Some(ring) = text(info, b"cap:", b"polygon").and_then(polygon) {
+                inside(&ring, roll(18_000_000) as i32, roll(18_000_000) as i32);
+                read += 1;
+            }
+        }
+        assert!(read > 5_000, "most damaged copies should still reach the area: {read}");
+    }
+
+    /// Numbers written out and read back, whatever they are.
+    #[test]
+    fn positions_and_times_survive_being_written_down() {
+        extern crate std;
+        let mut roll = dice();
+        for _ in 0..20_000 {
+            let n = roll(36_000_001) as i32 - 18_000_000;
+            let sign = if n < 0 { "-" } else { "" };
+            let said = std::format!("{sign}{}.{:05}", n.unsigned_abs() / 100_000, n.unsigned_abs() % 100_000);
+            assert_eq!(degrees(said.as_bytes()), Some(n), "{said}");
+            // A day later is a day later, also over the end of a month or a year.
+            let (y, m, d) = (1971 + roll(200), 1 + roll(12), 1 + roll(27));
+            let at = |d: usize, h: usize| time(std::format!("{y:04}-{m:02}-{d:02}T{h:02}:00:00+00:00").as_bytes()).unwrap();
+            assert_eq!(at(d + 1, 5) - at(d, 5), 86400);
+            assert_eq!(at(d, 23) - at(d, 0), 23 * 3600);
+        }
+    }
 }

@@ -41,7 +41,7 @@ struct World {
 }
 
 fn world(now: u64) -> World {
-    let e = Env::default();
+    let e = Env::new_with_config(soroban_sdk::testutils::EnvTestConfig { capture_snapshot_at_drop: false });
     e.mock_all_auths();
     e.cost_estimate().budget().reset_unlimited();
     e.ledger().set_timestamp(now);
@@ -307,7 +307,7 @@ macro_rules! made_up {
 }
 
 fn two_agencies() -> (Env, Registry<'static>) {
-    let e = Env::default();
+    let e = Env::new_with_config(soroban_sdk::testutils::EnvTestConfig { capture_snapshot_at_drop: false });
     e.cost_estimate().budget().reset_unlimited();
     e.ledger().set_timestamp(1796083300); // 2026-12-01, minutes after the invented alerts
     let issuer = |key: &[u8; 256]| Issuer { modulus: BytesN::from_array(&e, key), ..issuer!(&e, "1", b"") };

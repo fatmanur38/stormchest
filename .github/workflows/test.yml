@@ -28,7 +28,7 @@ jobs:
       - run: cargo llvm-cov --workspace --locked
       # The deployed code must come out of this source, byte for byte.
       - uses: stellar/stellar-cli@v28.0.0
-      - run: stellar contract build --out-dir built
+      - run: stellar contract build --out-dir built --meta source_repo=github:fatmanur38/stormchest
       - run: for n in alerts chest grace; do cmp built/stormchest_$n.wasm wasm/$n.wasm; done
   logic:
     runs-on: ubuntu-latest

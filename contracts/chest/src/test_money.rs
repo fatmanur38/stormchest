@@ -58,7 +58,7 @@ fn id(e: &Env, n: u32) -> BytesN<32> {
 }
 
 fn town(change: impl Fn(&mut Rules)) -> Town {
-    let e = Env::default();
+    let e = Env::new_with_config(soroban_sdk::testutils::EnvTestConfig { capture_snapshot_at_drop: false });
     e.mock_all_auths();
     e.cost_estimate().budget().reset_unlimited();
     e.ledger().set_timestamp(NOW);

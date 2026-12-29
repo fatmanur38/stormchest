@@ -14,7 +14,7 @@ import { v } from '../lib/chain.js';
 import { COUNTRIES, countryName } from '../lib/countries.js';
 import { bytes, issuers, json, wasm } from '../lib/files.js';
 import { FOR_FISHERS, FOR_HOMES, names } from '../lib/hazards.js';
-import { REASONS, inside, place } from '../lib/stormchest.js';
+import { CERTAINTY, REASONS, SEVERITY, URGENCY, inside, place } from '../lib/stormchest.js';
 import { openWorld } from '../lib/world.js';
 
 const DAY = 86400;
@@ -23,6 +23,15 @@ const ONE = 10000000;
 // The rules of the standing chests, as in scripts/deploy.js.
 const CHESTS = { 'homes-canada': [2, FOR_HOMES], 'homes-world': [1, FOR_HOMES], fishers: [1, FOR_FISHERS] };
 const RULES = { urgency: 2, amount: 5 * ONE, payments: 10, cooldown: DAY, dailyLimit: 2000 * ONE, closes: Date.UTC(2027, 2, 31) / 1000 };
+
+/** Whether the contract read the block as an ordinary XML parser does. Positions may differ by a metre, from rounding. */
+function sameAs(alert, n, stored) {
+  const info = alert.infos[n];
+  const rings = stored.areas.map((b) => { const r = Buffer.from(b); return Array.from({ length: r.length / 8 }, (_, i) => [r.readInt32BE(i * 8), r.readInt32BE(i * 8 + 4)]); });
+  return stored.severity === Math.max(0, SEVERITY.indexOf(info.severity)) && stored.urgency === Math.max(0, URGENCY.indexOf(info.urgency)) && stored.certainty === Math.max(0, CERTAINTY.indexOf(info.certainty))
+    && Number(stored.expires) * 1000 === info.expires.getTime() && Number(stored.sent) * 1000 === alert.sent.getTime() && stored.hazards === info.hazards
+    && rings.length === info.rings.length && rings.every((r, i) => r.length === info.rings[i].length && r.every((p, j) => p.every((x, k) => Math.abs(x - info.rings[i][j][k] * 1e5) <= 1)));
+}
 
 /** Plays all messages for one version. Resolves to its payments and its refusals. */
 async function play(version) {
@@ -46,6 +55,8 @@ async function play(version) {
   const blocks = messages.flatMap((m) => { const alert = read(Buffer.from(m.xml), issuers); return Object.entries(m.blocks).map(([n, at]) => ({ alert, url: m.url, n: Number(n), at })); }).sort((a, b) => a.at - b.at || a.n - b.n);
   const [paid, refused, waiting] = [[], {}, []];
   let accepted = 0;
+  let compared = 0;
+  const differ = [];
   const ask = async (job) => {
     const { chest, home, id, block } = job;
     const code = await w.does.pay(w.owner, chest.id, id, block.n, [home.id], { alerts: w.alerts }).then(() => 0, (e) => { if (!e.code) throw e; return e.code; });
@@ -75,6 +86,8 @@ async function play(version) {
       accepted++;
       stored = await w.active(id, block.n);
     } catch (e) { if (!e.code) throw e; continue; }
+    compared++;
+    if (version === 4 && (!sameAs(block.alert, block.n, stored) || stored.country !== Number(/,urn:oid:2\.49\.0\.1\.(\d+)/.exec(block.alert.reference)?.[1] ?? 0))) differ.push(`${block.url} block ${block.n}`);
     if (stored.severity < 3) continue;
     const rings = block.alert.infos[block.n].rings;
     for (const chest of chests) {
@@ -83,7 +96,7 @@ async function play(version) {
     }
   }
   await until(blocks.at(-1).at + 14 * DAY);
-  return { version, messages: messages.length, blocks: blocks.length, accepted, paid, refused, first: blocks[0].at, last: blocks.at(-1).at };
+  return { version, messages: messages.length, blocks: blocks.length, accepted, compared, differ, paid, refused, first: blocks[0].at, last: blocks.at(-1).at };
 }
 
 /** Why a payment was wrong by facts in the messages, or null. */
@@ -109,6 +122,7 @@ const opinion = (p) => (p.town === 'Hoveyzeh' ? HOVEYZEH : Object.entries(OPINIO
 
 function report(runs) {
   const [three, four] = runs;
+  if (four.differ.length) throw new Error(`the contract read these blocks differently: ${four.differ.join(', ')}`);
   const count = (r, g) => r.paid.filter((p) => opinion(p)[0] === g).length;
   const groups = new Map();
   for (const r of runs) for (const p of r.paid) {
@@ -120,7 +134,7 @@ function report(runs) {
   }
   const data = {
     note: 'Real signed messages on simulated ledgers. Homes and money are invented. Written by npm run replay:all -- --save.',
-    messages: three.messages, blocks: three.blocks, from: new Date(three.first * 1000).toISOString(), to: new Date(three.last * 1000).toISOString(),
+    messages: three.messages, blocks: three.blocks, readAlike: four.compared, from: new Date(three.first * 1000).toISOString(), to: new Date(three.last * 1000).toISOString(),
     versions: runs.map((r) => ({ version: r.version, payments: r.paid.length, right: count(r, 'right'), debatable: count(r, 'debatable'), wrong: count(r, 'wrong'), anotherCountry: r.paid.filter((p) => p.abroad).length, whilePaidWarningRan: r.paid.filter((p) => p.again).length, refused: r.refused })),
     alerts: [...groups.values()].sort((a, b) => a.at - b.at),
   };
@@ -143,6 +157,10 @@ Our programs put **${data.messages} real messages** on Stellar between ${data.fr
 | While a warning the home was already paid for still ran | ${a.whilePaidWarningRan} | ${b.whilePaidWarningRan} |
 
 The last two rows are counted from the messages. Right, debatable and wrong are our own opinion after reading each title. No meteorologist has checked it. The ${a.wrong} wrong payments are the ones version 3 really made on testnet on 28 December. We wrote the new rules after seeing them, so this table shows that the rules fix those cases without losing a right payment. It does not show how often the rules will err on messages nobody has seen yet.
+
+## Does the contract read what the message says?
+
+The contract reads the signed XML with a small parser of its own. In this run the program also reads every message with an ordinary XML parser and compares danger, severity, urgency, certainty, both times, the country and every corner of every area. All ${data.readAlike} blocks that were in force when they arrived were read alike.
 
 ## Payments by message
 

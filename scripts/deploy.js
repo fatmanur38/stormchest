@@ -16,6 +16,8 @@ const git = (...args) => execFileSync('git', args, { cwd: root }).toString().tri
 const d = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file)) : {
   network: 'testnet', version: 4, earlier: ['deployments/v1.json', 'deployments/v2.json', 'deployments/v3.json'], started: new Date().toISOString(), commit: git('rev-parse', 'HEAD'),
   startLedger: (await server.getLatestLedger()).sequence, code: {}, chests: {},
+  // scripts/check.js compares this with what the compiled files say of themselves.
+  built: { rustc: '1.98.1', sorobanSdk: '28.0.0', stellarCli: '28.0.0', target: 'wasm32v1-none', source: 'github:fatmanur38/stormchest' },
 };
 const save = () => fs.writeFileSync(file, `${JSON.stringify(d, null, 1)}\n`);
 
