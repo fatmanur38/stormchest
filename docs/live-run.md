@@ -4,21 +4,21 @@ Written by `npm run evidence` from the logs in [runs/](../runs). The alerts are 
 
 | | |
 |---|---|
-| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-29T13:06:42.610Z |
+| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-29T13:51:53.509Z |
 | Countries we can read, with a signature the contract checks | 28 |
 | Countries whose alerts arrived during the run | 15 |
 | Countries with an automatic payment | 9 |
-| Alert messages accepted | 438, holding 468 blocks |
+| Alert messages accepted | 439, holding 470 blocks |
 | Separate disasters among them, counted since version 2 | 110 |
-| Withdrawals and early endings recorded | 78 |
+| Withdrawals and early endings recorded | 80 |
 | Invented homes enrolled now | 370 |
 | Automatic payments | 37 to 29 invented homes, for 13 alerts, together 185 test XLM |
-| From the agency's own timestamp to Stellar, median of 369 alerts sent during the run | 1.9 min |
+| From the agency's own timestamp to Stellar, median of 371 alerts sent during the run | 1.9 min |
 | Of that, from our program reading the file to the ledger | 5 s |
 | From the record on Stellar to a payment, median | 15 s |
 | From the agency's timestamp to a payment, median | 76 s |
 | Fee to record an alert, median | 0.047 XLM at most, before the unused part is refunded. The largest: 0.338 XLM |
-| Alert blocks since version 2, by danger and severity | 327, of which 49 severe or worse, and 42 of those about a danger to homes on land |
+| Alert blocks since version 2, by danger and severity | 329, of which 49 severe or worse, and 42 of those about a danger to homes on land |
 
 A message can hold several blocks, for several areas or languages. They are not separate disasters.
 
@@ -72,6 +72,8 @@ Version 1 did not look at the hazard or at when the disaster began. The versions
 |---|---|---|---|---|
 | homes-canada | Saguenay and 2 more | winter storm | Snow or ice | the alert is milder than the chest’s rule |
 | homes-canada | Channel-Port aux Basques | wind | Strong wind | the home was enrolled after the disaster began |
+| homes-canada | Saguenay and 2 more | winter storm | Snow or ice | the alert is milder than the chest’s rule |
+| homes-canada | Channel-Port aux Basques | wind | Strong wind | the home was enrolled after the disaster began |
 | fishers | Manama and 1 more | افزایش سرعت وزش باد، بارش باران و افزایش ارتفاع امواج دریا | Snow or ice, Danger at sea | the alert is about a danger this chest does not pay for |
 | homes-world | Manama and 2 more | افزایش سرعت وزش باد، بارش باران و افزایش ارتفاع امواج دریا | Snow or ice, Danger at sea | the alert is about a danger this chest does not pay for |
 | fishers | Manta | lluvia tormenta eléctrica | Heavy rain | the alert is about a danger this chest does not pay for |
@@ -108,14 +110,12 @@ Version 1 did not look at the hazard or at when the disaster began. The versions
 | homes-world | San Jose and 3 more | Vientos fuertes | Strong wind | the home was enrolled after the disaster began |
 | fishers | Benghazi and 2 more | أمطار | Heavy rain | the alert is about a danger this chest does not pay for |
 | homes-world | Benghazi and 2 more | أمطار | Heavy rain | the alert is milder than the chest’s rule |
-| homes-world | Bocas del Toro | Viento y oleajes en el Caribe | Danger at sea | the alert is about a danger this chest does not pay for |
-| fishers | Taolagnaro | High seas | Danger at sea | the home was enrolled after the disaster began |
 
 ## What went wrong or was left out
 
 | What | Why | Times |
 |---|---|---|
-| left out | mild, over, or without an area | 1152 |
+| left out | mild, over, or without an area | 1154 |
 | left out | Test, Public | 115 |
 | left out | withdraws nothing recorded | 111 |
 | feed unreachable | fetch failed | 59 |
@@ -132,6 +132,8 @@ Version 1 did not look at the hazard or at when the disaster began. The versions
 
 | Alert | Hazard | Country | Agency sent | On Stellar | Transaction |
 |---|---|---|---|---|---|
+| rainfall, Minor | Heavy rain | Canada | 2026-12-29 13:48 | 2026-12-29 13:50 | [3f57c319](https://stellar.expert/explorer/testnet/tx/3f57c3194794724059cb2359a584bd978c72a0b125f463dc431e41b0112c2108) |
+| rainfall, Moderate | Heavy rain | Canada | 2026-12-29 13:48 | 2026-12-29 13:50 | [57cf14dd](https://stellar.expert/explorer/testnet/tx/57cf14ddb6a33e0baa0ae1275b355e8520758d92abaae72cd9afaab86ab69d20) |
 | snowfall, Minor | Snow or ice | Canada | 2026-12-29 13:05 | 2026-12-29 13:06 | [cd48080b](https://stellar.expert/explorer/testnet/tx/cd48080b24b51f99bf2e5698c628cf553b9a4a058c3c6ed854a729b4cd861aed) |
 | wind, Moderate | Strong wind | Canada | 2026-12-29 12:49 | 2026-12-29 12:51 | [a35f8026](https://stellar.expert/explorer/testnet/tx/a35f8026256c15806b9cf05de5119f10b4746d9ad64907bbcb85b08227cf08eb) |
 | wind, Minor | Strong wind | Canada | 2026-12-29 12:47 | 2026-12-29 12:48 | [88bfcfb4](https://stellar.expert/explorer/testnet/tx/88bfcfb4eb1a0132567e4dd2cbefbad257aeab176061f80e5b7fb6ffe2876bf0) |
@@ -155,5 +157,3 @@ Version 1 did not look at the hazard or at when the disaster began. The versions
 | winter storm, Severe | Snow or ice | Canada | 2026-12-29 09:48 | 2026-12-29 12:41 | [5f44dcd7](https://stellar.expert/explorer/testnet/tx/5f44dcd7bb8b1b560f65b3d97399691dd0b8e535bf5f9814bdc9adea656cddd5) |
 | wind, Moderate | Strong wind | Canada | 2026-12-29 09:34 | 2026-12-29 12:41 | [42d1a896](https://stellar.expert/explorer/testnet/tx/42d1a8967f4fcdb24bfd5f2311932be0220539533d20791bf3db695a2f4c64b4) |
 | freezing rain, Moderate | Snow or ice | Canada | 2026-12-29 09:24 | 2026-12-29 12:41 | [9484f98c](https://stellar.expert/explorer/testnet/tx/9484f98c799138ea1c7117cecca694dc3b35de0ea19427b1442f6aac6e3b3233) |
-| snowfall, Moderate | Snow or ice | Canada | 2026-12-29 09:21 | 2026-12-29 12:40 | [a46e21ed](https://stellar.expert/explorer/testnet/tx/a46e21eddf39f70e754c2990511922dae2ae8b25cb38bcd6ad7212b656343f72) |
-| rainfall, Moderate | Heavy rain | Canada | 2026-12-29 09:15 | 2026-12-29 12:40 | [15a92b36](https://stellar.expert/explorer/testnet/tx/15a92b365895bb542f4e278038830f6990f43ee5f0d07a5c2caecc5202ff02d9) |
