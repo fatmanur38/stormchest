@@ -105,7 +105,7 @@ The first user we have in mind is an association that collects for the region it
 | Work on payments, books and donor reports today | 22 to 34 hours for a campaign of 10,000 |
 | What the contract takes over | The trigger, the payments, the public books and the refunds |
 | A price they would consider | A fixed 100 to 250 dollars a season, no commission |
-| Cost on Stellar | Cents. [The sum](docs/market-fit.md#what-a-season-costs-on-stellar) |
+| Fees on Stellar | About 7 to 38 XLM for the whole season, from fees measured on testnet. [The sum](docs/market-fit.md#what-a-season-costs-on-stellar) |
 
 **[Run your own chest](docs/run-a-chest.md)** goes through such a season step by step, on testnet, and says what is still missing.
 
