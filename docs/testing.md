@@ -8,6 +8,7 @@
 | `npm run judge:all` | The JavaScript tests, the replay, the live check and the check of every claimed payment, one after the other | Testnet, a publisher |
 | `npm run replay:all` | The 445 messages recorded until 29 December, 10:57 UTC, in order, on the code of versions 3 and 4, against the 380 invented homes. It also compares the contract's reader with an ordinary XML parser on every block. [Result](replay-all.md) | Node 22, about a minute |
 | `npm run judge:replay` | 13 stories on real alerts and 14 invented cases on the deployed bytes | Node 22 |
+| `npm run proof` | One standard chest from gift to refund, and 50 homes at once, offline. [Result](standard.md) | Node 22 |
 | `npm run test:e2e` | The built site in Chromium with every outside address blocked: replay, simulation, forms, search, keyboard only, no Stellar, no map, homes written down with the browser offline, 7 screen widths from 360 to 1920, automatic WCAG 2.2 AA rules | Node 22, `npx playwright install chromium` |
 | `npm run check` | Links in the documents, deployed hashes, unfilled pages, secret keys in the built site or the repository | A build |
 | `npm run evidence:check` | Documents and README agree with the logs | Node 22 |
