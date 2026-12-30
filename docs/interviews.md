@@ -12,7 +12,7 @@ Two conversations are not a study. The times and costs below are their own estim
 | Kayseri's warnings come from MeteoUYARI and AFAD, and nobody has confirmed a signed version | It cannot be used there with live alerts | True. We found no signed Turkish source. They suggested past scenarios with test funds |
 | Kayseri also names earthquakes, drought and frost | The contract knows the codes for drought, cold and earthquakes, but we have tested no real message of these kinds. An earthquake message comes after the shaking, not before | Unproven. We would start with floods and wind |
 | Fixed rules hurt when prices, boundaries, families or a certificate change | They cannot be edited, by design | Both proposed the way a chest works: short periods, and a new fund for new terms |
-| Families need cash, a shop or a bank transfer, and help without a phone | Money on a ledger is not yet help | Open. We have never cashed anything out |
+| Families need cash, a shop or a bank transfer, and help without a phone | Money on a ledger is not yet help | Open. We have [tried the way out with a test anchor](evidence.md#from-the-chest-to-an-anchor), which pays nobody |
 | Kayseri would like a fund that rolls over, if donors agreed to it before | A chest only gives back | Donors can give again to the next chest. There is no automatic way |
 
 ## What supports the idea

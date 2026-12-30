@@ -14,6 +14,7 @@
 | `npm run verify:evidence` | Each claimed payment on Stellar's history server: network, chest, function, alert, home, amount, and that the chest was funded first. Also that the four contracts run the code in `wasm/`. GitHub does the same once a day, and [a page](https://stormchest.vercel.app/check/) does it in your browser | Testnet |
 | `npm run judge:live` | The deployed code, a payment asked for by two strangers at once, refusals and a refund, with fresh accounts | Testnet, a publisher |
 | `npm run attacks` | 14 attacks sent to testnet although the dry run refuses them, and 30 donors who give and take back. `-- --check` asks Stellar again about the transactions of [the saved run](attacks.md) | Testnet, an alert in force |
+| `npm run cashout` | A home paid under a real alert sends its test USDC on to a test anchor. `-- --fill` fills in the anchor's page, `-- --check` asks Stellar about the recorded run | Testnet, the test anchor and a severe alert in force |
 | `npm run test:e2e:live` | A payment, seven attempts to cheat and a refund through the site, and opening a chest in XLM and USDC, and a home written down offline and enrolled once when the connection is back, and a donation from a wallet: a stand-in for the Varial extension, which refuses, answers from the wrong network or returns another transaction | Testnet, an alert in force |
 
 CI runs everything that is repeatable on each push. The checks that depend on testnet run by hand in `live.yml`, so that a quiet day or a slow server is never mistaken for broken code.

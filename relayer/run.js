@@ -8,9 +8,10 @@ import { read } from '../lib/cap.js';
 import { links } from '../lib/feeds.js';
 import { names } from '../lib/hazards.js';
 import { REASONS, heardOf, pay, readAlerts, record } from '../lib/stormchest.js';
+import { unfinished } from './again.js';
 import { fetcher } from './fetch.js';
 import { moved, payments } from './pay.js';
-import { MAX_REFERENCES, covered, pause, plan, stateOf } from './plan.js';
+import { MAX_REFERENCES, after, covered, pause, plan, stateOf } from './plan.js';
 
 const root = new URL('..', import.meta.url);
 const json = (path) => JSON.parse(fs.readFileSync(new URL(path, root)));
@@ -31,6 +32,7 @@ const statePath = 'runs/state.json';
 const old = fs.existsSync(new URL(statePath, root)) ? json(statePath) : null;
 const state = old?.contract === d.alerts ? { ...fresh, ...old } : fresh;
 state.paid = moved(state.paid, d.chests);
+const again = unfinished(state.tries);
 const feeds = Object.fromEntries([sources.canada, ...sources.world].map((f) => [f, { failures: 0, next: 0 }]));
 const status = { at: null, state: 'Starting', rpc: { ok: true }, feeds, until: 0, lastRecorded: null, lastPaid: null, lastDelay: null, retries: 0 };
 
@@ -50,6 +52,18 @@ async function each(list, width, action) {
 /** Reads every feed on its own. One that fails is left alone for longer each time and holds up nobody. */
 async function fetchNew() {
   const found = [];
+  const take = async (feed, url) => {
+    try {
+      found.push({ feed, url, alert: read(await net.get(url), issuers), noticed: Date.now() });
+    } catch (e) {
+      // Broken connections are tried again; files that cannot be used are counted once.
+      if (e.passing) { again.later(url, feed); return; }
+      again.done(url);
+      state.seen[url] = Date.now();
+      log({ what: 'not usable', url, why: e.message, status: e.status });
+    }
+  };
+  await each(again.due(), 4, ([url, feed]) => take(feed, url));
   await each(Object.keys(feeds), 8, async (feed) => {
     const f = feeds[feed];
     if (Date.now() < f.next) return;
@@ -66,17 +80,8 @@ async function fetchNew() {
     }
     if (!body) return;
     // The Canadian feed names some files several times.
-    const urls = [...new Set(links(body.toString(), feed === sources.canada))].filter((u) => !state.seen[u]);
-    await each(urls, 4, async (url) => {
-      try {
-        found.push({ feed, url, alert: read(await net.get(url), issuers), noticed: Date.now() });
-      } catch (e) {
-        // Broken connections are tried again; files that cannot be used are counted once.
-        if (e.passing) { net.forget(feed); return; }
-        state.seen[url] = Date.now();
-        log({ what: 'not usable', url, why: e.message, status: e.status });
-      }
-    });
+    const urls = [...new Set(links(body.toString(), feed === sources.canada))].filter((u) => !state.seen[u] && !again.has(u) && !found.some((f) => f.url === u));
+    await each(urls, 4, (url) => take(feed, url));
   });
   return found.sort((a, b) => a.alert.sent - b.alert.sent);
 }
@@ -85,7 +90,8 @@ async function fetchNew() {
 async function insist(action) {
   for (let i = 1; ; i++) {
     try { const r = await action(); status.rpc = { ok: true }; return r; } catch (e) {
-      if (e.code) { status.rpc = { ok: true }; throw e; }
+      // With a number the contract refused. `rejected` is an answer too: the same call will not run a second later.
+      if (e.code || e.kind === 'rejected') { status.rpc = { ok: true }; throw e; }
       status.rpc = { ok: false, why: e.message.slice(0, 200) };
       if (i === 3) throw e;
       status.retries++;
@@ -97,8 +103,8 @@ async function insist(action) {
 async function carry({ feed, url, alert, noticed }) {
   const base = { url, event: alert.infos[0]?.event, sent: alert.sent.toISOString(), bytes: alert.document.length };
   const known = alert.references.length > 0 && (await heardOf(d.alerts, alert.references)).length > 0;
-  const { skip, why, blocks } = plan(alert, known);
-  const done = () => { state.seen[url] = Date.now(); delete state.tries[url]; save(statePath, state); };
+  const { skip, why, blocks, dropped } = plan(alert, known);
+  const done = () => { state.seen[url] = Date.now(); again.done(url); save(statePath, state); };
   if (skip) {
     log({ what: skip, ...base, why });
     // Somebody else may still record what this message retires. Then it has to go in after all.
@@ -106,6 +112,9 @@ async function carry({ feed, url, alert, noticed }) {
     return done();
   }
   if (alert.references.length > MAX_REFERENCES) log({ what: 'long history', ...base, why: `${alert.references.length} references, the contract follows the newest ${MAX_REFERENCES}` });
+  if (dropped) log({ what: 'blocks left out', ...base, why: `${dropped} milder blocks of ${dropped + blocks.length}` });
+  let open = false; // One block that cannot be recorded does not hold up the others.
+  let n = 0;
   // Someone else, or an earlier run, may have carried it already.
   const ends = alert.kind === 'Cancel' || blocks[0].ends;
   const there = ends ? [] : await readAlerts(d.alerts, blocks.map((b) => ({ id: alert.id, info: b.n })));
@@ -124,16 +133,13 @@ async function carry({ feed, url, alert, noticed }) {
       }
       if (stored && !stored.replaced) askFor(alert, b, stored);
     } catch (e) {
-      if (e.code) { log({ what: 'refused', ...base, info: b.n, code: e.code, publisher: alert.sender, id: alert.id, why: REASONS[e.code] }); continue; }
-      const n = (state.tries[url]?.n ?? 0) + 1;
-      state.tries[url] = { n, withdrawal: ends };
-      // While Stellar is away nothing is given up, and a message that retires another one never is.
-      const stay = n < 5 || !status.rpc.ok || known;
-      log({ what: stay ? 'will try again' : 'given up', ...base, info: b.n, publisher: alert.sender, id: alert.id, tries: n, why: e.message.slice(0, 200) });
-      if (stay) { net.forget(feed); save(statePath, state); return; }
+      if (!e.code) n ||= again.later(url, feed, { withdrawal: ends });
+      const what = after(e, n, known);
+      log({ what, ...base, info: b.n, publisher: alert.sender, id: alert.id, ...(e.code ? { code: e.code, why: REASONS[e.code] } : { tries: n, why: e.message.slice(0, 200) }) });
+      open ||= what === 'will try again';
     }
   }
-  done();
+  if (open) save(statePath, state); else done();
 }
 
 /** Notes the homes this alert may pay. The payments themselves are made by `desk`, which survives a restart. */
@@ -160,7 +166,7 @@ async function watched() {
   for (const [url, w] of all) if (w.references.some((r) => heard.has(r))) {
     delete state.watch[url];
     delete state.seen[url];
-    net.forget(w.feed);
+    again.soon(url, w.feed);
     log({ what: 'needed after all', url, why: 'what it retires is now on Stellar' });
   }
 }
@@ -191,10 +197,11 @@ do {
       await desk.work();
     }
     if (status.rpc.ok) for (const f of await fetchNew()) {
-      try { await carry(f); } catch (e) { troubled = true; net.forget(f.feed); log({ what: 'will try again', url: f.url, why: e.message.slice(0, 200) }); }
+      try { await carry(f); } catch (e) { troubled = true; again.later(f.url, f.feed); log({ what: 'will try again', url: f.url, why: e.message.slice(0, 200) }); }
     }
     if (status.rpc.ok) await desk.work();
     for (const list of [state.seen, state.paid, state.refused]) for (const [k, t] of Object.entries(list)) if (Date.now() - t > FORGET * (list === state.seen ? 1 : 5)) delete list[k];
+    for (const [url, t] of Object.entries(state.tries)) if (Date.now() - (t.at ?? 0) > FORGET) again.done(url);
     save(statePath, state);
   } catch (e) { troubled = true; log({ what: 'round failed', why: e.message.slice(0, 200) }); }
   status.waiting = desk.waiting.map(({ chest, town, kind, tries, sent }) => ({ chest, town, kind: kind ?? 'new', tries, sent }));

@@ -115,6 +115,6 @@ Keep the random number of each home beside the family's name, off the chain. Wit
 ## What is still missing
 
 - A wallet for the organiser on the site.
-- Payments in cash. We have never cashed anything out.
+- Payments in cash. A home can [send its USDC on to an anchor](evidence.md#from-the-chest-to-an-anchor), tried on testnet. You would need a real anchor that pays out where the families live.
 - A relayer that serves every chest by itself.
 - An audit, a legal review, and one real association that has tried this. [All limitations](limitations.md).

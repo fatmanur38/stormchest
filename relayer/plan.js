@@ -1,27 +1,43 @@
 // The relayer's decisions, without network or disk, so that they can be tested.
 import { MODERATE, blocks } from '../lib/feeds.js';
 import { allows } from '../lib/hazards.js';
-import { inside } from '../lib/stormchest.js';
+import { SEVERITY, inside } from '../lib/stormchest.js';
 
 export const MAX_REFERENCES = 40; // As in contracts/alerts.
 export const MAX_BYTES = 120000; // A Stellar transaction holds at most 132 KB.
+export const MAX_BLOCKS = 20; // Each block costs a transaction. The most severe go first, and what is left out is logged.
 
 /** What to do with a file. `known` says whether an alert it refers to is already on Stellar. */
 export function plan(alert, known, now = Date.now()) {
   if (alert.status !== 'Actual' || alert.scope !== 'Public') return { skip: 'left out', why: `${alert.status}, ${alert.scope}` };
   let chosen;
+  let dropped = 0;
   if (alert.kind === 'Cancel') {
     if (!known) return { skip: 'left out', why: 'withdraws nothing recorded' };
     chosen = [{ n: 0, rings: [], event: 'withdrawal' }];
   } else {
     // An update of something on Stellar always goes in, even a mild one, because it retires the older alert.
-    chosen = blocks(alert, known ? 0 : MODERATE, now);
+    chosen = blocks(alert, MODERATE, now);
+    if (!chosen.length && known) chosen = blocks(alert, 0, now).slice(0, 1);
+    if (chosen.length > MAX_BLOCKS) {
+      dropped = chosen.length - MAX_BLOCKS;
+      chosen = [...chosen].sort((a, b) => SEVERITY.indexOf(b.severity) - SEVERITY.indexOf(a.severity)).slice(0, MAX_BLOCKS).sort((a, b) => a.n - b.n);
+    }
     // One that is already over or names no area still ends what came before it.
     if (!chosen.length && known && alert.infos.length) chosen = [{ n: 0, rings: [], event: alert.infos[0].event, ends: true }];
     if (!chosen.length) return { skip: 'left out', why: 'mild, over, or without an area' };
   }
   if (alert.document.length > MAX_BYTES) return { skip: 'too large', why: `${alert.document.length} bytes` };
-  return { blocks: chosen };
+  return { blocks: chosen, dropped };
+}
+
+/**
+ * What to do after a block could not be recorded, the `n`th time. Only a call that Stellar says it
+ * cannot run is ever given up, and never one that retires something already on Stellar.
+ */
+export function after(e, n, known) {
+  if (e.code) return 'refused';
+  return e.kind === 'rejected' && !known && n >= 5 ? 'given up' : 'will try again';
 }
 
 /**
