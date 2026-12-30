@@ -119,3 +119,15 @@ Version 4 runs since 29 December 2026. Three rules are new, each made after a mi
 `npm run replay:all` plays all 445 recorded messages on both versions. Version 3 makes 76 payments, 8 of them wrong. Version 4 makes 68, none of them wrong in our reading, and no right one is lost: [the table](replay-all.md). `npm run judge:replay` shows the messages from Iran and Ecuador one by one.
 
 370 of its homes are the same invented ones, enrolled again on new contracts, and ten in Mozambique joined later that day. They were all confirmed on 29 December, so a warning that had begun before does not pay them. The payments it has made since are in [live-run.md](live-run.md#payments).
+
+Its first 16 automatic payments, until 30 December, 12:25 UTC. We read each warning and calculated separately, from its published area, that every paid home lies inside it:
+
+| UTC | Warning | Paid | Our reading |
+|---|---|---|---|
+| 29 December, 20:32 | Solomon Islands, "Heavy rain warning number three", orange | Gizo, Auki, Noro | **Debatable.** Number two had run out 24 hours before and is not named. It may be the same rain, and number two came before these homes were confirmed |
+| 29 December, 23:40 to 23:41 | Paraguay, storm systems, orange: 50 to 100 mm of rain and gusts around 90 km/h, from 03:00 | 12 homes, [Asunción](https://stellar.expert/explorer/testnet/tx/65d8ffc9b822951184741ab1fff0e38dba18eab316a375efcc0f11498c920812) first | Right. Paid about three hours before the warning's own start |
+| 30 December, 09:09 | Canada, winter storm, orange, signed by the government, from 06:00 on 31 December | [Makkovik](https://stellar.expert/explorer/testnet/tx/1e7b68a455387723aac500a0eed0198b52826aa1a35142c3ded70c23fff16051) | Right. Paid 129 seconds after the warning and almost 21 hours before its start. Milder statements about the weather there had been out since the day before, and paid nothing |
+
+At 20:34 on 29 December the Solomon Islands sent the same warning again as "number five", without naming number three. The chest refused all three homes (123). Version 3 had no such rule: when it met the same kind of repeat in Ecuador, it paid five homes twice.
+
+Whether a storm then came to these places we do not know. The chest pays on a warning, not on damage.
