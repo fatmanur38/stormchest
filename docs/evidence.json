@@ -1,15 +1,15 @@
 {
  "note": "Alerts are real. Homes, donors and money are invented, on Stellar testnet. Written by scripts/evidence.js.",
  "from": "2026-12-25T22:25:39.464Z",
- "to": "2026-12-30T16:26:03.306Z",
+ "to": "2026-12-30T16:45:03.826Z",
  "metrics": {
   "countriesLookedAt": 115,
   "countriesSupported": 29,
   "countriesSeen": 15,
   "countriesPaidIn": 10,
-  "messagesAccepted": 621,
-  "blocksAccepted": 669,
-  "disasters": 143,
+  "messagesAccepted": 622,
+  "blocksAccepted": 670,
+  "disasters": 144,
   "withdrawals": 135,
   "leftOut": 1448,
   "refusedByContract": 0,
@@ -22,20 +22,20 @@
   "homesPaid": 45,
   "alertsThatPaid": 16,
   "paidOut": 265,
-  "alertsMeasured": 570,
+  "alertsMeasured": 571,
   "medianSecondsPublisherToLedger": 114,
   "medianSecondsRelayerToLedger": 5,
   "medianSecondsPublisherToPayment": 76,
   "medianSecondsRecordToPayment": 15,
   "medianRecordingFeeAtMostXlm": 0.053,
   "largestRecordingFeeAtMostXlm": 0.338,
-  "blocksGraded": 528,
+  "blocksGraded": 529,
   "blocksSevere": 72,
   "blocksForHomes": 65,
   "feedFailures": 61,
   "repeated": 3,
   "givenUp": 0,
-  "lastAccepted": "2026-12-30T16:26:02.000Z"
+  "lastAccepted": "2026-12-30T16:45:02.000Z"
  },
  "payments": [
   {
@@ -1762,6 +1762,18 @@
  "alerts": [
   {
    "version": 4,
+   "alert": "صقيع وضباب (Moderate)",
+   "headline": "صقيع وضباب",
+   "hazards": "",
+   "severity": "Moderate",
+   "country": "Jordan",
+   "sent": "2026-12-30T16:43:33.000Z",
+   "recorded": "2026-12-30T16:45:02.000Z",
+   "hash": "5284814f3690001489f8654b2847e443b3763b0ad07c78c7f6a7ddd1f9c54f02",
+   "source": "https://cap-sources.s3.amazonaws.com/jo-meteo-ar/2026-12-30-16-43-33.xml"
+  },
+  {
+   "version": 4,
    "alert": "snowfall",
    "headline": "yellow warning - snowfall - in effect",
    "hazards": "Snow or ice",
@@ -2467,18 +2479,6 @@
    "recorded": "2026-12-30T03:47:57.000Z",
    "hash": "7092bf39f4aa18708cd52c9ed53b5302024f56cb1ac30386f3d86fe96114d61e",
    "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-30/2026_12_30T03_46_04_00_00Iurn_oid_2.49.0.1.124.2206967140.2026.xml"
-  },
-  {
-   "version": 4,
-   "alert": "wind",
-   "headline": "yellow warning - Wreckhouse wind - in effect",
-   "hazards": "Strong wind",
-   "severity": "Moderate",
-   "country": "Canada",
-   "sent": "2026-12-30T03:41:10.000Z",
-   "recorded": "2026-12-30T03:42:57.000Z",
-   "hash": "f6ffc0e28a51bf26a9827e35f2ceea09323e7162d715ddb6fe8e984ffc1e555d",
-   "source": "http://capcp2.naad-adna.pelmorex.com/2026-12-30/2026_12_30T03_41_10_00_00Iurn_oid_2.49.0.1.124.0293435367.2026.xml"
   }
  ]
 }
