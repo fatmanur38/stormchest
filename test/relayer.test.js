@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { MAX_BYTES, covered, pause, plan, stateOf } from '../relayer/plan.js';
+import { unfinished } from '../relayer/again.js';
+import { MAX_BLOCKS, MAX_BYTES, after, covered, pause, plan, stateOf } from '../relayer/plan.js';
 import { links } from '../lib/feeds.js';
 import { FOR_FISHERS, FOR_HOMES, mask } from '../lib/hazards.js';
 
@@ -19,6 +20,37 @@ test('drills, private messages, mild, expired and oversized alerts stay out, eac
   assert.equal(skip({ infos: [block({ rings: [] })] }).skip, 'left out');
   assert.deepEqual(skip({ document: Buffer.alloc(MAX_BYTES + 1) }), { skip: 'too large', why: `${MAX_BYTES + 1} bytes` });
   assert.equal(skip({}).blocks.length, 1);
+});
+
+test('every block of a message is carried; past twenty the most severe are, and the rest are counted', () => {
+  const many = (n, last) => alert({ infos: [...Array(n - 1).fill(block({ severity: 'Moderate' })), block(last)] });
+  assert.equal(plan(many(6, {}), false, NOW).blocks.length, 6);
+  const { blocks, dropped } = plan(many(MAX_BLOCKS + 5, { severity: 'Extreme' }), false, NOW);
+  assert.deepEqual([blocks.length, dropped, blocks.at(-1).severity], [MAX_BLOCKS, 5, 'Extreme']);
+});
+
+test('only a call that Stellar cannot run is given up, and never one that retires a known alert', () => {
+  const rejected = { kind: 'rejected' };
+  assert.deepEqual([after({ code: 6 }, 0, false), after(rejected, 4, false), after(rejected, 5, false), after(rejected, 50, true)], ['refused', 'will try again', 'given up', 'will try again']);
+  for (const kind of ['away', 'poor', 'busy', 'unknown', undefined]) assert.equal(after({ kind }, 50, false), 'will try again');
+});
+
+test('an unfinished message is asked for by its own address, later each time, also after a restart', () => {
+  let clock = 0;
+  const tries = {};
+  const list = unfinished(tries, { now: () => clock, random: () => 1 });
+  assert.deepEqual([list.later('u', 'feed'), list.has('u'), list.due()], [1, true, []]);
+  clock = 60000;
+  assert.deepEqual(list.due(), [['u', 'feed']]);
+  assert.equal(list.later('u', 'feed', { withdrawal: true }), 2);
+  clock = 179999;
+  assert.deepEqual(list.due(), []);
+  clock = 180000;
+  const next = unfinished(JSON.parse(JSON.stringify(tries)), { now: () => clock });
+  assert.deepEqual(next.due(), [['u', 'feed']]);
+  next.done('u');
+  next.soon('w', 'feed');
+  assert.deepEqual([next.has('u'), next.due()], [false, [['w', 'feed']]]);
 });
 
 test('a mild update of a known alert is carried, because it retires the older one', () => {

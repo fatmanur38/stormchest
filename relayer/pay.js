@@ -38,14 +38,21 @@ export function payments({ state, save, send, look, log, now = Date.now, random 
       // It failed, or its time is over and it can no longer land.
       Object.assign(job, { hash: undefined, until: undefined });
     }
-    if (job.newer) Object.assign(job, job.newer, { newer: undefined });
+    if (job.newer) Object.assign(job, { others: [] }, job.newer, { newer: undefined });
     try {
       const r = await send(job, async ({ hash, until }) => { Object.assign(job, { hash, until }); await save(); });
       return receipt(key, job, r);
     } catch (e) {
       if (e.code === 118) { close(key, job); return log({ what: 'already paid', ...about(job), code: 118, why: 'this home already has its payment for this alert chain' }); }
       if (NOT_YET.includes(e.code)) return later(job, e.code === 310 ? 'chest empty' : 'not yet', REASONS[e.code]);
-      if (e.code) { delete state.jobs[key]; return log({ what: 'payment refused', ...about(job), code: e.code, why: REASONS[e.code] ?? `error ${e.code}` }); }
+      if (e.code) {
+        log({ what: 'payment refused', ...about(job), code: e.code, why: REASONS[e.code] ?? `error ${e.code}` });
+        // Another block of the same message may name a danger the chest does pay for.
+        const [next, ...others] = job.others ?? [];
+        if (next) Object.assign(job, next, { others, tries: 0, next: 0, kind: undefined, hash: undefined, until: undefined });
+        else delete state.jobs[key];
+        return;
+      }
       // `busy` and `poor` were turned away before entering the ledger, `failed` left no trace but its fee.
       if (['busy', 'poor', 'failed'].includes(e.kind)) Object.assign(job, { hash: undefined, until: undefined });
       later(job, { poor: 'relayer has no XLM', unknown: 'unknown' }[e.kind] ?? 'unreachable', e.message.slice(0, 200));
@@ -59,7 +66,12 @@ export function payments({ state, save, send, look, log, now = Date.now, random 
         const key = jobKey(chest.id, h.id, alert.incidents[0]);
         const job = state.jobs[key];
         // An update retires the alert this job was about, so the job goes on with the update.
-        if (job && job.alert !== alert.alert) job.newer = alert;
+        // A message can have several blocks. The first is asked for, the others wait in case it is refused.
+        if (job) {
+          const last = job.newer ?? job;
+          if (last.alert !== alert.alert) job.newer = alert;
+          else if (last.info !== alert.info && !last.others?.some((o) => o.info === alert.info)) last.others = [...(last.others ?? []), alert];
+        }
         if (job || alert.incidents.some((i) => state.paid[jobKey(chest.id, h.id, i)])) continue;
         state.jobs[key] = { chest: chest.key, contract: chest.id, home: h.id, town: h.town, amount: '5', token: 'XLM', ...alert, tries: 0, next: 0 };
       }
@@ -68,8 +80,11 @@ export function payments({ state, save, send, look, log, now = Date.now, random 
     async work() {
       for (const [key, job] of Object.entries(state.jobs)) {
         if (job.next > now()) continue;
-        try { await settle(key, job); } catch (e) { later(job, 'unreachable', e.message.slice(0, 200)); }
-        await save();
+        // After a refusal the job may go on at once with the next block of the message.
+        do {
+          try { await settle(key, job); } catch (e) { later(job, 'unreachable', e.message.slice(0, 200)); }
+          await save();
+        } while (state.jobs[key] === job && !job.next);
       }
     },
     get waiting() { return Object.values(state.jobs); },

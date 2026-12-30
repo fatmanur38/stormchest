@@ -6,6 +6,7 @@ import { wasm } from '../lib/files.js';
 import { simulatedAgency } from '../lib/simulate.js';
 import { coarse, inside, precision } from '../lib/stormchest.js';
 import { openWorld } from '../lib/world.js';
+import { payments } from '../relayer/pay.js';
 
 const START = Date.UTC(2030, 0, 1) / 1000;
 const SENDER = 'agency@example.org';
@@ -156,6 +157,23 @@ test('a renewal without a link pays nothing while the paid warning runs, and is 
     assert.equal(await home.holds(), 10 * payments);
     assert.equal(await chest.holds(), 100 - 10 * payments);
   }
+});
+
+test('a flood in the second block is paid by the relayer, although the wind in the first is refused', async () => {
+  const w = await open();
+  const chest = await w.chest();
+  const home = await chest.home([1, 1, 999]);
+  w.at(START + 101);
+  await chest.pay(await w.record(await message('wind', START + 100, { blocks: [{ code: 'OET-218' }] })), home);
+  w.at(START + 201);
+  const both = await message('both', START + 200, { blocks: [{ code: 'OET-218' }, { code: 'OET-081' }] });
+  const [id] = [await w.record(both, 0), await w.record(both, 1)];
+  const lines = [];
+  const desk = payments({ state: {}, save() {}, log: (l) => lines.push([l.what, l.info, l.code]), look: null, send: async (job) => { const r = await chest.pay(id, home, job.info); return { hash: 'h', at: r.at ?? 1 }; } });
+  for (const info of [0, 1]) desk.add({ id: chest.id, key: 'c' }, [{ id: home.id.toString('hex'), town: 'T' }], { alert: id.toString('hex'), info, incidents: ['d'] });
+  await desk.work();
+  assert.deepEqual(lines, [['payment refused', 0, 123], ['paid', 1, undefined]]);
+  assert.equal(await home.holds(), 20);
 });
 
 test('after the paid warning has run out, a renewal without a link is paid as a new disaster', async () => {

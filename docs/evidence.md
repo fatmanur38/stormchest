@@ -49,6 +49,19 @@ The same checks on 26 December with version 3:
 
 A gift of 25 test XLM from a real Albedo wallet to a standing chest: [2e465956](https://stellar.expert/explorer/testnet/tx/2e465956d97f1c242dc0fd44d06ca27093dff7a9fb3a856f865033cbf5b1c9a2). And 10 from a real Varial wallet: [6ec216b8](https://stellar.expert/explorer/testnet/tx/6ec216b8ed7ab75286dbbd61f528685304842811b3f5d9f79918a0ce6e4988bc).
 
+## What the relayer could have missed
+
+On 30 December 2026 AI reviewers that a friend had set to judge this project read the relayer and said it could lose a payment without a word. They were right, and we could repeat it in four ways:
+
+| It could happen that | Now |
+|---|---|
+| Only the first four blocks of a message were carried, even if the fifth was the most severe | Up to 20, the most severe first, and the log says what was left out |
+| A home was refused for the first block of a message, such as wind, and never asked for the second, such as flood | The next block is asked for |
+| One block that Stellar could not run held up the blocks after it, and was taken for a lost connection | The others go on. After five tries it is given up, and the log says so |
+| A message that failed once was read again only if the feed still named it | It is kept on disk and fetched by its own address |
+
+We found no payment that was lost this way: none of our 445 recorded messages had more than one block rated moderate or higher, and a chest pays only for severe ones. The contracts were not touched. Tests: `test/pay.test.js`, `test/relayer.test.js` and one on the deployed contract code in `test/rules.test.js`.
+
 ## What each version got wrong
 
 | Version | Automatic payments | Wrong |

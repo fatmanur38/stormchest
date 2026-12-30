@@ -154,6 +154,35 @@ test('an update that arrives while a payment waits takes its place', async () =>
   assert.deepEqual([asked, desk.waiting.length, Object.keys(state.paid).length], [['first', 'second'], 0, 2]);
 });
 
+test('when one block of a message is refused, the next one is asked for, and the home is paid once', async () => {
+  const asked = [];
+  const lines = [];
+  const state = {};
+  const desk = payments({ state, save() {}, log: (l) => lines.push(l), look: null, send: async (job) => { asked.push([job.alert, job.info]); if (job.info < 2) throw Object.assign(new Error(), { code: 123 }); return { hash: 'h', at: 1 }; } });
+  const home = [{ id: 'H', town: 'T' }];
+  for (const info of [0, 1, 1, 2, 3]) desk.add({ id: 'C', key: 'c' }, home, { alert: 'm', info, incidents: ['d'] });
+  await desk.work();
+  await desk.work();
+  assert.deepEqual(asked, [['m', 0], ['m', 1], ['m', 2]]);
+  assert.deepEqual([lines.map((l) => l.what), desk.waiting.length], [['payment refused', 'payment refused', 'paid'], 0]);
+});
+
+test('an update with several blocks takes the place of the old message and all its blocks', async () => {
+  const asked = [];
+  let clock = 0;
+  let down = true;
+  const desk = payments({ state: {}, save() {}, log() {}, now: () => clock, look: null, send: async (job) => { asked.push([job.alert, job.info]); if (down) throw new Error('fetch failed'); throw Object.assign(new Error(), { code: 116 }); } });
+  const home = [{ id: 'H', town: 'T' }];
+  for (const [alert, info] of [['old', 0], ['old', 1], ['new', 0], ['new', 2]]) {
+    if (alert === 'new' && info === 0) await desk.work();
+    desk.add({ id: 'C', key: 'c' }, home, { alert, info, incidents: ['d'] });
+  }
+  down = false;
+  clock += 60000;
+  await desk.work();
+  assert.deepEqual([asked, desk.waiting.length], [[['old', 0], ['new', 0], ['new', 2]], 0]);
+});
+
 test('paid homes noted by an earlier version keep their chest', () => {
   assert.deepEqual(moved({ 'h1 d': 5, 'C2 h2 d': 6 }, { a: { id: 'C1', homes: [{ id: 'h1' }] } }), { 'C1 h1 d': 5, 'C2 h2 d': 6 });
 });
