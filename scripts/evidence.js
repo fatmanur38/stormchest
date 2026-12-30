@@ -127,7 +127,7 @@ A message can hold several blocks, for several areas or languages. They are not 
 |---|---|---|---|---|---|---|
 ${paid.slice(-60).reverse().map((p) => `| ${p.version} | ${p.town}, ${p.country} | ${cell(p.headline || p.alert)} | ${minute(p.sent)} | ${minute(p.recorded ?? '')} | ${minute(p.paid)} | ${tx(p.hash)} |`).join('\n')}
 
-Version 1 did not look at the hazard or at when the disaster began. The versions after it refuse the alerts it paid on: Belize warned small boats, Jordan warned of fog without a hazard code, and in Libya the rain had begun before the homes were enrolled. \`npm run judge:replay\` shows all three with the original messages. Version 2 paid two fishing families for a warning to small boats, which is what that chest is for. Version 3 made eight wrong payments on 28 December: three for a marine warning filed under a code for snow, and five for a forecast the homes had already been paid for. Version 4 refuses all eight, see [every recorded message, replayed](replay-all.md).
+Version 1 did not look at the hazard or at when the disaster began. The versions after it refuse the alerts it paid on: Belize warned small boats, Jordan warned of fog without a hazard code, and in Libya the rain had begun before the homes were enrolled. \`npm run judge:replay\` shows all three with the original messages. Version 2 paid two fishing families for a warning to small boats, which is what that chest is for. Version 3 made eight wrong payments on 28 December: three for a marine warning filed under a code for snow, and five for a forecast the homes had already been paid for. Version 4 refuses all eight, see [the recorded messages, replayed](replay-all.md).
 
 ## Homes under a severe alert that were not paid
 
