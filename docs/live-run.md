@@ -4,21 +4,21 @@ Written by `npm run evidence` from the logs in [runs/](../runs). The alerts are 
 
 | | |
 |---|---|
-| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-30T17:23:31.190Z |
+| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-30T19:46:13.760Z |
 | Countries we can read, with a signature the contract checks | 29 |
 | Countries whose alerts arrived during the run | 15 |
 | Countries with an automatic payment | 10 |
-| Alert messages accepted | 622, holding 670 blocks |
-| Separate disasters among them, counted since version 2 | 144 |
-| Withdrawals and early endings recorded | 145 |
+| Alert messages accepted | 630, holding 678 blocks |
+| Separate disasters among them, counted since version 2 | 146 |
+| Withdrawals and early endings recorded | 146 |
 | Invented homes enrolled now | 380 |
 | Automatic payments | 53 to 45 invented homes, for 16 alerts, together 265 test XLM |
-| From the agency's own timestamp to Stellar, median of 571 alerts sent during the run | 1.9 min |
+| From the agency's own timestamp to Stellar, median of 579 alerts sent during the run | 1.9 min |
 | Of that, from our program reading the file to the ledger | 5 s |
 | From the record on Stellar to a payment, median | 15 s |
 | From the agency's timestamp to a payment, median | 76 s |
 | Fee to record an alert, median | 0.053 XLM at most, before the unused part is refunded. The largest: 0.338 XLM |
-| Alert blocks since version 2, by danger and severity | 529, of which 72 severe or worse, and 65 of those about a danger to homes on land |
+| Alert blocks since version 2, by danger and severity | 537, of which 72 severe or worse, and 65 of those about a danger to homes on land |
 
 A message can hold several blocks, for several areas or languages. They are not separate disasters.
 
@@ -131,8 +131,8 @@ Version 1 did not look at the hazard or at when the disaster began. The versions
 
 | What | Why | Times |
 |---|---|---|
-| left out | mild, over, or without an area | 1228 |
-| left out | Test, Public | 130 |
+| left out | mild, over, or without an area | 1229 |
+| left out | Test, Public | 131 |
 | left out | withdraws nothing recorded | 111 |
 | feed unreachable | fetch failed | 60 |
 | already paid | this home already has its payment for this alert chain | 37 |
@@ -149,6 +149,14 @@ Version 1 did not look at the hazard or at when the disaster began. The versions
 
 | Alert | Hazard | Country | Agency sent | On Stellar | Transaction |
 |---|---|---|---|---|---|
+| winter storm, Moderate | Snow or ice | Canada | 2026-12-30 19:44 | 2026-12-30 19:46 | [d6358242](https://stellar.expert/explorer/testnet/tx/d6358242fb102d573aeb5c68588a5bf5bb5eddc71d410e43d9f108d6cbcf3602) |
+| rainfall, Moderate | Heavy rain | Canada | 2026-12-30 19:42 | 2026-12-30 19:45 | [bda30856](https://stellar.expert/explorer/testnet/tx/bda308569873d9d2760d6a80a75d1aef2eceb93972da48654256eaf3698a5068) |
+| snowfall, Minor | Snow or ice | Canada | 2026-12-30 19:21 | 2026-12-30 19:22 | [fb465e90](https://stellar.expert/explorer/testnet/tx/fb465e908a133df9fd8717847b1cf2e16ad478cfbbccfdbb4b47856b8f3b793b) |
+| wind, Moderate | Strong wind | Canada | 2026-12-30 19:19 | 2026-12-30 19:22 | [c531ed67](https://stellar.expert/explorer/testnet/tx/c531ed675ec15ec8b118cfbc3c2011ae8cf86fde5c5994c5e817960970020eea) |
+| rainfall, Moderate | Heavy rain | Canada | 2026-12-30 19:19 | 2026-12-30 19:21 | [541d432d](https://stellar.expert/explorer/testnet/tx/541d432d7c16e65c8a970d785e988f5a286953230fc9087bf7ce7459138bc0a0) |
+| wind, Moderate | Strong wind | Canada | 2026-12-30 19:18 | 2026-12-30 19:20 | [93c44393](https://stellar.expert/explorer/testnet/tx/93c44393e61c35a9c8fdb1293d9dd10bd73d70ef29606be995cf64f0ed2d30f9) |
+| snowfall, Moderate | Snow or ice | Canada | 2026-12-30 18:46 | 2026-12-30 18:49 | [549ff6cc](https://stellar.expert/explorer/testnet/tx/549ff6cc52ce9168ecf53db9f9d540cded77a787caac3ec759e90943b0e112ba) |
+| High Water Level, Moderate | Flood | Canada | 2026-12-30 17:57 | 2026-12-30 17:58 | [4d435ba4](https://stellar.expert/explorer/testnet/tx/4d435ba44a589b42fe88078d4a03a82654f9861962e27e796d17ddd584afd311) |
 | صقيع وضباب (Moderate), Moderate |  | Jordan | 2026-12-30 16:43 | 2026-12-30 16:45 | [5284814f](https://stellar.expert/explorer/testnet/tx/5284814f3690001489f8654b2847e443b3763b0ad07c78c7f6a7ddd1f9c54f02) |
 | snowfall, Moderate | Snow or ice | Canada | 2026-12-30 16:23 | 2026-12-30 16:26 | [f439e851](https://stellar.expert/explorer/testnet/tx/f439e8519bd6a5d8f2e4c28bf8f90e34a420ea5d514bc7fab1000743dc1d41d0) |
 | fog, Moderate |  | Canada | 2026-12-30 16:11 | 2026-12-30 16:13 | [93c1c6ca](https://stellar.expert/explorer/testnet/tx/93c1c6ca1a9f5ce28a418d846e005101a759e0bb1f25252abcc3332d105daf20) |
@@ -166,11 +174,3 @@ Version 1 did not look at the hazard or at when the disaster began. The versions
 | snowfall, Moderate | Snow or ice | Canada | 2026-12-30 14:51 | 2026-12-30 14:53 | [026a63be](https://stellar.expert/explorer/testnet/tx/026a63be00d5342d146d09245fc1de2c3e4d463088f2f989a88fcb8ba510fa3f) |
 | rainfall, Moderate | Heavy rain | Canada | 2026-12-30 14:33 | 2026-12-30 14:36 | [29b20ffd](https://stellar.expert/explorer/testnet/tx/29b20ffda11f294513b53112f5d16b14045ef0351a943bf2f08598faaa3fe1d3) |
 | wind, Moderate | Strong wind | Canada | 2026-12-30 14:32 | 2026-12-30 14:34 | [ec58b317](https://stellar.expert/explorer/testnet/tx/ec58b317522af239ff962855010f853a5316c6dafceef3fa6c1f268a7fe1e9c0) |
-| wind, Moderate | Strong wind | Canada | 2026-12-30 14:30 | 2026-12-30 14:33 | [2e9d804e](https://stellar.expert/explorer/testnet/tx/2e9d804e483b6946347a15b9b1a556399dfd63d231870fd38d851c7a671fd4d3) |
-| flash flood, Moderate | Flood | Botswana | 2026-12-30 14:04 | 2026-12-30 14:05 | [163ccfa6](https://stellar.expert/explorer/testnet/tx/163ccfa6549698e07b2b19472022c5c17db846aed1c8d8c494fe6fa89355b8a3) |
-| wind, Moderate | Strong wind | Canada | 2026-12-30 13:33 | 2026-12-30 13:35 | [522ad04c](https://stellar.expert/explorer/testnet/tx/522ad04c5961903fdc3705fb583351b5dbca0706ad24d7b97797db369ca500ec) |
-| wind, Moderate | Strong wind | Canada | 2026-12-30 13:32 | 2026-12-30 13:35 | [f50ac9e0](https://stellar.expert/explorer/testnet/tx/f50ac9e0aa19239d79e4f3e6f5f8f048cd020b55bd033f28e413392a737697d5) |
-| wind, Moderate | Strong wind | Canada | 2026-12-30 13:31 | 2026-12-30 13:35 | [61feed69](https://stellar.expert/explorer/testnet/tx/61feed691516dfde08a3684bb64791525bcb08a8d2ac68d499f797d34bd5111a) |
-| صقيع وضباب (Moderate), Moderate |  | Jordan | 2026-12-30 13:30 | 2026-12-30 13:35 | [a56143f5](https://stellar.expert/explorer/testnet/tx/a56143f58c5b8e9daa00d38c6bb48ceba1f2365b1e42828a4133f0cc2744fc6a) |
-| wind, Moderate | Strong wind | Canada | 2026-12-30 13:30 | 2026-12-30 13:35 | [72410571](https://stellar.expert/explorer/testnet/tx/72410571e457f75f11a8f93f121ec2d26f369788b2769ccceb8728a40ab62580) |
-| wind, Minor | Strong wind | Canada | 2026-12-30 12:24 | 2026-12-30 12:25 | [4ae23223](https://stellar.expert/explorer/testnet/tx/4ae23223f7cd459152a63935144b7f2b61602c46dfa80f46aea9dc44b7649e64) |

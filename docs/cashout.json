@@ -1,0 +1,24 @@
+{
+ "alert": "https://cap-sources.s3.amazonaws.com/py-dmh-es/2026-12-29-23-39-54.xml",
+ "event": "Lluvia, granizo y tormentas electricas tormenta eléctrica",
+ "country": "Paraguay",
+ "chest": "CCFLWOCKBAPM7C6VKMR6LZ46MQAOUDFRFKWYJU3IVV27ZIKJOQI6UPCV",
+ "home": "GB35FJ4GBDA5RYGR5FI3RFBMBRSIIN42AWXUPKN7C52PHPHCK75KEVIH",
+ "chestPaid": "cfa271e83f1af21ea8a7adc80c421d5e4f1986aea4db9299111a22cae5eed522",
+ "chestPaidAt": "2026-12-30T19:46:07.000Z",
+ "anchor": "testanchor.stellar.org",
+ "anchorAccount": "GBN4NNCDGJO4XW4KQU3CBIESUJWFVBUZPOKUZHT7W7WRB7CWOA7BXVQF",
+ "homeSent": "7c3f386edbc85184904e8d898cb5df1d3b4b2cc89f98017f79b6e7cbbeab51d4",
+ "status": "completed",
+ "completedAt": "2026-12-30T19:46:33.002315Z",
+ "seconds": 26,
+ "amountIn": "10.0000000",
+ "amountOut": "9.0",
+ "amountOutAsset": "iso4217:USD",
+ "fee": "1.0",
+ "steps": [
+  "pending_user_transfer_start",
+  "pending_anchor",
+  "completed"
+ ]
+}

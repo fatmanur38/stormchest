@@ -49,6 +49,23 @@ The same checks on 26 December with version 3:
 
 A gift of 25 test XLM from a real Albedo wallet to a standing chest: [2e465956](https://stellar.expert/explorer/testnet/tx/2e465956d97f1c242dc0fd44d06ca27093dff7a9fb3a856f865033cbf5b1c9a2). And 10 from a real Varial wallet: [6ec216b8](https://stellar.expert/explorer/testnet/tx/6ec216b8ed7ab75286dbbd61f528685304842811b3f5d9f79918a0ce6e4988bc).
 
+## From the chest to an anchor
+
+A family needs money it can spend. On Stellar that is the work of an anchor: a business that takes the USDC and pays out in the local currency, in cash or to a bank. On 30 December 2026 we went that way once, on testnet:
+
+| UTC | |
+|---|---|
+| 19:46:07 | A thunderstorm warning for Paraguay is in force, and a practice chest [pays an invented home 10 test USDC](https://stellar.expert/explorer/testnet/tx/cfa271e83f1af21ea8a7adc80c421d5e4f1986aea4db9299111a22cae5eed522) |
+| after that | The home signs in at the anchor with its own account (SEP-10) and opens a withdrawal (SEP-24). An invented name goes into the anchor's own page, so neither the chest nor our code learns who the family is |
+| | The home's account [sends the 10 test USDC to the anchor](https://stellar.expert/explorer/testnet/tx/7c3f386edbc85184904e8d898cb5df1d3b4b2cc89f98017f79b6e7cbbeab51d4) |
+| 19:46:33 | The anchor calls the withdrawal completed: 9 dollars would go out, after its fee of 1 |
+
+**What it shows:** a paid home can use an anchor that follows these standards, without a change to the contracts. [MoneyGram's own test server](https://extstellar.moneygram.com/.well-known/stellar.toml) publishes the same two, SEP-10 and SEP-24.
+
+**What it does not show:** that a family gets cash. The anchor is [the public test anchor](https://testanchor.stellar.org) of Stellar's foundation and pays nobody. Its page asks for a bank account, not for a shop. A script filled it in, not a person. We have no agreement with a real anchor, have not tried MoneyGram, and do not know what a real one would charge a family or whether one serves Belize. We also tried the older standard, SEP-6: that withdrawal had not finished after minutes, and we gave it up.
+
+`npm run cashout` does it again while a severe warning is in force, and `npm run cashout -- --check` asks Stellar about the two transactions. The record is [cashout.json](cashout.json).
+
 ## What the relayer could have missed
 
 On 30 December 2026 AI reviewers that a friend had set to judge this project read the relayer and said it could lose a payment without a word. They were right, and we could repeat it in four ways:

@@ -24,7 +24,7 @@ test('a closed chest asks for nothing, and every risk is named', () => {
   const t = plain({ ...rules, witness: undefined, practice: true }, { homes: 0, payments: 0, waiting: 0n }, 0n, { ...at, now: closes, ours: true });
   assert.ok(t.closed && !t.turns.length && t.promise.startsWith('This chest is closed'));
   assert.equal(t.care.length, 5);
-  assert.match(t.asked.map(([, a]) => a).join(' '), /makers of Stormchest.*alert-hub\.org signs it.*Angola, Bahrain.*Not yet\. Turning it into cash/);
+  assert.match(t.asked.map(([, a]) => a).join(' '), /makers of Stormchest.*alert-hub\.org signs it.*Angola, Bahrain.*Not yet\. We have tried the way to cash/);
   assert.match(plain({ ...rules, organiser: 'GABC', signers: 2 }, { homes: 0, payments: 0, waiting: 0n }, 0n, at).asked.join(' '), /only as the account GABC\..*Government of Canada/);
   assert.match(t.care.join(' '), /Never send real money.*homes are invented.*not on damage.*nobody checks the homes.*practice chest/);
 });

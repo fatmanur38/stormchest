@@ -38,6 +38,7 @@
     "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"lib/**\" --test-coverage-include=\"relayer/**\" --test-coverage-include=scripts/metrics.js \"test/*.test.js\"",
     "proof": "node scripts/standard.js",
     "attacks": "node scripts/attacks.js",
+    "cashout": "node scripts/cashout.js",
     "replay:all": "node scripts/replay-all.js",
     "judge:replay": "node scripts/judge.js --replay",
     "judge:live": "node scripts/judge.js --live",
