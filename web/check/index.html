@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--part:head-->
+<title>Check it yourself: Stormchest</title>
+<meta name="description" content="Your browser asks Stellar about every payment Stormchest claims, and about the code its contracts run. No server of ours is involved.">
+<link rel="stylesheet" href="../src/style.css">
+</head>
+<body>
+<!--part:menu-->
+<main id="top" class="flyer check">
+  <div class="wrap">
+    <div class="sheet pitch">
+      <p class="mode" data-mode="live">Live Testnet</p>
+      <h1>Check it yourself.</h1>
+      <p class="lead">One button. Your browser asks Stellar’s own servers whether every payment we claim really happened, and what our contracts can do. No server of ours takes part.</p>
+      <div class="row"><button type="button" class="main" id="check">Check everything</button><a class="button" href="../evidence/">See the evidence</a></div>
+      <progress id="bar" max="1" value="0" aria-label="Checks done" hidden></progress>
+      <output id="said" role="status"></output>
+    </div>
+    <div class="sheet pass">
+      <h2>What it cannot tell you.</h2>
+      <ul class="plainlist">
+        <li>Whether a warning was right for a home. That is <a href="https://github.com/fatmanur38/stormchest/blob/main/docs/replay-all.md" target="_blank" rel="noopener">our own reading</a>.</li>
+        <li>Whether a home is real. Ours are invented, and we hold both keys of our chests.</li>
+        <li>Whether the code is without mistakes. It has had no audit.</li>
+      </ul>
+    </div>
+    <div class="sheet trust">
+      <h2>The contracts.</h2>
+      <p>The code Stellar runs is compared with the files in our repository. Its functions are read from the code itself. None of them withdraws money, changes a rule or replaces the code.</p>
+      <ul class="checks" id="codes" aria-live="polite"></ul>
+    </div>
+    <div class="sheet trust">
+      <h2>The payments.</h2>
+      <p>For each one: did the right chest pay this home, this amount, for this alert, and was the chest funded before the alert was sent? Fourteen of them were <a href="https://github.com/fatmanur38/stormchest/blob/main/docs/evidence.md#what-each-version-got-wrong" target="_blank" rel="noopener">our mistakes</a>. They really happened, so they are here too.</p>
+      <ul class="checks" id="payments"></ul>
+    </div>
+  </div>
+</main>
+<!--part:footer-->
+<script type="module" src="../src/check.js"></script>
+</body>
+</html>

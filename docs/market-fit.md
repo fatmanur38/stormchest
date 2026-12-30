@@ -44,7 +44,7 @@ One of the two organisations we [interviewed](interviews.md) works there, and Be
 | What | One hurricane season, 50 homes in two coastal communities, 100 dollars a home |
 | What it replaces | Money that reaches the first family after 2 to 4 days, by their estimate |
 
-What we do not know: every severe alert from Belize we have seen was a warning to small boats. We have not yet seen how its service codes a hurricane or a flood, and a chest for homes pays only on that code. We also do not know how a family there would turn USDC into cash. The path we know is [MoneyGram on Stellar](https://developers.stellar.org/docs/tools/ramps/moneygram): the family's wallet sends the USDC and a shop pays out against an ID. We found no confirmation that it works in Belize. Stellar's foundation names Ecuador, another of our countries, among [the places that use it most](https://stellar.org/blog/foundation-news/three-years-with-moneygram). We have paid test USDC on testnet, and never cashed anything out.
+What we do not know: how Belize codes a hurricane or a flood. Belize began to add danger codes to its warnings around June 2026. In its public archive we found 12 severe warnings since then for heavy rain or thunderstorms. We played them on our contract's code with six Belizean towns: six of the 12 would have paid a home in at least one of them. That is our own check, made once on 30 December 2026. But its tropical storm warnings of 2024 carried no code, so a chest would have paid nothing then. We also do not know how a family there would turn USDC into cash. The path we know is [MoneyGram on Stellar](https://developers.stellar.org/docs/tools/ramps/moneygram): the family's wallet sends the USDC and a shop pays out against an ID. We found no confirmation that it works in Belize. Stellar's foundation names Ecuador, another of our countries, among [the places that use it most](https://stellar.org/blog/foundation-news/three-years-with-moneygram). We have paid test USDC on testnet, and never cashed anything out.
 
 [Run your own chest](run-a-chest.md) goes through such a season step by step.
 
@@ -61,7 +61,7 @@ What we do not know: every severe alert from Belize we have seen was a warning t
 
 Our hypothesis is a fixed fee per season for running a chest: enrolment, reminders, keeping the relayer alive and a report for donors. The contracts take no cut, so a donation is never reduced on its way. The alerts contract is free to call.
 
-A rough size of the cost side, measured on testnet: half of the alerts were recorded for at most about 0.03 XLM, and large files cost more, up to a limit of about 0.32. One organisation said it would consider 100 to 250 dollars a season, against direct expenses it puts at 400 to 950 dollars for a campaign of 10,000. That is one opinion, not a sale.
+A rough size of the cost side, measured on testnet: half of the alerts were recorded for at most about 0.052 XLM, and large files cost more, up to a limit of about 0.338. One organisation said it would consider 100 to 250 dollars a season, against direct expenses it puts at 400 to 950 dollars for a campaign of 10,000. That is one opinion, not a sale.
 
 ## What a season costs on Stellar
 
@@ -69,8 +69,8 @@ For the example above, 50 homes and one season, from fees we measured on testnet
 
 | | Count | Fee each, XLM | Together |
 |---|---|---|---|
-| Alerts recorded, if a chest carries its own region's alerts alone | 100, a guess | a limit of 0.034 for half of them, 0.32 for the largest | about 3 to 32 |
-| Payments | 50 | 0.001 to 0.031 | up to 1.6 |
+| Alerts recorded, if a chest carries its own region's alerts alone | 100, a guess | a limit of 0.052 for half of them, 0.338 for the largest | about 5 to 34 |
+| Payments | 50 | 0.001 to 0.058 | up to 2.9 |
 | Enrolments, one by one | 50 | 0.083 | 4.1 |
 | Confirmations by the second person, thirty homes in one call | 2 | about 0.007 | 0.01 |
 | Accounts for families who have none | up to 50 | A minimum balance, which stays theirs | not counted |

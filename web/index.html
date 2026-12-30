@@ -18,7 +18,7 @@
     <section class="hero" id="hero" data-scene="hero" aria-labelledby="title">
       <div class="wrap words">
         <h1 id="title">Donate before the storm.</h1>
-        <p class="lead">The money leaves only when an official disaster alert covers an enrolled home. If no alert comes, donors take it back.</p>
+        <p class="lead">The money leaves only when an official disaster alert covers an enrolled home. What no alert has used goes back to the donors.</p>
         <div class="row">
           <a class="button main" href="#try">Try it live <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="button plain" href="./judge/">Replay a real alert</a>
@@ -31,8 +31,8 @@
         <li data-scene="donors"><div class="wrap"><h2 id="rules-title">Follow one donation.</h2><h3>Donors fill a chest.</h3><p>Its rules are fixed when it opens: which dangers count, how much a home gets, and when it closes.</p></div></li>
         <li data-scene="homes"><div class="wrap"><h3>Homes are enrolled.</h3><p>A local organiser adds homes before a disaster. A second person confirms each one, or it does not count.</p></div></li>
         <li data-scene="alert"><div class="wrap"><h3>An official alert comes out.</h3><p>Alerts from 29 countries already carry a digital signature. The contract checks it itself.</p></div></li>
-        <li data-scene="paid"><div class="wrap"><h3>Covered homes are paid.</h3><p>Anyone may ask. The contract checks the danger, the area and the time, and pays a home once per disaster. A warning renewed after the first has run out can pay again.</p></div></li>
-        <li data-scene="back"><div class="wrap"><h3>Donors take back the rest.</h3><p>After the closing date, each donor withdraws their share of what no alert used.</p></div></li>
+        <li data-scene="paid"><div class="wrap"><h3>Covered homes are paid.</h3><p>Nobody has to approve it, but someone has to ask. Our program does for our own chests, and anyone may for any other. The contract checks the danger, the area and the time, and pays a home once per disaster. A warning renewed after the first has run out can pay again.</p></div></li>
+        <li data-scene="back"><div class="wrap"><h3>Donors take back the rest.</h3><p>After the closing date, each donor withdraws their share of what no alert used. Whoever gives after a payment shares in its cost.</p></div></li>
       </ol>
     </section>
 
@@ -44,7 +44,7 @@
         <div><dt>The money is raised</dt><dd>after the disaster</dd><dd>before it</dd></div>
         <div><dt>Who starts a payment</dt><dd>the organiser</dd><dd>the official warning</dd></div>
         <div><dt>What nobody needed</dt><dd>usually stays in the fund</dd><dd>goes back to donors</dd></div>
-        <div><dt>First money</dt><dd>2 to 4 days after the disaster</dd><dd>129 seconds after a warning, before the storm was due</dd></div>
+        <div><dt>First money</dt><dd>2 to 4 days after the disaster, to spend</dd><dd>129 seconds after one warning, in test money, not yet cash</dd></div>
       </dl>
       <p class="aside" data-rise>The days are one association’s own estimate, in Belize. The seconds are <a href="https://stellar.expert/explorer/testnet/tx/1e7b68a455387723aac500a0eed0198b52826aa1a35142c3ded70c23fff16051" target="_blank" rel="noopener">one payment</a> of test money to an invented home in Canada, so this is not a fair race. Turning it into cash there is not solved yet.</p>
       <div class="row" data-rise><a class="button main" href="./give/">See what a donor sees</a><a class="button plain" href="./chest/#new">Open a chest</a></div>
@@ -155,7 +155,7 @@
       <h2 id="limits-title" data-rise>What it does not do.</h2>
       <div class="folds" id="folds" data-rise>
         <details name="limit" open><summary>It pays on a warning, not on damage<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>A warned home may stay dry, and a flooded one may never be warned.</p></details>
-        <details name="limit"><summary>It does not cover every country<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>Canada signs with a government key. Alerts from 28 other countries share one key, held by alert-hub.org. Most countries publish no signature we can check.</p></details>
+        <details name="limit"><summary>It does not cover every country<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>Canada signs with a government key. Alerts from 28 other countries share one key, held by alert-hub.org: <span id="countries">Angola to Vanuatu</span>. Most countries, among them the United States and Turkey, publish no warning we can use.</p></details>
         <details name="limit"><summary>It trusts the organiser about homes<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>The contract cannot know who lives where. A standing chest therefore asks a second person to confirm each home, but two people who work together could still invent homes and collect. In our own chests, where the homes are invented, we hold both keys. Home positions are public, so a chest only stores them on a grid of about a kilometre.</p></details>
         <details name="limit"><summary>Keys do not renew themselves<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>When an agency changes its key, a new alerts contract is needed. No admin can swap a key in the old one.</p></details>
         <details name="limit"><summary>It has not been audited<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>It runs on testnet with test money. No agency or aid group has endorsed it, and it has no paying customer yet.</p></details>

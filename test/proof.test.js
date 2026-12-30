@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as S from '@stellar/stellar-sdk';
 import { v } from '../lib/chain.js';
-import { judgePayment } from '../scripts/proof.js';
+import { judgePayment } from '../lib/proof.js';
 
 const CHEST = 'CDTZCEXORHMTWZF2WPB7N5V76ZO45T4UUSV6AP3OOIKTE42XROQJYL5E';
 const [payee, other] = [1, 2].map((n) => S.Keypair.fromRawEd25519Seed(Buffer.alloc(32, n)).publicKey());

@@ -33,6 +33,6 @@ So a contract that checks a public signature is not new, and neither is a paymen
 
 ## Where Stormchest differs
 
-The fact that releases the money carries the signature of the body that made it, and the contract checks that signature. Nobody we operate or pay reports what happened: a relayer only carries the message, and anyone can run one. The cost is dependence on who holds the key: the government for Canada, alert-hub.org for the other 28. [Limitations](limitations.md) says what that means.
+The fact that releases the money carries the signature of its publisher, and the contract checks that signature. Nobody we operate or pay reports what happened: a relayer only carries the message, and anyone can run one. The cost is dependence on who holds the key: the government for Canada, alert-hub.org for the other 28. [Limitations](limitations.md) says what that means.
 
 These approaches fit together. A chest could pay into an agency's voucher programme, and the Disbursement Platform could pay when the alerts contract confirms an alert.

@@ -36,13 +36,17 @@ async function start() {
   $('promise').textContent = t.promise;
   $('turns').append(...t.turns.map(([when, what]) => make('li', {}, make('h3', { textContent: when }), make('p', { textContent: what }))));
   $('now').textContent = t.now;
+  // The name is written on the ledger for good, and Mozambique joined after it.
+  if (id === deployment.chests['homes-world'].id) t.care.push('Its name on Stellar says 27 countries. It now has homes in 28, and a name cannot be changed.');
   $('care').append(...t.care.map((text) => make('li', { textContent: text })));
+  $('answers').append(...t.asked.map(([q, a]) => make('div', {}, make('dt', { textContent: q }), make('dd', { textContent: a }))));
+  $('cost').hidden = t.closed;
   $('books').href = `../chest/?id=${id}`;
   $('donate').href = `../chest/?id=${id}#wallet`;
   $('donate').hidden = t.closed;
   squares(url);
   $('link').textContent = url;
-  for (const part of ['go', 'pass', 'trust']) $(part).hidden = false;
+  for (const part of ['go', 'pass', 'trust', 'asked']) $(part).hidden = false;
   $('print').onclick = () => print();
   $('share').onclick = async () => {
     try {

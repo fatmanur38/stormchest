@@ -422,3 +422,12 @@ td .pair { display: inline-flex; flex-wrap: wrap; gap: .35rem .8rem; align-items
 #wallet { scroll-margin-top: 6.5rem; }
 #wallet .note { margin-top: .75rem; }
 #own:not(:empty), #gave:not(:empty), #gave + button { margin-top: var(--s3); }
+/* The second person picks homes one by one. */
+.vouch { flex: 1 1 100%; } .vouch .names { display: grid; margin-block: var(--s2) var(--s3); max-height: 22rem; overflow-y: auto; }
+.vouch label { display: flex; align-items: center; gap: .8rem; min-height: 3rem; font-weight: 500; cursor: pointer; } .vouch small { display: block; font-size: var(--small); font-weight: 400; }
+/* The page that lets a visitor check our claims. */
+.check progress { background: var(--soft); } .check progress::-webkit-progress-bar { background: var(--soft); } .check progress::-webkit-progress-value { background: var(--blue); } .check progress::-moz-progress-bar { background: var(--blue); }
+.check .checks li { padding-top: .7rem; border-top: 1px solid var(--line); } .plainlist { display: grid; gap: var(--s3); padding-left: 1.1rem; list-style: disc; } .check .trust > p { margin-top: var(--s3); } .check .trust .checks { padding-left: 0; list-style: none; } .checks:empty { display: none; }
+@media (min-width: 60rem) { .check #payments { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; } }
+.asked { display: grid; gap: var(--s4) 2rem; margin: var(--s4) 0 0; } .asked dt { color: var(--ink); font-weight: 660; } .asked dd { margin-top: .2rem; max-width: 62ch; color: var(--ink-2); }
+@media (min-width: 60rem) { .asked { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

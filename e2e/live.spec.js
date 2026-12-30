@@ -45,8 +45,10 @@ for (const token of ['XLM', 'USDC']) {
     await page.getByRole('button', { name: 'Enrol a home there' }).click();
     await expect(page.locator('#said')).toContainText('A home in Tripoli is enrolled', { timeout: 60000 });
     await expect(page.locator('#card')).toContainText('not confirmed by the second person yet');
-    await page.getByRole('button', { name: 'Confirm 1 home as the second person' }).click();
-    await expect(page.locator('#said')).toContainText('These homes count from now on', { timeout: 60000 });
+    await expect(page.getByRole('button', { name: 'Tick the homes you know' })).toBeDisabled();
+    await page.getByRole('checkbox', { name: /^Home / }).check();
+    await page.getByRole('button', { name: 'Confirm the home I ticked' }).click();
+    await expect(page.locator('#said')).toContainText('It counts from now on', { timeout: 60000 });
     await expect(page.locator('#card')).toContainText('Counts from');
     await page.reload();
     await expect(page.locator('#figures')).toContainText(`100 ${token}`, { timeout: 40000 });
@@ -190,6 +192,8 @@ test('whoever comes back from Albedo without an answer can ask again', async ({ 
   await page.getByRole('button', { name: 'Connect Albedo' }).click();
   const again = page.getByRole('button', { name: 'Open Albedo' });
   await expect(again).toHaveCount(0);
+  // The page listens for the visitor's return only once Albedo's window is open.
+  await page.waitForFunction(() => window.opened === 1);
   await page.evaluate(() => { window.go(true); window.go(false); });
   await expect(page.locator('#gave')).toContainText('has not answered yet');
   await again.click();

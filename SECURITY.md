@@ -28,13 +28,32 @@ Fourteen of them were signed and sent to testnet, where [each one failed](docs/a
 | Enrol a home once the alert is out | The earliest message of the disaster decides. Not stopped if the agency renews the warning without naming the old one | Replay |
 | Collect again on a renewal that names no earlier message | Refused while the paid warning runs. Not stopped after it has run out | Replay, contract tests |
 | Use another country's warning whose area crosses the border | The country in the signed identifier must be the home's | Replay, contract tests |
-| Use a warning about something else | Every danger named must be covered, unknown is refused. Words for the sea in the title count as danger at sea, whatever the code. Not stopped if the publisher files the warning under another danger and the title does not say so | Replay, simulation |
+| Use a warning about something else | Every danger named must be covered, unknown is refused. Twelve words for the sea in the title count as danger at sea, whatever the code. Others do not: Bahrain's Arabic warnings of "strong winds and high waves" are filed as wind and are not recognised. All we found were rated moderate, so a chest that asks for severe refuses them. Not stopped if the publisher files the warning under another danger and the title does not say so | Replay, simulation |
 | Invent homes and collect as the organiser | A second person must confirm each home, and an account counts once. Not stopped if the two work together | Replay, live demo |
 | Let an alert outlive its own ending | An update retires what it names, even when it has expired or has no area | Replay, contract tests |
 | Drain a chest through many homes | Daily limit, payment limit and waiting time | Contract tests |
 | Take another donor's share, or gain by rounding | Paid to the donor only, rounded down, the last donor empties the chest | Random sequences in contract tests |
 | Hide a false field in a comment or an attribute | The signed text is in canonical form, which has no comments and escapes `<`, so a tag found in it is a real tag | Contract tests |
 | Break the reader with a strange file | Missing or malformed fields and open polygons are refused | 30,000 damaged copies of a real alert in contract tests |
+
+## Attacks and the tests that hold them
+
+The last column links to transactions we signed and sent although a wallet would have dropped them. Stellar marks each as failed.
+
+| Attack | Refused because | Test | Failed on testnet |
+|---|---|---|---|
+| Change one byte of an alert | The signature no longer fits | `any_changed_byte_is_refused` | [84bcff58](https://stellar.expert/explorer/testnet/tx/84bcff58e68f96d22f32dd126703c71d6c4a7d44833d23ecef887df43a093020) |
+| Sign with another key, or not at all | Only keys fixed at deployment count | `wrong_key_no_signature_and_unknown_issuer_are_refused` | [c214f52e](https://stellar.expert/explorer/testnet/tx/c214f52e7937415bbdc211a750b04dd9643c5cdb6fc95ec0e15163fed1679202) |
+| Send a genuine drill | Only real, public messages count | `test_message_with_a_genuine_signature_is_refused` | [8c45b120](https://stellar.expert/explorer/testnet/tx/8c45b120feae3425309701253481aa4e2ff96bf30c3d11f22eb5d7d1ea7c7a70) |
+| Bring back a withdrawn alert | Withdrawals are remembered | `an_old_alert_cannot_outlive_its_withdrawal` | [32dccf33](https://stellar.expert/explorer/testnet/tx/32dccf334cc9fe5b39cbba8b96e83096cadf467caeecf14c85a55e536571c432) |
+| Withdraw somebody else's alert | Same sender and same key only | `only_the_same_sender_with_the_same_key_can_withdraw_an_alert` | In the tests only |
+| Collect again on an update | Linked updates share an incident | `updates_of_one_disaster_pay_a_home_once` | Asked twice on one alert: [78a6ef6b](https://stellar.expert/explorer/testnet/tx/78a6ef6bb3a74768aa8653bc5c28357bac58ecbd027c4b36e2ae3d33c592897f) |
+| Join after the warning | The first message's time decides | `a_home_enrolled_after_the_disaster_began_is_not_paid` | [1d59929e](https://stellar.expert/explorer/testnet/tx/1d59929ec409b8ff8e05543a12d4b140dacba0890b0b3beddefc45dafbfd48ca) |
+| Invent a home as the organiser | A second person must confirm it | `a_home_counts_only_from_the_moment_the_witness_confirms_it` | [a76690ca](https://stellar.expert/explorer/testnet/tx/a76690ca26c5c712d3ca649f36442e3142ebd3346886c5d3975965be6c4ba848) |
+| Use a boat warning for a house | Every danger named must be on the list, and some words for the sea in the title count too | `irans_marine_warning_pays_nobody_on_land_and_nobody_abroad` | Another danger: [bede234e](https://stellar.expert/explorer/testnet/tx/bede234eb42aa7b490b936e06f5a31034d98ae928c3bffc23415e71ea4576977) |
+| Collect again on a renewal that names no earlier message | The paid warning still runs | `an_unlinked_renewal_pays_nothing_while_the_paid_warning_runs` | In the tests only |
+| Use a neighbouring country's warning | The country in the signed identifier must be the home's | `a_neighbouring_countrys_warning_does_not_pay` | [de31933c](https://stellar.expert/explorer/testnet/tx/de31933c9e0e1a52ac925de1ee5757285b555e160b4fa62ab3bd54301c412089) |
+| Gain by rounding a refund | Random sequences must balance | `books_balance_whatever_happens` | In the tests only |
 
 ## What we accept
 

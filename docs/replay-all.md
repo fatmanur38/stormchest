@@ -1,8 +1,8 @@
-# Every recorded message, replayed
+# Recorded messages, replayed
 
 Written by `npm run replay:all -- --save`. It takes about a minute, needs no network, and runs in CI on every push.
 
-Our programs put **445 real messages** on Stellar between 2026-12-25 and 2026-12-29. Here all of them are played again in the same order and at the same moments, on the compiled code of version 3 and of version 4, against the 380 invented homes of the standing chests. The homes are enrolled on 1 November, so that no message is too early. The signatures are checked again.
+Our programs put **445 real messages** on Stellar between 2026-12-25 and 2026-12-29. Here all of them are played again in the same order and at the same moments, on the compiled code of version 3 and of version 4, against the 380 invented homes of the standing chests. The homes are enrolled on 1 November, so that no message is too early. The signatures are checked again. The last of them reached Stellar on 2026-12-29 at 10:57 UTC. Those that came later are not here, among them the three warnings version 4 has paid on so far, which [we read by hand](evidence.md#the-fourth-version).
 
 | | Version 3 | Version 4 |
 |---|---|---|

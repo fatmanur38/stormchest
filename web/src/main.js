@@ -32,6 +32,7 @@ const strong = (alert) => { const { checks } = judge(alert, [0, 0]); return chec
 const covering = (p) => alerts.filter((a) => inForce(a) && inside(coarse(p), a.rings)).sort((a, b) => pays(b, p) - pays(a, p) || b.severity - a.severity);
 
 const COUNTRY = new Intl.DisplayNames(['en'], { type: 'region' });
+$('countries').textContent = Object.keys(COUNTRIES).filter((c) => c !== 'CA').map((c) => COUNTRY.of(c)).sort().join(', ');
 const TOWNS = towns.map(([name, country, lat, lon]) => ({ name: `${name}, ${COUNTRY.of(country)}`, country, place: [lat, lon, COUNTRIES[country]] }));
 const readable = (a) => !/[^\u0000-\u024f]/.test(a.event);
 const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
