@@ -4,9 +4,9 @@
 
 **Donors give before the storm. When a signed official warning covers an enrolled home, a contract on Stellar pays it. What no warning uses goes back to the donors.**
 
-It is a storm fund for an association that collects for the region its members come from. Nobody has to approve a payment: the contract checks the signature on the official warning itself.
+It is a storm fund for an association that collects for the region its members come from. Nobody has to approve a payment: the contract checks the signature on the published warning itself: the government's for Canada, alert-hub.org's for 28 other countries.
 
-**It has paid before a storm.** On 30 December 2026 Canada's government signed a winter storm warning for Makkovik. [129 seconds later](https://stellar.expert/explorer/testnet/tx/1e7b68a455387723aac500a0eed0198b52826aa1a35142c3ded70c23fff16051) an enrolled home there was paid, almost 21 hours before the storm was due. Nobody pressed a button.
+**It has paid before a storm.** On 30 December 2026 Canada's government signed a winter storm warning for Makkovik. [129 seconds later](https://stellar.expert/explorer/testnet/tx/1e7b68a455387723aac500a0eed0198b52826aa1a35142c3ded70c23fff16051) an invented home there received 5 test XLM, almost 21 hours before the storm was due. Our program carried the warning and asked for the payment. Nobody pressed a button.
 
 **What is real:** the warnings, the signatures, the contracts and the testnet transactions. **What is not:** the homes, the donors and the money are invented, and we hold both keys of our standing chests. No family has received cash, and there is no audit, user or customer yet.
 
@@ -18,7 +18,7 @@ It is a storm fund for an association that collects for the region its members c
 
 ## The problem
 
-A warning often comes before the disaster. The money comes after it, because it still has to be raised, approved and sent. An association on the coast of Belize told us that its first money reaches families [after 2 to 4 days](docs/interviews.md). It wants the money ready "before families need to borrow". Early money also does more: in a [randomised trial](https://www.nber.org/papers/w34414), cash within days of a flood did more good than the same cash later.
+A warning often comes before the disaster. The money comes after it, because it still has to be raised, approved and sent. An association on the coast of Belize told us that its first money reaches families [after 2 to 4 days](docs/interviews.md), by its own estimate. It wants the money ready "before families need to borrow". Early money also does more: in a [randomised trial](https://www.nber.org/papers/w34414), cash within days of a flood did more good than the same cash later.
 
 Large agencies already [agree funding in advance and release it at a threshold](https://www.ifrc.org/happening-now/emergencies/anticipatory-pillar-dref). That works because everybody trusts the institution. A small group has no such institution behind it:
 
@@ -41,7 +41,7 @@ flowchart LR
   C -->|after closing| D
 ```
 
-1. **Before the season**, donors fill a chest whose rules nobody can change, including us: which dangers count, how much a home gets, the limits, the closing date. The organiser enrols homes, and a second person confirms them.
+1. **Before the season**, donors fill a chest whose rules nobody can change, including us: which dangers count, how much a home gets, the limits, the closing date. The organiser enrols homes, and a chest can require a second person to confirm each one.
 2. **A signed warning is published**, as already happens today. Anyone can carry it to Stellar. The contract checks the RSA-2048 signature and reads danger, area, time and severity from the signed text.
 3. **Covered homes are paid** a fixed amount. Anyone can ask for it. Our own program asks for our three standing chests.
 4. **After closing**, donors take back what is left.
@@ -66,15 +66,15 @@ In the disaster and insurance projects we compared, a person, a worker or an ora
 | <!--payments-->53<!----> automatic payments, <!--paymentsOfThisVersion-->16<!----> of them by the present version | [Canada](https://stellar.expert/explorer/testnet/tx/1e7b68a455387723aac500a0eed0198b52826aa1a35142c3ded70c23fff16051), [Paraguay](https://stellar.expert/explorer/testnet/tx/65d8ffc9b822951184741ab1fff0e38dba18eab316a375efcc0f11498c920812), [all](docs/live-run.md#payments) |
 | Payment and refund in XLM and in Circle's test USDC | [Each step](docs/evidence.md#full-checks-on-testnet) |
 | 14 attacks signed and sent anyway. All 14 failed | [The failed transactions](docs/attacks.md) |
-| 30 donors gave, 5 homes were paid, all 30 took back their share, and nothing was left over | [Every gift and refund](docs/attacks.md#thirty-donors-at-once) |
+| 30 test wallets of ours gave, 5 homes were paid, all 30 took back their share, and nothing was left over | [Every gift and refund](docs/attacks.md#thirty-donors-at-once) |
 | Thirteen friends gave test money from their own phones. The first got stuck twice, and we fixed both | [What they found](docs/testing.md#the-first-people-who-did-not-build-it) |
 | A paid home sent its test USDC on to an anchor, the way cash-out services on Stellar work. It was a test anchor, which pays nobody | [What this shows, and what not](docs/evidence.md#from-the-chest-to-an-anchor) |
 
-**Does it pay the right homes?** We read the first 16 payments of the present version by hand: 13 right, 3 debatable, none wrong. They came from only three warnings, too few to call it reliable. Earlier versions made 37, and [14 were wrong](docs/evidence.md#what-each-version-got-wrong). We published them, changed the rules and replayed [445 recorded messages](docs/replay-all.md): the 8 wrong payments of version 3 became 0, and no right one was lost. The judgement is ours. No meteorologist has checked it.
+**Does it pay the right homes?** We read the first 16 payments of the present version by hand: 13 right, 3 debatable, none wrong. They came from only three warnings, too few to call it reliable. Earlier versions made 37, and [14 were wrong](docs/evidence.md#what-each-version-got-wrong). We published them, changed the rules and replayed [445 recorded messages](docs/replay-all.md): the 8 wrong payments of version 3 became 0, and no right one was lost. We wrote the rules after seeing those mistakes, so this shows a fix, not a promise. The judgement is ours. No meteorologist has checked it.
 
 ## Who it is for, and who would pay
 
-The first user we have in mind is an association that collects for the region its members come from. We [interviewed two organisations](docs/interviews.md) that could run a chest, in Belize and in Turkey. Neither is a partner or a customer. The numbers below are from the one in Belize:
+The first user we have in mind is an association that collects for the region its members come from. We [interviewed two organisations](docs/interviews.md) that could run a chest, in Belize and in Turkey. Neither is a partner or a customer. Except for the fees, which we calculated, the numbers below are estimates from the one in Belize:
 
 | One hurricane season | |
 |---|---|
@@ -107,7 +107,7 @@ npm test                 # all contract and JavaScript tests (the contracts need
 
 - **No way out.** No function withdraws money, stops a chest or changes a rule. [A test](test/no-way-out.test.js) fails if one is ever added.
 - **The code on testnet is this source.** CI rebuilds it on every push and [compares every byte](docs/testing.md#rebuilding-the-contracts).
-- **The tests notice faults.** We broke the contracts in 583 ways, and [the tests caught 571](docs/testing.md#do-the-tests-notice-a-broken-contract).
+- **The tests notice faults.** We broke the contracts in 583 ways, and [the tests caught 571](docs/testing.md#do-the-tests-notice-a-broken-contract). The same page says what the other 12 are.
 - **Forged signatures are refused.** The check gives the right answer in all [257 public cases of Project Wycheproof](docs/testing.md#signatures-that-others-have-forged).
 - **Reviews lead to fixes.** AI reviewers found four ways our relayer could miss a payment. We found none that was lost, and [fixed all four](docs/evidence.md#what-the-relayer-could-have-missed).
 - **Each attack names its rule and its test** in [SECURITY.md](SECURITY.md#attacks-and-the-tests-that-hold-them). There has been no outside audit.
