@@ -64,7 +64,7 @@ export async function deployed(r, d) {
 
 /** The chests that were funded and enrolled before any alert, read from the network. */
 export async function standing(r, d) {
-  for (const [key, c] of Object.entries(d.chests)) {
+  for (const c of Object.values(d.chests)) {
     const [rules, b] = await Promise.all([view(c.id, 'rules'), view(c.id, 'books')]);
     r.check(rules.practice === false && b.donated > 0n && Number(b.homes) === c.homes.length, `Standing chest “${c.name}” is a standard chest, funded in advance`,
       `${Number(b.donated) / 1e7} test XLM given, ${b.homes} invented homes, ${b.payments} automatic payments`, [`https://stellar.expert/explorer/testnet/contract/${c.id}`, ...json('docs/evidence.json').payments.filter((p) => p.chest === c.id).slice(-1).map((p) => tx(p.hash))]);

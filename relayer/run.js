@@ -197,7 +197,7 @@ const desk = payments({
   },
   look: async (hash) => { const r = await server.getTransaction(hash); return { status: r.status, at: Number(r.createdAt), now: Number(r.latestLedgerCloseTime) }; },
 });
-let troubled = false;
+let troubled;
 do {
   const started = Date.now();
   troubled = false;

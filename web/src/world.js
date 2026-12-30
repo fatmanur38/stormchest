@@ -169,7 +169,7 @@ export async function world(canvas) {
   scene.add(ground, contact);
 
   const camera = new PerspectiveCamera(24, 1, 0.5, 60);
-  const M = new Matrix4(); const P = new Vector3(); const Q = new Quaternion(); const E = new Euler(); const Z = new Vector3(); const one = new Vector3(1, 1, 1);
+  const M = new Matrix4(); const P = new Vector3(); const Q = new Quaternion(); const E = new Euler(); const Z = new Vector3();
   const place = (i, p, q, k) => { Z.setScalar(k * data.scale); M.compose(p, q, Z).multiply(own); coins.setMatrixAt(i, M); };
   let size = [0, 0];
 

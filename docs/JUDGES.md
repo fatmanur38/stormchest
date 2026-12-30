@@ -1,6 +1,6 @@
 # For judges
 
-[Watch the film](https://youtu.be/r2SeEiuNURs), 2 minutes, with a voice and captions. The first half is an acted story and says so; the second half is a live run on testnet.
+[Watch the film](https://youtu.be/FarChL5isgM), 2 minutes, with a voice and captions. The first half is an acted story and says so; the second half is a live run on testnet.
 
 **In 30 seconds.** Official disaster alerts are already signed when they are published. Stormchest is a donation chest on Stellar that checks that signature itself. The money leaves only when a genuine alert, about a danger the donors chose, covers a home that two people vouched for before the disaster began. What no alert has used goes back to the donors. No admin or committee can release, stop or redirect a payment. What you do trust is the holder of the publisher's key and, for the list of homes, those two people.
 

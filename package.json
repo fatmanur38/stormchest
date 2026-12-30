@@ -22,7 +22,10 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "vite": "^8.4.6"
   },
   "scripts": {
@@ -54,6 +57,7 @@
     "demo:grace": "node scripts/demo-grace.js",
     "example": "node examples/is-my-town-covered.js",
     "verify:evidence": "node scripts/verify-evidence.js",
-    "check": "node scripts/check.js"
+    "check": "node scripts/check.js",
+    "lint": "eslint ."
   }
 }

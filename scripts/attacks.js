@@ -8,7 +8,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import * as S from '@stellar/stellar-sdk';
-import { NETWORK, XLM, account, balance, send, server, v, view } from '../lib/chain.js';
+import { NETWORK, XLM, account, balance, send, server, v } from '../lib/chain.js';
 import { REASONS, active, books, confirm, donate, enrol, openChest, pay, readAlerts, record, signed, takeBack } from '../lib/stormchest.js';
 import { fixture, issuers, json } from '../lib/files.js';
 import { countryName } from '../lib/countries.js';
