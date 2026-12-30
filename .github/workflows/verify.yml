@@ -1,0 +1,19 @@
+# Once a day GitHub's own computer asks Stellar whether every payment we claim happened, and whether the contracts
+# still run this source. The badge in the README is its last answer. It needs no secret and changes nothing.
+# Exit code 3 means that Stellar did not answer, or that testnet was reset. It is not taken for a yes.
+name: evidence
+on:
+  schedule: [{ cron: '17 6 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --omit=dev
+      - run: npm run verify:evidence

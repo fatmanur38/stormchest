@@ -4,7 +4,7 @@ import { Keypair } from '@stellar/stellar-sdk';
 import { STORIES } from '../lib/replay.js';
 import { SCENARIOS } from '../lib/simulate.js';
 
-const PAGES = ['', 'judge/', 'chest/', 'evidence/', 'give/'];
+const PAGES = ['', 'judge/', 'chest/', 'evidence/', 'give/', 'check/'];
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 test.beforeEach(async ({ page }) => {
@@ -130,6 +130,14 @@ test('one payment can be followed from the first gift to the closing of the ches
   await expect(steps.last()).toContainText('The chest closes');
   await expect(steps.filter({ hasText: 'Real alert' }).getByRole('link', { name: 'The original file' })).toHaveAttribute('href', /^https?:/);
   await expect(page.locator('#trail')).toBeFocused();
+});
+
+test('without Stellar the self-check confirms nothing and calls nothing wrong', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.goto('check/');
+  await page.getByRole('button', { name: 'Check everything' }).click();
+  await expect(page.locator('#said')).toHaveAttribute('data-kind', 'unsure', { timeout: 100000 });
+  await expect(page.locator('.checks :is(.yes, .no)')).toHaveCount(0);
 });
 
 test('the menu marks the page it is on', async ({ page }) => {
