@@ -49,6 +49,17 @@ The same checks on 26 December with version 3:
 
 A gift of 25 test XLM from a real Albedo wallet to a standing chest: [2e465956](https://stellar.expert/explorer/testnet/tx/2e465956d97f1c242dc0fd44d06ca27093dff7a9fb3a856f865033cbf5b1c9a2). And 10 from a real Varial wallet: [6ec216b8](https://stellar.expert/explorer/testnet/tx/6ec216b8ed7ab75286dbbd61f528685304842811b3f5d9f79918a0ce6e4988bc).
 
+## What each version got wrong
+
+| Version | Automatic payments | Wrong |
+|---|---|---|
+| 1, 25 December | 6 | All six. A boat warning paid a home on land, fog counted as severe, and four homes had joined after the rain began |
+| 2, 26 December | 2 | By its rules none. We would not call them right: the warning renewed one that had begun before the homes joined |
+| 3, 26 to 29 December | 29 | Eight. A marine warning filed under a code for snow paid three homes, two of them abroad. Five homes were paid twice for one forecast |
+| 4, now | 16 until 30 December | None known. Of the first 16, three are debatable: [the same rain, or a new one?](#the-fourth-version) |
+
+The old contracts, their transactions and their logs stay public. Right and wrong are our own reading; no meteorologist has checked it.
+
 ## The first version
 
 Version 1 ran from 25 December 2026, 22:25 UTC to 26 December. It paid six invented homes on its own, the first [47 seconds](https://stellar.expert/explorer/testnet/tx/4d414ab5cbd03cec2bed1aad7679d03c28d2bb78be8b5b3ecff8eaff5ec239e6) after the publisher's timestamp. The plumbing worked. The judgement did not:
@@ -116,7 +127,7 @@ Version 4 runs since 29 December 2026. Three rules are new, each made after a mi
 | It paid two homes in other countries, which the drawn area touched | The country number in the signed identifier must be the home's. A standard chest does not take a home without a country | 122, 124 |
 | One forecast in unlinked messages paid five homes twice | While a warning a home was paid for still runs, the same danger pays nothing more | 123 |
 
-`npm run replay:all` plays all 445 recorded messages on both versions. Version 3 makes 76 payments, 8 of them wrong. Version 4 makes 68, none of them wrong in our reading, and no right one is lost: [the table](replay-all.md). `npm run judge:replay` shows the messages from Iran and Ecuador one by one.
+`npm run replay:all` plays the 445 messages recorded until 29 December, 10:57 UTC, on both versions. Later ones, among them the three warnings below, are not in it. Version 3 makes 76 payments, 8 of them wrong. Version 4 makes 68, none of them wrong in our reading, and no right one is lost: [the table](replay-all.md). `npm run judge:replay` shows the messages from Iran and Ecuador one by one.
 
 370 of its homes are the same invented ones, enrolled again on new contracts, and ten in Mozambique joined later that day. They were all confirmed on 29 December, so a warning that had begun before does not pay them. The payments it has made since are in [live-run.md](live-run.md#payments).
 

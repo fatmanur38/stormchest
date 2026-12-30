@@ -2,9 +2,9 @@
 
 [Watch the film](https://youtu.be/r2SeEiuNURs), a little over 2 minutes, with a voice and captions.
 
-**In 30 seconds.** Weather services already sign their disaster alerts. Stormchest is a donation chest on Stellar that checks that signature itself. The money leaves only when a genuine alert, about a danger the donors chose, covers a home that two people vouched for before the disaster began. If nothing happens, the donors take it back. No admin or committee can release, stop or redirect a payment. What you do trust is the holder of the publisher's key and, for the list of homes, those two people.
+**In 30 seconds.** Official disaster alerts are already signed when they are published. Stormchest is a donation chest on Stellar that checks that signature itself. The money leaves only when a genuine alert, about a danger the donors chose, covers a home that two people vouched for before the disaster began. What no alert has used goes back to the donors. No admin or committee can release, stop or redirect a payment. What you do trust is the holder of the publisher's key and, for the list of homes, those two people.
 
-[Every recorded message, replayed on the old and the new contracts](replay-all.md): 8 wrong payments became 0, and no right one was lost · [A standard chest and 50 homes at once](standard.md) · [14 attacks that failed on the ledger, and 30 donors who got their share back](attacks.md)
+[445 recorded messages, replayed on the old and the new contracts](replay-all.md): 8 wrong payments became 0, and no right one was lost · [A standard chest and 50 homes at once](standard.md) · [14 attacks that failed on the ledger, and 30 donors who got their share back](attacks.md)
 
 ## How to run
 
@@ -23,8 +23,8 @@ npm run judge            # the core, then the live check on testnet, at most 5 m
 npm run judge:all        # everything in this list, after the JavaScript tests
 npm run judge:live       # the live check alone
 npm run attacks          # 14 attacks and 30 donors on testnet, about 3 minutes
-npm run replay:all       # all 445 recorded messages on versions 3 and 4, offline, about a minute
-npm run verify:evidence  # asks Stellar whether each payment we claim really happened
+npm run replay:all       # 445 recorded messages on versions 3 and 4, offline, about a minute
+npm run verify:evidence  # asks Stellar whether each payment we claim really happened, and which code runs
 ```
 
 The judge commands write `reports/judge-results.md` and `.json`. The core and the live part are reported apart, so one can never cover for the other:
@@ -45,7 +45,7 @@ The judge commands write `reports/judge-results.md` and `.json`. The core and th
 | Why this home and not its neighbour? | The neighbour was enrolled after the rain had begun | First story, refusal 111 |
 | Where did the rest go? | To the donors, in proportion to their gifts | First story, 54 and 36 |
 | Can the organiser invent homes? | Not alone. A second person must confirm each home, and one account can stand for one home only. Two who work together still could, up to the daily limit. In our standing chests we hold both keys, because the homes are invented | Story “The organiser cannot do it alone”, refusals 120 and 121 |
-| Can I check without you? | Yes. Any RPC server will do. The contract code builds to the same bytes, and GitHub signs that it did | [Rebuilding](testing.md#rebuilding-the-contracts) |
+| Can I check without you? | Yes. [One button](https://stormchest.vercel.app/check/) lets your own browser ask Stellar about every payment and about the code. Any RPC server will do. The contract code builds to the same bytes, and GitHub signs that it did | [Rebuilding](testing.md#rebuilding-the-contracts) |
 
 ## Standard and practice chests
 
@@ -62,16 +62,24 @@ A **standard chest** refuses homes enrolled after the disaster began. The replay
 
 Every screen and report says which kind it is.
 
-## The rubric
+## Every claim and its proof
 
-| Criterion | What to look at | How to check it |
-|---|---|---|
-| **Working product** | Verification, payment, refusals and refunds work on testnet in XLM and in Circle's test USDC | `npm run judge`, `npm run judge:usdc`, `npm run verify:evidence`, [live run](live-run.md), [evidence](evidence.md), [attacks on testnet](attacks.md) |
-| **Innovation** | The contract verifies RSA-2048 XML signatures of official alerts and reads time, area, severity and danger from the signed text itself. The trust lies with the holder of the key, not with a reporter of ours | [architecture](architecture.md), `contracts/alerts/src` |
-| | The replay runs the deployed bytes inside Stellar's own contract host, compiled to WebAssembly, so a past disaster can be repeated in a browser | `lib/ledger.js`, `ledger/`, the Judge demo |
-| | A second contract, a loan, reads the same alerts and needs nothing from us | `npm run demo:grace`, [build on it](build-on-stormchest.md) |
-| **Market fit** | Two organisations told us how they work, what they would pay and what would stop them. We changed two things after it. What is unproven stands beside it | [interviews](interviews.md), [market fit](market-fit.md), [run your own chest](run-a-chest.md), [comparison](competitive-analysis.md) |
-| **Code quality** | Contract, JavaScript and browser tests, pinned compiler, rebuildable contract hashes, no admin functions | [testing](testing.md), `.github/workflows/test.yml` |
+By the four criteria. The last column is what you can run or open yourself.
+
+| | We claim | Proof | Check it |
+|---|---|---|---|
+| **Working product** | Every payment we list happened, for the alert, the home and the amount we say | [53 payments, asked again on Stellar's history server](verified.json) | [One button in your browser](https://stormchest.vercel.app/check/), or `npm run verify:evidence`. GitHub does it once a day |
+| | A home is paid, cheating is refused and donors get the rest, in XLM and test USDC | [Live run](live-run.md), [evidence](evidence.md) | `npm run judge`, `npm run judge:usdc`, [the site](https://stormchest.vercel.app/#try) |
+| | It has paid before the storm, on a government's own signature | [Makkovik, 30 December](https://stellar.expert/explorer/testnet/tx/1e7b68a455387723aac500a0eed0198b52826aa1a35142c3ded70c23fff16051) | Follow it on the [evidence page](https://stormchest.vercel.app/evidence/) |
+| **Innovation** | The contract checks the RSA-2048 signature of an official alert and reads danger, area, time and severity from the signed text | [Architecture](architecture.md), [contracts/alerts/src](../contracts/alerts/src), [257 cases by others](testing.md#signatures-that-others-have-forged) | `npm run judge:replay` |
+| | A past disaster can be repeated in a browser, on the deployed bytes | `lib/ledger.js`, `ledger/` | [Judge demo](https://stormchest.vercel.app/judge/), works offline |
+| | Another contract can use the same alerts and needs nothing from us. Ours is a small example that holds a date, no money | [Build on it](build-on-stormchest.md) | `npm run demo:grace` |
+| **Market fit** | Two organisations told us how they work and what would stop them. One named a price it would consider. Nobody has paid | [Interviews](interviews.md) | Our word: they agreed to be quoted without their names |
+| | An association could follow one season step by step, on testnet | [Run your own chest](run-a-chest.md) | [Open a chest](https://stormchest.vercel.app/chest/#new) |
+| | Thirteen friends gave test money from their own phones | [Their transactions](testing.md#the-first-people-who-did-not-build-it) | That they were friends is our word |
+| **Code quality** | Nobody can withdraw, stop a chest or change its rules or code | `test/no-way-out.test.js` fails if such a function is ever added | [The functions, read from the code on Stellar](https://stormchest.vercel.app/check/) |
+| | The code on testnet is this source | [Rebuilding](testing.md#rebuilding-the-contracts) | CI compares every byte on each push |
+| | The tests notice a broken contract | [571 of 583 deliberate faults](testing.md#do-the-tests-notice-a-broken-contract) | `npm test` |
 
 ## What we got wrong
 

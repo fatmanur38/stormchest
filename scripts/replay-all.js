@@ -1,4 +1,4 @@
-// npm run replay:all            every message our programs ever put on Stellar, in order, on the code of version 3 and
+// npm run replay:all            the messages our programs put on Stellar until 29 December 2026, in order, on the code of version 3 and
 //                               of version 4, with the homes of the standing chests. Offline, on simulated ledgers.
 // npm run replay:all -- --save  also writes docs/replay-all.json and docs/replay-all.md
 // npm run replay:all -- --check fails when those files say something else
@@ -141,11 +141,11 @@ function report(runs) {
   const [a, b] = data.versions;
   const cell = (t) => String(t).replace(/[|\n]/g, ' ').trim();
   const reasons = [...new Set([...Object.keys(a.refused), ...Object.keys(b.refused)])].sort((x, y) => x - y);
-  const page = `# Every recorded message, replayed
+  const page = `# Recorded messages, replayed
 
 Written by \`npm run replay:all -- --save\`. It takes about a minute, needs no network, and runs in CI on every push.
 
-Our programs put **${data.messages} real messages** on Stellar between ${data.from.slice(0, 10)} and ${data.to.slice(0, 10)}. Here all of them are played again in the same order and at the same moments, on the compiled code of version 3 and of version 4, against the ${Object.values(json('relayer/homes.json')).flat().length} invented homes of the standing chests. The homes are enrolled on 1 November, so that no message is too early. The signatures are checked again.
+Our programs put **${data.messages} real messages** on Stellar between ${data.from.slice(0, 10)} and ${data.to.slice(0, 10)}. Here all of them are played again in the same order and at the same moments, on the compiled code of version 3 and of version 4, against the ${Object.values(json('relayer/homes.json')).flat().length} invented homes of the standing chests. The homes are enrolled on 1 November, so that no message is too early. The signatures are checked again. The last of them reached Stellar on ${new Date(three.last * 1000).toISOString().slice(0, 16).replace('T', ' at ')} UTC. Those that came later are not here, among them the three warnings version 4 has paid on so far, which [we read by hand](evidence.md#the-fourth-version).
 
 | | Version 3 | Version 4 |
 |---|---|---|
