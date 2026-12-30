@@ -1,20 +1,25 @@
 # Demo video
 
-[The film](https://stormchest.vercel.app/stormchest-demo.mp4) is 2 minutes and 17 seconds long, recorded from the running site on 26 December 2026. The payment in it is real: [10 test XLM to an invented home in San Juan de Dios, Costa Rica](https://stellar.expert/explorer/testnet/tx/a733930394c2618a073a0fd0d4ea04e519528571567510198c24e2f7cc23a5f7), under a wind warning in force at that moment, from a practice chest.
+[The film](https://stormchest.vercel.app/stormchest-demo.mp4) is 1 minute and 56 seconds long and was made on 31 December 2026, with version 4.
 
-The voice is synthetic (Kokoro, an open model that ran on our own computer). The music and the rain were generated for this film. Every answer of a contract is as it came. Waits for the network were cut.
+**The first half is an acted story**, and says so on the screen the whole time. The family in Makkovik is invented. The warning, the government's signature, the times and [the payment](https://stellar.expert/explorer/testnet/tx/1e7b68a455387723aac500a0eed0198b52826aa1a35142c3ded70c23fff16051) are real, on testnet. The 3D model is the one on our site, filmed frame by frame.
+
+**The second half was recorded from the running site.** The payment in it is real too: [10 test XLM to an invented home in Mariano Roque Alonso, Paraguay](https://stellar.expert/explorer/testnet/tx/2f9443337a393987130527aa20957c9e1d515a41a58e379ff04a0967e41c50a2), under a warning in force at that moment, from a practice chest. Every answer of a contract is as it came. Waits were shortened, and the film says where.
+
+The voice is synthetic (Kokoro, an open model that ran on our own computer). The music, the wind and the coins were generated for this film.
 
 | On screen | Words |
 |---|---|
-| First page. The sky is clear, then the storm comes and the chest opens | When a disaster hits, people far away want to help. But the money still has to be raised, approved and sent. A group we asked in Belize says the first payment takes two to four days. The warning came earlier. So what if the money was already there, and the warning itself could release it? |
-| The logo | This is Stormchest: a donation chest on Stellar that opens only when an official disaster alert covers an enrolled home. No alert? Donors take their money back. |
-| **Try it live**: the globe, a home under a severe alert, the run. The wait is cut, and the caption says so | Here it is, live on testnet. Every shape on this globe is an official alert, in force right now. We put an invented home under a severe one, and fill a practice chest. Then anyone may ask for the payment. It takes no special permission. The contract checked the signature, and the home was paid ten test lumens. |
-| The payment on a public explorer | And here is that payment on the public ledger. |
-| Four of the seven buttons, each with the answer of the contract | Now let's cheat. Rewrite the alert? Refused. The signature breaks. Ask twice for the same home? Refused. One disaster, one payment. A stricter, standard chest: a home that joined after the alert? Refused. Too late. A home that only the organiser vouched for? Refused. A second person must confirm it. |
-| A drawing: the fields of a real Canadian alert, and the checks | How does it work? Weather services already publish their alerts with a digital signature. Our contract checks that signature itself, and reads the danger, the area and the time from the signed text. So the money follows the official message, and not somebody's report of it. |
-| Judge demo, first story, after it has run | What if the season ends? In this replay of a real alert, two donors gave one hundred, and one home was paid ten. The other ninety go back to them: fifty-four, and thirty-six. And other contracts can use the same alert. This example loan gives a borrower thirty more days. |
-| First page, the 47 seconds in Belize | We got it wrong first. Our first version paid a house on land for a small boat warning. We kept that payment public, and rebuilt the rules. |
-| A drawing: what is real and what is test data | To be clear: the alerts, the signatures and the contracts are real. The homes and the money are test data. We read alerts from twenty-eight countries, but twenty-seven of them share one key. |
-| The logo and the address | Stormchest. Fund before disaster. Try it yourself. You don't need a wallet. |
+| Acted: the village, then donors fill the chest | Imagine a family in Makkovik, a small town on the coast of Labrador. Far away, relatives and friends collect money for home. |
+| Acted: the storm with the chest still shut | It usually goes like this. The storm hits. Then the money is raised, approved, and sent. One association in Belize told us that takes two to four days. |
+| Acted: the chest is filled first, the homes are marked | This time, the chest is filled before the storm, and the home is on its list. The organiser cannot take the money out. Neither can we. |
+| Acted: the sealed warning, a counter from 0 to 129 seconds, the home lights up | Thirtieth of December, nine oh six, universal time. Canada's government signs a warning. A winter storm is coming to Makkovik. A contract on Stellar checks that signature. A hundred and twenty nine seconds after the warning, the money is there. And the storm is still almost twenty one hours away. |
+| What is real and what is invented | We invented the family. But the warning, its signature, and this payment on Stellar's testnet are real. |
+| Acted: coins return to the donors | And if no storm comes? What no warning uses goes back to the donors. |
+| **Try it live**, recorded: a home under a warning, the run, the payment | Now watch it live. We put another invented home under a warning that is in force right now, and fill a practice chest. Anyone may ask for the payment. The contract checks the warning itself, and the home gets ten test lumens. |
+| Recorded: three of the seven ways to cheat | Now, let's cheat. We rewrite the warning. Refused. The signature no longer fits. We ask twice for the same home. Refused. One disaster, one payment. And a home that joined after the warning, at a standard chest? Refused. Too late. |
+| 14 of 37 were wrong | We made mistakes, too. Of the first thirty seven payments, fourteen were wrong. We published every one, and changed the rules. |
+| What it reads, and what is missing | Today it reads warnings from twenty nine countries. Canada's government signs its own. The other twenty eight share one key. No real family has used it yet. |
+| The logo and the address | Stormchest. Donate before the storm. Try it yourself. You don't need a wallet. |
 
 If it is recorded again: use an alert in force on that day, keep the payment's transaction with the film, and never show an older live run as if it were new.

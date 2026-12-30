@@ -130,4 +130,4 @@ Start reading at [contracts/alerts](contracts/alerts/src) and [contracts/chest](
 
 [Contract reference](docs/contract-reference.md) · [Privacy and enrolment](docs/privacy-and-enrollment.md) · [What a donor sees](https://stormchest.vercel.app/give/) · [What was made for the hackathon, and with which tools](docs/hackathon-work.md) · [Our own review](docs/technical-audit.md) · [Contributing](CONTRIBUTING.md)
 
-Made for Stellar Hacks: Full Orbit. The video was recorded on 26 December and says 28 countries; Mozambique was added after it. Not an official warning service: for your safety, follow your local authorities. Alert files belong to their publishers and are included only as test data. Map by OpenFreeMap, © OpenMapTiles, data from OpenStreetMap. Town names by GeoNames, CC BY 4.0.
+Made for Stellar Hacks: Full Orbit. Not an official warning service: for your safety, follow your local authorities. Alert files belong to their publishers and are included only as test data. Map by OpenFreeMap, © OpenMapTiles, data from OpenStreetMap. Town names by GeoNames, CC BY 4.0.
