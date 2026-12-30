@@ -1,6 +1,6 @@
 import * as S from '@stellar/stellar-sdk';
 import { Buffer } from 'buffer';
-import { USDC, XLM, account, balance, buyUsdc, trustUsdc } from '../../lib/chain.js';
+import { USDC, XLM, account, balance, buyUsdc, server, trustUsdc } from '../../lib/chain.js';
 import { COUNTRIES, countryName } from '../../lib/countries.js';
 import { explain } from '../../lib/explain.js';
 import { enrolledBy, payAll } from '../../lib/homes.js';
@@ -10,6 +10,7 @@ import { CERTAINTY, REASONS, SEVERITY, URGENCY, books, confirm, donate, donation
 import { deployment, inForce, readChain, standing } from './chain-data.js';
 import { drafts, findTown, keepPage, nearTown } from './drafts.js';
 import { claim } from '../../lib/plain.js';
+import { isOurs } from '../../lib/proof.js';
 import { arrivals } from './motion.js';
 import { stage } from './stage.js';
 import { connect, warm } from './wallet.js';
@@ -109,12 +110,18 @@ async function chestPage(id) {
   let read;
   // The notes do not wait for Stellar, because they are for places without a connection.
   await drafts(id, key, () => read?.());
-  try { r = await rules(id); } catch (e) {
+  // Without an answer, or with the answer of a stranger, nothing is said about money, homes or alerts, and no button is offered.
+  const bare = (title) => { $('name').textContent = title; for (const e of document.querySelectorAll('[data-scene="figures"], [data-scene="home"], [data-scene="donor"]')) e.hidden = true; };
+  let ours;
+  try { ours = await isOurs(server, id, deployment.code.chest.sha256); if (ours) r = await rules(id); } catch (e) {
     console.error(e);
-    $('name').textContent = 'The chest did not answer.';
-    // Nothing was read, so nothing is said about money, homes or alerts.
-    for (const e of document.querySelectorAll('[data-scene="figures"], [data-scene="home"], [data-scene="donor"]')) e.hidden = true;
+    bare('The chest did not answer.');
     $('sentence').replaceChildren(navigator.onLine ? 'Either Stellar testnet is busy or this address is not a chest. ' : 'This device is offline, so its money, homes and alerts are not known right now. ', make('a', { href: location.href, textContent: 'Try again' }));
+    return;
+  }
+  if (!ours) {
+    bare('This is not our code.');
+    $('sentence').textContent = 'The contract at this address is not a Stormchest chest. It may look like one and still take all the money of a wallet. Do not send it anything.';
     return;
   }
   const unit = tokenName(r.token);
@@ -126,7 +133,7 @@ async function chestPage(id) {
   $('flyer').href = `../give/?id=${id}`;
   $('flyer').hidden = false;
   // Read from the chest itself, never from our own list of chests.
-  $('trust').textContent = `${r.practice ? 'Practice chest: it also pays homes enrolled after the disaster began.' : 'Standard chest: a home must be enrolled before the disaster began.'} ${r.witness ? `A second person, ${short(r.witness)}, must confirm each home.` : 'Nobody but the organiser vouches for its homes.'} It needs ${signature(Number(r.signers))}${r.senders.length ? `, and only listens to ${r.senders.map((s) => new TextDecoder().decode(s)).join(', ')}` : ''}.${r.alerts === deployment.alerts ? '' : ' Careful: this chest asks another alerts contract than this page does, so the answers below may not be its answers.'}`;
+  $('trust').textContent = `${r.practice ? 'Practice chest: it also pays homes enrolled after the disaster began.' : 'Standard chest: a home must be enrolled before the disaster began.'} ${r.witness ? `A second person, ${short(r.witness)}, must confirm each home.` : 'Nobody but the organiser vouches for its homes.'} It needs ${signature(Number(r.signers))}${r.senders.length ? `, and only listens to ${r.senders.map((s) => new TextDecoder().decode(s)).join(', ')}` : ''}.${r.alerts === deployment.alerts ? '' : ' Careful: this chest asks another alerts contract than this page does, so the answers below may not be its answers.'}${unit === 'tokens' ? ' Careful: it holds a token this page does not know, so you cannot give to it here.' : ''}`;
   let homes = [];
   let alerts = [];
   let moves = [];
@@ -288,7 +295,7 @@ async function chestPage(id) {
     const [b, holds] = [await books(id), await balance(id, r.token)];
     const rate = claim(holds, b.waiting);
     $('share').textContent = !open ? 'This chest is closed. It takes no more donations.' : `Donors share what is left when it closes on ${when(closes)}. ${rate < 100 ? `It has already paid homes, so today about ${rate}% of a gift would come back, also of a small new one.` : 'It has paid nobody yet, so today that would be all of it.'}`;
-    $('give').hidden = !wallet || !open;
+    $('give').hidden = !wallet || !open || unit === 'tokens';
     $('give').querySelector('label').textContent = `Donate, in ${unit === 'tokens' ? 'this chest’s token' : `test ${unit}`}`;
     if (!wallet) return;
     const me = wallet.publicKey();

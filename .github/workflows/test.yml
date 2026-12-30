@@ -24,11 +24,11 @@ jobs:
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
       # How much of the contracts the tests reach. The table is in this job's log.
-      - uses: taiki-e/install-action@cargo-llvm-cov
+      - uses: taiki-e/install-action@bb786a897a93f5d9f6227becacf6794e6aee7b95 # cargo-llvm-cov
       - run: rustup component add llvm-tools-preview
       - run: cargo llvm-cov --workspace --locked
       # The deployed code must come out of this source, byte for byte.
-      - uses: stellar/stellar-cli@v28.0.0
+      - uses: stellar/stellar-cli@300aaf69ab100536678bdb641428b06f06b318ea # v28.0.0
       - run: stellar contract build --out-dir built --meta source_repo=github:fatmanur38/stormchest
       - run: for n in alerts chest grace; do cmp built/stormchest_$n.wasm wasm/$n.wasm; done
       # GitHub signs that these bytes were built here, from this commit (SEP-55). One statement per file, as readers expect.

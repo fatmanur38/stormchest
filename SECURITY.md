@@ -9,7 +9,7 @@ Report a problem through GitHub's private vulnerability reporting on this reposi
 1. Money leaves a chest in two ways only: the fixed amount to an enrolled home under a matching alert, or a donor's share after closing.
 2. In a chest with a second person, no home is paid that this person has not confirmed.
 3. Nobody can change a rule, a key or the code after creation. There is no admin and no pause.
-4. A home is paid once per linked alert chain, and not at all if it was enrolled after the disaster began. A practice chest allows late enrolment. While a warning it was paid for still runs, a home gets nothing more for the same danger, linked or not.
+4. A home is paid once per linked alert chain, and not at all if it was enrolled after the disaster began. Both hold as far as the messages on Stellar are linked: [one missing link](docs/limitations.md#what-it-does-not-do) starts a new disaster. A practice chest allows late enrolment. While a warning it was paid for still runs, a home gets nothing more for the same danger, linked or not.
 5. An alert counts only if a key fixed at deployment signed exactly that text.
 
 ## Attacks we considered
@@ -21,10 +21,10 @@ Fourteen of them were signed and sent to testnet, where [each one failed](docs/a
 | Change a word or a coordinate | The hash no longer matches the signature | Replay, live check |
 | Send a drill or a test | Only `Actual` and `Public` messages count | Replay |
 | Send an old alert again | Expiry is checked when recording and when paying; alerts older than 30 days are refused | Replay |
-| Send a withdrawn alert again | Withdrawals are remembered for 60 days | Replay |
+| Send a withdrawn alert again | Withdrawals are remembered for 60 days. Not stopped for a warning that is valid longer than that: it would count again until somebody records its withdrawal once more. None of our 445 recorded messages is valid for more than 7 days | Replay |
 | Record with fewer signatures, to weaken an alert | Signatures add up and are never removed; a chest names the keys it needs | Replay |
 | Withdraw another agency's alert | Only the same sender with the same key can | Contract tests |
-| Use an update to collect twice | Linked updates share an incident id | Replay |
+| Use an update to collect twice | Linked updates share an incident id. Not stopped if an update names only the message before it and that one was not recorded first, once the paid warning has run out and the waiting time has passed. All 250 recorded updates where it could happen named their whole history | Replay |
 | Enrol a home once the alert is out | The earliest message of the disaster decides. Not stopped if the agency renews the warning without naming the old one | Replay |
 | Collect again on a renewal that names no earlier message | Refused while the paid warning runs. Not stopped after it has run out | Replay, contract tests |
 | Use another country's warning whose area crosses the border | The country in the signed identifier must be the home's | Replay, contract tests |
@@ -33,7 +33,7 @@ Fourteen of them were signed and sent to testnet, where [each one failed](docs/a
 | Let an alert outlive its own ending | An update retires what it names, even when it has expired or has no area | Replay, contract tests |
 | Drain a chest through many homes | Daily limit, payment limit and waiting time | Contract tests |
 | Take another donor's share, or gain by rounding | Paid to the donor only, rounded down, the last donor empties the chest | Random sequences in contract tests |
-| Hide a false field in a comment or an attribute | The signed text is in canonical form, which has no comments and escapes `<`, so a tag found in it is a real tag | Contract tests |
+| Hide a false field in a comment or an attribute | The signed text is in canonical form, which has no comments and escapes `<`, so a tag found in it is a real tag. Only a processing instruction could still hide one, and the publisher itself would have to sign it | Contract tests |
 | Break the reader with a strange file | Missing or malformed fields and open polygons are refused | 30,000 damaged copies of a real alert in contract tests |
 
 ## Attacks and the tests that hold them

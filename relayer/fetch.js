@@ -9,7 +9,20 @@ export function retryAfter(value, now = Date.now()) {
   return Number.isFinite(seconds) ? Math.min(Math.max(0, Math.ceil(seconds)), 6 * 3600) : 0;
 }
 
-export function fetcher(timeout = 20000) {
+/** The largest body we read. The Canadian feed, the largest, has about 0.7 MB. */
+export const MOST = 8e6;
+async function limited(r, most) {
+  const parts = [];
+  let size = 0;
+  for await (const part of r.body ?? []) {
+    size += part.length;
+    if (size > most) throw Object.assign(new Error(`more than ${most} bytes`), { status: r.status });
+    parts.push(part);
+  }
+  return Buffer.concat(parts);
+}
+
+export function fetcher(timeout = 20000, most = MOST) {
   const tags = new Map();
   return {
     /** The body, or null when a feed has not changed since `remember` was last told so. */
@@ -17,10 +30,10 @@ export function fetcher(timeout = 20000) {
       const known = feed && tags.get(url);
       let r;
       try {
-        r = await fetch(url, { signal: AbortSignal.timeout(timeout), headers: { 'user-agent': USER_AGENT, ...(known && { 'if-none-match': known }) } });
+        r = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(timeout), headers: { 'user-agent': USER_AGENT, ...(known && { 'if-none-match': known }) } });
         if (r.status === 304 && known) return null;
         if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { status: r.status, retryAfter: retryAfter(r.headers.get('retry-after')) });
-        const body = Buffer.from(await r.arrayBuffer());
+        const body = await limited(r, most);
         if (feed) { const tag = r.headers.get('etag'); if (tag) tags.set(url, tag); else tags.delete(url); }
         return body;
       } catch (e) {

@@ -87,9 +87,9 @@ Would Belize's warnings trigger it? We found 12 severe ones for heavy rain or th
 
 [Run your own chest](docs/run-a-chest.md) walks through a season on testnet. [Market fit](docs/market-fit.md) separates what we know from what we only believe.
 
-## Run it
+## How to run
 
-Node 22 or newer. No key, wallet or account.
+Node 22 or newer. No key, wallet, account or environment variable. `npm start` opens the demo; the [live site](https://stormchest.vercel.app) is the same.
 
 ```sh
 git clone https://github.com/fatmanur38/stormchest && cd stormchest
