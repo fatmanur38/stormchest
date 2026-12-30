@@ -4,13 +4,13 @@ Written by `npm run evidence` from the logs in [runs/](../runs). The alerts are 
 
 | | |
 |---|---|
-| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-30T16:45:03.826Z |
+| First and last line | 2026-12-25T22:25:39.464Z to 2026-12-30T17:23:31.190Z |
 | Countries we can read, with a signature the contract checks | 29 |
 | Countries whose alerts arrived during the run | 15 |
 | Countries with an automatic payment | 10 |
 | Alert messages accepted | 622, holding 670 blocks |
 | Separate disasters among them, counted since version 2 | 144 |
-| Withdrawals and early endings recorded | 135 |
+| Withdrawals and early endings recorded | 145 |
 | Invented homes enrolled now | 380 |
 | Automatic payments | 53 to 45 invented homes, for 16 alerts, together 265 test XLM |
 | From the agency's own timestamp to Stellar, median of 571 alerts sent during the run | 1.9 min |
@@ -131,11 +131,11 @@ Version 1 did not look at the hazard or at when the disaster began. The versions
 
 | What | Why | Times |
 |---|---|---|
-| left out | mild, over, or without an area | 1226 |
+| left out | mild, over, or without an area | 1228 |
 | left out | Test, Public | 130 |
 | left out | withdraws nothing recorded | 111 |
 | feed unreachable | fetch failed | 60 |
-| already paid | this home already has its payment for this alert chain | 36 |
+| already paid | this home already has its payment for this alert chain | 37 |
 | needed after all | what it retires is now on Stellar | 13 |
 | left out | update without a block in force | 11 |
 | too large | over 120,000 bytes | 11 |
