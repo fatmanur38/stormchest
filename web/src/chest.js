@@ -3,11 +3,12 @@ import { Buffer } from 'buffer';
 import { USDC, XLM, account, balance, buyUsdc, trustUsdc } from '../../lib/chain.js';
 import { COUNTRIES, countryName } from '../../lib/countries.js';
 import { explain } from '../../lib/explain.js';
+import { enrolledBy, payAll } from '../../lib/homes.js';
 import { FOR_FISHERS, FOR_HOMES, HAZARDS, names } from '../../lib/hazards.js';
 import { ONE, reachOf, units } from '../../lib/money.js';
 import { CERTAINTY, REASONS, SEVERITY, URGENCY, books, confirm, donate, donation, enrol, inside, openChest, pay, precision, readHomes, rules, takeBack } from '../../lib/stormchest.js';
 import { deployment, inForce, readChain, standing } from './chain-data.js';
-import { drafts, findTown, keepPage } from './drafts.js';
+import { drafts, findTown, keepPage, nearTown } from './drafts.js';
 import { claim } from '../../lib/plain.js';
 import { arrivals } from './motion.js';
 import { stage } from './stage.js';
@@ -129,6 +130,7 @@ async function chestPage(id) {
   let homes = [];
   let alerts = [];
   let moves = [];
+  let older;
 
   function card() {
     const h = homes.find((x) => x.id === $('home').value);
@@ -153,11 +155,14 @@ async function chestPage(id) {
     const [b, holds, chain] = await Promise.all([books(id), balance(id, r.token), readChain([id])]);
     alerts = chain.alerts;
     moves = chain.moves;
-    const ids = [...new Set([...(known?.homes.map((h) => h.id) ?? []), ...moves.filter((e) => e.name === 'enrolled').map((e) => hex(e.topics[0]))])];
+    // Our own chests come with a list. Any other is asked for once, because the events reach back only a week.
+    if (!known) older ??= await enrolledBy(r.organiser, id).catch((e) => { console.error(e); return null; });
+    const ids = [...new Set([...(older?.ids ?? []), ...(known?.homes.map((h) => h.id) ?? []), ...moves.filter((e) => e.name === 'enrolled').map((e) => hex(e.topics[0]))])];
     homes = await readHomes(id, ids);
     $('figures').replaceChildren(...[[units(b.donated), 'donated'], [units(b.paid), `paid in ${b.payments} ${b.payments === 1 ? 'payment' : 'payments'}`], [units(b.returned), 'returned to donors'], [units(holds), 'in the chest now'], [b.homes, 'homes enrolled'], [closed() ? 'Closed' : closes - Date.now() / 1000 < 172800 ? new Date(closes * 1000).toLocaleTimeString('en', { timeStyle: 'short' }) : new Date(closes * 1000).toLocaleDateString('en', { dateStyle: 'medium' }), closed() ? 'donors can take back the rest' : 'is when it closes']]
       .map(([n, text]) => make('div', {}, make('dt', { textContent: `${text}` }), make('dd', { textContent: String(n) }, ...(['donated', 'returned to donors', 'in the chest now'].includes(text) || String(text).startsWith('paid in') ? [make('small', { textContent: ` ${unit}` })] : [])))));
-    $('reach').textContent = reach(r, holds, Number(b.homes), !closed());
+    const missing = Number(b.homes) - homes.filter((h) => h.confirmed).length;
+    $('reach').textContent = `${reach(r, holds, Number(b.homes), !closed())}${missing > 0 ? ` This page could not find ${missing} of its homes, so it cannot ask for them. The chest itself knows them all.` : ''}`;
     // The model shows this chest: how full it is, whether it has paid, whether donors may empty it.
     const given = Number(b.donated);
     const state = { fill: given ? Math.max(0.15, Number(holds) / given) : 0, ...(b.payments && { lid: 1, pay: 1, lit: 1 }), ...(closed() && { lid: 1, take: 1, back: 1 }) };
@@ -187,7 +192,14 @@ async function chestPage(id) {
 
   read = refresh;
   const after = async (text, hash) => { say($('said'), 'done', text, hash); table.say('done', text); await refresh(); };
-  const button = (text, waiting, action, main) => { const b = make('button', { textContent: text, className: main ? 'main' : '' }); b.onclick = () => attempt(b, $('said'), waiting, () => action().catch((e) => { if (e.code) throw failure(`Refused, because ${REASONS[e.code]}.`); throw e; })); return b; };
+  const button = (text, waiting, action, main) => { const b = make('button', { textContent: text, className: main ? 'main' : '' }); b.onclick = () => attempt(b, $('said'), waiting, () => action().catch((e) => { if (e.code) throw failure(`Refused, because ${REASONS[e.code]}.`); throw e; })).then(renew); return b; };
+  // The buttons are left alone while one of them works, so they are drawn again when it is done.
+  const renew = () => {
+    const text = $('acts').contains(document.activeElement) && document.activeElement.textContent;
+    act();
+    if (text) [...$('acts').querySelectorAll('button')].find((b) => b.textContent === text)?.focus();
+  };
+  const town = make('input', { id: 'town', autocomplete: 'off', placeholder: 'Tripoli' });
   function act() {
     if (document.querySelector('#acts [aria-busy="true"]')) return;
     const open = !closed();
@@ -201,7 +213,6 @@ async function chestPage(id) {
       await after(`Donated. The chest can only pay enrolled homes or give it back to ${short(donor.publicKey())}.`, hash);
     }, open && !homes.length));
     if (open && mine) {
-      const town = make('input', { id: 'town', autocomplete: 'off', placeholder: 'Tripoli' });
       const add = button('Enrol a home there', 'Making a test account for the home and enrolling it', async () => {
         const t = findTown(town.value);
         if (!t) throw failure('Type a town this page knows, for example Tripoli.');
@@ -214,32 +225,49 @@ async function chestPage(id) {
     }
     if (open && second) { const b = confirming(second, $('said'), after); if (b) list.push(b); }
     if (open) list.push(button('Pay every home the rules allow', 'Asking the contract', async () => {
-      const due = alerts.filter(inForce).map((a) => ({ a, to: homes.filter((h) => !explain(r, h, a).code) })).filter((x) => x.to.length);
-      if (!due.length) throw failure('Nothing to pay: no alert in force passes this chest’s rules over one of its homes.');
+      const now = alerts.filter(inForce);
+      const due = async (a) => { homes = await readHomes(id, homes.map((h) => h.id)); return homes.filter((h) => !explain(r, h, a).code).map((h) => h.id); };
+      if (!now.some((a) => homes.some((h) => !explain(r, h, a).code))) throw failure('Nothing to pay: no alert in force passes this chest’s rules over one of its homes.');
       const asker = await account();
-      let why;
-      for (const { a, to } of due) {
-        for (const h of to) {
-          try { const { hash } = await pay(asker, id, Buffer.from(a.id, 'hex'), a.info, [Buffer.from(h.id, 'hex')], { alerts: r.alerts }); await after('Paid. A new account asked for it, because anyone may.', hash); return; } catch (e) { if (!e.code) throw e; why = e; }
-        }
-      }
-      throw why;
+      const { paid, hashes, refused, lost } = await payAll(now, due, (a, to) => pay(asker, id, Buffer.from(a.id, 'hex'), a.info, to.map((h) => Buffer.from(h, 'hex')), { alerts: r.alerts }), (n) => say($('said'), 'doing', `${n} paid so far. Asking for the next ones`));
+      if (lost && !paid.length) throw lost;
+      const why = [...new Set(refused.map((x) => REASONS[x.code]))].join('; ');
+      if (!paid.length) throw failure(`Refused, because ${why}.`);
+      const homesOf = (n) => `${n} ${n === 1 ? 'home' : 'homes'}`;
+      await after(`Paid ${homesOf(new Set(paid).size)}${hashes.length > 1 ? ` in ${hashes.length} transactions, here is the last` : ''}. A new account asked for it, because anyone may.${refused.length ? ` ${homesOf(refused.length)} got nothing: ${why}.` : ''}${lost ? ' Then Stellar stopped answering. Press again for the others; nobody can be paid twice for this.' : ''}`, hashes.at(-1));
     }));
     const donor = key ?? (kept()[`${id}.donor`] && S.Keypair.fromSecret(kept()[`${id}.donor`]));
     if (donor) list.push(button('Take my donation back', 'Asking the contract', async () => { const { value, hash } = await takeBack(donor, id); await after(`${units(value)} ${unit} went back to the donor.`, hash); }));
     $('acts').replaceChildren(...list);
   }
 
-  /** For whoever holds the second person's key: a test account of this tab, or a connected wallet. */
+  /** For whoever holds the second person's key: a test account of this tab, or a connected wallet. Nothing is ticked for them. */
+  const lists = new Map();
   function confirming(who, out, done) {
     const waiting = homes.filter((h) => !h.confirmed);
     if (!waiting.length || who.publicKey() !== r.witness) return null;
-    const b = make('button', { type: 'button', textContent: `Confirm ${waiting.length} ${waiting.length === 1 ? 'home' : 'homes'} as the second person` });
+    // The books are read again every minute. The same homes keep the same list, so that no tick is lost.
+    const same = `${out.id} ${waiting.map((h) => h.id)}`;
+    if (lists.has(same)) return lists.get(same);
+    const b = make('button', { type: 'button', disabled: true });
+    const ticked = () => [...box.querySelectorAll('input:checked')].map((i) => i.value);
+    const count = () => {
+      const n = ticked().length;
+      b.disabled = !n || n > 30;
+      b.textContent = !n ? 'Tick the homes you know' : n > 30 ? 'At most 30 at a time' : `Confirm the ${n === 1 ? 'home' : `${n} homes`} I ticked`;
+    };
+    const box = make('fieldset', { className: 'vouch', onchange: count }, make('legend', { textContent: `${waiting.length} ${waiting.length === 1 ? 'home waits' : 'homes wait'} for you, the second person` }),
+      make('p', { className: 'note', textContent: 'Tick only homes you know to be real. Check the account with the family itself.' }),
+      make('div', { className: 'names' }, ...waiting.map((h) => make('label', {}, make('input', { type: 'checkbox', value: h.id }), make('span', {}, `Home ${h.id.slice(0, 8)}, ${nearTown(h.place) ?? h.place.slice(0, 2).join(', ')}`, make('small', { textContent: `Paid to ${short(h.payee)}` }))))), b);
+    count();
     b.onclick = () => attempt(b, out, 'Confirming on Stellar', async () => {
-      const { hash } = await confirm(who, id, waiting.slice(0, 30).map((h) => Buffer.from(h.id, 'hex'))).catch(refused);
-      await done('Confirmed. These homes count from now on, for disasters that begin later.', hash);
-    });
-    return b;
+      const ids = ticked();
+      const { hash } = await confirm(who, id, ids.map((h) => Buffer.from(h, 'hex'))).catch(refused);
+      await done(`Confirmed ${ids.length === 1 ? 'one home' : `${ids.length} homes`}. ${ids.length === 1 ? 'It counts' : 'They count'} from now on, for disasters that begin later.`, hash);
+    }).then(() => { renew(); return purse(); }).catch((e) => console.error(e));
+    lists.clear();
+    lists.set(same, box);
+    return box;
   }
 
   const refused = (e) => { throw e.kind === 'changed' ? failure('The wallet returned another transaction than the one it was given, so nothing was sent.') : e.code ? failure(`Refused, because ${REASONS[e.code]}.`) : e.kind === 'poor' ? failure('Your account does not hold enough XLM for this.') : e; };
@@ -259,7 +287,7 @@ async function chestPage(id) {
     // What every donor has a claim to now. A chest that already paid gives late donors less than they gave.
     const [b, holds] = [await books(id), await balance(id, r.token)];
     const rate = claim(holds, b.waiting);
-    $('share').textContent = !open ? 'This chest is closed. It takes no more donations.' : `Donors share what is left when it closes on ${when(closes)}. ${rate < 100 ? `It has already paid homes, so a donor would get back ${rate}% of a gift today, also of a new one.` : 'It has paid nobody yet, so today that would be all of it.'}`;
+    $('share').textContent = !open ? 'This chest is closed. It takes no more donations.' : `Donors share what is left when it closes on ${when(closes)}. ${rate < 100 ? `It has already paid homes, so today about ${rate}% of a gift would come back, also of a small new one.` : 'It has paid nobody yet, so today that would be all of it.'}`;
     $('give').hidden = !wallet || !open;
     $('give').querySelector('label').textContent = `Donate, in ${unit === 'tokens' ? 'this chest’s token' : `test ${unit}`}`;
     if (!wallet) return;

@@ -30,6 +30,13 @@ export const findTown = (text) => {
   const wanted = text.trim().toLowerCase();
   return wanted ? towns.find((t) => t[0].toLowerCase() === wanted) ?? towns.find((t) => t[0].toLowerCase().startsWith(wanted)) : undefined;
 };
+/** The nearest town we know, for someone who must recognise a home by its rough place. */
+export const nearTown = ([lat, lon]) => {
+  const far = (t) => Math.hypot(t[2] - lat, (t[3] - lon) * Math.cos((lat * Math.PI) / 180)) * 111;
+  const t = towns.reduce((a, b) => (far(b) < far(a) ? b : a));
+  const km = Math.round(far(t));
+  return km > 60 ? undefined : `${km < 3 ? 'in or near' : `about ${km} km from`} ${t[0]}`;
+};
 const LOOK = { draft: 'waiting', waiting: 'waiting', sent: 'doing', confirmed: 'done', refused: 'refused' };
 const tell = (d) => ({
   draft: `Noted ${when(d.made)}. Not enrolled yet.`, waiting: 'Not enrolled yet. Send it again when there is a connection.', sent: 'It may still arrive. Ask again in two minutes; it cannot be enrolled twice.',
