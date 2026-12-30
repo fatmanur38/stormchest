@@ -74,6 +74,7 @@ For the example above, 50 homes and one season, from fees we measured on testnet
 | Enrolments, one by one | 50 | 0.083 | 4.1 |
 | Confirmations by the second person, thirty homes in one call | 2 | about 0.007 | 0.01 |
 | Accounts for families who have none | up to 50 | A minimum balance, which stays theirs | not counted |
+| **Together** | | | **about 9 to 41** |
 
 The program that carries alerts runs on a free server today. One program serves any number of chests, and an alert recorded once can be used by all of them, so the cost for each chest falls with their number. What costs money is people: enrolling homes, answering donors, and support in the season.
 
