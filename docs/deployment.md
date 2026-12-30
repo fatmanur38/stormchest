@@ -59,7 +59,7 @@ Two copies run without anybody's own computer. Neither holds a secret.
 
 | Where | How often | Good to know |
 |---|---|---|
-| Render, a free web service, `npm run relay:serve` | Every minute | https://stormchest-relayer.onrender.com says how it is doing. A free service stops when nobody visits it, so it asks its own address every ten minutes until 15 January 2027. After that it sleeps between visits, unless `STAY_AWAKE_UNTIL` is moved. Its state is lost when Render restarts it, and it then reads the chain again |
+| Render, a free web service, `npm run relay:serve` | Every minute | https://stormchest-relayer.onrender.com says how it is doing. A free service stops when nobody visits it, so it asks its own address every ten minutes until 1 April 2027, the day after our chests close. After that it sleeps between visits, unless `STAY_AWAKE_UNTIL` is moved. Its state is lost when Render restarts it, and it then reads the chain again |
 | GitHub, [relay.yml](../.github/workflows/relay.yml) | Meant for every ten minutes | GitHub starts it late, often by hours. It is the reserve, and it wakes the one on Render. Its state passes from run to run, and the log of each run is a file on the run's page. GitHub stops the schedule after 60 days without a commit |
 
 The times in [evidence](evidence.md) come from a copy that looks every minute.

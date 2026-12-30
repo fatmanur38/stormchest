@@ -22,7 +22,7 @@ State on 26 December 2026. *Done* means that it was run and has a check. *Open* 
 | Site under a subfolder, direct links and reload | Done on a local server | By script |
 
 | Public site | Done: https://stormchest.vercel.app | A replay and a testnet payment run on it |
-| Relayer that does not depend on one computer | Done, on a free host until 15 January 2027, with GitHub's schedule as reserve | [The relayer](deployment.md#the-relayer) |
+| Relayer that does not depend on one computer | Done, on a free host until 1 April 2027, with GitHub's schedule as reserve | [The relayer](deployment.md#the-relayer) |
 | Public repository, cloned without an account | Done | `git clone` with no login, then `npm ci` and `npm run judge:replay` |
 
 ## Product
