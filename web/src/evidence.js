@@ -39,7 +39,7 @@ function follow(p) {
     [chest.closes * 1000, 'The chest closes', 'From then on, donors can take back what is left.', 'Test money'],
   ].sort((a, b) => Date.parse(a[0] ?? 0) - Date.parse(b[0] ?? 0) || 0);
   $('trail').replaceChildren(make('h3', { textContent: `${p.town}, step by step` }), make('ol', { className: 'trail' }, ...steps.map((s) => step(...s))),
-    make('p', { className: 'note', textContent: `${p.version === 1 ? 'Our first version made this payment. The current contracts would refuse it. ' : ''}${v ? `Checked against Stellar’s own history on ${day(verified.checked)}.` : ''} Check all of them yourself with npm run verify:evidence.` }));
+    make('p', { className: 'note', textContent: `${p.version === 1 ? 'Our first version made this payment. The current contracts would refuse it. ' : ''}${v ? `Checked against Stellar’s own history on ${day(verified.checked)}.` : ''} ` }, make('a', { href: '../check/', textContent: 'Check all of them yourself' }), '.'));
   $('trail').hidden = false;
   $('trail').focus({ preventScroll: true });
   $('trail').scrollIntoView({ block: 'nearest', behavior: 'smooth' });

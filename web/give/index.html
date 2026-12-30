@@ -3,7 +3,7 @@
 <head>
 <!--part:head-->
 <title>Give before the storm: Stormchest</title>
-<meta name="description" content="Paid out only if an official warning covers an enrolled home. If none comes, donors take the rest back.">
+<meta name="description" content="Paid out only if an official warning covers an enrolled home. What no warning has used goes back to the donors.">
 <link rel="stylesheet" href="../src/style.css">
 </head>
 <body>
@@ -16,6 +16,7 @@
       <p class="lead" id="promise" role="status"></p>
       <ol class="turns" id="turns"></ol>
       <p id="now"></p>
+      <p id="cost" hidden>It costs you nothing. The next page gives you free test money, and it has no value outside this trial.</p>
       <div class="row" id="go" hidden><a class="button main" id="donate">Give test money</a><a class="button" id="books">Read the books</a></div>
     </div>
     <div class="sheet pass" id="pass" hidden>
@@ -28,6 +29,10 @@
     <div class="sheet trust" id="trust" hidden>
       <h2>Before you give.</h2>
       <ul id="care"></ul>
+    </div>
+    <div class="sheet trust" id="asked" hidden>
+      <h2>What people ask.</h2>
+      <dl class="asked" id="answers"></dl>
     </div>
   </div>
 </main>
