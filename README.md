@@ -4,7 +4,7 @@
 
 **Donors give before the storm. When a signed official warning covers an enrolled home, a contract on Stellar pays it. What no warning uses goes back to the donors.**
 
-It is a storm fund for an association that collects for the region its members come from. Nobody has to approve a payment: the contract checks the signature on the published warning itself: the government's for Canada, alert-hub.org's for 28 other countries.
+It is a storm fund for an association that collects for the region its members come from. Nobody has to approve a payment: the contract checks the signature on the published warning itself. Canada's government signs its own; alert-hub.org signs for 28 other countries.
 
 **It has paid before a storm.** On 30 December 2026 Canada's government signed a winter storm warning for Makkovik. [129 seconds later](https://stellar.expert/explorer/testnet/tx/1e7b68a455387723aac500a0eed0198b52826aa1a35142c3ded70c23fff16051) an invented home there received 5 test XLM, almost 21 hours before the storm was due. Our program carried the warning and asked for the payment. Nobody pressed a button.
 
