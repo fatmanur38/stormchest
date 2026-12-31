@@ -1,4 +1,4 @@
-# Once a day GitHub's own computer asks Stellar whether every payment we claim happened, and whether the contracts
+# On GitHub's own computer, started by hand or by the schedule below (which GitHub may delay or skip): asks Stellar whether every payment we claim happened, and whether the contracts
 # still run this source. The badge in the README is its last answer. It needs no secret and changes nothing.
 # Exit code 3 means that Stellar did not answer, or that testnet was reset. It is not taken for a yes.
 name: evidence
