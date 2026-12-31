@@ -68,7 +68,7 @@ By the four criteria. The last column is what you can run or open yourself.
 
 | | We claim | Proof | Check it |
 |---|---|---|---|
-| **Working product** | Every payment we list happened, for the alert, the home and the amount we say | [53 payments, asked again on Stellar's history server](verified.json) | [One button in your browser](https://stormchest.vercel.app/check/), or `npm run verify:evidence`. GitHub has run it too, [started by hand](https://github.com/fatmanur38/stormchest/actions/workflows/verify.yml) |
+| **Working product** | Every payment we list happened, for the alert, the home and the amount we say | [53 payments, asked again on Stellar's history server](verified.json) | [One button in your browser](https://stormchest.vercel.app/check/), or `npm run verify:evidence`. GitHub runs it too, [on a schedule since 31 December](https://github.com/fatmanur38/stormchest/actions/workflows/verify.yml) |
 | | A home is paid, cheating is refused and donors get the rest, in XLM and test USDC | [Live run](live-run.md), [evidence](evidence.md) | `npm run judge`, `npm run judge:usdc`, [the site](https://stormchest.vercel.app/#try) |
 | | A paid home can send its money on to an anchor, by the standard of Stellar's cash-out services. Tried with a test anchor that pays nobody | [The run, and what it does not show](evidence.md#from-the-chest-to-an-anchor) | `npm run cashout`, or `npm run cashout -- --check` |
 | | It has paid before the storm, on a government's own signature | [Makkovik, 30 December](https://stellar.expert/explorer/testnet/tx/1e7b68a455387723aac500a0eed0198b52826aa1a35142c3ded70c23fff16051) | Follow it on the [evidence page](https://stormchest.vercel.app/evidence/) |
