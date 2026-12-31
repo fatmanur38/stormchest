@@ -14,7 +14,7 @@ It is a storm fund for an association that collects for the region its members c
 
 [![The storm breaks, the chest opens and one home is paid](docs/demo.jpg)](https://stormchest.vercel.app)
 
-[![test](https://github.com/fatmanur38/stormchest/actions/workflows/test.yml/badge.svg)](https://github.com/fatmanur38/stormchest/actions/workflows/test.yml) [![evidence, checked daily](https://github.com/fatmanur38/stormchest/actions/workflows/verify.yml/badge.svg)](https://github.com/fatmanur38/stormchest/actions/workflows/verify.yml)
+[![test](https://github.com/fatmanur38/stormchest/actions/workflows/test.yml/badge.svg)](https://github.com/fatmanur38/stormchest/actions/workflows/test.yml) [![evidence](https://github.com/fatmanur38/stormchest/actions/workflows/verify.yml/badge.svg)](https://github.com/fatmanur38/stormchest/actions/workflows/verify.yml)
 
 ## Check it in five minutes
 
