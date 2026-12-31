@@ -8,7 +8,7 @@ It is a storm fund for a small group that collects for one region: a local assoc
 
 **It has paid before a storm.** On 30 December 2026 Canada's government signed a winter storm warning for Makkovik. [129 seconds later](https://stellar.expert/explorer/testnet/tx/1e7b68a455387723aac500a0eed0198b52826aa1a35142c3ded70c23fff16051) an invented home there received 5 test XLM, almost 21 hours before the storm was due. Our program carried the warning and asked for the payment. Nobody pressed a button.
 
-**Real:** the warnings, their signatures, the contracts and every testnet transaction. Thirteen friends gave test money from their own phones. **Invented, so that anyone can test it:** the homes and all other donors. It is all test money, and we hold both keys of our standing chests. No family has received cash, and there is no audit, user or customer yet.
+**Real:** the warnings, their signatures, the contracts and every testnet transaction. Thirteen friends gave test money from their own phones, and two more opened and confirmed a chest of their own. **Invented, so that anyone can test it:** the homes and all other donors. It is all test money, and we hold both keys of our standing chests. No family has received cash, and there is no audit, user or customer yet.
 
 **[Try it, then try to cheat it](https://stormchest.vercel.app/#try)** · **[Judge demo, no wallet](https://stormchest.vercel.app/judge/)** · **[Video, 2 minutes](https://youtu.be/FarChL5isgM)** · **[Check every payment yourself](https://stormchest.vercel.app/check/)** · [Guide for judges](docs/JUDGES.md)
 
@@ -52,6 +52,7 @@ We [interviewed two organisations](docs/interviews.md), and they changed the pro
 | 14 attacks that we signed and sent anyway. All 14 failed | [A changed alert](https://stellar.expert/explorer/testnet/tx/84bcff58e68f96d22f32dd126703c71d6c4a7d44833d23ecef887df43a093020), [a home that joined too late](https://stellar.expert/explorer/testnet/tx/1d59929ec409b8ff8e05543a12d4b140dacba0890b0b3beddefc45dafbfd48ca), [a refund before closing](https://stellar.expert/explorer/testnet/tx/05ba4ca8b6415c22dd99e49a6ab3b59d6a6ca3056c3dd307bf545c848a47dd33), [all 14](docs/attacks.md) |
 | 30 test wallets of ours gave, 5 homes were paid, all 30 took back their share, and nothing was left over | [Five homes in one call](https://stellar.expert/explorer/testnet/tx/eb612b1b83ec93294d242369d6673a56a2067c5842d42df9e2d7613a4a633c55), [every gift and refund](docs/attacks.md#thirty-donors-at-once) |
 | Thirteen friends gave test money from their own phones. The first got stuck twice, and we fixed both | [What they found](docs/testing.md#the-first-people-who-did-not-build-it) |
+| Two other friends ran a chest whose keys are not ours. One opened it and enrolled five invented homes, the other confirmed them from their own wallet and gave test money. They followed steps we wrote. It has paid nobody yet | [Their chest](https://stormchest.vercel.app/chest/?id=CC5CW2TTPXBYL5BKWMKTEZEJABVJW2AKBTYV4P25YS4YM4FYGFKI35ST), [the confirmation](https://stellar.expert/explorer/testnet/tx/fc33e67892c96243a14703bf3fdd1ac9ff6b97785ece678989811e47043c81ea), [where one got stuck](docs/testing.md#a-chest-whose-keys-are-not-ours) |
 | A paid home sent its test USDC on to an anchor, the way cash-out services on Stellar work. It was a test anchor, which pays nobody | [What this shows, and what not](docs/evidence.md#from-the-chest-to-an-anchor) |
 
 **Contracts on testnet**
@@ -173,7 +174,7 @@ Start with `pay` in [contracts/chest](contracts/chest/src/lib.rs). [AGENTS.md](A
 
 - **Cash.** We have no agreement with a real cash-out service, and do not know of one that serves Belize.
 - **Damage.** It pays on a warning, so a paid home may stay dry. That is the price of paying early.
-- **Honest lists.** The organiser and the second person could invent homes together. In our own chests we are both.
+- **Honest lists.** The organiser and the second person could invent homes together. In our own chests we are both. In [one chest](docs/testing.md#a-chest-whose-keys-are-not-ours) two friends hold the keys, and its homes are invented too.
 - **Repeats and mistakes.** A warning renewed after the first has run out can pay again. Nobody can stop a chest, so its limits and closing date bound the loss.
 - **Late gifts.** If you give after a chest has paid homes, you share that cost and get back less than you gave.
 - **Most countries.** The United States and Turkey, among others, publish no warning we can use.

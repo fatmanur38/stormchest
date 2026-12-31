@@ -3,7 +3,7 @@ import * as S from '@stellar/stellar-sdk';
 import { Buffer } from 'buffer';
 import { XLM, account, trustUsdc } from '../../lib/chain.js';
 import { STATES, sendDraft } from '../../lib/drafts.js';
-import { COUNTRIES } from '../../lib/countries.js';
+import { COUNTRIES, countryName } from '../../lib/countries.js';
 import { coarse, enrol, readHomes, rules } from '../../lib/stormchest.js';
 import towns from './towns.json';
 import { $, attempt, hex, icon, make, proof, say, when } from './ui.js';
@@ -30,6 +30,17 @@ export const findTown = (text) => {
   const wanted = text.trim().toLowerCase();
   return wanted ? towns.find((t) => t[0].toLowerCase() === wanted) ?? towns.find((t) => t[0].toLowerCase().startsWith(wanted)) : undefined;
 };
+export const unknownTown = (text) => (text.trim() ? `This page does not know “${text.trim()}”. Choose a town from the list that opens while you type, for example Tripoli.` : 'Type a town first, for example Tripoli.');
+/** Offers the towns that begin with what is typed, so that nobody has to guess which names we know. */
+export function offerTowns(input) {
+  const list = make('datalist', { id: `${input.id}-towns` });
+  input.setAttribute('list', list.id);
+  input.addEventListener('input', () => {
+    const typed = input.value.trim().toLowerCase();
+    list.replaceChildren(...(typed.length < 2 ? [] : towns.filter((t) => t[0].toLowerCase().startsWith(typed)).slice(0, 8).map((t) => make('option', { value: t[0], label: countryName(COUNTRIES[t[1]]) }))));
+  });
+  return list;
+}
 /** The nearest town we know, for someone who must recognise a home by its rough place. */
 export const nearTown = ([lat, lon]) => {
   const far = (t) => Math.hypot(t[2] - lat, (t[3] - lon) * Math.cos((lat * Math.PI) / 180)) * 111;
@@ -69,10 +80,11 @@ export async function drafts(chest, key, enrolled) {
   addEventListener('online', line);
   addEventListener('offline', line);
   line();
+  $('note').after(offerTowns($('note')));
   $('jot').onsubmit = async (e) => {
     e.preventDefault();
     const t = findTown($('note').value);
-    if (!t) { say(out, 'refused', 'Type a town this page knows, for example Tripoli.'); return; }
+    if (!t) { say(out, 'refused', unknownTown($('note').value)); return; }
     try {
       // The town's centre, already rounded: an exact position never reaches the browser's storage.
       await save({ id: hex(S.Keypair.random().rawPublicKey()), chest, town: t[0], place: [...coarse([t[2], t[3]]), COUNTRIES[t[1]]], made: Date.now() / 1000, state: 'draft' });
