@@ -8,7 +8,6 @@
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
-import * as S from '@stellar/stellar-sdk';
 import { read } from '../lib/cap.js';
 import { v } from '../lib/chain.js';
 import { COUNTRIES, countryName } from '../lib/countries.js';

@@ -1,8 +1,9 @@
 // The page an organiser sends to the people they ask. No model and no map, so that it opens fast on a phone.
 import * as S from '@stellar/stellar-sdk';
 import { encode } from 'uqr';
-import { USDC, XLM, balance } from '../../lib/chain.js';
+import { USDC, XLM, balance, server } from '../../lib/chain.js';
 import { plain } from '../../lib/plain.js';
+import { isOurs } from '../../lib/proof.js';
 import { books, rules } from '../../lib/stormchest.js';
 import deployment from '../../deployment.json';
 import { $, make, say } from './ui.js';
@@ -22,6 +23,11 @@ async function start() {
   if (!S.StrKey.isValidContract(id)) { $('name').textContent = 'That is not a chest.'; $('promise').textContent = 'The address in the link is not a contract address.'; return; }
   let r; let b; let holds;
   try {
+    if (!await isOurs(server, id, deployment.code.chest.sha256)) {
+      $('name').textContent = 'This is not our code.';
+      $('promise').textContent = 'The contract at this address is not a Stormchest chest. It may look like one and still take all the money of a wallet. Do not send it anything.';
+      return;
+    }
     r = await rules(id);
     [b, holds] = await Promise.all([books(id), balance(id, r.token)]);
   } catch (e) {

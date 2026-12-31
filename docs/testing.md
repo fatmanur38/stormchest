@@ -18,7 +18,7 @@
 | `npm run cashout` | A home paid under a real alert sends its test USDC on to a test anchor. `-- --fill` fills in the anchor's page, `-- --check` asks Stellar about the recorded run | Testnet, the test anchor and a severe alert in force |
 | `npm run test:e2e:live` | A payment, seven attempts to cheat and a refund through the site, and opening a chest in XLM and USDC, and a home written down offline and enrolled once when the connection is back, and a donation from a wallet: a stand-in for the Varial extension, which refuses, answers from the wrong network or returns another transaction | Testnet, an alert in force |
 
-CI runs everything that is repeatable on each push. The checks that depend on testnet run by hand in `live.yml`, so that a quiet day or a slow server is never mistaken for broken code.
+CI runs everything that is repeatable on each push. The checks that depend on testnet are started by hand, on our own computers so far. The workflow `live.yml` can run them on GitHub, but has not been used yet. This way a quiet day or a slow server is never mistaken for broken code.
 
 To use the Chrome you already have: `CHANNEL=chrome npm run test:e2e`.
 

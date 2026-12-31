@@ -23,7 +23,7 @@ The contract refuses an exact position (refusal 119), so an organiser cannot sto
 
 ## Who decides which homes are in
 
-The organiser proposes, and in a chest with a second person that person confirms. The contract cannot know who lives where, and we do not claim that it does. What it does guarantee: the organiser cannot withdraw, cannot change an amount, cannot stop a payment and cannot add a home after a disaster began and have it paid.
+The organiser proposes, and in a chest with a second person that person confirms. The contract cannot know who lives where, and we do not claim that it does. What it does guarantee: the organiser cannot withdraw, cannot change an amount, cannot stop a payment and cannot add a home after a disaster began and have it paid, as long as the agency's messages [name each other](limitations.md#what-it-does-not-do).
 
 A dishonest organiser could enrol homes that do not exist, name accounts of their own, and collect at the next storm. Four things make this harder:
 

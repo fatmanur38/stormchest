@@ -17,12 +17,12 @@ export function onSight(element, run, share = 0.6) {
   look.observe(element);
 }
 
-/** Plays the Canadian payment again: 97 seconds in under five. `tell(n)` hears each of the three moments. */
+/** Plays the Canadian payment again: 129 seconds in under five. `tell(n)` hears each of the three moments. */
 export function clock(root, tell = () => {}) {
   if (STILL || !root) return;
   const seconds = root.querySelector('.seconds');
   const marks = [...root.querySelectorAll('li')];
-  const at = [0, 92, 97];
+  const at = [0, 119, 129];
   root.style.setProperty('--run', 0);
   marks.forEach((m, i) => { if (i) m.dataset.wait = ''; });
   tell(0);
@@ -30,11 +30,11 @@ export function clock(root, tell = () => {}) {
     let from;
     const tick = (ms) => {
       from ??= ms;
-      const s = Math.min(97, (ms - from) / 50);
-      root.style.setProperty('--run', s / 97);
+      const s = Math.min(129, (ms - from) / 37);
+      root.style.setProperty('--run', s / 129);
       seconds.textContent = Math.floor(s);
       marks.forEach((m, i) => { if (s >= at[i] && 'wait' in m.dataset) { delete m.dataset.wait; tell(i); } });
-      if (s < 97) requestAnimationFrame(tick);
+      if (s < 129) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }, 0.8);

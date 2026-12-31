@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
 import * as S from '@stellar/stellar-sdk';
 import { v } from '../lib/chain.js';
-import { judgePayment } from '../lib/proof.js';
+import { EARLIER, isOurs, judgePayment } from '../lib/proof.js';
 
 const CHEST = 'CDTZCEXORHMTWZF2WPB7N5V76ZO45T4UUSV6AP3OOIKTE42XROQJYL5E';
 const [payee, other] = [1, 2].map((n) => S.Keypair.fromRawEd25519Seed(Buffer.alloc(32, n)).publicKey());
@@ -31,4 +32,17 @@ test('a payment is confirmed only when the chest, the alert, the home, the amoun
 test('what the network no longer knows is said to be unchecked, not confirmed and not wrong', () => {
   assert.equal(state(null, [], early), 'could not be checked');
   assert.equal(state(tx, call(), [{ hash: 'g', at: undefined }]), 'could not be checked');
+});
+
+test('only our own chest code is taken for a chest', async () => {
+  const read = (v) => JSON.parse(fs.readFileSync(new URL(`../${v}.json`, import.meta.url))).code.chest.sha256;
+  const now = read('deployment');
+  assert.deepEqual(EARLIER, ['v2', 'v3'].map((v) => read(`deployments/${v}`)));
+  const server = (type, hash) => ({ getContractInstance: async () => ({ executable: { type, value: { value: Buffer.from(hash, 'hex') } } }) });
+  for (const hash of [now, ...EARLIER]) assert.equal(await isOurs(server('contractExecutableWasm', hash), 'C', now), true);
+  assert.equal(await isOurs(server('contractExecutableWasm', 'ab'.repeat(32)), 'C', now), false);
+  // Code that is only pointed to can be exchanged later, and a token is no chest.
+  assert.equal(await isOurs(server('contractExecutableExternalRef', now), 'C', now), false);
+  assert.equal(await isOurs(server('contractExecutableStellarAsset', now), 'C', now), false);
+  await assert.rejects(isOurs({ getContractInstance: async () => { throw new Error('busy'); } }, 'C', now));
 });

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import * as S from '@stellar/stellar-sdk';
 import { account, server } from '../lib/chain.js';
 import { read } from '../lib/cap.js';
-import { links } from '../lib/feeds.js';
+import { links, trusted } from '../lib/feeds.js';
 import { names } from '../lib/hazards.js';
 import { REASONS, heardOf, pay, readAlerts, record } from '../lib/stormchest.js';
 import { unfinished } from './again.js';
@@ -19,6 +19,8 @@ const [d, issuers, sources] = [json('deployment.json'), json('issuers.json'), js
 const once = process.argv.includes('--once');
 const ROUND = 60000;
 const FORGET = 14 * 86400000;
+const GIVE_UP = 3; // files of one feed in a row that did not answer
+const AT_ONCE = 400; // new files of one feed in one round
 
 fs.mkdirSync(new URL('runs/', root), { recursive: true });
 /** Written whole and then renamed, so a crash never leaves half a file. */
@@ -27,7 +29,7 @@ function save(path, value) {
   fs.writeFileSync(new URL(`${to.href}.new`), JSON.stringify(value, null, 1));
   fs.renameSync(new URL(`${to.href}.new`), to);
 }
-const fresh = { contract: d.alerts, seen: {}, tries: {}, paid: {}, refused: {}, jobs: {}, watch: {} };
+const fresh = { contract: d.alerts, seen: {}, tries: {}, paid: {}, refused: {}, jobs: {}, watch: {}, ended: {} };
 const statePath = 'runs/state.json';
 const old = fs.existsSync(new URL(statePath, root)) ? json(statePath) : null;
 const state = old?.contract === d.alerts ? { ...fresh, ...old } : fresh;
@@ -52,12 +54,16 @@ async function each(list, width, action) {
 /** Reads every feed on its own. One that fails is left alone for longer each time and holds up nobody. */
 async function fetchNew() {
   const found = [];
+  // A publisher whose files do not answer is left alone until the next round, so that it does not hold up the others.
+  const silent = {};
   const take = async (feed, url) => {
+    if (silent[feed] >= GIVE_UP) { net.forget(feed); return; }
     try {
       found.push({ feed, url, alert: read(await net.get(url), issuers), noticed: Date.now() });
+      silent[feed] = 0;
     } catch (e) {
       // Broken connections are tried again; files that cannot be used are counted once.
-      if (e.passing) { again.later(url, feed); return; }
+      if (e.passing) { silent[feed] = (silent[feed] ?? 0) + 1; again.later(url, feed); return; }
       again.done(url);
       state.seen[url] = Date.now();
       log({ what: 'not usable', url, why: e.message, status: e.status });
@@ -81,7 +87,11 @@ async function fetchNew() {
     if (!body) return;
     // The Canadian feed names some files several times.
     const urls = [...new Set(links(body.toString(), feed === sources.canada))].filter((u) => !state.seen[u] && !again.has(u) && !found.some((f) => f.url === u));
-    await each(urls, 4, (url) => take(feed, url));
+    const strange = urls.filter((u) => !trusted(u, feed));
+    if (strange.length) { log({ what: 'foreign links', feed, why: `${strange.length} not from this publisher, left alone` }); for (const u of strange) state.seen[u] = Date.now(); }
+    const own = urls.filter((u) => trusted(u, feed));
+    if (own.length > AT_ONCE) net.forget(feed);
+    await each(own.slice(0, AT_ONCE), 4, (url) => take(feed, url));
   });
   return found.sort((a, b) => a.alert.sent - b.alert.sent);
 }
@@ -117,6 +127,8 @@ async function carry({ feed, url, alert, noticed }) {
   let n = 0;
   // Someone else, or an earlier run, may have carried it already.
   const ends = alert.kind === 'Cancel' || blocks[0].ends;
+  // The same ending under another address needs no second transaction.
+  if (ends && state.ended[alert.id]) return done();
   const there = ends ? [] : await readAlerts(d.alerts, blocks.map((b) => ({ id: alert.id, info: b.n })));
   for (const b of blocks) {
     const stands = () => (ends ? [] : readAlerts(d.alerts, [{ id: alert.id, info: b.n }]));
@@ -139,7 +151,7 @@ async function carry({ feed, url, alert, noticed }) {
       open ||= what === 'will try again';
     }
   }
-  if (open) save(statePath, state); else done();
+  if (open) save(statePath, state); else { if (ends) state.ended[alert.id] = Date.now(); done(); }
 }
 
 /** Notes the homes this alert may pay. The payments themselves are made by `desk`, which survives a restart. */
@@ -185,7 +197,7 @@ const desk = payments({
   },
   look: async (hash) => { const r = await server.getTransaction(hash); return { status: r.status, at: Number(r.createdAt), now: Number(r.latestLedgerCloseTime) }; },
 });
-let troubled = false;
+let troubled;
 do {
   const started = Date.now();
   troubled = false;
@@ -200,7 +212,7 @@ do {
       try { await carry(f); } catch (e) { troubled = true; again.later(f.url, f.feed); log({ what: 'will try again', url: f.url, why: e.message.slice(0, 200) }); }
     }
     if (status.rpc.ok) await desk.work();
-    for (const list of [state.seen, state.paid, state.refused]) for (const [k, t] of Object.entries(list)) if (Date.now() - t > FORGET * (list === state.seen ? 1 : 5)) delete list[k];
+    for (const list of [state.seen, state.ended, state.paid, state.refused]) for (const [k, t] of Object.entries(list)) if (Date.now() - t > FORGET * (list === state.seen || list === state.ended ? 1 : 5)) delete list[k];
     for (const [url, t] of Object.entries(state.tries)) if (Date.now() - (t.at ?? 0) > FORGET) again.done(url);
     save(statePath, state);
   } catch (e) { troubled = true; log({ what: 'round failed', why: e.message.slice(0, 200) }); }
