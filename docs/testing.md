@@ -96,6 +96,28 @@ Three more gave between that evening and the next morning, one from an Android p
 
 All thirteen are friends of the author, gave test money only, and agreed to be mentioned without a name. Stellar shows the accounts and the gifts; that they were thirteen people, and which phones they used, is what they told us.
 
+### A chest whose keys are not ours
+
+On 31 December 2026 two other friends of the author ran a chest themselves, on the public site. Neither had tried Stormchest before. One was the organiser, in Chrome. The other was the second person, in Safari, with their own Albedo wallet. The keys were made in their browsers, and we never had them.
+
+| Time (UTC) | Who | What |
+|---|---|---|
+| Before 15:13 | Organiser | Opened [Farm valley homes](https://stormchest.vercel.app/chest/?id=CC5CW2TTPXBYL5BKWMKTEZEJABVJW2AKBTYV4P25YS4YM4FYGFKI35ST), 10 test XLM a home, and named the second person's wallet |
+| 15:13 to 15:17 | Organiser | Enrolled five invented homes in Belize: [one](https://stellar.expert/explorer/testnet/tx/a1d1db78ffe52121a83afa77afa6a06fb389fb9bfc61a8ae61fa2cae70f2369a), [two](https://stellar.expert/explorer/testnet/tx/85c51fd4777c10745d8725fb997a0950c269a64ad5af19f7b2a61fe8b5709e3d), [three](https://stellar.expert/explorer/testnet/tx/c286df79308cef357e2d173c1434a11687416a98cdceaf0ecefd7eeab79903bb), [four](https://stellar.expert/explorer/testnet/tx/e4569a10044522affcf2bf841b65631b695d0ffd6f5399f1c8642ddcc18e013a), [five](https://stellar.expert/explorer/testnet/tx/5a9ea4d385b01f32b07ed1364a2819db191a6072cb5fb1ba29985a6d8dcdb284) |
+| 15:21 | Second person | [Gave 10 test XLM](https://stellar.expert/explorer/testnet/tx/50d594cc54f93caba5f762777e3fce1d3df86b0884c09d5d5fa8c9e0501463fe) |
+| 15:23 | Second person | [Confirmed all five homes](https://stellar.expert/explorer/testnet/tx/fc33e67892c96243a14703bf3fdd1ac9ff6b97785ece678989811e47043c81ea) in one transaction |
+
+They had help: we sent messages, and later written steps with pictures. The organiser got stuck twice:
+
+| What happened | What we changed |
+|---|---|
+| They did not find where to add homes | While a chest has no homes, that box comes first and holds the main button |
+| After the first home the box kept its text. They replaced only part of it, and "Belmopan City" was refused without saying why | The box is empty after each home, suggests towns while you type, and names what it does not know |
+
+The page also says now how many homes still wait for the second person.
+
+What this does not show: the homes are invented, the money is test money, and the two know each other. The chest holds enough for one home and has paid nobody, because no warning has covered its homes since. The organiser's key lived in one browser tab. Both agreed to be mentioned without a name. Stellar shows the accounts and the transactions; who they are is our word.
+
 ## Not tested
 
 Phones by our own tests (only by the friends above), tablets, screen readers, a person with a disability, heavy load, and a full season. Automatic accessibility rules find only part of the problems.

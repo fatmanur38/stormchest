@@ -8,7 +8,7 @@ import { FOR_FISHERS, FOR_HOMES, HAZARDS, names } from '../../lib/hazards.js';
 import { ONE, reachOf, units } from '../../lib/money.js';
 import { CERTAINTY, REASONS, SEVERITY, URGENCY, books, confirm, donate, donation, enrol, inside, openChest, pay, precision, readHomes, rules, takeBack } from '../../lib/stormchest.js';
 import { deployment, inForce, readChain, standing } from './chain-data.js';
-import { drafts, findTown, keepPage, nearTown } from './drafts.js';
+import { drafts, findTown, keepPage, nearTown, offerTowns, unknownTown } from './drafts.js';
 import { claim } from '../../lib/plain.js';
 import { isOurs } from '../../lib/proof.js';
 import { arrivals } from './motion.js';
@@ -169,7 +169,8 @@ async function chestPage(id) {
     $('figures').replaceChildren(...[[units(b.donated), 'donated'], [units(b.paid), `paid in ${b.payments} ${b.payments === 1 ? 'payment' : 'payments'}`], [units(b.returned), 'returned to donors'], [units(holds), 'in the chest now'], [b.homes, 'homes enrolled'], [closed() ? 'Closed' : closes - Date.now() / 1000 < 172800 ? new Date(closes * 1000).toLocaleTimeString('en', { timeStyle: 'short' }) : new Date(closes * 1000).toLocaleDateString('en', { dateStyle: 'medium' }), closed() ? 'donors can take back the rest' : 'is when it closes']]
       .map(([n, text]) => make('div', {}, make('dt', { textContent: `${text}` }), make('dd', { textContent: String(n) }, ...(['donated', 'returned to donors', 'in the chest now'].includes(text) || String(text).startsWith('paid in') ? [make('small', { textContent: ` ${unit}` })] : [])))));
     const missing = Number(b.homes) - homes.filter((h) => h.confirmed).length;
-    $('reach').textContent = `${reach(r, holds, Number(b.homes), !closed())}${missing > 0 ? ` This page could not find ${missing} of its homes, so it cannot ask for them. The chest itself knows them all.` : ''}`;
+    const waiting = homes.filter((h) => !h.confirmed).length;
+    $('reach').textContent = `${reach(r, holds, Number(b.homes), !closed())}${missing > 0 ? ` This page could not find ${missing} of its homes, so it cannot ask for them. The chest itself knows them all.` : ''}${waiting ? ` ${waiting} enrolled ${waiting === 1 ? 'home waits' : 'homes wait'} for the second person and ${waiting === 1 ? 'does' : 'do'} not count yet.` : ''}`;
     // The model shows this chest: how full it is, whether it has paid, whether donors may empty it.
     const given = Number(b.donated);
     const state = { fill: given ? Math.max(0.15, Number(holds) / given) : 0, ...(b.payments && { lid: 1, pay: 1, lit: 1 }), ...(closed() && { lid: 1, take: 1, back: 1 }) };
@@ -207,6 +208,7 @@ async function chestPage(id) {
     if (text) [...$('acts').querySelectorAll('button')].find((b) => b.textContent === text)?.focus();
   };
   const town = make('input', { id: 'town', autocomplete: 'off', placeholder: 'Tripoli' });
+  const offered = offerTowns(town);
   function act() {
     if (document.querySelector('#acts [aria-busy="true"]')) return;
     const open = !closed();
@@ -218,17 +220,19 @@ async function chestPage(id) {
       const { hash } = await donate(donor, id, (mine ? 100n : 10n) * ONE);
       if (!key) keep(`${id}.donor`, donor.secret());
       await after(`Donated. The chest can only pay enrolled homes or give it back to ${short(donor.publicKey())}.`, hash);
-    }, open && !homes.length));
+    }, !mine || homes.length > 0));
     if (open && mine) {
       const add = button('Enrol a home there', 'Making a test account for the home and enrolling it', async () => {
         const t = findTown(town.value);
-        if (!t) throw failure('Type a town this page knows, for example Tripoli.');
+        if (!t) throw failure(unknownTown(town.value));
         const payee = await account();
         if (unit === 'USDC') await trustUsdc(payee);
         const { hash } = await enrol(key, id, Buffer.from(S.Keypair.random().rawPublicKey()), [t[2], t[3], COUNTRIES[t[1]]], payee.publicKey(), undefined, Number(r.grid));
+        town.value = ''; // The next town starts on an empty line.
         await after(`A home in ${t[0]} is enrolled, ${precision(r.grid)}.${r.witness ? ' It counts once the second person has confirmed it.' : ''}`, hash);
-      });
-      list.push(make('div', { className: 'inline' }, make('label', { htmlFor: 'town', textContent: 'Town' }), make('div', {}, town, add)));
+      }, !homes.length);
+      // An organiser adds homes first, and collects afterwards.
+      list.unshift(make('div', { className: 'inline' }, make('label', { htmlFor: 'town', textContent: 'Add a home in this town' }), make('div', {}, town, add), offered));
     }
     if (open && second) { const b = confirming(second, $('said'), after); if (b) list.push(b); }
     if (open) list.push(button('Pay every home the rules allow', 'Asking the contract', async () => {

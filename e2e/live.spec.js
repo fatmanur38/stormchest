@@ -41,9 +41,16 @@ for (const token of ['XLM', 'USDC']) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('River valley homes', { timeout: 60000 });
     await page.getByRole('button', { name: `Donate 100 ${token}` }).click();
     await expect(page.locator('#said')).toContainText('Donated', { timeout: 60000 });
-    await page.getByLabel('Town', { exact: true }).fill('Tripoli');
+    await page.getByLabel('Add a home in this town').fill('Belmopan City');
+    await page.getByRole('button', { name: 'Enrol a home there' }).click();
+    await expect(page.locator('#said')).toContainText('does not know “Belmopan City”');
+    await page.getByLabel('Add a home in this town').fill('Tripo');
+    await expect(page.locator('#town-towns option[value="Tripoli"]')).toHaveCount(1);
+    await page.getByLabel('Add a home in this town').fill('Tripoli');
     await page.getByRole('button', { name: 'Enrol a home there' }).click();
     await expect(page.locator('#said')).toContainText('A home in Tripoli is enrolled', { timeout: 60000 });
+    await expect(page.getByLabel('Add a home in this town')).toHaveValue('');
+    await expect(page.locator('#reach')).toContainText('1 enrolled home waits for the second person');
     await expect(page.locator('#card')).toContainText('not confirmed by the second person yet');
     await expect(page.getByRole('button', { name: 'Tick the homes you know' })).toBeDisabled();
     await page.getByRole('checkbox', { name: /^Home / }).check();

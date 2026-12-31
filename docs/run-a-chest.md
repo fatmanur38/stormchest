@@ -47,7 +47,7 @@ The page then shows the chest's address. It holds the rules, the books and every
 ## 2. Enrol the homes
 
 1. Agree in public who is eligible.
-2. On the chest's page type a town under **Enrol a home there**. The site makes a test account for each home. It cannot take a family's own account yet; the terminal can.
+2. On the chest's page type a town under **Add a home in this town**, choose it from the list and press **Enrol a home there**. The site makes a test account for each home. It cannot take a family's own account yet; the terminal can.
 3. Without a connection, write homes down under **For the organiser** and send them later. A home counts from the moment the ledger stores it, not from the note.
 4. The second person opens the same page, connects the wallet whose address you named and ticks the homes they know, up to 30 at a time, and confirms them. The list shows a rough place and the account of each home. Nothing is ticked beforehand. Before that a home is not paid.
 5. Finish before the season. A home confirmed after a disaster began is refused.

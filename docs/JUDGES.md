@@ -44,7 +44,7 @@ The judge commands write `reports/judge-results.md` and `.json`. The core and th
 | Who signed the alert? | alert-hub.org for 28 countries, the government for Canada. They are [not equally strong](limitations.md#whose-signature-it-is) | The recording transaction |
 | Why this home and not its neighbour? | The neighbour was enrolled after the rain had begun | First story, refusal 111 |
 | Where did the rest go? | To the donors, in proportion to their gifts | First story, 54 and 36 |
-| Can the organiser invent homes? | Not alone. A second person must confirm each home, and one account can stand for one home only. Two who work together still could, up to the daily limit. In our standing chests we hold both keys, because the homes are invented | Story “The organiser cannot do it alone”, refusals 120 and 121 |
+| Can the organiser invent homes? | Not alone. A second person must confirm each home, and one account can stand for one home only. Two who work together still could, up to the daily limit. In our standing chests we hold both keys, because the homes are invented. [Two friends hold the keys of another](testing.md#a-chest-whose-keys-are-not-ours) | Story “The organiser cannot do it alone”, refusals 120 and 121 |
 | Can I check without you? | Yes. [One button](https://stormchest.vercel.app/check/) lets your own browser ask Stellar about every payment and about the code. Any RPC server will do. The contract code builds to the same bytes, and GitHub signs that it did | [Rebuilding](testing.md#rebuilding-the-contracts) |
 
 ## Standard and practice chests
@@ -78,6 +78,7 @@ By the four criteria. The last column is what you can run or open yourself.
 | **Market fit** | Two organisations told us how they work and what would stop them. One named a price it would consider. Nobody has paid | [Interviews](interviews.md) | Our word: they agreed to be quoted without their names |
 | | An association could follow one season step by step, on testnet | [Run your own chest](run-a-chest.md) | [Open a chest](https://stormchest.vercel.app/chest/#new) |
 | | Thirteen friends gave test money from their own phones | [Their transactions](testing.md#the-first-people-who-did-not-build-it) | That they were friends is our word |
+| | Two other friends opened, confirmed and funded a chest without our keys, following steps we wrote | [What each did](testing.md#a-chest-whose-keys-are-not-ours) | [Their chest](https://stormchest.vercel.app/chest/?id=CC5CW2TTPXBYL5BKWMKTEZEJABVJW2AKBTYV4P25YS4YM4FYGFKI35ST). Who they are is our word |
 | **Code quality** | Nobody can withdraw, stop a chest or change its rules or code | `test/no-way-out.test.js` fails if such a function is ever added | [The functions, read from the code on Stellar](https://stormchest.vercel.app/check/) |
 | | The code on testnet is this source | [Rebuilding](testing.md#rebuilding-the-contracts) | CI compares every byte on each push |
 | | The tests notice a broken contract | [571 of 583 deliberate faults](testing.md#do-the-tests-notice-a-broken-contract) | `npm test` |
