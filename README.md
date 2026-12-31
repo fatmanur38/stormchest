@@ -4,7 +4,7 @@
 
 **Donors give before the storm. When a signed official warning covers an enrolled home, a contract on Stellar pays it. What no warning uses goes back to the donors.**
 
-It is a storm fund for an association that collects for the region its members come from. Nobody has to approve a payment: the contract checks the signature on the published warning itself. Canada's government signs its own; alert-hub.org signs for 28 other countries.
+It is a storm fund for a small group that collects for one region: a local association, or people who moved away from it. Nobody has to approve a payment: the contract checks the signature on the published warning itself. Canada's government signs its own; alert-hub.org signs for 28 other countries.
 
 **It has paid before a storm.** On 30 December 2026 Canada's government signed a winter storm warning for Makkovik. [129 seconds later](https://stellar.expert/explorer/testnet/tx/1e7b68a455387723aac500a0eed0198b52826aa1a35142c3ded70c23fff16051) an invented home there received 5 test XLM, almost 21 hours before the storm was due. Our program carried the warning and asked for the payment. Nobody pressed a button.
 
@@ -29,11 +29,18 @@ It is a storm fund for an association that collects for the region its members c
 
 ## Who it is for, and who would pay
 
-**The user** is an association that collects for the region its members come from. **The need:** a warning often comes before the disaster, but the money comes after it, because it still has to be raised, approved and sent. One such association, on the coast of Belize, says its first money reaches families [after 2 to 4 days](docs/interviews.md), by its own estimate. It wants the money ready "before families need to borrow".
+**The user** is a small group that collects money for one region: a local association, or people who moved away from it. **The need:** a warning often comes before the disaster, but the money comes after it, because it still has to be raised, approved and sent.
 
-**Our plan is that the association pays**, once a season, from its running costs and never from the gifts. The one in Belize puts payments, books and donor reports at 22 to 34 staff hours for a campaign of 10,000 dollars. It would consider 100 to 250 dollars a season, if the savings can be measured. The fees on Stellar would be [about 9 to 41 XLM](docs/market-fit.md#what-a-season-costs-on-stellar) by our own count.
+| We asked | An association on the coast of Belize answered, by its own estimate |
+|---|---|
+| When does the first money reach a family? | After 2 to 4 days. It wants it ready "before families need to borrow" |
+| What work does a campaign of 10,000 dollars take? | 64 to 103 staff hours, 22 to 34 of them for payments, books and donor reports |
+| What would you pay? | It would consider a fixed 100 to 250 dollars a season, if the savings can be measured. No share of the gifts |
+| What would a first season be? | 50 homes in two communities, with test money first |
 
-We [interviewed two organisations](docs/interviews.md), and they changed the product. One in Turkey would not publish a home to within a kilometre, because in a village that can be one family, so a chest can now store homes on a grid of about 5 or 10 kilometres. Belize asked for records it can export, so the table of payments can be saved as a spreadsheet. Neither is a partner or a customer.
+**Our plan is that the association pays**, once a season, from its running costs and never from the gifts. The fees on Stellar would be [about 9 to 41 XLM](docs/market-fit.md#what-a-season-costs-on-stellar) by our own count. We do not know yet how much time a chest saves.
+
+We [interviewed two organisations](docs/interviews.md), and they changed the product. A cooperative in Turkey would not publish a home to within a kilometre, because in a village that can be one family, so a chest can now store homes on a grid of about 5 or 10 kilometres. Belize asked for records it can export, so the table of payments can be saved as a spreadsheet. Neither is a partner or a customer.
 
 ## What works today
 
@@ -56,7 +63,7 @@ We [interviewed two organisations](docs/interviews.md), and they changed the pro
 | Chest, homes in 28 countries | [`CCPX5ILCBRPZF7TT4RMUWYZ6WDWEZWUMWWESF2ZJUETTZRXGUEJH4NZA`](https://stellar.expert/explorer/testnet/contract/CCPX5ILCBRPZF7TT4RMUWYZ6WDWEZWUMWWESF2ZJUETTZRXGUEJH4NZA) |
 | Chest, fishing families | [`CA3OWAROLZZSLIDIM4EXEWL3JXVUDOOLAJGTATRWQPO4SW4ZJ6743IFB`](https://stellar.expert/explorer/testnet/contract/CA3OWAROLZZSLIDIM4EXEWL3JXVUDOOLAJGTATRWQPO4SW4ZJ6743IFB) |
 
-**Does it pay the right homes?** We read the first 16 payments of the present version by hand: 13 right, 3 debatable, none wrong. They came from only three warnings, too few to call it reliable. Earlier versions made 37, and [14 were wrong](docs/evidence.md#what-each-version-got-wrong). We published them, changed the rules and replayed [445 recorded messages](docs/replay-all.md): the 8 wrong payments of version 3 became 0, and no right one was lost. We wrote the rules after seeing those mistakes, so this shows a fix, not a promise. The judgement is ours. No meteorologist has checked it.
+**Does it pay the right homes?** We read the first 16 payments of the present version. All 16 went to a home inside the area of a signed warning in force. We call 13 right, 3 debatable and none wrong. That is our own judgement, on only three warnings. Earlier versions made 37 payments, and 14 were wrong: we published them and changed the rules. [Each case, so that you can judge it](#does-it-pay-the-right-homes).
 
 ## How to run
 
@@ -95,6 +102,24 @@ For example, two donors give 60 and 40. One home is paid 10. A neighbour who joi
 
 **Whose signature?** Canada's government signs its own alerts. For the other 28 countries, alert-hub.org signs what the national weather service entered, with one shared key. [What you trust in each case](docs/limitations.md#whose-signature-it-is).
 
+## Does it pay the right homes?
+
+There are two questions, and only the first has an exact answer.
+
+**Was the home inside the area of a signed warning in force?** Yes, for the first 16 payments of the present version. The contract checks it, and we calculated it again from the published areas.
+
+**Was it right to pay?** That is a judgement, and it is ours. No meteorologist has checked it.
+
+| Warning | Homes paid | Our reading |
+|---|---|---|
+| Canada, 30 December: winter storm | 1 | Right. Paid almost 21 hours before the storm was due |
+| Paraguay, 29 December: storms, heavy rain and gusts | 12 | Right. Paid about three hours before the warning's own start |
+| Solomon Islands, 29 December: heavy rain, warning number three | 3 | Debatable. It may be the same rain as warning number two, which came before these homes were confirmed |
+
+Three warnings are too few to call it reliable. The [evidence page](https://stormchest.vercel.app/evidence/) links the original warning behind each payment, so you can read it and disagree.
+
+Earlier versions made 37 payments, and [14 were wrong](docs/evidence.md#what-each-version-got-wrong). We published them, changed the rules and replayed [445 recorded messages](docs/replay-all.md): the 8 wrong payments of version 3 became 0, and no right one was lost. We wrote the rules after seeing those mistakes, so this shows a fix, not a promise.
+
 ## Why donors would trust it
 
 Early money does more good: in a [randomised trial](https://www.nber.org/papers/w34414), cash within days of a flood did more good than the same cash later.
@@ -114,6 +139,8 @@ In the disaster and insurance projects we compared, a person, a worker or an ora
 
 **Why Stellar.** A contract can do the whole RSA check and read an alert of up to about 120 KB in one transaction. Half of our recordings allowed a fee of at most <!--medianRecordingFeeAtMostXlm-->0.053<!----> XLM. A chest can hold USDC as easily as XLM.
 
+**Other groups, same contract.** Our chest for fishing families also pays for danger at sea, which never pays a home on land, and pays nothing for heavy rain alone. A cooperative could fill a chest from its own members, because the contract does not ask who gives. Nobody has asked us for either yet.
+
 **Others can build on it.** Any contract can ask one question, without asking us: is this alert genuine, in force and not withdrawn?
 
 ```rust
@@ -126,10 +153,13 @@ The alert must have been recorded first, by anyone, and the caller checks who si
 
 **One season, as an example:** 5,000 dollars wait for 50 homes at 100 each. Would Belize's warnings trigger it? We found 12 severe ones for heavy rain or thunderstorms since June 2026. [Six would have paid a home](docs/market-fit.md#the-first-region-we-would-try-belize) in at least one of six towns we tried. We do not know yet how a hurricane will be coded there.
 
+**Start without raising any money.** `npm run example -- 17.5 -88.19` asks Stellar whether a severe signed warning that it knows covers a place now. If your country signs no warning that we can read, a chest there would never pay, and it is better to learn that first.
+
 [Run your own chest](docs/run-a-chest.md) walks through a season on testnet. [Market fit](docs/market-fit.md) separates what we know from what we only believe.
 
 ## How the code is checked
 
+- **GitHub asks Stellar too.** On 31 December its own schedule [checked every payment we claim](https://github.com/fatmanur38/stormchest/actions/runs/52983279040): 53 confirmed, none wrong, and all four contracts run this source. It is set to repeat every day, but GitHub may start it late.
 - **No way out.** No function withdraws money, stops a chest or changes a rule. [A test](test/no-way-out.test.js) fails if one is ever added.
 - **The code on testnet is this source.** CI rebuilds it on every push and [compares every byte](docs/testing.md#rebuilding-the-contracts).
 - **The tests notice faults.** We broke the contracts in 583 ways, and [the tests caught 571](docs/testing.md#do-the-tests-notice-a-broken-contract). The same page says what the other 12 are.

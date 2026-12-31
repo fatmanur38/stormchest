@@ -24,7 +24,7 @@ Those systems work because one trusted institution holds the money and declares 
 
 ## The first customer
 
-An association abroad that collects for the region its members come from, or a cooperative that collects from its own members. One region, one season, some dozens of homes.
+A small group that collects for one region: a local association, like the one we interviewed in Belize, or people who moved away from it. Or a cooperative that collects from its own members. One region, one season, some dozens of homes.
 
 | | Our answer | State |
 |---|---|---|
